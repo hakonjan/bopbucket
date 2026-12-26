@@ -74,6 +74,24 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 @media(min-width:860px) and (min-height:501px) and (max-height:680px){#land .panel{padding:22px 32px;gap:12px}}
 @media(min-width:860px) and (min-height:501px){#land{grid-template:minmax(0,1fr)/minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:40px;padding:0 5vw}.panel{max-width:480px;border-radius:28px;padding:36px;gap:18px;text-align:left;justify-self:start}#land .panel p{font-size:22px}#land .fan{height:100%}#land .gc{font-size:min(70cqh,68cqw)}#land .end{justify-items:stretch}#land .links{justify-content:flex-start}}
 @media(orientation:landscape) and (max-height:500px){#land{grid-template:minmax(0,1fr)/1fr 1fr;align-items:center;padding-right:max(16px,env(safe-area-inset-right))}.panel{border-radius:22px;padding:14px 16px;gap:8px}#land h1{font-size:26px}#land .panel p{margin-top:4px;font-size:15px}#land .links{display:none}}
+/* first visit: one tiny round of the real game on the start screen's own two cards, so it ends exactly where the start screen begins */
+.try{display:none}#land[data-try] :is(.say,.end){display:none}#land[data-try] .try{display:grid;gap:12px}
+.tryhead{display:flex;align-items:center;justify-content:space-between}.tryhead b{font-weight:900;font-stretch:112%;font-size:17px}.tryhead .bare{min-height:44px;margin:-8px -8px -8px 0}
+.try .steps{display:flex}#land .try h1{font-size:clamp(25px,7.7vw,34px);outline:0}#land .panel #tryP{margin:0;min-height:3.900em;font-size:17px;font-weight:600}
+.gc .ring{stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:100px 100px;visibility:hidden}.gc .mark{transform-origin:100px 100px}
+[data-try]:not(.on) .gc.a p,[data-try] .gc .arc{visibility:hidden}[data-try] .gc .ring{visibility:inherit}[data-try].on .gc .mark{animation:spin 2.400s linear infinite}
+#land:is(.deal,[data-try]) .gc{transition:transform .5s var(--ease)}
+#land[data-try] .gc{transform:translateX(-50%) rotate(-3deg);visibility:hidden}#land[data-try="1"] .gc.a{transform:translate(-50%,-150%) rotate(-14deg)}
+#land[data-try="2"] .gc.a,#land[data-try="3"] .gc.b{visibility:visible}#land[data-try="3"] .gc.b{transform:translateX(-50%) rotate(3deg)}
+#tryCard.gc{visibility:visible;background:none;box-shadow:none;min-height:0;padding:0;border-radius:.055em;transition:none}
+#tryPicks{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:min(14px,3cqh);padding-top:env(safe-area-inset-top)}
+#tryPicks button{width:min(84cqw,430px);min-height:clamp(48px,20cqh,88px);padding:0 14px 0 20px;justify-content:space-between;text-align:left;border-radius:20px;color:#240819;background:#ffc83d;box-shadow:0 10px 30px #12030d99;transform:rotate(-2deg);transition:transform .42s cubic-bezier(.5,0,.75,0),opacity .2s}
+#tryPicks button:nth-child(2){background:#7fd6a8;transform:translateX(3cqw) rotate(1.500deg)}#tryPicks button:nth-child(3){background:#ff6a4d;transform:translateX(-2cqw) rotate(-1deg)}
+#tryPicks b{display:block;font-size:20px;font-weight:900;font-stretch:108%}#tryPicks span span{font-size:15px;font-weight:650}#tryPicks i{flex:none;width:40px;height:40px;border-radius:50%;background:#240819;color:#fff3df;display:grid;place-items:center}
+#tryPicks.chosen button{opacity:0}#tryPicks.chosen .mine{opacity:1;transform:translateY(130cqh) rotate(9deg) scale(.7)}
+@media(max-height:620px) and (orientation:portrait) and (max-width:600px){#land[data-try] .try{gap:9px}#land .panel #tryP{font-size:16px}}
+@media(min-width:860px) and (min-height:501px){#land .try h1{font-size:clamp(25px,2.550vw,42px)}#land .panel #tryP{font-size:20px}#land[data-try] .try{gap:18px}}
+@media(orientation:landscape) and (max-height:500px){#land[data-try] .try{gap:7px}#land .try h1{font-size:24px}#land .panel #tryP{font-size:15px}.try .hot,.try .quiet{min-height:48px}}
 #codeForm{display:grid;gap:8px;margin-top:10px;width:100%}#codeForm label{font-weight:700}#codeForm div{display:grid;grid-template-columns:1fr auto;gap:8px}#code{text-align:center;font-size:22px;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums;min-height:58px}#code::placeholder{font-size:17px;font-weight:600;letter-spacing:0}#land #codeGo{min-width:96px;min-height:58px}
 @media(min-width:860px) and (min-height:501px){#code{text-align:left}}@media(max-height:500px){#codeForm{margin-top:0;gap:4px}#codeForm label{display:none}#code,#land #codeGo{min-height:48px}}
 #create{min-height:100vh;min-height:100dvh;max-width:500px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-rows:auto 1fr}
@@ -93,10 +111,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 </style>
 <main id="land" hidden>
   <div class="fan" aria-hidden="true">
-    <div class="gc a"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="93" fill="#240819"/><g fill="none" stroke="#4a1f3d"><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="50"/></g><path d="M100 100L44 26A93 93 0 0 1 74 11zM100 100l56 74a93 93 0 0 1-30 15z" fill="#fff" opacity=".09"/><circle cx="100" cy="100" r="34" fill="#fff3df"/><path d="M100 72a28 28 0 0 1 28 28" fill="none" stroke="#240819" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="#240819"/><path d="M100 3.500A96.500 96.500 0 0 1 183.600 148.200" fill="none" stroke="#fff3df" stroke-width="6" stroke-linecap="round"/></svg><p>Tap the card to reveal</p></div>
+    <div class="gc a"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="93" fill="#240819"/><g fill="none" stroke="#4a1f3d"><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="50"/></g><path d="M100 100L44 26A93 93 0 0 1 74 11zM100 100l56 74a93 93 0 0 1-30 15z" fill="#fff" opacity=".09"/><circle cx="100" cy="100" r="34" fill="#fff3df"/><path class="mark" d="M100 72a28 28 0 0 1 28 28" fill="none" stroke="#240819" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="#240819"/><circle class="ring" cx="100" cy="100" r="96.500" pathLength="100" fill="none" stroke="#fff3df" stroke-width="6"/><path class="arc" d="M100 3.500A96.500 96.500 0 0 1 183.600 148.200" fill="none" stroke="#fff3df" stroke-width="6" stroke-linecap="round"/></svg><p>Tap the card to reveal</p></div>
     <div class="gc b"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1738156684532-b79bfb589344?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.4&amp;fp-y=.62&amp;fp-z=1.25&amp;w=720&amp;h=660&amp;q=70"><div class="info"><div class="gt">Dancing Queen</div><div class="ga">ABBA</div><dl class="facts"><dt>Album</dt><dd>Arrival</dd><dt>Year</dt><dd>1976</dd><dt>Dropped by</dt><dd>Leo</dd></dl></div></div>
   </div>
-  <div class="edge"></div><div class="panel"><div class="say"><h1>Bop Bucket</h1><p>The music party game to uncover your friends' real music taste</p></div>
+  <div class="edge"></div><div class="panel">
+  <div class="try"><div class="tryhead"><b>Bop Bucket</b><button class="bare" id="trySkip">Skip</button></div><ol class="steps" aria-hidden="true"><li></li><li></li><li></li></ol>
+    <h1 id="tryT" tabindex="-1"></h1><p id="tryP" role="status"></p><button class="hot" id="tryGo"></button></div>
+  <div class="say"><h1>Bop Bucket</h1><p>The music party game to uncover your friends' real music taste</p></div>
   <div class="end"><button class="hot" id="resume" hidden></button><button class="hot" id="begin">Create a Bucket</button><form id="codeForm"><label for="code">Joining a friend?</label><div><input id="code" inputmode="numeric" autocomplete="off" placeholder="Enter pin" maxlength="7" enterkeyhint="go"><button id="codeGo">Join</button></div><p class="msg" id="codeMsg" role="status" hidden></p></form><div class="links"><button class="bare" data-page="how">How it works</button><button class="bare" data-page="ideas">Game ideas</button><button class="bare" data-page="privacy">Privacy</button></div></div></div>
 </main>
 <main id="create" hidden>
@@ -247,6 +268,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 <style>
 /* ---- joining and adding songs: one question per screen, the next step always at the bottom ---- */
 #guest{max-width:500px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+/* guests can always leave, from the same corner on every step. Their songs stay in the Bucket */
+#guest{flex-direction:column}#leave{align-self:flex-end;margin:-6px -8px 2px 0;flex:none;position:relative;z-index:3}#guest:has(#add[data-step=gone]) #leave{display:none}@media(max-height:500px){#leave{margin-bottom:-8px}}
 #add{flex:1;display:flex;flex-direction:column;gap:16px;min-height:100%}
 #add>*{display:none}
 #add[data-step=welcome] .s-welcome,#add[data-step=name] .s-name,#add[data-step=photo] .s-photo,#add[data-step=gone] .s-gone{display:grid}
@@ -282,7 +305,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 @media(min-width:860px) and (min-height:501px){#menu{--room:#dcb0f5;--cream:#240819;--ink:#fff3df;--soft:#4a1f40;--lift:#efdcfa;--line:#b684d3;--card:#7a2f98;color:#240819;color-scheme:light;margin:auto;height:fit-content;max-height:calc(100dvh - 32px);max-width:520px;border-radius:26px;background:var(--room)}.sheet{min-height:0;padding:20px 24px 26px}#crowd li{border-color:var(--line)}#host[data-view=add] #shut{background:#efdcfa!important;color:#240819!important}}@media(min-width:860px) and (min-height:501px) and (hover:hover){#menu button:hover,#host[data-view=add] #shut:hover{background:#fff!important}}
 
 </style>
-<main id="guest" hidden><div id="add" data-step="welcome">
+<main id="guest" hidden><button class="bare" id="leave">Exit</button><div id="add" data-step="welcome">
   <ol class="steps" aria-hidden="true"><li></li><li></li><li></li></ol>
   <section class="ask s-welcome"><h1 id="inviteT">Join the Bucket</h1><p>Drop in songs from your phone. The host plays them on the main screen, and everyone guesses.</p><p class="note" id="inviteN"></p></section>
   <section class="ask s-name"><h1>What's your name?</h1><input id="name" placeholder="Your name" autocomplete="given-name" maxlength="24" aria-label="Your name" enterkeyhint="next"><p class="msg" id="jmsg" role="status" hidden></p></section>
@@ -301,7 +324,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="foot s-photo"><button class="hot" id="photoOk">Use this photo</button><div class="pair" id="photoBtns"><button id="take"><svg class="i"><use href="#cam-i"/></svg>Take photo</button><button id="upload">Choose photo</button></div><button class="bare" id="noPhoto">Skip photo</button></div>
   <div class="foot s-songs"><button class="hot" id="songsOk">Skip for now</button></div>
   <div class="foot s-in"><button class="hot" id="more"><svg class="i"><use href="#plus-i"/></svg><span id="moreT">Add more songs</span></button></div>
-  <div class="foot s-gone"><button class="hot" id="own">Create your own Bucket</button></div>
+  <div class="foot s-gone"><button class="hot" id="own">Back to start screen</button></div>
 </div></main>
 <dialog id="sure" aria-labelledby="sureT" aria-describedby="sureP"><h2 id="sureT"></h2><p id="sureP"></p><button class="stop" id="sureY"></button><button id="sureN" autofocus></button></dialog>
 <dialog id="menu" aria-labelledby="menuT"><div class="sheet">
@@ -309,7 +332,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <nav class="p-list"><button id="mAdd"><svg class="i"><use href="#plus-i"/></svg>Add songs</button><button id="mPeople"><svg class="i"><use href="#people-i"/></svg>People<span id="mN"></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="how"><svg class="i"><use href="#help-i"/></svg>How it works<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="ideas"><svg class="i"><use href="#spark-i"/></svg>Game ideas<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="privacy"><svg class="i"><use href="#lock-i"/></svg>Privacy<span></span><svg class="i"><use href="#go-i"/></svg></button><button id="mExit"><svg class="i"><use href="#exit-i"/></svg>Exit and delete Bucket</button></nav>
   <nav class="p-list p-info"><button data-page="how"><svg class="i"><use href="#help-i"/></svg>How it works<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="ideas"><svg class="i"><use href="#spark-i"/></svg>Game ideas<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="privacy"><svg class="i"><use href="#lock-i"/></svg>Privacy<span></span><svg class="i"><use href="#go-i"/></svg></button></nav>
   <div class="p-people"><p id="nobody">Nobody here yet. Friends join with the QR or the pin under it.</p><ul id="crowd"></ul></div>
-  <div class="p-how"><ol><li>Create a Bucket on the device that plays the music.</li><li>Invite friends to enter your Bucket and drop songs into it using the QR or the game pin at <b class="site">hakonjan.github.io/<wbr>bopbucket</b></li><li>Press play and start guessing.</li><li>Tap the card to reveal the song.</li></ol>
+  <div class="p-how"><ol><li>Create a Bucket on the device that plays the music.</li><li>Invite friends to enter your Bucket and drop songs into it using the QR or the game pin at <b class="site">hakonjan.github.io/<wbr>bopbucket</b></li><li>Press play and start guessing.</li><li>Tap the card to reveal the song.</li></ol><button id="tryAgain">Try a quick round</button>
   <h2>The format is open</h2><p>Guess the song, the player who dropped it, the artist, the album, the year, the decade, or something completely different.</p><p>Keep track of points in your notes, on paper, or don't keep track at all and just shout it out!</p>
   <h2>For a more strategic twist</h2><p>Give a point for your song if someone guesses it, but not if everyone does. So pick songs that aren't too easy, but also not too hard.</p></div>
   <div class="p-ideas"><dl><dt>Desert Island</dt><dd>You're going to a desert island and can only bring 10 songs. Drop them in and see if your friends really know you.</dd><dt>Guilty Pleasures</dt><dd>Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public. (Close circle only.)</dd><dt>All-time Favs</dt><dd>Drop your TOP 10 favorite songs EVER (no pressure). It can also be your 10 most played from last year, or just 10 songs you like right now.</dd><dt>Blast from the Past</dt><dd>Drop the bangers we have all somehow forgotten about.</dd><dt>Slept-on</dt><dd>Drop songs or artists that are criminally underrated but actually slap.</dd><dt>Artist Special</dt><dd>Going to a concert? Warm up by dropping your favorite songs by the artist, and see if your friends agree with you.</dd><dt>Movies and TV Shows</dt><dd>Drop an iconic movie or TV soundtrack that also hits hard beyond the screen.</dd><dt>Adult Time</dt><dd>Songs you would put on when... you know.</dd><dt>Gym PR</dt><dd>You have to set a PR (personal record) in the gym to save your life. What songs are blasting in your headphones?</dd><dt>Deep Cuts</dt><dd>Drop an OG or underrated track from a big artist, and see who's a real fan and who's just riding the hype. (Goes well with Artist Special.)</dd><dt>3AM Drive</dt><dd>The kind of music that makes you take an extra lap around the block just to finish the song.</dd><dt>Anything else</dt><dd>Do your thing, get creative with it!</dd></dl></div>
@@ -328,7 +351,8 @@ const BROKERS=window.BROKERS||['wss://broker.hivemq.com:8884/mqtt','wss://broker
 const $=i=>document.getElementById(i);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');
-const show=id=>{for(const m of document.querySelectorAll('main'))m.hidden=m.id!==id;document.body.dataset.on=id;scrollTo(0,0);if(id!=='host'&&id!=='guest')seen(id)};
+let tryN=0;
+const show=id=>{for(const m of document.querySelectorAll('main'))m.hidden=m.id!==id;document.body.dataset.on=id;scrollTo(0,0);if(id!=='host'&&id!=='guest')seen(id==='land'&&tryN?'try-'+tryN:id)};
 const say=(id,t)=>{$(id).textContent=t||'';$(id).hidden=!t};
 const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const icon=n=>'<svg class="i" aria-hidden="true"><use href="#'+n+'-i"/></svg>';
@@ -456,7 +480,7 @@ let answer,asked='';function sure(title,text,yes,no){asked=yes.replace(/\d+ /,''
 $('sureY').onclick=()=>{track('warning_answered',{yes:true,about:asked});answer(true);answer=null;$('sure').close()};$('sureN').onclick=()=>$('sure').close();$('sure').onclose=()=>{if(answer)track('warning_answered',{yes:false,about:asked});answer?.(false);answer=null};
 // one panel with three pages. The back arrow shows only when the page was opened from the menu
 const PAGES={people:'People',how:'How it works',ideas:'Game ideas',privacy:'Privacy',info:'Help'};let backTo='list';
-function panel(page,from){const m=$('menu');m.dataset.page=page;backTo=from;$('menuBack').hidden=!from;$('menuT').textContent=PAGES[page]||$('bucketName').textContent;if(isHost)drawCrowd();if(!m.open)m.showModal();track('page_opened',{page,from:from||''});m.scrollTop=0;fit($('menuT'));$('menuT').focus({preventScroll:true})}
+function panel(page,from){const m=$('menu');m.dataset.page=page;backTo=from;$('menuBack').hidden=!from;$('menuT').textContent=PAGES[page]||$('bucketName').textContent;if(isHost)drawCrowd();$('tryAgain').hidden=!!room;if(!m.open)m.showModal();track('page_opened',{page,from:from||''});m.scrollTop=0;fit($('menuT'));$('menuT').focus({preventScroll:true})}
 // links outside the panel open a page on its own, rows inside it can go back to the list they came from
 for(const b of document.querySelectorAll('[data-page]:not(dialog)'))b.onclick=()=>panel(b.dataset.page,b.closest('.p-info')?'info':b.closest('.p-list')?'list':undefined);
 $('who').onclick=()=>panel('people');$('menuB').onclick=()=>panel('list');$('menuBack').onclick=()=>panel(backTo);$('mPeople').onclick=()=>panel('people','list');$('help').onclick=()=>panel('info');$('menuX').onclick=()=>$('menu').close();
@@ -570,7 +594,7 @@ Music211/v4/10/07/f5/1007f5f4-71b2-6ba1-65e0-52e75b450980/602567826309_Cover.jpg
 Music124/v4/1a/99/d8/1a99d83b-8949-029b-302b-ec6b62689b4e/886443461536.jpg Music112/v4/26/61/32/266132ff-bdd2-8189-27f4-a95b1ee541bd/5690738058593_Cover.jpg Music221/v4/a3/78/83/a3788355-9932-b0b0-8314-f0717a13b8a6/888880333476.jpg Music221/v4/71/ae/6a/71ae6a46-99a6-e9d8-d7f3-41c0f2df45c4/196872579123.jpg Music122/v4/4c/c3/d2/4cc3d246-ab55-c618-d5e3-67b91239ad2a/5690452915530_Cover.jpg Music115/v4/0b/5b/69/0b5b6991-cd46-7222-fca7-680b17318721/603497888191.jpg Music122/v4/e9/1a/4e/e91a4eb9-31e7-89fb-3aad-e8172e534bb6/09UMGIM42295.rgb.jpg Music112/v4/a3/a8/c2/a3a8c2ee-79ca-f4f0-8adb-0060e04432fd/12UMGIM10062.rgb.jpg Music113/v4/74/c1/73/74c17380-b75d-4d74-31d8-99f8e8b20c36/17UM1IM27905.rgb.jpg Music124/v4/c5/4b/ff/c54bffa0-2333-1a55-e67e-a9c640e06f6f/mzi.hwxgzhsl.jpg Music221/v4/c6/8d/ec/c68decbd-3cba-c3ee-27e3-e292d8645cbc/5690738065102_Cover.jpg Features115/v4/34/8d/c7/348dc71c-d75e-9baf-671a-994e9e74b018/dj.pimdxdmf.jpg`.split('\n').map(l=>l.split(' '));
 function wall(px){if(navigator.connection?.saveData)return;[...document.querySelectorAll('#wall .row')].forEach((row,i)=>{if(row.children.length)return;const l=COVERS[i].map(p=>'https://is1-ssl.mzstatic.com/image/thumb/'+p+'/'+px+'x'+px+'bb.jpg');
   for(const src of[...l,...l]){const m=el('img',{alt:'',decoding:'async',src});m.onerror=()=>row.querySelectorAll('img').forEach(x=>x.src===src&&x.remove());row.append(m)}})}
-function landing(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wall(400);const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new Bucket':'Create a Bucket';show('land')}
+function landing(){endTry();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wall(400);const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new Bucket':'Create a Bucket';show('land')}
 // laptop only: hides the browser's own bars. An icon, since "Exit full screen" next to "Exit" could make a host delete the Bucket by mistake
 const FS=document.documentElement,isFull=()=>!!document.fullscreenElement,drawFull=()=>{const t=isFull()?'Leave full screen':'Full screen';$('full').title=t;$('full').setAttribute('aria-label',t);$('full').querySelector('use').setAttribute('href',isFull()?'#small-i':'#full-i')};
 $('full').hidden=!document.fullscreenEnabled;drawFull();document.addEventListener('fullscreenchange',()=>{drawFull();track('full_screen',{on:isFull()})});
@@ -592,19 +616,19 @@ function drawMe(){avatar('preview');avatar('mePic');$('photoT').textContent=phot
   $('inT').textContent='You\'re in, '+(load('name','')||'friend')}
 let step='',info={};
 function setStep(st){if(step==='gone')return;step=st;if(!isHost||$('host').dataset.view==='add')seen('add-'+st);const a=$('add');a.dataset.step=st;a.classList.toggle('first',!isHost&&!load('done:'+room,0));
-  const k=['name','photo','songs'].indexOf(st);[...document.querySelectorAll('.steps li')].forEach((l,i)=>l.className=i<=k?'on':'');
+  const k=['name','photo','songs'].indexOf(st);[...document.querySelectorAll('#add .steps li')].forEach((l,i)=>l.className=i<=k?'on':'');
   say('jmsg','');say('pmsg','');say('amsg','');if(st!=='songs'){$('q').value='';qN++;found=[];drawFound()}
   drawMe();drawMine();if(!$('guest').hidden)scrollTo(0,0);$('addbox').scrollTop=0;if(st==='name')$('name').focus({preventScroll:true})}
 // phone back button steps back through the screens instead of leaving
 function goStep(st){if(!isHost)history.pushState({st},'');setStep(st)}
-addEventListener('popstate',e=>{if(!room)return e.state?.st==='mix'&&$('bname').value?mixing():/create|mix/.test(e.state?.st)?creating():landing();if(!isHost&&room&&step&&step!=='gone')setStep(e.state?.st||(load('done:'+room,0)?'in':'welcome'))});
+addEventListener('popstate',e=>{if(!room&&tryN&&!/create|mix/.test(e.state?.st))return trial(e.state?.n||1);if(!room)return e.state?.st==='mix'&&$('bname').value?mixing():/create|mix/.test(e.state?.st)?creating():landing();if(!isHost&&room&&step&&step!=='gone')setStep(e.state?.st||(load('done:'+room,0)?'in':'welcome'))});
 function gone(t,p){track('thrown_out',{why:/removed/.test(t)?'removed by host':'Bucket deleted'});setStep('gone');$('goneT').textContent=t;$('goneP').textContent=p;for(const k of['mine','picks','joined','done'])save(k+':'+room,/mine|picks/.test(k)?[]:0);mine=[];picks=[]}
 function news(o){if(o.end)return gone('The host deleted this Bucket','All songs and photos in it are gone. Thanks for playing! You can create your own Bucket now.');
   info={n:+o.n||0,p:+o.p||0,at:+o.at||0,host:str(o.host,24),b:str(o.b,28)};drawNews()}
 function drawNews(){const h=info.host||'';
   $('inviteT').textContent=info.b?'Join '+info.b:h?'Join '+h+(/s$/i.test(h)?"' Bucket":"'s Bucket"):'Join the Bucket';
   $('inviteN').textContent=info.n?plural(info.n)+' in it so far':'';
-  $('inP').textContent=info.at?'Song '+info.at+' of '+info.n+' is playing. Listen, and start guessing!':(info.n?plural(info.n)+' in the Bucket. ':'')+(h||'The host')+' presses play when everyone is ready.'}
+  $('inP').textContent=info.at?'Song '+info.at+' of '+info.n+' is playing. Listen, and start guessing!':(info.n?plural(info.n)+' in the Bucket. ':'')+'Waiting for host to start.'}
 $('toName').onclick=()=>goStep('name');
 $('name').onkeydown=e=>{if(e.key==='Enter')$('toPhoto').click()};
 $('toPhoto').onclick=()=>{const n=$('name').value.trim();if(!n){say('jmsg','Write your name first.');$('name').focus();return}save('name',n);goStep('photo')};
@@ -615,7 +639,8 @@ function joined(){const n=load('name',''),again=load('joined:'+room,0);track('jo
 $('photoOk').onclick=joined;
 $('noPhoto').onclick=()=>{if(photo){photo='';save('photo','');drawMe()}else joined()};
 $('songsOk').onclick=()=>{dropPicks();if(isHost)closeAdd();else{save('done:'+room,1);goStep('in')}};
-$('more').onclick=()=>goStep('songs');$('edit').onclick=()=>goStep('name');$('own').onclick=()=>{location.href=location.pathname};
+$('more').onclick=()=>goStep('songs');$('edit').onclick=()=>goStep('name');$('own').onclick=()=>{location.href=location.pathname+(TEST?'?test':'')};
+$('leave').onclick=()=>{track('guest_left',{step,songs:mine.length});flush();location.href=location.pathname+(TEST?'?test':'')};
 $('take').onclick=()=>$('cam').click();$('upload').onclick=()=>$('file').click();
 if(matchMedia('(pointer:fine)').matches){$('take').hidden=true;$('photoBtns').style.gridTemplateColumns='1fr';$('upload').className='hot'}else $('take').className='hot';
 document.querySelector('.s-welcome').prepend(document.querySelector('.fan').cloneNode(true));
@@ -740,8 +765,44 @@ $('mixDone').onclick=async()=>{await launch(mix.songs.map(({fresh,i,...s})=>s));
 
 for(const d of['menu','sure'])$(d).addEventListener('click',e=>{if(e.target===$(d))$(d).close()});
 
+/* ---------- the first visit: one tiny round, played instead of explained ----------
+Only on the start screen, never for someone who came with a QR or link: they have a party waiting, and their own welcome. */
+const TASTE=[['Wannabe','Spice Girls'],['Mr. Brightside','The Killers'],['Espresso','Sabrina Carpenter']];
+let tryPick='',tryOn=false,tryClip=null,tryHeard=false,tryAt=0,tryBusy=false;
+const firstTime=()=>!load('intro',0)&&!load('name','')&&!myHost&&!matchMedia('(max-height:480px) and (orientation:portrait)').matches; // on a tiny screen there is no room for the cards
+function tryText(t,p,go,quiet){$('tryT').textContent=t;$('tryP').textContent=p;$('tryGo').textContent=go;$('tryGo').className=quiet?'quiet':'hot'}
+function trial(n){const L=$('land'),fan=L.querySelector('.fan'),first=!tryN;tryN=n;tryBusy=false;
+  if(first){tryAt=Date.now();tryPick='';tryHeard=false;tryFetch();track('intro_started',{again:!!load('intro',0)});wall(400);show('land')}else seen('try-'+n);
+  L.classList.remove('deal','on');L.dataset.try=n;fan.removeAttribute('aria-hidden');$('tryPicks')?.remove();$('tryCard')?.remove();
+  [...L.querySelectorAll('.steps li')].forEach((l,i)=>l.className=i<n?'on':'');
+  if(n<3){tryOn=false;tryClip?.pause();L.querySelector('.ring').style.strokeDashoffset=100}
+  if(n===1){tryText('First, drop a song','At a party, everyone drops their own from their phone. Which one is yours?','I have a pin',true);
+    fan.append(el('div',{id:'tryPicks'},...TASTE.map(([t,a],i)=>{const b=el('button',{},el('span',{},el('b',{textContent:t}),el('span',{textContent:a})),el('i',{innerHTML:icon('plus')}));b.setAttribute('aria-label','Drop '+t+' by '+a);b.onclick=()=>tryDrop(b,i);return b})))}
+  if(n===2){tryText('Now press play',(tryPick?tryPick+' is in the Bucket. ':'')+'One device plays 30 seconds of a random song, and everyone guesses.','Play');
+    const c=el('button',{id:'tryCard',className:'gc a',onclick:tryNext});c.setAttribute('aria-label','Play');fan.append(c)}
+  if(n===3)tryText('Leo dropped that?',"Now you know Leo's real music taste. That's the whole game.","Let's play");
+  if(!first)$('tryT').focus({preventScroll:true})}
+const tryGoTo=n=>{history.pushState({st:'try',n},'');trial(n)};
+function tryDrop(b,i){if(tryBusy)return;tryBusy=true;tryPick=TASTE[i][0];track('intro_picked',{song:tryPick});b.classList.add('mine');b.lastChild.innerHTML=icon('check');
+  setTimeout(()=>{if(tryN===1)$('tryPicks').classList.add('chosen')},140);setTimeout(()=>{if(tryN===1)tryGoTo(2)},still.matches?250:540)}
+// the clip is ready before Play is tapped, because phones only allow sound right at the tap
+function tryFetch(){if(!tryClip)apple('ABBA Dancing Queen').then(l=>{const s=l.find(x=>/^dancing queen$/i.test(x.t)&&/^abba$/i.test(x.a));if(!s||!tryN)return;const c=new Audio(s.p);c.preload='auto';c.ontimeupdate=()=>{if(tryN)$('land').querySelector('.ring').style.strokeDashoffset=100-100*Math.min(1,c.currentTime/(c.duration||30))};c.onended=()=>$('land').classList.remove('on');tryClip=c}).catch(()=>{})}
+function tryPlay(){tryOn=true;$('land').classList.add('on');$('tryCard').setAttribute('aria-label','Reveal the song');const ask='Shout it out, and guess who dropped it too. Then tap the card.';
+  tryText('Know this one?',ask,'Reveal');const mute=()=>{if(tryN===2)$('tryP').textContent='No sound right now, so picture an absolute banger. Then tap the card.'};
+  if(!tryClip)return mute();tryClip.currentTime=0;tryClip.play().then(()=>{tryHeard=true}).catch(mute)}
+async function tryFlip(){if(tryBusy)return;tryBusy=true;const L=$('land'),A=L.querySelector('.gc.a'),B=L.querySelector('.gc.b'),t=(d,x)=>({transform:'translateX(-50%) rotate('+d+'deg) scaleX('+x+')'});
+  if(!still.matches)await A.animate([t(-3,1),t(0,0)],{duration:120,easing:'cubic-bezier(.4,0,1,.6)'}).finished.catch(()=>{});
+  if(tryN!==2)return;const on=L.classList.contains('on');tryGoTo(3);if(on)L.classList.add('on');
+  if(!still.matches)B.animate([t(0,0),t(3,1)],{duration:280,easing:'cubic-bezier(.16,1,.3,1)'})}
+function tryNext(){if(tryN===1)tryLeave('pin');else if(tryN===2)tryOn?tryFlip():tryPlay();else if(tryN===3)tryLeave('finished')}
+function tryLeave(how){track(how==='finished'?'intro_finished':'intro_skipped',{how,step:tryN,seconds:secs(tryAt),heard_sound:tryHeard});save('intro',1);$('land').classList.add('deal');landing();
+  setTimeout(()=>$('land').classList.remove('deal'),600);if(how==='pin')$('code').focus()}
+function endTry(){if(!tryN)return;tryN=0;tryClip?.pause();const L=$('land');delete L.dataset.try;L.classList.remove('on');L.querySelector('.fan').setAttribute('aria-hidden','true');$('tryPicks')?.remove();$('tryCard')?.remove()}
+$('tryGo').onclick=tryNext;$('trySkip').onclick=()=>tryLeave('skip');$('tryAgain').onclick=()=>{$('menu').close();history.pushState({st:'try',n:1},'');trial(1)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&tryN)tryClip?.pause()});
+
 /* ---------- boot ---------- */
-if(!room)landing();
+if(!room)firstTime()?trial(1):landing();
 else{if(isHost){wall(400);openOld();openHost();drawMine()}
   else{wall(200);show('guest');if(load('joined:'+room,0)&&mine.length)save('done:'+room,1);setStep(load('done:'+room,0)?'in':load('joined:'+room,0)?'songs':'welcome');drawNews();
     try{if(sessionStorage.getItem('typed')===room){sessionStorage.removeItem('typed');if(step==='welcome')setStep('name')}}catch{}}connect()}
