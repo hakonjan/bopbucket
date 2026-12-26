@@ -134,11 +134,20 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 /* the first Bucket: three short notes, each next to the real thing it is about. Everything stays usable meanwhile */
 #spot,#tour{position:fixed;left:0;top:0;z-index:20}#spot[hidden],#tour[hidden]{display:none}
 #spot{pointer-events:none;border-radius:var(--r,20px);box-shadow:0 0 0 4px #fff3df,0 0 0 9999px #12030db8}#spot.move{transition:left .32s var(--ease),top .32s var(--ease),width .32s var(--ease),height .32s var(--ease)}
-#tour{width:min(330px,100vw - 24px);padding:18px 18px 14px;border-radius:22px;outline:0;display:grid;gap:6px;animation:pop .2s ease-out}#tour h2{font-size:21px;line-height:1.15}#tour p{font-size:16px;line-height:1.35;font-weight:550;text-wrap:pretty}
+/* each note is a small card in the game's own colors, dealt onto the screen a bit crooked, like the song cards */
+#tour{width:min(330px,100vw - 28px);padding:18px 18px 14px;border-radius:22px;outline:0;display:grid;gap:6px;background:var(--note);--soft:#240819;box-shadow:0 12px 34px #12030d80;transform:rotate(var(--tilt))}#tour.a{animation:dealA .5s var(--ease)}#tour.b{animation:dealB .5s var(--ease)}
+@keyframes dealA{from{transform:translateX(70vw) rotate(24deg)}}@keyframes dealB{from{transform:translateX(-70vw) rotate(-24deg)}}
+/* the two notes during a song are lower, with the button up beside the title, so the QR stays free */
+#tour[data-card]{padding-bottom:18px}#tour[data-card] div{position:absolute;top:12px;right:12px;margin:0}#tour[data-card] h2{padding-right:92px;min-height:40px;display:grid;align-items:center}
+/* while a song plays on a phone, the card makes room for the note above the buttons */
+@media(max-width:859px) and (orientation:portrait){#host[data-note] .dock{margin-top:var(--noteH)}}
+/* nobody turned the first card yet: it moves a little and the hint lights up, so it looks like something to tap */
+#card.nudge #tip{background:var(--ink);color:var(--cream);padding:.55em 1em;border-radius:99px;animation:tipB 1.6s var(--ease) infinite}#card.nudge #front{animation:peek 3.2s ease-in-out infinite}
+@keyframes tipB{0%,60%,100%{transform:none}25%{transform:scale(1.09)}}@keyframes peek{0%,55%,100%{transform:none}68%{transform:perspective(1100px) rotateY(-13deg)}82%{transform:perspective(1100px) rotateY(5deg)}}#tour h2{font-size:21px;line-height:1.15}#tour p{font-size:16px;line-height:1.35;font-weight:550;text-wrap:pretty}
 #tour div{display:flex;align-items:center;gap:6px;margin-top:6px}#tour i{font-style:normal;font-size:14px;font-weight:650;margin-right:auto;font-variant-numeric:tabular-nums;color:var(--soft)}#tour button{min-height:46px;font-size:16px;padding:0 18px}#tour .bare{padding:0 10px}
 /* on a phone the QR card makes room, so the note never covers the pin it talks about */
 @media(max-width:859px) and (orientation:portrait){#host[data-tour1] .mid{padding-bottom:112px}#host[data-tour1] #qr{width:clamp(90px,min(74vw,100dvh - 450px),340px)}}
-@media(prefers-reduced-motion:reduce){#spot.move{transition:none}#tour{animation:none}}
+@media(prefers-reduced-motion:reduce){#spot.move{transition:none}#tour#tour,#card.nudge #tip,#card.nudge #front{animation:none}}
 /* the card. It swings outside its place while it turns, and that must never make the page scroll or push the rest aside */
 #host,#guest{overflow:clip}.slot{contain:layout}#card{will-change:transform}
 .slot{min-height:0;container-type:size;display:grid;place-items:center;position:relative}
@@ -506,7 +515,7 @@ function choose(){const r=remaining();upcoming=!r.length?null:r[Math.floor(Math.
 const audio=$('audio');let songT=0,revealed=0;
 const songNow=()=>{const n=deck().length;return{song_number:Math.max(1,n-remaining().length),of:n,decade:decadeOf(cur?.y),dropped_by:cur?.names.includes('AI')?'ai':'person',seconds:secs(songT),clip_second:Math.round(audio.currentTime||0),was_revealed:!!revealed,seconds_to_reveal:revealed?Math.round((revealed-songT)/100)/10:undefined}};
 async function draw(){
-  tourEnd('played');
+  nudge(false);
   say('gmsg','');
   if(!upcoming||!remaining().some(s=>s.k===upcoming.k))choose();
   if(!upcoming){track('played_all_again',{songs:played.length});played=[];cur=null;choose();if(!upcoming)return drawHost()}
@@ -515,7 +524,7 @@ async function draw(){
   const mineNow=cur;
   if(cur.s==='d')await cur.ready;
   if(mineNow!==cur)return;
-  audio.src=cur.p;start();choose();drawHost();tell();track('song_played',{...songNow(),people:crowd().filter(e=>e.name!=='AI').length});if(!remaining().length)track('last_song',{songs:played.length});
+  audio.src=cur.p;start();choose();drawHost();tell();tourPlay();nudge(true);track('song_played',{...songNow(),people:crowd().filter(e=>e.name!=='AI').length});if(!remaining().length)track('last_song',{songs:played.length});
 }
 // Only one side of the card exists on screen at a time: it turns edge-on, swaps, and turns back.
 let shown=false,run=0,last=null,dealing=false;const COLORS=['#ff6a4d','#ffc83d','#7fd6a8','#86c5ff','#ff9ec7','#c8a6ff'];
@@ -549,7 +558,7 @@ audio.addEventListener('timeupdate',()=>ring(Math.min(1,audio.currentTime/(audio
 try{navigator.mediaSession.metadata=new MediaMetadata({title:'Mystery song'})}catch{}
 const toggle=()=>{if(!cur)return draw();if(audio.paused){track('clip_again',songNow());start()}else{shownPause=true;audio.pause()}};
 $('play').onclick=toggle;
-$('flip').onclick=()=>{if(!cur)return draw();if(!dealing){if(!shown&&!revealed)revealed=Date.now();track(shown?'card_hidden':'card_revealed',songNow());hostShows=!shown;tell(0)}flip(!shown)}; // before the first song the big card is a play button too
+$('flip').onclick=()=>{if(!cur)return draw();if(!dealing){if(!shown&&!revealed)revealed=Date.now();track(shown?'card_hidden':'card_revealed',songNow());hostShows=!shown;tell(0);if(!shown){save('turned',1);nudge(false);tourReveal()}}flip(!shown)}; // before the first song the big card is a play button too
 $('next').onclick=draw;
 $('go').onclick=()=>{view('record');if(!cur)draw()};
 $('toQr').onclick=()=>view('qr');
@@ -570,7 +579,7 @@ function creating(){const me=load('name','');if(!$('bname').value){const v=(me.s
 const bucketNamed=()=>{const n=$('bname').value.trim();if(!n){say('cmsg','Give your Bucket a name first.');$('bname').focus()}return n};
 async function launch(list){const n=$('bname').value.trim(),old=load('host',null);
   if(old){if(!await sure('Delete '+nameOf(old)+'?','You can only host one Bucket at a time. Everyone in the old one is removed, and all its songs and photos are deleted.','Delete it and start','Cancel'))return;openOld();await connect();endRoom()}
-  startRoom(n);track('bucket_created',{ai_songs:list.length,replaced_old:!!old});$('bname').value='';for(const s of list)receive({...s,i:rid(12),by:'AI',pid:''});if(!load('tour',0))tour(1)}
+  startRoom(n);track('bucket_created',{ai_songs:list.length,replaced_old:!!old});$('bname').value='';for(const s of list)receive({...s,i:rid(12),by:'AI',pid:''});if(load('tour',0)!==1)tour(1)}
 $('createForm').onsubmit=e=>{e.preventDefault();if(bucketNamed())launch([])};
 $('withAI').onclick=()=>{if(bucketNamed()){history.pushState({st:'mix'},'');mixing()}};
 // a Bucket this device already hosts
@@ -592,7 +601,7 @@ Music211/v4/10/07/f5/1007f5f4-71b2-6ba1-65e0-52e75b450980/602567826309_Cover.jpg
 Music124/v4/1a/99/d8/1a99d83b-8949-029b-302b-ec6b62689b4e/886443461536.jpg Music112/v4/26/61/32/266132ff-bdd2-8189-27f4-a95b1ee541bd/5690738058593_Cover.jpg Music221/v4/a3/78/83/a3788355-9932-b0b0-8314-f0717a13b8a6/888880333476.jpg Music221/v4/71/ae/6a/71ae6a46-99a6-e9d8-d7f3-41c0f2df45c4/196872579123.jpg Music122/v4/4c/c3/d2/4cc3d246-ab55-c618-d5e3-67b91239ad2a/5690452915530_Cover.jpg Music115/v4/0b/5b/69/0b5b6991-cd46-7222-fca7-680b17318721/603497888191.jpg Music122/v4/e9/1a/4e/e91a4eb9-31e7-89fb-3aad-e8172e534bb6/09UMGIM42295.rgb.jpg Music112/v4/a3/a8/c2/a3a8c2ee-79ca-f4f0-8adb-0060e04432fd/12UMGIM10062.rgb.jpg Music113/v4/74/c1/73/74c17380-b75d-4d74-31d8-99f8e8b20c36/17UM1IM27905.rgb.jpg Music124/v4/c5/4b/ff/c54bffa0-2333-1a55-e67e-a9c640e06f6f/mzi.hwxgzhsl.jpg Music221/v4/c6/8d/ec/c68decbd-3cba-c3ee-27e3-e292d8645cbc/5690738065102_Cover.jpg Features115/v4/34/8d/c7/348dc71c-d75e-9baf-671a-994e9e74b018/dj.pimdxdmf.jpg`.split('\n').map(l=>l.split(' '));
 function wall(px){if(navigator.connection?.saveData)return;[...document.querySelectorAll('#wall .row')].forEach((row,i)=>{if(row.children.length)return;const l=COVERS[i].map(p=>'https://is1-ssl.mzstatic.com/image/thumb/'+p+'/'+px+'x'+px+'bb.jpg');
   for(const src of[...l,...l]){const m=el('img',{alt:'',decoding:'async',src});m.onerror=()=>row.querySelectorAll('img').forEach(x=>x.src===src&&x.remove());row.append(m)}})}
-function landing(){tourN=0;tourAt();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wall(400);const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new Bucket':'Create a Bucket';show('land')}
+function landing(){tourN=0;tourAt();nudge(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wall(400);const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new Bucket':'Create a Bucket';show('land')}
 // laptop only: hides the browser's own bars. An icon, since "Exit full screen" next to "Exit" could make a host delete the Bucket by mistake
 const FS=document.documentElement,isFull=()=>!!document.fullscreenElement,drawFull=()=>{const t=isFull()?'Leave full screen':'Full screen';$('full').title=t;$('full').setAttribute('aria-label',t);$('full').querySelector('use').setAttribute('href',isFull()?'#small-i':'#full-i')};
 $('full').hidden=!document.fullscreenEnabled;drawFull();document.addEventListener('fullscreenchange',()=>{drawFull();track('full_screen',{on:isFull()})});
@@ -787,26 +796,42 @@ $('mixDone').onclick=async()=>{await launch(mix.songs.map(({fresh,i,...s})=>s));
 
 for(const d of['menu','sure'])$(d).addEventListener('click',e=>{if(e.target===$(d))$(d).close()});
 
-/* ---------- the first Bucket on this device: a short tour of the real screen ----------
-Only for the host. Guests join in the middle of a party, and their steps explain themselves. Pressing the real button counts as Next. */
-let tourN=0,tourT0=0;
+/* ---------- the first Bucket on this device: five short notes ----------
+Three before the first song, next to the real QR, Game ideas and Play. Two during it: one while people guess, one when the card is turned.
+Only for the host. Guests join in the middle of a party, and their steps explain themselves. Pressing the real button counts as Next.
+Saved as "tour": 2 = the notes about the card are still to come, 1 = all done or skipped */
+let tourN=0,tourT0=0,tourOff=false,nudgeT=0;
+const wide=()=>!!$('mine').offsetWidth,ideasB=()=>[document.querySelector('#host .head [data-page=ideas]'),$('help'),$('menuB')].find(b=>b.offsetWidth);
 const TOUR=[
-  ['Get your friends in','They scan this or type in the pin, then drop songs from their own phones.',()=>document.querySelector('.ticket')],
-  ['Drop your own songs too',()=>$('mine').offsetWidth?'Press Add songs. They get mixed in with the rest.':'Open the menu and press Add songs. They get mixed in with the rest.',()=>$('mine').offsetWidth?$('mine'):$('menuB')],
-  ['Press play when everyone is in','You get 30 seconds of a random song. Guess what it is and who dropped it!',()=>$('go').offsetWidth?$('go'):$('next')]];
-function tour(n){tourN=n;$('spot').classList.toggle('move',n>1);if(n===1){tourT0=Date.now();track('tour_started')}else track('tour_step',{step:n});tourAt();if(!$('tour').hidden)$('tour').focus({preventScroll:true})}
+  ['Drop your songs',()=>'Everyone drops their own songs from their phone into the Bucket. '+(wide()?'Yours go in with Add songs.':'Yours go in from the menu.'),()=>document.querySelector('.ticket')],
+  ['Want a theme?','Guilty Pleasures? 3AM Drive? Gym PR? Steal one from Game ideas, or go completely rogue.',ideasB],
+  ['Press play','The songs play in a random order. Guess the song, artist, year, or player.',()=>$('go').offsetWidth?$('go'):$('next')],
+  ['Know this one?','Keep track of points in your notes, or just shout it out! The game format is loose.'],
+  [()=>who()+' dropped that?',()=>"Didn't know "+(cur?.names.length>1?'they':who()==='The AI'?'robots':who())+' had such good taste! Continue until the Bucket is empty. You can keep filling it as you go.']];
+const who=()=>(cur?.names||[]).map(n=>n==='AI'?'The AI':n).join(' and ')||'Who';
+function tour(n){tourN=n;tourOff=false;$('spot').classList.toggle('move',n>1);if(n===1){tourT0=Date.now();track('tour_started')}else track('tour_step',{step:n});if(n===4)save('tour',2);
+  const b=$('tour');b.className='';b.style.setProperty('--note',['#ffc83d','#ff9ec7','#7fd6a8','#86c5ff','#ff9ec7'][n-1]);b.style.setProperty('--tilt',(n%2?-1.5:1.5)+'deg');tourAt();void b.offsetWidth;b.className=n%2?'a':'b';if(!b.hidden&&n<4)b.focus({preventScroll:true})}
 function tourEnd(how){if(!tourN)return;track(how==='skip'?'tour_skipped':'tour_finished',{how,step:tourN,seconds:secs(tourT0)});tourN=0;save('tour',1);tourAt()}
 // put the note beside its button, on the side where there is room. Hidden while the host is doing something else
-function tourAt(){const on=tourN&&!$('host').hidden&&$('host').dataset.view==='qr';$('spot').hidden=$('tour').hidden=!on;$('host').toggleAttribute('data-tour1',on&&tourN===1);if(!on)return;
-  const[t,p,at]=TOUR[tourN-1],r=at().getBoundingClientRect(),b=$('tour'),S=$('spot').style,pad=tourN===1?0:4;
-  $('tourT').textContent=t;$('tourP').textContent=typeof p==='string'?p:p();$('tourN').textContent=tourN+' of '+TOUR.length;$('tourGo').textContent=tourN<TOUR.length?'Next':'Got it';$('tourX').hidden=tourN===TOUR.length;
+function tourAt(){const H0=$('host'),card=tourN>3,on=tourN&&!tourOff&&!H0.hidden&&(card?H0.dataset.view!=='add'&&!!$('card').offsetWidth:H0.dataset.view==='qr');
+  $('tour').hidden=!on;$('spot').hidden=!on||card;H0.toggleAttribute('data-tour1',on&&tourN===1);H0.toggleAttribute('data-note',on&&card);$('tour').toggleAttribute('data-card',card);if(!on)return;
+  const[t,p,at]=TOUR[tourN-1],b=$('tour'),say=v=>typeof v==='string'?v:v();
+  $('tourT').textContent=say(t);$('tourP').textContent=say(p);$('tourN').textContent=card?'':tourN+' of 3';$('tourGo').textContent=tourN<3?'Next':'Got it';$('tourX').hidden=tourN>2;
+  const w=b.offsetWidth,h=b.offsetHeight,W=innerWidth,H=innerHeight,g=16,m=14,fit=(v,max)=>Math.max(m,Math.min(v,max-m)),put=(x,y)=>{b.style.left=fit(x,W-w)+'px';b.style.top=fit(y,H-h)+'px'};
+  if(card){H0.style.setProperty('--noteH',h+8+'px');const q=document.querySelector('.ticket').getBoundingClientRect(),d=document.querySelector('.dock').getBoundingClientRect(),c=$('card').getBoundingClientRect();
+    // laptop: over the pin, so the song card stays free and the QR can still be scanned. Phone: between the card and the buttons, or beside the card when held sideways
+    return q.width?put(q.left+q.width/2-w/2,q.bottom-h+4):W>H?put(c.right+g,m):put(W/2-w/2,d.top-h-10)}
+  const r=at().getBoundingClientRect(),S=$('spot').style,pad=tourN===1?0:4,cx=r.left+r.width/2-w/2,cy=r.top+r.height/2-h/2;
   S.left=r.left-pad+'px';S.top=r.top-pad+'px';S.width=r.width+2*pad+'px';S.height=r.height+2*pad+'px';S.setProperty('--r',(parseFloat(getComputedStyle(at()).borderRadius)||16)+pad+'px');
-  const w=b.offsetWidth,h=b.offsetHeight,W=innerWidth,H=innerHeight,g=16,m=12,cx=r.left+r.width/2-w/2,cy=r.top+r.height/2-h/2,fit=(v,max)=>Math.max(m,Math.min(v,max-m));
-  const[x,y]=r.bottom+g+h+m<=H?[cx,r.bottom+g]:r.top-g-h>=m?[cx,r.top-g-h]:r.left-g-w>=m?[r.left-g-w,cy]:r.right+g+w+m<=W?[r.right+g,cy]:[cx,H-h-m];
-  b.style.left=fit(x,W-w)+'px';b.style.top=fit(y,H-h)+'px'}
-$('tourGo').onclick=()=>tourN<TOUR.length?tour(tourN+1):tourEnd('read');$('tourX').onclick=()=>tourEnd('skip');
+  r.bottom+g+h+m<=H?put(cx,r.bottom+g):r.top-g-h>=m?put(cx,r.top-g-h):r.left-g-w>=m?put(r.left-g-w,cy):r.right+g+w+m<=W?put(r.right+g,cy):put(cx,H-h-m)}
+// closing a note only hides it: the next one comes when its moment does
+$('tourGo').onclick=()=>{if(tourN<3)return tour(tourN+1);if(tourN===3)save('tour',2);if(tourN===5)return tourEnd('read');tourOff=true;tourAt()};$('tourX').onclick=()=>tourEnd('skip');
 addEventListener('resize',tourAt);new ResizeObserver(tourAt).observe(document.querySelector('.ticket'));addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tour').hidden&&!document.querySelector('dialog[open]'))tourEnd('skip')});
-for(const i of['mine','mAdd'])$(i).addEventListener('click',()=>{if(tourN&&tourN<3)tour(3)});
+for(const b of document.querySelectorAll('[data-page=ideas]:not(dialog)'))b.addEventListener('click',()=>{if(tourN===2)tour(3)});
+function tourPlay(){if(tourN===5)return tourEnd('played');if(tourN===4)return;if(tourN||load('tour',0)===2)tour(4)}
+function tourReveal(){if(tourN===4)setTimeout(()=>{if(tourN===4&&shown&&cur)tour(5)},900)}
+// until the host has turned a card once on this device, a card left alone for 5 seconds asks to be tapped
+function nudge(on){clearTimeout(nudgeT);$('card').classList.remove('nudge');if(on&&isHost&&!load('turned',0))nudgeT=setTimeout(()=>{if(cur&&!shown){$('card').classList.add('nudge');track('tap_hint_shown')}},5000)}
 
 /* ---------- boot ---------- */
 if(!room)landing();
