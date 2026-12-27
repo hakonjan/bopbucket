@@ -228,7 +228,7 @@ The voice comes from width and weight, not from a second family. CSS: `font-weig
 - **Numbers** that change or are read aloud (pin, countdown): 900, `font-variant-numeric:tabular-nums`. A pin is written with a space in the middle: 123 456.
 - **The site address**: 800, width 72% (narrow), so it fits on one line.
 
-**Rules:** Sentence case everywhere, never all capitals except the "OR" between QR and pin. Headings are balanced (`text-wrap:balance`). A long name gets smaller; it is never cut with dots if it is the answer. No label or kicker above a heading.
+**Rules:** Sentence case everywhere, never all capitals except the "OR" between QR and pin. Headings are balanced (`text-wrap:balance`). A long name gets smaller; it is never cut with dots if it is the answer: the song name, artist, album and player wrap to more lines instead. Text is sized so its longest line fits the column it stands in, and not only the window. No label or kicker above a heading.
 
 ## Layout
 
@@ -239,7 +239,7 @@ One question per screen, and one clear next step, always at the bottom on a phon
 - **Player's phone, once in:** the Bucket name on the left (up to two lines), then "QR", the feedback bubble and "Exit". Below it only the card.
 - **Laptop** (from 860px wide and 501px high): two big cards, the song card and the join card, and one slim 44px bar on top with small controls. The cards are read from across the room; the bar only by the person at the laptop.
 - **TV** (from 1800 by 900): the laptop layout, 1.5 times bigger.
-- **Phone held sideways** (up to 500px high): two columns, tighter.
+- **Phone held sideways** (up to 500px high): two columns, tighter. During the game the card fills the left side, laid out like the wide card on a laptop, and the guess and the buttons stand beside it.
 - **Gaps:** 12px between blocks, 8 to 10px between controls that belong together, 14 to 20px inside boxes.
 - **Touch:** nothing you press is smaller than 44px high. Main buttons are 60px, others 52px.
 
@@ -550,3 +550,4 @@ Answer each with yes before you deliver. If one is no, fix it first.
 6. Game screen: the Apple row on every back and no link to the song on a front, one main button, 44px touch targets, visible focus, still usable with reduced motion, no sideways scrolling on a phone?
 7. Ad: no real covers, songs, artists, players or logos, only true claims, and the text inside the safe area?
 8. Did you look at the finished picture yourself, not only at the code?
+9. Game: did you go through every flow it can touch, from making a Bucket to the end, as host and as player, with and without points? On a phone (390 x 844, 360 x 640 and held sideways), a laptop window (1366 x 650 and 1440 x 900), full screen (1920 x 1080) and a TV (2560 x 1440), with all five questions and long names, and nothing cut off or covered?
