@@ -76,6 +76,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 @media(min-width:860px) and (min-height:501px){#land{grid-template:minmax(0,1fr)/minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:40px;padding:0 5vw}.panel{max-width:480px;border-radius:28px;padding:36px;gap:18px;text-align:left;justify-self:start}#land .panel p{font-size:22px}#land .fan{height:100%}#land .gc{font-size:min(70cqh,68cqw)}#land .end{justify-items:stretch}#land .links{justify-content:flex-start}}
 @media(orientation:landscape) and (max-height:500px){#land{grid-template:minmax(0,1fr)/1fr 1fr;align-items:center;padding-right:max(16px,env(safe-area-inset-right))}.panel{border-radius:22px;padding:14px 16px;gap:8px}#land h1{font-size:26px}#land .panel p{margin-top:4px;font-size:15px}#land .links{display:none}}
 #codeForm{display:grid;gap:8px;margin-top:10px;width:100%}#codeForm label{font-weight:700}#codeForm div{display:grid;grid-template-columns:1fr auto;gap:8px}#code{text-align:center;font-size:22px;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums;min-height:58px}#code::placeholder{font-size:17px;font-weight:600;letter-spacing:0}#land #codeGo{min-width:96px;min-height:58px}
+#land[data-pin] #codeGo{background:#240819;color:#fff3df}#land[data-pin] .end>.hot{background:var(--lift);color:#240819}@media(hover:hover){#land[data-pin] #codeGo:hover{background:#451535}#land[data-pin] .end>.hot:hover{background:#fff}}
 @media(min-width:860px) and (min-height:501px){#code{text-align:left}}@media(max-height:500px){#codeForm{margin-top:0;gap:4px}#codeForm label{display:none}#code,#land #codeGo{min-height:48px}}
 #create{min-height:100vh;min-height:100dvh;max-width:500px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-rows:auto 1fr}
 #createForm{display:grid;align-content:center;gap:14px;text-align:center;padding-bottom:8dvh}#createForm h1{font-size:32px}#createForm input{text-align:center;font-size:22px;min-height:64px}#createForm button{width:100%}
@@ -167,7 +168,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 #front{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;justify-items:center;align-items:center;gap:2cqw;padding:5cqw 7cqw 6cqw}
 #ask{grid-row:2;font-size:8.6cqw;text-align:center}
 #pics{grid-area:1/1}.info{grid-area:2/1}#noA,#noB{white-space:nowrap;padding:.35em .7em;border-radius:99px;background:var(--ink);color:var(--cream);font-size:max(14px,4.2cqw);line-height:1.2}#noA{grid-row:1}#noB{grid-area:1/1;place-self:start;margin:3.4cqw}
-#front .tap{grid-row:4;font-weight:700;font-size:max(15px,4.600cqw)}
+#act{grid-row:4;width:100%;position:relative;z-index:1;/* songs fly in from behind it */display:grid;gap:1.6cqh;text-align:center}#front .tap{font-weight:700;font-size:max(15px,4.600cqw);line-height:1.25}.tap:empty{display:none}
 .disc{grid-row:3;width:min(78cqw,100%);max-height:100%;aspect-ratio:1;display:block}.disc .label{transform-box:fill-box;transform-origin:center;animation:spin 2.400s linear infinite paused}.on .disc .label{animation-play-state:running}@keyframes spin{to{transform:rotate(1turn)}}
 /* before the first song: every dropped song is a face-down card on the pile, with the people around it. scene() sets sizes and places */
 #card:not([data-lobby]) #scene,#card[data-lobby] .disc{display:none}#card[data-lobby] #ask{min-height:2.16em;display:grid;align-items:center;overflow-wrap:anywhere}
@@ -186,8 +187,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 .hurry .label circle{fill:#240819}.hurry .label path{stroke:var(--card)}.hurry #left{fill:var(--card)}
 #back{display:grid;grid-template-rows:minmax(0,1fr) auto}
 #pics{display:flex;min-height:0;background:var(--ink)}#pics img{flex:1;width:0;height:100%;object-fit:cover;display:block}
-/* whoever dropped it: a round photo stuck on the corner of the cover, with a rim in the card's color */
-#faces{--f:34cqw;grid-area:1/1;place-self:end;display:flex;margin:0 4cqw -3.4cqw 0}#faces img{width:var(--f);aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;background:var(--ink);border:1.3cqw solid var(--card)}#faces img+img{margin-left:calc(var(--f)*-.22)}#faces:has(img+img){--f:29cqw}#faces:has(img+img+img){--f:25cqw}
+/* whoever dropped it: the record from the front comes back as a small one, with their photo as its label. Ink outside and cream inside, so it stands out on any cover */
+#faces{--f:42cqw;grid-area:1/1;place-self:end;display:flex;margin:0 3cqw -3.4cqw 0}#faces:has(.lp+.lp){--f:34cqw}#faces:has(.lp+.lp+.lp){--f:29cqw}
+.lp{width:var(--f);aspect-ratio:1;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(from -37deg,#fff2 0 22deg,#0000 0 180deg,#fff2 0 202deg,#0000 0),radial-gradient(closest-side,#0000 84%,#4a1f3d 84.8% 86%,#0000 86.8% 91%,#4a1f3d 91.8% 93%,#0000 93.8%),var(--ink)}.lp+.lp{margin-left:calc(var(--f)*-.12)}
+.lp img{width:78%;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;background:var(--ink);border:calc(var(--f)*.026) solid #fff3df}
+/* the front lies over the tap area too, so its button feels the mouse. Everything else on it lets the tap through to the card */
+#front{z-index:2}
 /* the buttons on the card itself are for the laptop. A phone has them under the card, by the thumb */
 #show,#next2{display:none}
 /* same order and sizes on every card: song (the answer), artist, then the facts in one size */
@@ -197,10 +202,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 #title.long{font-size:7.4cqw}#title,#artist{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}#title.long{-webkit-line-clamp:4}#artist{-webkit-line-clamp:1}
 .facts{margin:3.2cqw 0 0;padding-top:3cqw;border-top:2px solid #24081938;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8cqw 4cqw;font-size:max(14px,4.4cqw);line-height:1.3}
 .facts dt{font-weight:500}.facts dd{margin:0;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:lining-nums}
-/* Apple's rules for clips and covers: its own badge, unchanged, with a link to the song, next to the credit. Only on the back, since the link is the answer. */
-.store{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:3cqw;font-size:max(14px,3.7cqw);line-height:1.25}.store b{display:block;font-weight:750}.store p{text-wrap:pretty}
+/* Apple's own badge, unchanged, with a link to the song. Only on the back, since the link is the answer. The credit for the clips is on the Privacy page */
+.store{display:flex;margin-top:2.6cqw}
 #storeA{flex:none;padding:6px 0;border-radius:10px}#storeA img{display:block;height:max(36px,10cqw);width:auto}#storeA:focus-visible{outline-color:var(--ink)}
-@container (max-width:299px){.store b{display:none}}/* a small phone, or one held sideways */
 #flip{position:absolute;inset:0;width:100%;height:100%;background:none;border-radius:26px;z-index:1}#flip:active{transform:none}
 #gmsg{position:absolute;z-index:2;left:8px;right:8px;bottom:8px;text-align:center}
 .dock{display:flex;gap:10px}.dock .hot{flex:1}.dock .icon{width:60px;height:60px;border-radius:18px}.dock .icon svg{width:30px;height:30px}.dock #skip span{display:none}
@@ -231,10 +235,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
   @media(min-width:1240px){#host #help{display:none!important}}@media(max-width:1239px){#host .head>.pg{display:none!important}}
  
   .dock{position:absolute;top:16px;right:20px;gap:8px;width:220px}.dock .hot,.dock .icon{min-height:44px;height:44px;font-size:16px;border-radius:12px}.dock .icon{width:48px}.dock .icon svg{width:24px;height:24px}
-  /* from the first song on, the big button is on the card: Reveal on the front, Next song on the back. The bar keeps the small ones */
-  .dock{justify-content:flex-end}#host[data-live] #next{display:none}.dock #skip{order:-1;width:auto;padding:0 14px;font-size:15px}.dock #skip span{display:inline}.dock #skip svg{width:20px;height:20px}
-  #host[data-live] #tip{display:none}#host[data-live] #show,#host #next2{display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--cream);border-radius:16px;font-weight:800;line-height:1.15;width:100%;min-height:clamp(56px,9.5cqh,84px);font-size:clamp(19px,2.7cqw,30px)}
-  #host #next2{width:auto;margin:0 6cqw 4cqw}#next2:focus-visible{outline-color:var(--ink)}@media(hover:hover){#host #next2:hover,#card:has(#flip:hover) #show{background:#451535}}
+  /* the big button is on the card: Start the game and Reveal on the front, Next song on the back. The bar keeps the small ones */
+  .dock{justify-content:flex-end}#host #next{display:none}#host:not([data-live])>.head{padding-right:0}.dock #skip{order:-1;width:auto;padding:0 14px;font-size:15px}.dock #skip span{display:inline}.dock #skip svg{width:20px;height:20px}
+  #host[data-live] #tip{display:none}#host :is(#show,#next2){display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--cream);border-radius:16px;font-weight:800;line-height:1.15;width:100%;min-height:clamp(56px,9.5cqh,84px);font-size:clamp(19px,2.7cqw,30px)}
+  #host #next2{width:auto;margin:0 6cqw 4cqw}:is(#show,#next2):focus-visible{outline-color:var(--ink)}@media(hover:hover){#host :is(#show,#next2):not(:disabled):hover{background:#451535}}
   #host[data-view=qr][data-live] #shut{display:none}
   /* the QR card is as tall as the song card, with the code readable from the back of the room */
   #lobby{grid-template-rows:minmax(0,1fr);gap:0}.acts{display:none}.mid{display:grid}.mid>.ticket{margin:0;width:100%;height:100%;align-content:space-evenly;padding:18px 22px;gap:0}.ticket h2{font-size:26px}#qr{width:var(--qr)}.or{font-size:20px}.pin p{font-size:17px}.pin b{font-size:calc((var(--qr) + 0px)*.083)}.pin strong{font-size:min(78px,var(--qr)*.205);margin-top:2px}
@@ -244,22 +248,22 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 /* laptop card, front: the record fills it */
 @container wide (min-aspect-ratio:4/5){
   #front{padding:3cqh 3cqw;gap:1.5cqh;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto}#ask{grid-area:1/1;justify-self:start;text-align:left;font-size:min(8cqh,6cqw)}#noA{grid-area:1/2;font-size:max(15px,min(4cqh,3.4cqw))}
-  #front :is(.disc,#scene){grid-area:2/1/3/3}#show{grid-area:3/1/4/3}#front .tap{grid-area:3/1/4/3;font-size:max(16px,3.4cqh)}
-  #faces{--f:min(34cqw,24cqh)}#title{font-size:min(9.5cqw,7.6cqh)}#title.long{font-size:min(7.4cqw,5.6cqh)}#artist{font-size:min(6cqw,4.6cqh)}.facts{font-size:min(4.4cqw,3.6cqh)}
-  .store{margin-top:2.4cqh;font-size:max(14px,min(3.7cqw,2.6cqh))}#storeA img{height:max(36px,min(10cqw,6.6cqh))}
+  #front :is(.disc,#scene){grid-area:2/1/3/3}#act{grid-area:3/1/4/3}#front .tap{font-size:max(16px,3.4cqh)}
+  #faces{--f:min(42cqw,30cqh)}#title{font-size:min(9.5cqw,7.6cqh)}#title.long{font-size:min(7.4cqw,5.6cqh)}#artist{font-size:min(6cqw,4.6cqh)}.facts{font-size:min(4.4cqw,3.6cqh)}
+  .store{margin-top:2cqh}#storeA img{height:max(36px,min(10cqw,6.6cqh))}
 }
 /* laptop card, front: the record on one half, the question on the other, where the answer comes. They have a column each, so no number is too long */
 @container wide (min-aspect-ratio:23/20){
   #front{--p:3cqw;padding:var(--p);gap:1cqh 3cqw;grid-template:auto minmax(0,1fr) auto/min(100cqh - 2*var(--p),58cqw) minmax(0,1fr)}
-  #front :is(.disc,#scene){grid-area:1/1/4/2}#show{grid-area:3/2}#noA{grid-area:1/2;justify-self:start;font-size:max(16px,2.8cqw)}#ask{grid-area:2/2;font-size:min(6.4cqw,12cqh)}#card[data-lobby] #ask{font-size:min(5.4cqw,12cqh)}#front .tap{grid-area:3/2;justify-self:start;text-align:left;font-size:max(16px,2.4cqw)}
+  #front :is(.disc,#scene){grid-area:1/1/4/2}#act{grid-area:3/2}#noA{grid-area:1/2;justify-self:start;font-size:max(16px,2.8cqw)}#ask{grid-area:2/2;font-size:min(6.4cqw,12cqh)}#card[data-lobby] #ask{font-size:min(5.4cqw,12cqh)}#front .tap{font-size:max(16px,2.4cqw)}
 }
 /* laptop card, back: the whole square cover on one half, text on the other, both in the middle, and the button along the bottom, where Reveal was.
    The name starts level with the top of the cover, and the last line ends level with its bottom unless the text is long */
 @container wide (min-aspect-ratio:1/1){
   #back{--p:3cqw;--c:min(45cqw,100cqh - 2*var(--p) - 100px);grid-template:minmax(0,1fr) auto/var(--c) minmax(0,1fr);align-items:center;gap:1.4cqw 3.6cqw;padding:var(--p)}#host #next2{grid-area:2/1/3/3;margin:0}
-  #pics{border-radius:18px;overflow:hidden;aspect-ratio:1}#faces{--f:17cqw;align-self:center;margin:calc(var(--c) + 2cqw - var(--f)) -1.4cqw 0 0}#faces img{border-width:.7cqw}#faces:has(img+img){--f:14.5cqw}#faces:has(img+img+img){--f:12.5cqw}#noB{align-self:center;margin:0 1.4cqw;transform:translateY(calc(50% + 1.4cqw - var(--c)/2));font-size:max(15px,2.3cqw)}
+  #pics{border-radius:18px;overflow:hidden;aspect-ratio:1}#faces{--f:21cqw;align-self:center;margin:calc(var(--c) + 2cqw - var(--f)) -1.4cqw 0 0}#faces:has(.lp+.lp){--f:17.5cqw}#faces:has(.lp+.lp+.lp){--f:15cqw}#noB{align-self:center;margin:0 1.4cqw;transform:translateY(calc(50% + 1.4cqw - var(--c)/2));font-size:max(15px,2.3cqw)}
   .info{grid-area:1/2;min-height:var(--c);padding:0;display:flex;flex-direction:column}#title{font-size:6.7cqw;line-height:1;-webkit-line-clamp:4;margin-top:-.08em;padding-bottom:.16em}#title#title.long{font-size:min(5.1cqw,6.2cqh);-webkit-line-clamp:5}#title.long~#artist#artist{-webkit-line-clamp:1}#artist{font-size:3.7cqw;margin:.5cqw 0 1.6cqw;-webkit-line-clamp:2;flex:none}#title{flex:none}
-  .facts{margin-top:auto;padding-top:1.6cqw;font-size:2.5cqw;gap:.7cqw 2.4cqw}.store{margin-top:1.4cqw;font-size:max(14px,1.9cqw)}#storeA img{height:max(36px,4.6cqw)}.facts dd{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2}
+  .facts{margin-top:auto;padding-top:1.6cqw;font-size:2.5cqw;gap:.7cqw 2.4cqw}.store{margin-top:1.2cqw}#storeA img{height:max(36px,4.6cqw)}.facts dd{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2}
 }
 @media(min-width:1800px) and (min-height:900px){#host{zoom:1.5;--vh:calc(100dvh/1.5);--qr:min(var(--h) - 280px,20vw)}}
 /* phone held sideways */
@@ -291,9 +295,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
             <g class="label"><circle cx="100" cy="100" r="43" fill="#fff3df"/><path d="M100 63a37 37 0 0 1 37 37" fill="none" stroke="#240819" stroke-width="5" stroke-linecap="round"/></g><circle id="hub" cx="100" cy="100" r="5" fill="#240819"/><text id="left" x="100" y="116"></text>
             <circle id="prog" cx="100" cy="100" r="96.500" fill="none" stroke="#fff3df" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 100 100)"/></svg>
           <div id="scene" aria-hidden="true"></div>
-          <p class="tap" id="tip">Tap the card to reveal</p><span id="show" aria-hidden="true">Reveal</span>
+          <div id="act"><p class="tap" id="tip">Tap the card to reveal</p><button id="show">Reveal</button></div>
         </div>
-        <div class="face off" id="back" inert><div id="pics"></div><div id="faces"></div><b class="loud" id="noB"></b><div class="info" aria-live="polite"><div id="title"></div><div id="artist"></div><dl class="facts"><dt id="albumL">Album</dt><dd id="album"></dd><dt>Year</dt><dd id="year"></dd><dt>Dropped by</dt><dd id="by"></dd></dl><div class="store" id="store"><p><b>Want the whole song?</b>Preview provided courtesy of iTunes</p><a id="storeA" target="_blank" rel="noopener noreferrer"><img src="vendor/listen-on-apple-music.svg" alt="Listen on Apple Music"></a></div></div><button id="next2">Next song</button></div>
+        <div class="face off" id="back" inert><div id="pics"></div><div id="faces"></div><b class="loud" id="noB"></b><div class="info" aria-live="polite"><div id="title"></div><div id="artist"></div><dl class="facts"><dt id="albumL">Album</dt><dd id="album"></dd><dt>Year</dt><dd id="year"></dd><dt>Dropped by</dt><dd id="by"></dd></dl><div class="store" id="store"><a id="storeA" target="_blank" rel="noopener noreferrer"><img src="vendor/listen-on-apple-music.svg" alt="Listen on Apple Music"></a></div></div><button id="next2">Next song</button></div>
         <button id="flip" aria-label="Show the answer"></button>
       </div><p class="msg" id="gmsg" role="status" hidden></p></div>
       <div class="dock"><button class="icon" id="play" aria-label="Play"></button><button class="hot" id="next">Next song</button><button class="icon" id="skip" aria-label="Skip this song" hidden><span>Skip</span><svg class="i"><use href="#next-i"/></svg></button></div>
@@ -303,7 +307,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
         <div class="mid">
           <div class="ticket"><h2>Scan to join</h2><div id="qr"></div><div class="or"><span>OR</span></div><div class="pin"><p>Enter the pin at</p><b id="site"></b><strong id="pin" aria-label="Pin to join"></strong></div></div>
         </div>
-        <div class="acts"><button id="here"><div aria-hidden="true"></div><span></span></button><button class="hot" id="go">Play</button></div>
+        <div class="acts"><button id="here"><div aria-hidden="true"></div><span></span></button><button class="hot" id="go">Start the game</button></div>
       </div>
     </section>
   </div>
@@ -379,7 +383,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <nav class="p-list"><button id="mPeople"><svg class="i"><use href="#people-i"/></svg>People<span id="mN"></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="how"><svg class="i"><use href="#help-i"/></svg>How it works<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="ideas"><svg class="i"><use href="#spark-i"/></svg>Game ideas<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="privacy"><svg class="i"><use href="#lock-i"/></svg>Privacy<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="feedback"><svg class="i"><use href="#talk-i"/></svg>Feedback<span></span><svg class="i"><use href="#go-i"/></svg></button><button id="mExit"><svg class="i"><use href="#exit-i"/></svg>Exit and delete Bucket</button></nav>
   <nav class="p-list p-info"><button data-page="how"><svg class="i"><use href="#help-i"/></svg>How it works<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="ideas"><svg class="i"><use href="#spark-i"/></svg>Game ideas<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="privacy"><svg class="i"><use href="#lock-i"/></svg>Privacy<span></span><svg class="i"><use href="#go-i"/></svg></button></nav>
   <div class="p-people"><p id="nobody">Nobody here yet. Friends join with the QR or the pin under it.</p><ul id="crowd"></ul></div>
-  <div class="p-how"><ol><li>Create a Bucket on the device that plays the music.</li><li>Invite friends to enter your Bucket and drop songs into it using the QR or the game pin at <b class="site">hakonjan.github.io/<wbr>bopbucket</b></li><li>Press play and start guessing.</li><li>Tap the card to reveal the song.</li></ol>
+  <div class="p-how"><ol><li>Create a Bucket on the device that plays the music.</li><li>Invite friends to enter your Bucket and drop songs into it using the QR or the game pin at <b class="site">hakonjan.github.io/<wbr>bopbucket</b></li><li>Start the game and get guessing.</li><li>Tap the card to reveal the song.</li></ol>
   <h2>The color says what to guess</h2><ul class="kinds" id="kinds"></ul>
   <h2>The format is open</h2><p>You can also ignore the color and guess the decade, or something completely different.</p><p>Keep track of points in your notes, on paper, or don't keep track at all and just shout it out!</p>
   <h2>For a more strategic twist</h2><p>Give a point for your song if someone guesses it, but not if everyone does. So pick songs that aren't too easy, but also not too hard.</p></div>
@@ -588,18 +592,18 @@ for(const b of document.querySelectorAll('[data-rate]'))b.onclick=async()=>{rati
 function fit(e){if(!e.clientWidth)return;e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>12&&(e.scrollWidth>e.clientWidth||e.scrollHeight>46))e.style.fontSize=(f-=.5)+'px'}
 const fitName=()=>{fit($('bucketName'));if($('menu').open)fit($('menuT'))};addEventListener('resize',fitName);document.fonts?.ready.then(fitName);
 // one big button for the whole game, always in the same place: Reveal, Next song, Reveal, Next song. Under the card on a phone, on the card on a laptop
-function buttons(){if(!isHost)return;const r=remaining().length,guess=!!cur&&!shown,go=r?'Next song'+icon('next'):'Play all again',show=(timeUp()?"Time's up! ":'')+'Reveal';
-  for(const[i,t]of[['next',!cur?'Play':guess?show:go],['next2',go],['show',show]])if($(i).innerHTML!==t)$(i).innerHTML=t;$('skip').hidden=!guess||!r}
+function buttons(){if(!isHost)return;const r=remaining().length,guess=!!cur&&!shown,n=deck().length,go=r?'Next song'+icon('next'):'Play all again',begin=!n?'Waiting for songs':r===n?'Start the game'+icon('play'):r?'Keep playing':'Play all again',show=!cur?begin:(timeUp()?"Time's up! ":'')+'Reveal';
+  for(const[i,t]of[['go',begin],['next',!cur||guess?show:go],['next2',go],['show',show]])if($(i).innerHTML!==t)$(i).innerHTML=t;$('skip').hidden=!guess||!r}
 function drawHost(){
-  const n=deck().length,r=remaining().length;
+  const n=deck().length;
   $('bucketName').textContent=load('bname:'+room,'')||'Bop Bucket';if(cur&&onCard===cur)bopNo();
   const l=crowd();
 if($('menu').open)drawCrowd();
   const joinedN=l.filter(e=>e.name!=='AI').length;$('mN').textContent=joinedN||'';$('who').textContent='People'+(joinedN?' ('+joinedN+')':'');$('tally').textContent=!l.length?'':(joinedN?(joinedN===1?'1 person':joinedN+' people')+', ':'')+(n?plural(n):'no songs yet');$('host').toggleAttribute('data-live',!!cur);fitName();
   $('go').disabled=!n;$('play').hidden=!cur;
   $('next').disabled=$('play').disabled=!n;
-  $('go').textContent=!n?'Waiting for songs':r===n?'Play':r?'Keep playing':'Play all again';buttons();
-  $('flip').disabled=!n&&!cur;if(!cur)$('flip').setAttribute('aria-label','Play');$('tip').textContent=cur?(timeUp()?"Time's up! ":'')+'Tap the card to reveal':'';if(!cur)lobby();
+  $('show').disabled=!n&&!cur;buttons();
+  $('flip').disabled=!n&&!cur;if(!cur)$('flip').setAttribute('aria-label','Start the game');$('tip').textContent=cur?(timeUp()?"Time's up! ":'')+'Tap the card to reveal':'';if(!cur)lobby();
 }
 const PERSON='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>';
 const link=()=>location.href.split('#')[0].split('?')[0]+(TEST?'?test':'')+'#'+room;
@@ -638,7 +642,7 @@ function idle(t){$('card').style.removeProperty('--card');$('card').toggleAttrib
 /* ---------- before the first song ----------
 The wait has a job: suspense. The pile grows with every song, and the card spreads rumors about what is in it, so people start blaming each other before the first song plays.
 A rumor never names a song, an artist or a person. New ones wait until songs from two more people are in, so nobody can tell from the timing whose song it is about.
-It also shows who is still choosing songs, so the host knows when to press play. How many songs each person dropped stays out of it, since that helps with guessing */
+It also shows who is still choosing songs, so the host knows when to start. How many songs each person dropped stays out of it, since that helps with guessing */
 const SEATS=16,SLOT=8000,ASKS=["Who's hiding a guilty pleasure?",'Whose taste worries you most?','Who will deny their own song?'];
 let thrower='',told=new Set,toldIn='';
 const around=()=>crowd().filter(e=>e.name!=='AI').map(e=>({p:e.p,n:e.name,in:!!(e.c||doneIn[e.p])})).sort((a,b)=>b.in-a.in);
@@ -668,8 +672,8 @@ function lobby(){if(!isHost&&step!=='in')return idle('');
   if(!wasIn&&me){shout="You're in, "+me;shoutTill=now+6000}
   if(fresh.length){shout=listOf(fresh.map(e=>e.n))+(fresh.length>1?' are in':' is in');shoutTill=now+4000;if(!isHost)thrower=fresh[0].p}
   wasIn=new Set(ins.map(e=>e.p));
-  const slow=who.filter(e=>!e.in&&e.p!==pid).map(e=>e.n),picking=slow.length?listOf(slow)+(slow.length>1?' are':' is')+' still picking songs':'';
-  $('tip').textContent=picking||(me?'Waiting for host to start':n?'Press play when everyone is in':who.length?'No songs yet':'Friends join with the QR or the pin');
+  const slow=who.filter(e=>!e.in&&e.p!==pid).map(e=>e.n),picking=slow.length?listOf(slow)+(slow.length>1?' are':' is')+' picking songs':'';
+  $('tip').textContent=picking||(me?'Waiting for host to start':n?'':'Friends join with the QR or the pin');
   if(isHost){$('here').lastChild.textContent=picking||(who.length?'Everyone here is in':'Friends show up here when they join');$('here').firstChild.replaceChildren(...who.slice(0,5).map(e=>mug('mug',e)))}
   headline();scene(who,n)}
 // the big words on the card. All screens show the same rumor at the same time, because they go by the clock
@@ -716,7 +720,8 @@ async function draw(){
 let shown=false,run=0,last=null,dealing=false,turning=null;
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 const label=()=>$('flip').setAttribute('aria-label',shown?'Hide the answer: '+$('title').textContent+' by '+$('artist').textContent:'Show the answer');
-function side(on){shown=on;for(const[i,off]of[['front',on],['back',!on]]){$(i).classList.toggle('off',off);$(i).inert=off}const t=turning;turning=null;$('card').classList.remove('turning');t?.forEach(a=>a.cancel());label();buttons()}
+function side(on){const keys=[$('show'),$('next2')].includes(document.activeElement);shown=on;for(const[i,off]of[['front',on],['back',!on]]){$(i).classList.toggle('off',off);$(i).inert=off}const t=turning;turning=null;$('card').classList.remove('turning');t?.forEach(a=>a.cancel());label();buttons();
+  if(keys)$(on?'next2':'show').focus({preventScroll:true})} // who plays with the keyboard stays on the big button when the card turns
 function move(id,from,to,ms,easing){const a=$('card').animate([from,to],{duration:ms,easing,fill:'forwards'}),p=last;last=a;p?.cancel();return a.finished.then(()=>id===run,()=>false)}
 const turn=d=>({transform:'perspective(1100px) rotateY('+d+'deg)'}),slide=(x,d)=>({transform:'translateX('+x+'%) rotate('+d+'deg)'});
 function flip(on){if(dealing||on===shown)return;if(still.matches)return side(on);
@@ -725,8 +730,11 @@ function flip(on){if(dealing||on===shown)return;if(still.matches)return side(on)
   // the speed at the edge is the same on both sides of it, so it looks like one movement
   const t=turning=[$(on?'front':'back').animate([{...turn(0),easing:'cubic-bezier(.4,0,.75,.45)'},{...turn(d),offset:.4},turn(d)],o),up.animate([turn(-d),{...turn(-d),offset:.4,easing:'cubic-bezier(.2,.7,.3,1)'},turn(0)],o)];
   t[1].finished.then(()=>{if(turning===t)side(shown)},()=>{});
-  // first the song, then the face: the photo is put on the cover once the card has landed
-  if(on)$('faces').animate([{transform:'scale(1.6)',opacity:0},{transform:'none',opacity:1}],{delay:460,duration:300,fill:'backwards',easing:'cubic-bezier(.16,1,.3,1)'})}
+  // first the song, then the face: once the card has landed, a record is put on the cover, still spinning. It slows down until the face on it is upright.
+  // Only the photo turns. The light on a record stays where it is
+  if(on)[...$('faces').children].forEach((e,i)=>{const o={delay:440+i*130,fill:'backwards'};
+    e.animate([{transform:'translate(-8%,-34%) scale(1.45)',opacity:0,easing:'cubic-bezier(.16,1,.3,1)'},{opacity:1,offset:.22},{transform:'none',opacity:1}],{...o,duration:520});
+    e.firstChild.animate([{transform:'rotate(-400deg)'},{transform:'none'}],{...o,duration:1150,easing:'cubic-bezier(.2,.75,.25,1)'})})}
 async function deal(s,paint=()=>{fill(s);paintKind(s.kind)},old=$('title').textContent){const id=++run;
   if(!still.matches&&old){dealing=true;await move(id,slide(0,0),slide(-115,-9),150,'cubic-bezier(.4,0,1,.6)');if(id!==run)return}
   side(false);paint();dealing=false;
@@ -736,7 +744,7 @@ const ring=f=>{$('prog').setAttribute('stroke-dashoffset',100+100*f);$('prog').s
 // the album cover, and on it the photos of whoever dropped the song. Without a cover the photos take its place
 let ready=Promise.resolve();
 function pictures(s){const p=s.pids.map(i=>photos[i]).filter(Boolean).slice(0,3),pic=src=>{const i=el('img',{src,alt:''});i.ok=i.decode?.().catch(()=>{});return i},a=(s.art?[s.art]:p).map(pic),b=(s.art?p:[]).map(pic);
-  $('pics').replaceChildren(...a);$('faces').replaceChildren(...b);ready=Promise.all([...a,...b].map(i=>i.ok))}
+  $('pics').replaceChildren(...a);$('faces').replaceChildren(...b.map(i=>el('div',{className:'lp'},i)));ready=Promise.all([...a,...b].map(i=>i.ok))}
 const FEAT=/\s*[(\[](?:feat\.?|ft\.?|featuring)\s+([^)\]]+)[)\]]/i;
 // the number belongs to the song, so it sits on the card, on both sides, and changes together with the card
 let onCard=null;function bopNo(){const n=isHost?deck().length:info.n,t='Bop #'+(isHost?Math.max(1,n-remaining().length):info.at)+' of '+n;$('noA').textContent=$('noB').textContent=t;$('noA').hidden=false}
@@ -786,7 +794,7 @@ $('play').onclick=toggle;
 function turnCard(){const on=!shown,first=on&&!revealed;if(dealing||first&&Date.now()-songT<600)return;flip(on);
   if(first)revealed=Date.now();track(on?'card_revealed':'card_hidden',songNow());hostShows=on;if(first){clock();if(loaded===cur&&audio.paused)start()}tell(0);if(on){save('turned',1);nudge(false);tourReveal()}buttons();
   if(first&&!remaining().length&&played.length>2)askRate(document.querySelector('.game'),document.querySelector('.dock'),5000)}
-$('flip').onclick=()=>cur?turnCard():draw(); // before the first song the big card is a play button too
+$('flip').onclick=$('show').onclick=()=>cur?turnCard():draw(); // before the first song the big card starts the game too
 $('next').onclick=()=>cur&&!shown?turnCard():onward();$('next2').onclick=$('skip').onclick=()=>onward();
 function onward(){if(!turning&&!(cur&&Date.now()-songT<600))draw()}
 $('go').onclick=()=>{view('record');if(!cur)draw()};
@@ -795,7 +803,9 @@ $('shut').onclick=home;
 const nameOf=c=>load('bname:'+c,'')||'your Bucket';
 $('begin').onclick=()=>{history.pushState({st:'create'},'');creating()};
 const digits=()=>$('code').value.replace(/\D/g,'').slice(0,6);let knocking=false;
-$('code').oninput=()=>{const c=digits();$('code').value=c.length>3?c.slice(0,3)+' '+c.slice(3):c;say('codeMsg','');if(c.length===6)$('codeForm').requestSubmit()};
+// nobody is taken into a Bucket by typing: with all six digits in, Join becomes the main button of the screen and waits for a tap
+const pinReady=()=>$('land').toggleAttribute('data-pin',digits().length===6);
+$('code').oninput=()=>{const c=digits();$('code').value=c.length>3?c.slice(0,3)+' '+c.slice(3):c;say('codeMsg','');pinReady()};
 $('codeForm').onsubmit=async e=>{e.preventDefault();const c=digits();if(knocking)return;if(c.length<6){say('codeMsg','The pin has 6 digits. You find it on the host\'s screen.');$('code').focus();return}
   const kT=Date.now();knocking=true;$('codeGo').disabled=true;$('codeGo').textContent='Joining';
   try{const to=await knock(c);track('pin_tried',{result:'ok',seconds:secs(kT)});flush();try{sessionStorage.setItem('typed',to)}catch{}location.hash=to}
@@ -828,7 +838,7 @@ Music211/v4/10/07/f5/1007f5f4-71b2-6ba1-65e0-52e75b450980/602567826309_Cover.jpg
 Music124/v4/1a/99/d8/1a99d83b-8949-029b-302b-ec6b62689b4e/886443461536.jpg Music112/v4/26/61/32/266132ff-bdd2-8189-27f4-a95b1ee541bd/5690738058593_Cover.jpg Music221/v4/a3/78/83/a3788355-9932-b0b0-8314-f0717a13b8a6/888880333476.jpg Music221/v4/71/ae/6a/71ae6a46-99a6-e9d8-d7f3-41c0f2df45c4/196872579123.jpg Music122/v4/4c/c3/d2/4cc3d246-ab55-c618-d5e3-67b91239ad2a/5690452915530_Cover.jpg Music115/v4/0b/5b/69/0b5b6991-cd46-7222-fca7-680b17318721/603497888191.jpg Music122/v4/e9/1a/4e/e91a4eb9-31e7-89fb-3aad-e8172e534bb6/09UMGIM42295.rgb.jpg Music112/v4/a3/a8/c2/a3a8c2ee-79ca-f4f0-8adb-0060e04432fd/12UMGIM10062.rgb.jpg Music113/v4/74/c1/73/74c17380-b75d-4d74-31d8-99f8e8b20c36/17UM1IM27905.rgb.jpg Music124/v4/c5/4b/ff/c54bffa0-2333-1a55-e67e-a9c640e06f6f/mzi.hwxgzhsl.jpg Music221/v4/c6/8d/ec/c68decbd-3cba-c3ee-27e3-e292d8645cbc/5690738065102_Cover.jpg Features115/v4/34/8d/c7/348dc71c-d75e-9baf-671a-994e9e74b018/dj.pimdxdmf.jpg`.split('\n').map(l=>l.split(' '));
 function wall(px){if(navigator.connection?.saveData)return;[...document.querySelectorAll('#wall .row')].forEach((row,i)=>{if(row.children.length)return;const l=COVERS[i].map(p=>'https://is1-ssl.mzstatic.com/image/thumb/'+p+'/'+px+'x'+px+'bb.jpg');
   for(const src of[...l,...l]){const m=el('img',{alt:'',decoding:'async',src});m.onerror=()=>row.querySelectorAll('img').forEach(x=>x.src===src&&x.remove());row.append(m)}})}
-function landing(){hideRate();tourN=0;tourAt();nudge(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wall(400);const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new Bucket':'Create a Bucket';show('land')}
+function landing(){hideRate();tourN=0;tourAt();nudge(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wall(400);const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new Bucket':'Create a Bucket';pinReady();show('land')}
 // laptop only: hides the browser's own bars. An icon, since "Exit full screen" next to "Exit" could make a host delete the Bucket by mistake
 const FS=document.documentElement,isFull=()=>!!document.fullscreenElement,drawFull=()=>{const t=isFull()?'Leave full screen':'Full screen';$('full').title=t;$('full').setAttribute('aria-label',t);$('full').querySelector('use').setAttribute('href',isFull()?'#small-i':'#full-i')};
 $('full').hidden=!document.fullscreenEnabled;drawFull();document.addEventListener('fullscreenchange',()=>{drawFull();track('full_screen',{on:isFull()})});
@@ -1028,7 +1038,7 @@ $('mixDone').onclick=async()=>{await launch(mix.songs.map(({fresh,i,...s})=>s));
 for(const d of['menu','sure'])$(d).addEventListener('click',e=>{if(e.target===$(d))$(d).close()});
 
 /* ---------- the first Bucket on this device: six short notes ----------
-Four before the first song, next to the real QR, Game ideas, Feedback and Play. Two during it: one while people guess, one when the card is turned.
+Four before the first song, next to the real QR, Game ideas, Feedback and Start the game. Two during it: one while people guess, one when the card is turned.
 Only for the host. Guests join in the middle of a party, and their steps explain themselves. Pressing the real button counts as Next.
 Saved as "tour": 2 = the notes about the card are still to come, 1 = all done or skipped */
 const LOBBY=4; // how many of the notes come before the first song
@@ -1038,7 +1048,7 @@ const TOUR=[
   ['Drop your songs','Everyone drops their own songs from their phone into the Bucket. Playing too? Join from your own phone, like the others.',()=>document.querySelector('.ticket')],
   ['Want a theme?','Guilty Pleasures? 3AM Drive? Gym PR? Steal one from Game ideas, or go completely rogue.',ideasB],
   ['Got feedback?','Something broken, or a brilliant idea? Tap here any time, and it goes to the person who makes the game.',()=>$('fb')],
-  ['Press play','The songs play in a random order. The color of the card says what to guess: song name, artist, album, year or player.',()=>$('go').offsetWidth?$('go'):$('next')],
+  ["Start when everyone's in",'The songs play in a random order. The color of the card says what to guess: song name, artist, album, year or player.',()=>$('go').offsetWidth?$('go'):$('show')],
   ['Know this one?','Keep track of points in your notes, or just shout it out! The game format is loose.'],
   [()=>who()+' dropped that?',()=>"Didn't know "+(cur?.names.length>1?'they':who()==='The AI'?'robots':who())+' had such good taste! Continue until the Bucket is empty. More friends can join with their songs at any time.']];
 const who=()=>(cur?.names||[]).map(n=>n==='AI'?'The AI':n).join(' and ')||'Who';
