@@ -187,7 +187,7 @@ Each color means one thing to guess. The card also says it in words, so nobody h
 | card-album | #86c5ff blue | Album | Guess the album |
 | card-year | #ffc83d yellow | Year | Guess the year |
 | card-player | #7fd6a8 green | Player | Guess who dropped it |
-| card-waiting | #ff6a4d orange | No question: before the first song | Who's first? / You're in, Leo / a rumor |
+| card-waiting | #ff6a4d orange | No question: before the first song, the scores and the winners | Who's first? / You're in, Leo / Leo is in the lead |
 
 Yellow, blue, purple, green and pink are the five colors of a printed Hitster bingo card, in our own shades. The owner plays with one, so keep these five and keep them easy to tell apart from across a room. The card before the first song is orange because orange is not on the bingo card. The purple of the artist card is stronger than the light purple of the panels: don't mix them up.
 
@@ -313,6 +313,7 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 | Guessing | question color, front, countdown | "Reveal", with a small "Skip" beside it |
 | Time is up | the same, "Time's up!" | "Time's up! Reveal" |
 | Revealed | same color, back | "Next song" |
+| Between songs, only with points | the orange score card | "Next song in 8", counting down |
 | After the last song | the last card stays | "Play all again": all songs once more, in a new random order with new questions. Beside it, quieter and just as big, "New Bucket": it warns that the old one is deleted, then asks for a name |
 
 **One button for the whole game.** Start the game, Reveal, Next song, Reveal: always the same button in the same place, so the host never looks for it. On a phone it is the cream button under the card. On a laptop it is an ink button along the bottom of the card itself, on both sides, also before the first song, and the bar keeps only the small Skip and pause. It gets lighter when the mouse is on the button itself, not anywhere on the card. Tapping anywhere else on the card still turns it. A second tap within 0.6 seconds of a new song doesn't count, so nobody gives the answer away by accident.
@@ -341,6 +342,19 @@ People want to know what to listen for before they hear anything. So every song,
 - **It never costs a press.** A tap on the card or on "Play now" starts the music at once. It never turns the card, and neither does a second tap within 0.6 seconds after the music starts.
 - **Every phone shows it too**, and leaves it when the host's music starts.
 - **It is not a new screen or a separate card,** and there is no spinning wheel: a wheel shows all five colors while people wait for one, and is slow the tenth time.
+
+### Points (beta)
+
+A choice when a Bucket is created: "No points" (the default) or "Points" with a small "Beta" pill. The pill stays until the owner says it is ready. A Bucket without points looks and works as if points didn't exist. Picture: [design/points.png](design/points.png).
+
+**The rules:** a right guess is 1 point, in whole numbers. Speed never counts, because messages reach some phones a second later than others. Whoever dropped the song gets 1 point if somebody gets it, but not if everybody does. Typos count as right, any album Apple lists the song on counts, and a year can be 2 off. The host is the referee and can change any point.
+
+- **Guessing** sits under the card on every player's phone: one field and "Send", or everyone's names to tap when the question is who dropped it. It can be changed until the reveal, and what someone is still typing at the reveal counts. The big button says "Reveal (4 of 6 in)". Whoever dropped the song sees the same field with "This one is yours. Send a bluff, so nobody notices", so nobody can tell by looking at their hands.
+- **The score card** comes between two songs, on every screen at once, dealt like a song card. It is orange, because it asks nothing. The best is on top, a darker bar shows how far everyone is, and rows move to their new place. Under each name stands what that person guessed: people laugh about that more than about the score. Your own row is ink. It goes on to the next song by itself after 8 seconds, so it costs no press.
+- **After the last song** the score card shows only the guesses, and the button is "See who won". Never show the scores there: they would spoil the winner.
+- **The winners** stand on three ink steps, with their faces as records: 3rd, then 2nd, then 1st. Equal points share a step. No confetti.
+- **Then the main button is "Share your card"** for every player. The host has "Share" as the main button, with "Start over" and "New Bucket" beside it, quieter.
+- **The card to share** is a picture, 1080 x 1920, drawn on the phone itself: one tilted card on drawn tiles, with the face on a record, the place, the points and one line about something that really happened ("Said Toto. It was ABBA"). Its color is what that person was best at, so the color still means something. "Another line" picks another remark. It never holds real covers or another player's name. The host's version has the top three with first letters, never photos, because players were told that only people in the Bucket see those.
 
 ### The fan (the picture of the game)
 
@@ -474,7 +488,7 @@ These lines are drafts, not approved slogans. The only approved line is the tagl
 
 Where the card needs a face, use the person symbol from the kit: soft on lift.
 
-**True claims:** free, no app to install, no account, no ads in the game, works in the phone's browser, one device plays the music and everyone else joins with a QR or a pin. **Never claim:** full songs (clips are 30 seconds), automatic scoring, number of players, reviews, awards, or anything else that isn't in PRODUCT.md.
+**True claims:** free, no app to install, no account, no ads in the game, works in the phone's browser, one device plays the music and everyone else joins with a QR or a pin. **Never claim:** full songs (clips are 30 seconds), automatic scoring (it is a beta), number of players, reviews, awards, or anything else that isn't in PRODUCT.md.
 
 ### Sizes for Meta (Facebook and Instagram)
 
@@ -517,7 +531,7 @@ Checked December 2026 in guides that quote Meta's own. Check again before a camp
 - **Don't** add a second font, thin type, or all capitals.
 - **Don't** put cream or white text on a card color.
 - **Don't** put two main buttons on a screen, or a new screen where a sentence would do.
-- **Don't** add scoring, themes to choose from, or a tutorial before the start screen. They were considered and left out on purpose.
+- **Don't** add themes to choose from, or a tutorial before the start screen. They were considered and left out on purpose.
 - **Don't** give guests an onboarding. They join in the middle of a party.
 - **Don't** use emoji, mascots, confetti, music notes, headphones, microphones or disco balls as decoration. The record is the only music symbol.
 - **Don't** redesign the look unless the owner asks for exactly that.
