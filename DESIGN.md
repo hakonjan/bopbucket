@@ -432,7 +432,7 @@ These lines are drafts, not approved slogans. The only approved line is the tagl
 | Stock photos with a model release that covers ads | The singing group on the start screen, until its release has been checked with the photographer |
 | First names from the list below | Logos of Spotify, Apple, Kahoot or others, or hints that they are partners. The Apple Music badge belongs in the game, not in ads |
 
-`bopbucket-preview.png` is the picture shown when the link is shared. It contains that photo and a real song, so don't use it as an ad.
+`bopbucket-share.jpg` is the picture shown when the link is shared (`bopbucket-preview.png` is the same picture in full quality, and older shares still point to it). It contains that photo and a real song, so don't use it as an ad. Apps remember pictures by their address: if the picture changes, give the file a new name and update `og:image` in `index.html`.
 
 **Made-up content to use:**
 
