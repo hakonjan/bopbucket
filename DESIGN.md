@@ -187,7 +187,7 @@ Each color means one thing to guess. The card also says it in words, so nobody h
 | card-album | #86c5ff blue | Album | Guess the album |
 | card-year | #ffc83d yellow | Year | Guess the year |
 | card-player | #7fd6a8 green | Player | Guess who dropped it |
-| card-waiting | #c8a6ff purple | No question: before the first song, or on a player's phone until the host starts | Ready? / Waiting for songs / You're in, Leo |
+| card-waiting | #c8a6ff purple | No question: before the first song | Who's first? / You're in, Leo / a rumor |
 
 ### Tertiary: the light purple panel
 
@@ -233,7 +233,7 @@ The voice comes from width and weight, not from a second family. CSS: `font-weig
 One question per screen, and one clear next step, always at the bottom on a phone. If a screen needs explaining, remove something from it first.
 
 - **Phone** (up to 859px wide): one column, at most 500px wide, 16px side margin plus the safe areas. Header 48px, then the card or content, then the main button at the bottom. Everything that isn't the next step goes in the menu.
-- **Phone header during a game:** Bucket name on the left, with "3 people, 3 songs" under it until the first song. On the right "Show QR" (only once a song has played) and the menu button. On the QR card the menu button becomes an X.
+- **Phone header during a game:** Bucket name on the left, with "3 people, 3 songs" under it until the first song. On the right "QR" (only once a song has played), the feedback button (a speech bubble) and the menu button. On the QR card the menu button becomes an X.
 - **Laptop** (from 860px wide and 501px high): two big cards, the song card and the join card, and one slim 44px bar on top with small controls. The cards are read from across the room; the bar only by the person at the laptop.
 - **TV** (from 1800 by 900): the laptop layout, 1.5 times bigger.
 - **Phone held sideways** (up to 500px high): two columns, tighter.
@@ -269,19 +269,39 @@ Big, soft corners on everything, and circles for the record, faces and icon butt
 The whole brand in one object. It has a front (the question) and a back (the answer), in the same color.
 
 - **Front, top to bottom:** count pill "Bop #2 of 14", the question, the record, "Tap the card to reveal".
-- **Back, top to bottom:** picture (the photo of whoever dropped the song, or the album cover) filling the top edge to edge with the count pill in its top left corner, song name, artist, a thin line, then Album, Year and Dropped by in one size. Always this order.
+- **Back, top to bottom:** picture (the photo of whoever dropped the song, or the album cover) filling the top edge to edge with the count pill in its top left corner, song name, artist, a thin line, then Album, Year and Dropped by in one size, and last the Apple row. Always this order.
 - **Only one side exists at a time.** It turns edge-on, swaps, and turns back. Never show both sides of one card, except in the fan.
+
+### The Apple row
+
+Every song, clip and cover comes from Apple. Its rules ask for this row, so it is the last thing on every back: "Want the whole song?" (750) over "Preview provided courtesy of iTunes" (500) on the left, at least 14px (only the credit when the card is narrower than 300px), and Apple's badge on the right.
+
+- **The badge** is `vendor/listen-on-apple-music.svg`, Apple's own file. Never redraw, recolor, tilt, animate or add effects to it. At least 36px high, with free space of a tenth of its height around it, below or to the right of the picture and text. One per card, smaller than the song name's block and the picture.
+- **It always links to that song** in Apple's store. The link is the answer, so it never exists on the front or on a player's phone before the reveal.
+- **Lists with covers** (search, a player's songs, the AI's songs) end with the note "Songs and covers provided courtesy of iTunes".
+- **Don't suggest that Apple sponsors, approves or works with Bop Bucket.** The Privacy page has the trademark line. Don't use Apple's logo or the music note on its own.
+- Checked December 2026: [Apple Music guidelines](https://marketing.services.apple/apple-music-identity-guidelines), [Search API terms](https://performance-partners.apple.com/search-api).
 
 ### The record
 
-A circle in ink with five thin groove rings, two soft light wedges, and a cream label with one dark arc that makes the spinning visible. Before the first song it stands still with a small ink dot in the middle and no ring. While guessing, the seconds left stand in the label instead of the dot, and a cream ring around the record empties clockwise. In the last five seconds the label turns ink and the number takes the card's color. Copy the SVG from the kit; don't redraw it.
+A circle in ink with five thin groove rings, two soft light wedges, and a cream label with one dark arc that makes the spinning visible. Before the first song the pile stands in its place. While guessing, the seconds left stand in the label instead of the dot, and a cream ring around the record empties clockwise. In the last five seconds the label turns ink and the number takes the card's color. Copy the SVG from the kit; don't redraw it.
+
+### The pile (before the first song)
+
+The wait has a job: **suspense**. People should suspect each other before the first song plays. The same purple card is on the host's big screen and on the phone of every player who is in.
+
+- **The pile:** one small face-down card per song (ink, lift or line color, with a mini record), tossed from the seat of whoever dropped it. More songs make the pile wider and fuller, up to 60 cards. The count pill says "14 songs".
+- **The seats:** a circle per person around the pile, with the photo, or the first letter of the name in cream on ink. Names are under them when there is room. Someone still choosing songs is at 45% opacity and named at the bottom: "Anna is still picking songs". There are always at least five seats, and at most 16; the last one then says how many more there are.
+- **The headline** says "Leo is in" for 4 seconds, and otherwise shows a rumor or a question, a new one every 8 seconds: "Somebody went back to the 60s" / "Two of you dropped the same song" / "Who's hiding a guilty pleasure?" At most about 32 characters.
+- **Never spoil.** A rumor never names a song, an artist, or a person. It needs five songs from two people, and new songs only count once two more people have dropped theirs, so the timing doesn't give anyone away. Never show how many songs each person dropped.
+- **On a phone that hosts** the join card keeps the screen. One row above Play shows up to five faces and who is still picking. It opens the People page.
 
 ### The states of a game
 
 | State | Card | Main button |
 |---|---|---|
-| No songs yet | purple, "Waiting for songs" | "Waiting for songs", disabled |
-| Songs are in | purple, "Ready?", record without a number | "Play" |
+| Nobody yet | purple, "Who's first?", empty seats and two pale cards | "Waiting for songs", disabled |
+| People and songs arrive | purple, the pile with everyone around it, and a rumor | "Play" once there is a song |
 | Guessing | question color, front, countdown | "Next song" |
 | Time is up | the same, "Time's up! Tap the card to reveal" | "Next song" |
 | Revealed | same color, back | "Next song" |
@@ -310,6 +330,12 @@ Filled with lift, 16px corners, 54px high (64px and centered when it is the only
 
 Cream. "Scan to join", QR in ink, a line with the "OR" pill, "Enter the pin at", the address, the pin. The QR and the pin are clearly either/or.
 
+### Feedback
+
+- **The way in** is on every screen, in the top right corner or among the page links, and always called "Feedback". Quiet: a text button, or the speech bubble icon button where space is short. It never floats over the game.
+- **The page** has one text field and one button. If sending fails, the text stays and the message says what to do.
+- **"How was the game?"** is a small light purple card with three equal answers and an X. It comes once per game, 5 seconds after the last reveal or when the Bucket is gone, on the host's screen and on every player's phone. It never covers a button and never stops the game.
+
 ### Messages
 
 Cream box with ink text, 15px and 600. Says what happened and what to do next, near the thing it is about.
@@ -326,6 +352,8 @@ Three bars on top, 6px high: done in orange (#ff6a4d), the rest in lift. Only fo
 | Card flips | 110ms to the edge, swap, 260ms back, perspective 1100px |
 | New song | old card slides out left in 150ms, new one in from the right in 320ms, tilted 9 degrees on the way |
 | Record | one round in 2.4s, only while music plays |
+| Dropped song | tossed from the seat to the pile in 550ms, 90ms apart, at most 8 at once |
+| New headline before the game | 400ms, up by a third of a line |
 | Button | 120ms |
 | Onboarding note | thrown in from the side in 500ms, lands tilted 1.5 degrees |
 
@@ -337,7 +365,7 @@ Like a friend explaining the game over the music: short, plain, a bit cheeky. Se
 
 - **Length:** a heading is at most 6 words, a sentence at most about 15.
 - **Buttons** say what happens: "Create a Bucket", "Done, drop 3 songs", "Join without songs".
-- **Errors** say what to do: "No songs found. Try the artist and title together."
+- **Errors** say what to do: "No songs found. Try the artist and title together." / "Lots of searching right now. Hang on, trying again..."
 - **Jokes** go in the calm moments (themes, the first reveal), never in errors or warnings.
 - **Real lines to match:** "Steal one from Game ideas, or go completely rogue." / "Didn't know Leo had such good taste!" / "Pick songs your friends will know, or fight about." / "Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public."
 
@@ -391,7 +419,7 @@ These lines are drafts, not approved slogans. The only approved line is the tagl
 | Music with a license that covers ads | Names, photos or lookalikes of real artists |
 | Photos the owner supplies, with a yes from everyone in them | Photos of players from a game, or anything from a real Bucket |
 | Stock photos with a model release that covers ads | The singing group on the start screen, until its release has been checked with the photographer |
-| First names from the list below | Logos of Spotify, Apple, Kahoot or others, or hints that they are partners |
+| First names from the list below | Logos of Spotify, Apple, Kahoot or others, or hints that they are partners. The Apple Music badge belongs in the game, not in ads |
 
 `bopbucket-preview.png` is the picture shown when the link is shared. It contains that photo and a real song, so don't use it as an ad.
 
@@ -462,6 +490,6 @@ Answer each with yes before you deliver. If one is no, fix it first.
 3. Is all text on color, cream and panel ink, and all text on the room cream or soft?
 4. Is everything in Archivo, with headings heavy and wide?
 5. Are the words from the word table, in sentence case, with no emoji, and the tagline without a full stop?
-6. Game screen: one main button, 44px touch targets, visible focus, still usable with reduced motion, no sideways scrolling on a phone?
+6. Game screen: the Apple row on every back and never on a front, one main button, 44px touch targets, visible focus, still usable with reduced motion, no sideways scrolling on a phone?
 7. Ad: no real covers, songs, artists, players or logos, only true claims, and the text inside the safe area?
 8. Did you look at the finished picture yourself, not only at the code?
