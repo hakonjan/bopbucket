@@ -329,6 +329,8 @@ Friends can join and drop songs in every state. A player's phone shows the same 
 | Last song revealed | under the card: "That was the last song. What's next is up to the host." |
 | After Exit, on the start screen | "Back to Friday party" as the main button, for 12 hours or until the Bucket is deleted |
 
+**A host on a phone plays too.** They have no second phone to join from. "Drop your songs" stands beside "Start the game", quieter and just as big, and in the menu, until they are in. It is the same three steps as for a player, with "Not now" instead of "Exit", and ends on the host's screen. The People page then says "In" or "Picking songs" and not how many songs each person dropped. On a laptop the host stays out of the game.
+
 Players' screens stay awake while they are in a Bucket. A phone that was locked anyway shows the current card again within about 3 seconds of unlocking.
 
 ### The question first
