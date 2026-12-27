@@ -242,8 +242,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
   .dock{position:absolute;top:16px;right:20px;gap:8px;width:220px}.dock .hot,.dock .icon{min-height:44px;height:44px;font-size:16px;border-radius:12px}.dock .icon{width:48px}.dock .icon svg{width:24px;height:24px}
   /* the big button is on the card: Start the game and Reveal on the front, Next song on the back. The bar keeps the small ones */
   .dock{justify-content:flex-end}#host #next{display:none}#host:not([data-live])>.head{padding-right:0}.dock #skip{order:-1;width:auto;padding:0 14px;font-size:15px}.dock #skip span{display:inline}.dock #skip svg{width:20px;height:20px}
-  #host[data-live] #tip{display:none}#ends{display:flex;gap:1.4cqw;margin:0 6cqw 4cqw}#host :is(#show,#next2,#again2,#new2){display:flex;flex:1;align-items:center;justify-content:center;background:var(--ink);color:var(--cream);border-radius:16px;font-weight:800;line-height:1.15;width:100%;min-height:clamp(56px,9.5cqh,84px);font-size:clamp(19px,2.7cqw,30px)}
-  #host :is(#again2,#new2){background:#24081924;color:var(--ink)}:is(#show,#next2,#again2,#new2):focus-visible{outline-color:var(--ink)}@media(hover:hover){#host :is(#show,#next2):not(:disabled):hover{background:#451535}#host :is(#again2,#new2):hover{background:#2408193d}}
+  #host[data-live] #tip{display:none}#ends{display:flex;gap:1.4cqw;margin:0 6cqw 4cqw}#host :is(#show,#next2,#again2){display:flex;flex:1;align-items:center;justify-content:center;background:var(--ink);color:var(--cream);border-radius:16px;font-weight:800;line-height:1.15;width:100%;min-height:clamp(56px,9.5cqh,84px);font-size:clamp(19px,2.7cqw,30px)}
+  :is(#show,#next2,#again2):focus-visible{outline-color:var(--ink)}@media(hover:hover){#host :is(#show,#next2,#again2):not(:disabled):hover{background:#451535}}
   #host[data-view=qr][data-live] #shut{display:none}
   /* the QR card is as tall as the song card, with the code readable from the back of the room */
   #lobby{grid-template-rows:minmax(0,1fr);gap:0}.acts{display:none}.mid{display:grid}.mid>.ticket{margin:0;width:100%;height:100%;align-content:space-evenly;padding:18px 22px;gap:0}.ticket h2{font-size:26px}#qr{width:var(--qr)}.or{font-size:20px}.pin p{font-size:17px}.pin b{font-size:calc((var(--qr) + 0px)*.083)}.pin strong{font-size:min(78px,var(--qr)*.205);margin-top:2px}
@@ -304,12 +304,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
           <div id="scene" aria-hidden="true"></div>
           <div id="act"><p class="tap" id="tip">Tap the card to reveal</p><button id="show">Reveal</button></div>
         </div>
-        <div class="face off" id="back" inert><div id="pics"></div><div id="faces"></div><b class="loud" id="noB"></b><div class="info" aria-live="polite"><div id="title"></div><div id="artist"></div><dl class="facts"><dt id="albumL">Album</dt><dd id="album"></dd><dt>Year</dt><dd id="year"></dd><dt>Dropped by</dt><dd id="by"></dd></dl><div class="store" id="store"><a id="storeA" target="_blank" rel="noopener noreferrer">Listen on<img src="vendor/apple-music-box.svg" alt="Apple Music"></a></div></div><div id="ends"><button id="next2">Next song</button><button id="again2" hidden>Play all again</button><button id="new2" hidden>New Bucket</button></div></div>
+        <div class="face off" id="back" inert><div id="pics"></div><div id="faces"></div><b class="loud" id="noB"></b><div class="info" aria-live="polite"><div id="title"></div><div id="artist"></div><dl class="facts"><dt id="albumL">Album</dt><dd id="album"></dd><dt>Year</dt><dd id="year"></dd><dt>Dropped by</dt><dd id="by"></dd></dl><div class="store" id="store"><a id="storeA" target="_blank" rel="noopener noreferrer">Listen on<img src="vendor/apple-music-box.svg" alt="Apple Music"></a></div></div><div id="ends"><button id="next2">Next song</button><button id="again2" hidden>New round, new songs</button></div></div>
         <button id="flip" aria-label="Show the answer"></button>
       </div><section id="board" aria-labelledby="boardT" hidden><h2 id="boardT" aria-live="polite"></h2><div id="rows"></div><div id="podium"></div><p id="boardN"></p></section><p class="msg" id="gmsg" role="status" hidden></p></div>
       <section id="guess" aria-label="Your guess" hidden></section>
       <div class="dock"><button class="icon" id="play" aria-label="Play"></button><button class="hot" id="next">Next song</button><button class="icon" id="skip" aria-label="Skip this song" hidden><span>Skip</span><svg class="i"><use href="#next-i"/></svg></button></div>
-      <div id="after" hidden><button class="hot" id="onB">Next song</button><button class="hot" id="shareB">Share</button><button id="againB">Start over</button><button id="newB">New Bucket</button></div>
+      <div id="after" hidden><button class="hot" id="onB">Next song</button><button class="hot" id="shareB">Share</button><button class="hot" id="againB">New round</button></div>
     </section>
     <section class="pane side" aria-label="Songs">
       <div id="lobby">
@@ -401,12 +401,12 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 .step .discs:has(.lp+.lp){--f:min(17cqw,12cqh)}.step .discs:has(.lp+.lp+.lp){--f:min(13cqw,9cqh)}.step.first .discs:not(:has(.lp+.lp)){--f:min(31cqw,24cqh)}
 .block{width:100%;background:var(--ink);color:var(--cream);border-radius:14px 14px 0 0;display:grid;place-items:start center;padding-top:1.4cqh;font-size:min(13cqw,9cqh);font-weight:900;font-stretch:108%;line-height:1;height:var(--h)}
 .lp .ltr{width:78%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff3df;color:#240819;font-size:calc(var(--f)*.36);font-weight:850;font-stretch:108%;line-height:1}
-#after{display:grid;grid-template-columns:1fr 1fr;gap:10px}#after>.hot{grid-column:1/3}#after>:not(.hot){min-height:56px;font-weight:750}
-#shareD{padding:14px;background:var(--room);max-width:420px;text-align:center}#shareD[open]{display:grid;gap:10px;justify-items:center}#shareD>button:not(.icon),#shareD .pair,#shareD .msg{width:100%;margin:0}#shareI{display:block;max-width:100%;height:min(calc(100dvh - 226px),640px);aspect-ratio:9/16;border-radius:18px}#shareX{position:absolute;top:22px;right:22px;z-index:1}
-@media(min-width:860px) and (min-height:501px){#guess{max-width:520px;margin:auto;width:100%}#host #guess{display:none}#board{width:100%;height:100%;padding:26px 28px 20px;gap:16px}#board #after{grid-template-columns:1.4fr 1fr 1fr}#board #after>.hot{grid-column:auto;background:var(--ink);color:var(--cream)}#board #after[data-stage=board]>.hot{grid-column:1/4}#board #after>button{min-height:clamp(56px,9cqh,84px);font-size:clamp(19px,2.6cqw,28px)}#board #after>:not(.hot){background:#24081924;color:var(--ink)}#board :is(.hot,button):focus-visible{outline-color:var(--ink)}@media(hover:hover){#board #after>.hot:hover{background:#451535}#board #after>:not(.hot):hover{background:#2408193d}}
+#after{display:grid;gap:10px}/* when the game is over, Exit stands in the corner of the phone too, where the players have theirs */@media(max-width:859px),(max-height:500px){#host[data-over] #fb{display:none}#host[data-over] #exit{display:block;order:3;background:none;padding:0 8px;margin-right:-8px;min-height:48px;font-weight:600;color:var(--soft);text-decoration:underline;text-underline-offset:4px}}
+#shareD{padding:14px;background:var(--room);max-width:420px;text-align:center}#shareD[open]{display:grid;gap:10px;justify-items:center}#shareD>button:not(.icon),#shareD .pair,#shareD .msg{width:100%;margin:0}#shareI{display:block;max-width:100%;height:min(calc(100dvh - 262px),640px);aspect-ratio:9/16;border-radius:18px}#shareX{position:absolute;top:22px;right:22px;z-index:1}#shareD .note{margin:0;text-align:center}#shareD .note:empty,#shareD:has(#shareM:not([hidden])) .note{display:none}#shareD .msg{background:none;color:var(--cream);padding:0;font-size:16px;font-weight:650;text-align:center}#shareD .pair button{font-size:15px;padding:0 4px;white-space:nowrap}
+@media(min-width:860px) and (min-height:501px){#guess{max-width:520px;margin:auto;width:100%}#host #guess{display:none}#board{width:100%;height:100%;padding:26px 28px 20px;gap:16px}#board #after{grid-template-columns:1fr 1fr}#board #after>.hot{background:var(--ink);color:var(--cream)}#board #after[data-stage=board]{grid-template-columns:1fr}#board #after>button{min-height:clamp(56px,9cqh,84px);font-size:clamp(19px,2.6cqw,28px)}#board :is(.hot,button):focus-visible{outline-color:var(--ink)}@media(hover:hover){#board #after>.hot:hover{background:#451535}}
   #rows{grid-auto-rows:clamp(46px,calc((100cqh - 240px)/var(--n) - 5px),88px)}.br{font-size:clamp(18px,2.4cqw,26px);padding:0 22px 0 12px;gap:16px}.br .mug{width:clamp(38px,5cqh,56px)}.br .t span{font-size:clamp(15px,1.8cqw,20px)}.br strong{font-size:clamp(26px,3.4cqw,40px)}.br .up{font-size:clamp(16px,1.9cqw,22px)}
   #podium{--w:26cqw;--f:min(16cqw,19cqh)}.step.first .discs:not(:has(.lp+.lp)){--f:min(19cqw,24cqh)}.step .top b{font-size:clamp(20px,3cqw,34px)}.step .top span{font-size:clamp(16px,2cqw,24px)}.block{font-size:min(8cqw,10cqh)}#boardN{font-size:clamp(16px,1.9cqw,22px)}#board.won{padding-bottom:20px;grid-template-rows:auto minmax(0,1fr) auto}#podium[style*='--k: 1']{--w:46cqw}#podium[style*='--k: 2']{--w:34cqw}}
-@media(orientation:landscape) and (max-height:500px){#board{width:100%;height:100%;padding:12px;gap:8px}#host .game>#guess{grid-area:1/2;align-self:center}#host .game>:is(#after,.dock){grid-area:1/2;align-self:end}#after>button{font-size:15px;padding-inline:6px}#host .game:has(>#after:not([hidden])) .dock{margin-bottom:66px}#podium{--f:min(16cqw,24cqh)}.step.first .discs:not(:has(.lp+.lp)){--f:min(18cqw,28cqh)}#shareD{max-width:560px}#shareD[open]{grid-template-columns:auto 1fr;align-content:center}#shareI{grid-row:1/4;height:calc(100dvh - 64px)}#shareX{top:14px;right:14px}#shareD>.hot{align-self:end}}
+@media(orientation:landscape) and (max-height:500px){#board{width:100%;height:100%;padding:12px;gap:8px}#host .game>#guess{grid-area:1/2;align-self:center}#host .game>:is(#after,.dock){grid-area:1/2;align-self:end}#after>button{font-size:15px;padding-inline:6px}#host .game:has(>#after:not([hidden])) .dock{margin-bottom:66px}#podium{--f:min(16cqw,24cqh)}.step.first .discs:not(:has(.lp+.lp)){--f:min(18cqw,28cqh)}#shareD{max-width:560px}#shareD[open]{grid-template-columns:auto 1fr;align-content:center}#shareI{grid-row:1/5;height:calc(100dvh - 64px)}#shareX{top:14px;right:14px}#shareD>#shareGo.hot{margin-top:62px}}
 </style>
 <section id="rate" aria-labelledby="rateT" hidden><h2 id="rateT">How was the game?</h2><button class="icon" id="rateX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button><div><button data-rate="loved it">Loved it</button><button data-rate="ok">It was OK</button><button data-rate="not for me">Not for me</button></div></section>
 <div id="spot" hidden></div><section id="tour" role="dialog" aria-labelledby="tourT" aria-describedby="tourP" tabindex="-1" hidden><h2 id="tourT"></h2><p id="tourP"></p><div><i id="tourN"></i><button class="bare" id="tourX">Skip</button><button class="hot" id="tourGo"></button></div></section>
@@ -434,7 +434,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="foot s-gone"><button class="hot" id="again" hidden>Join again</button><button class="hot" id="goneShare" hidden>Share your card</button><button class="hot" id="own">Back to start screen</button><button class="bare" data-page="feedback">Feedback</button></div>
 </div></main>
 <dialog id="sure" aria-labelledby="sureT" aria-describedby="sureP"><h2 id="sureT"></h2><p id="sureP"></p><button class="stop" id="sureY"></button><button id="sureN" autofocus></button></dialog>
-<dialog id="shareD" aria-label="Your card to share"><button class="icon" id="shareX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button><img id="shareI" alt=""><button class="hot" id="shareGo"></button><div class="pair"><button id="shareL">Another line</button><button id="shareS">Save picture</button></div><p class="msg" id="shareM" role="status" hidden></p></dialog>
+<dialog id="shareD" aria-label="Your card to share"><button class="icon" id="shareX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button><img id="shareI" alt=""><button class="hot" id="shareGo"></button><p class="note" id="shareN"></p><p class="msg" id="shareM" role="status" hidden></p><div class="pair"><button id="shareL">Another line</button><button id="shareS">Save</button><button id="shareC">Copy link</button></div></dialog>
 <dialog id="invite" aria-labelledby="inviteH"><div class="ticket"><h2 id="inviteH">Scan to join</h2><div id="qr2"></div><div class="or"><span>OR</span></div><div class="pin"><p>Enter the pin at</p><b id="site2"></b><strong id="pin2" aria-label="Pin to join"></strong></div><button id="inviteX">Close</button></div></dialog>
 <dialog id="menu" aria-labelledby="menuT"><div class="sheet">
   <header class="head"><button class="icon" id="menuBack" aria-label="Back to menu"><svg class="i"><use href="#back-i"/></svg></button><h2 class="loud" id="menuT" tabindex="-1" autofocus></h2><button class="icon" id="menuX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button></header>
@@ -546,7 +546,7 @@ async function connect(){
     c.on('connect',()=>{c.subscribe(isHost?[r.topic+'/s/+',r.topic+'/p/+',...(pts?[r.topic+'/g/+']:[]),d+'/q']:[r.topic+'/n',r.topic+'/k/'+pid],{qos:1});
       // resend own songs and photo, in case a relay forgot them
       if(step!=='gone')for(const s of mine)send('/s/'+s.i,s,[c]);
-      if(load('joined:'+room,0)&&step!=='gone')send('/p/'+pid,{pid,n:load('name',''),img:photo,done:load('done:'+room,0),j:stayNow()},[c]);
+      if(load('joined:'+room,0)&&step!=='gone')send('/p/'+pid,{pid,n:load('name',''),img:photo,rd,done:load('done:'+room,0),j:stayNow()},[c]);
       if(!isHost&&my.a&&my.q===info.live?.q)send('/g/'+pid,{q:my.q,a:my.a},[c]);
       if(isHost)tell();status()});
     c.on('close',status);c.on('error',()=>{});
@@ -588,7 +588,7 @@ const notDeezer=s=>s.s==='d'?{...s,p:'',art:'',id:''}:s;
 const str=(v,n)=>String(v??'').slice(0,n);
 function receive(o){
   if(!o||typeof o.i!=='string'||o.i.length>40)return;
-  if(o.pid&&!staying(str(o.pid,20),o.j))return;
+  if(o.pid&&!staying(str(o.pid,20),o.j)||!ofRound(o))return;
   if(o.del)delete songs[o.i];
   else songs[o.i]=notDeezer({i:o.i,t:str(o.t,200),a:str(o.a,200),al:str(o.al,200),y:str(o.y,4),p:okUrl(o.p),art:okUrl(o.art),u:okStore(o.u),s:o.s==='d'?'d':'a',id:str(o.id,20),g:str(o.g,40),by:str(o.by,24),pid:str(o.pid,20),j:+o.j||0});thrower=o.pid||'';
   save('songs:'+room,songs);tell();drawHost();checkYears();
@@ -606,14 +606,14 @@ async function checkYears(){if(yearsOn)return;yearsOn=true;
 function receivePhoto(o){
   if(!o||typeof o.pid!=='string'||!o.pid||o.pid.length>20)return;if(o.out)return hasLeft(o.pid,o.j);if(!staying(o.pid,o.j))return;
   if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(o.img)&&o.img.length<200000)photos[o.pid]=o.img;else delete photos[o.pid];
-  if(o.n)people[o.pid]=str(o.n,24);if(o.done){doneIn[o.pid]=1;save('ready:'+room,doneIn)}save('people:'+room,people);save('photos:'+room,photos);if(cur)pictures(cur);tell();drawHost();
+  if(o.n)people[o.pid]=str(o.n,24);if(o.done&&ofRound(o)){doneIn[o.pid]=1;save('ready:'+room,doneIn)}save('people:'+room,people);save('photos:'+room,photos);if(cur)pictures(cur);tell();drawHost();
 }
 let sizeWas='';function bucketSize(){const all=deck(),l=crowd().filter(e=>e.name!=='AI'),now=[room,l.length,all.length].join();if(now===sizeWas)return;sizeWas=now;track('bucket_size',{people:l.length,songs:all.length,people_with_songs:l.filter(e=>e.c).length,people_with_photo:l.filter(e=>photos[e.p]).length,most_songs_by_one:Math.max(0,...l.map(e=>e.c)),ai_songs:all.filter(s=>!s.pid&&s.by==='AI').length,same_song_twice:all.filter(s=>s.names.length>1).length})}
 // what the players' phones show: the same card, in the same state. The song itself is only sent once the host has turned the card
 let hostShows=false;
 const liveCard=()=>({q:songT,c:cur.kind,l:!!revealed,w:opening,on:!audio.paused&&!audio.ended,s:Math.round((audio.currentTime||0)*10)/10,d:Math.round(audio.duration||30),z:Date.now(),
   r:hostShows?{t:cur.t,a:cur.a,al:cur.al,y:cur.y,art:cur.art,u:storeOf(cur),names:cur.names,pids:cur.pids.slice(0,3)}:null});
-let tellT;function tell(ms=300){clearTimeout(tellT);tellT=setTimeout(()=>{if(!room)return;const n=cur?total():deck().length;bucketSize();send('/n',{v:Date.now(),live:cur?liveCard():null,n,...(needN()?{set:needN()}:{}),p:crowd().filter(e=>e.name!=='AI').length,at:cur?Math.max(1,played.length):0,b:load('bname:'+room,''),pin:pinOf(),...(pts?{pt:ptOf()}:{}),...(cur?{}:{who:around().slice(0,40),say:rumors()})})},ms)}
+let tellT;function tell(ms=300){clearTimeout(tellT);tellT=setTimeout(()=>{if(!room)return;const n=cur?total():deck().length;bucketSize();send('/n',{v:Date.now(),...(rd?{rd}:{}),live:cur?liveCard():null,n,...(needN()?{set:needN()}:{}),p:crowd().filter(e=>e.name!=='AI').length,at:cur?Math.max(1,played.length):0,b:load('bname:'+room,''),pin:pinOf(),...(pts?{pt:ptOf()}:{}),...(cur?{}:{who:around().slice(0,40),say:rumors()})})},ms)}
 const key=s=>(s.t.replace(/[([].*$/,'').replace(/ - .*$/,'')+'|'+s.a.split(/,|&| feat/i)[0]).toLowerCase().replace(/[^\p{L}\p{N}|]/gu,'');
 function deck(){const m=new Map();for(const s of Object.values(songs)){const k=key(s),h=m.get(k);if(h){if(!h.names.includes(s.by))h.names.push(s.by);if(s.pid&&!h.pids.includes(s.pid))h.pids.push(s.pid)}else m.set(k,rightYear({...s,k,names:[s.by],pids:s.pid?[s.pid]:[]}))}return[...m.values()]}
 const remaining=()=>deck().filter(s=>!played.includes(s.k)&&s.k!==cur?.k);
@@ -675,8 +675,9 @@ for(const b of document.querySelectorAll('[data-rate]'))b.onclick=async()=>{rati
 function fit(e){if(!e.clientWidth)return;e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>12&&(e.scrollWidth>e.clientWidth||e.scrollHeight>46))e.style.fontSize=(f-=.5)+'px'}
 const fitName=()=>{fit($('bucketName'));fit($('gName'));if($('menu').open)fit($('menuT'))};addEventListener('resize',fitName);document.fonts?.ready.then(fitName);
 // one big button for the whole game, always in the same place: Reveal, Next song, Reveal, Next song. Under the card on a phone, on the card on a laptop
-function buttons(){if(!isHost)return;const r=remaining().length,guess=!!cur&&!shown,n=deck().length,go=r?'Next song'+icon('next'):scored()?'See the guesses':shareText(),begin=!n?'Waiting for songs':!played.length?'Start the game'+icon('play'):r?'Keep playing':'Play all again',show=!cur?begin:opening?'Play now'+icon('play'):scored()&&round&&!round.closed?revealText():(timeUp()?"Time's up! ":'')+'Reveal';
-  for(const[i,t]of[['go',begin],['next',stage==='board'?onText():stage?shareText():!cur||guess?show:go],['next2',go],['show',show]])if($(i).innerHTML!==t)$(i).innerHTML=t;$('skip').hidden=!guess||!r||!!stage;$('again2').hidden=$('new2').hidden=!cur||guess||r>0||scored();afterButtons()}
+const AGAIN='New round, new songs';
+function buttons(){if(!isHost)return;const r=remaining().length,guess=!!cur&&!shown,n=deck().length,go=r?'Next song'+icon('next'):scored()?'See the guesses':shareText(),begin=!n?'Waiting for songs':!played.length?'Start the game'+icon('play'):r?'Keep playing':AGAIN,show=!cur?begin:opening?'Play now'+icon('play'):scored()&&round&&!round.closed?revealText():(timeUp()?"Time's up! ":'')+'Reveal';
+  for(const[i,t]of[['go',begin],['next',stage==='board'?onText():stage?shareText():!cur||guess?show:go],['next2',go],['show',show]])if($(i).innerHTML!==t)$(i).innerHTML=t;$('skip').hidden=!guess||!r||!!stage;$('again2').hidden=!cur||guess||r>0||scored();afterButtons()}
 function drawHost(){
   const n=deck().length;
   $('bucketName').textContent=load('bname:'+room,'')||'Bop Bucket';if(cur&&onCard===cur)bopNo();
@@ -838,7 +839,7 @@ async function draw(){
   flushLeft();
   say('gmsg','');
   if(!upcoming||!remaining().some(s=>s.k===upcoming.k))choose();
-  if(!upcoming){track('played_all_again',{songs:played.length});played=[];rounds=[];round=null;keepRounds();cur=null;choose();if(!upcoming){audio.pause();side(false);return drawHost()}}
+  if(!upcoming){if(deck().length)return nextGame();cur=null;audio.pause();side(false);return drawHost()}
   if(cur)track('song_done',songNow());songT=musicT=Date.now();revealed=0;hostShows=wanted=false;opening=true;cur=upcoming;cur.tries=0;cur.kind=pickKind(cur);played.push(cur.k);save('played:'+room,played);upcoming=null;newRound();
   audio.pause();loaded=null;clock();deal(cur);drawHost();tell(0);
   const mineNow=cur,load1=()=>{if(mineNow!==cur||loaded===cur||!cur.p)return;audio.src=cur.p;loaded=cur;if(sound)turnTo(volume(cur),0)};
@@ -967,10 +968,18 @@ function turnCard(auto){auto=auto===true;const on=!shown,first=on&&!revealed;if(
 $('flip').onclick=$('show').onclick=()=>cur?turnCard():draw(); // before the first song the big card starts the game too
 // after the last song the big button is Share. A second tap on Reveal must not open it
 const overNow=()=>!!cur&&!stage&&shown&&!scored()&&!remaining().length;
-$('next').onclick=()=>stage==='end'?shareMine():stage?onward():cur&&!shown?turnCard():$('next2').onclick();$('next2').onclick=()=>!overNow()?onward():!justTurned()&&shareMine();$('skip').onclick=()=>onward();$('again2').onclick=()=>onward();
-// after the last song: the same host starts over with an empty Bucket. The old one has to go first, since a device hosts one at a time
-$('newB').onclick=$('new2').onclick=async()=>{if(!await sure('Start a new Bucket?',nameOf(room)+' is deleted, with all its songs and photos. Everyone joins the new one with a new QR and pin.','Delete it and start','Stay'))return;
-  track('new_bucket_after_game',{songs:played.length});endRoom();hideRate();history.pushState({st:'create'},'');creating()};
+$('next').onclick=()=>stage==='end'?shareMine():stage?onward():cur&&!shown?turnCard():$('next2').onclick();$('next2').onclick=()=>!overNow()?onward():!justTurned()&&shareMine();$('skip').onclick=()=>onward();$('again2').onclick=()=>!justTurned()&&!turning&&nextGame();
+// a new round: the same Bucket, pin, people and choices, but no songs. Everyone goes back to picking. rd counts the rounds, and goes with the news, the songs and "I'm done".
+// So a phone that was away finds out when it is back, and what a relay still has from the last round is not mistaken for this one
+let rd=0;const ofRound=o=>(+o.rd||0)===rd;
+function nextGame(){hideRate();nudge(false);flushLeft();track('new_round',{round:rd+2,songs:played.length,people:around().length});
+  for(const i in songs)wipe('/s/'+i);if(pts)for(const p in people)wipe('/g/'+p);const playing=plays();
+  save('rd:'+room,++rd);songs={};played=[];doneIn={};mine=[];picks=[];rounds=[];round=null;cur=upcoming=null;revealed=0;endCard=null;audio.pause();
+  for(const[k,v]of[['songs',songs],['played',played],['ready',doneIn],['mine',mine],['picks',picks],['done',0]])save(k+':'+room,v);keepRounds();
+  setStage('');run++;last?.cancel();last=null;dealing=false;side(false);$('title').textContent='';clock();idle('');openHost();tell(0);if(playing){newStay();sendMe();playToo()}}
+// a player's side of it. Who is still picking songs keeps them
+function roundOf(o){const n=+o.rd||0;if(n<=rd&&load('joined:'+room,0))return;rd=n;save('rd:'+room,rd);if(!load('done:'+room,0)||!load('joined:'+room,0))return;
+  mine=[];picks=[];save('mine:'+room,mine);save('picks:'+room,picks);save('done:'+room,0);newStay();sendMe();$('invite').close();goStep('songs');say('amsg','New round! Pick new songs.')}
 // a tap on Reveal can come just as the card turns by itself. Then the button already says Next song, so that tap doesn't count
 const justTurned=()=>Date.now()-revealed<1000;
 function onward(){if(turning||cur&&Date.now()-songT<600||cur&&revealed&&!stage&&justTurned())return;if(cur&&revealed&&!stage&&scored())return setStage('board');if(stage&&Date.now()-stageAt<600)return;if(stage==='board'&&!remaining().length)return setStage('end');if(stage)setStage('');draw()}
@@ -1006,21 +1015,21 @@ function creating(){pickPts(wantPts);pickEach(wantEach);const me=load('name','')
 const bucketNamed=()=>{const n=$('bname').value.trim();if(!n){say('cmsg','Give your Bucket a name first.');$('bname').focus()}return n};
 async function launch(list){const n=$('bname').value.trim(),old=load('host',null);
   if(old){if(!await sure('Delete '+nameOf(old)+'?','You can only host one Bucket at a time. Everyone in the old one is removed, and all its songs and photos are deleted.','Delete it and start','Cancel'))return;openOld();await connect();endRoom()}
-  startRoom(n);track('bucket_created',{ai_songs:list.length,replaced_old:!!old,points:wantPts,songs_each:wantEach});$('bname').value='';for(const s of list)receive({...s,i:rid(12),by:'AI',pid:''});if(load('tour',0)!==1)tour(1);else if(pts&&!load('tourP',0))tour(LOBBY,true);if(pts)save('tourP',1);pickPts(false);pickEach(EACH)}
+  startRoom(n);track('bucket_created',{ai_songs:list.length,replaced_old:!!old,points:wantPts,songs_each:wantEach});$('bname').value='';for(const s of list)receive({...s,i:rid(12),by:'AI',pid:'',rd});if(load('tour',0)!==1)tour(1);else if(pts&&!load('tourP',0))tour(LOBBY,true);if(pts)save('tourP',1);pickPts(false);pickEach(EACH)}
 $('createForm').onsubmit=e=>{e.preventDefault();if(bucketNamed())launch([])};
 $('withAI').onclick=()=>{if(bucketNamed()){history.pushState({st:'mix'},'');mixing()}};
 // a Bucket this device already hosts
-function openOld(){room=load('host',null);isHost=true;songs=load('songs:'+room,{});for(const i in songs)songs[i]=notDeezer(songs[i]);played=load('played:'+room,[]);photos=load('photos:'+room,{});people=load('people:'+room,{});doneIn=load('ready:'+room,{});blocked=load('blocked:'+room,{});stays=load('stays:'+room,{});late={};years=load('years:'+room,{});mine=load('mine:'+room,[]);picks=load('picks:'+room,[]);cur=upcoming=null;loadPts();idle('')}
+function openOld(){room=load('host',null);isHost=true;songs=load('songs:'+room,{});for(const i in songs)songs[i]=notDeezer(songs[i]);rd=load('rd:'+room,0);played=load('played:'+room,[]);photos=load('photos:'+room,{});people=load('people:'+room,{});doneIn=load('ready:'+room,{});blocked=load('blocked:'+room,{});stays=load('stays:'+room,{});late={};years=load('years:'+room,{});mine=load('mine:'+room,[]);picks=load('picks:'+room,[]);cur=upcoming=null;loadPts();idle('')}
 $('resume').onclick=()=>{if(!load('host',null)){const i=lastIn();if(i){track('guest_came_back');flush();skipInvite(i.r);location.hash=i.r}return}openOld();track('bucket_opened_again',{songs:deck().length,played:played.length});openHost();connect();checkYears()};
 $('exit').onclick=async()=>{const n=deck().length;
   if(await sure('Exit and delete this Bucket?','Everyone is removed, and '+(n?(n===1?'the song':'all '+plural(n))+' and photos are':'everything in it is')+' deleted. You can\'t undo this.','Delete Bucket','Stay')){$('menu').close();endRoom()}};
 function startRoom(n){
-  step='';room=rid(16);isHost=true;save('host',room);save('bname:'+room,n);if(wantPts)save('points:'+room,1);save('each:'+room,wantEach);loadPts();songs={};photos={};people={};doneIn={};blocked={};stays={};late={};years={};played=[];cur=upcoming=null;mine=[];picks=[];audio.pause();$('title').textContent='';side(false);idle('');
+  step='';room=rid(16);isHost=true;rd=0;save('host',room);save('bname:'+room,n);if(wantPts)save('points:'+room,1);save('each:'+room,wantEach);loadPts();songs={};photos={};people={};doneIn={};blocked={};stays={};late={};years={};played=[];cur=upcoming=null;mine=[];picks=[];audio.pause();$('title').textContent='';side(false);idle('');
   history.replaceState(null,'',location.pathname+(TEST?'?test':''));connect();openHost()}
 function endRoom(){hideRate();const g=played.length>2&&load('rated','')!==room&&{room,role:'host'};for(const s of remaining())track('song_waiting_at_end',songInfo(s));track('bucket_deleted',{songs:deck().length,people:crowd().filter(e=>e.name!=='AI').length,played:played.length});audio.pause();send('/n',{end:1});
   for(const t of[...Object.keys(songs).map(i=>'/s/'+i),...Object.keys({...people,...photos,...blocked}).flatMap(i=>['/p/'+i,'/k/'+i]),...(pts?Object.keys(people).map(i=>'/g/'+i):[])])wipe(t);setStage('');pts=false;rounds=[];round=null;drawPts();
   const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;ours=true;band();clearTimeout(tellT);stopWait();say('net','');setTimeout(()=>old.forEach(c=>c.end()),8000);
-  try{localStorage.removeItem('host');for(const k of['songs','photos','people','ready','blocked','played','years','mine','picks','joined','done','bname','code','points','rounds','albums','guess','stay','stays','each'])localStorage.removeItem(k+':'+was)}catch{}
+  try{localStorage.removeItem('host');for(const k of['songs','photos','people','ready','blocked','played','years','mine','picks','joined','done','bname','code','points','rounds','albums','guess','stay','stays','each','rd'])localStorage.removeItem(k+':'+was)}catch{}
   landing();if(g){ratedGame=g;askRate($('land'),null,600)}}
 // party covers behind the start screen, 1970s to 2020s, mixed with Icelandic ones. Shown from Apple's own servers, like the covers in the game
 const COVERS=`Music125/v4/69/4d/b4/694db440-1fdd-0112-16a0-ae501501cb32/14UMGIM07610.rgb.jpg Music112/v4/0c/f3/fe/0cf3fea7-5d28-d10f-93a8-f2188866b68d/5690738001322_Cover.jpg Music115/v4/ee/49/ac/ee49accc-78bd-bcdb-1aff-c40c1ac3ccc4/074643959520.jpg Music221/v4/88/85/6e/88856e99-7323-7737-3634-435da9fcefa0/13UABIM59225.rgb.jpg Music122/v4/92/5d/89/925d89ee-fd6f-46e6-32eb-ef61ef8d80bf/5690738058586_Cover.jpg Music115/v4/ab/f6/3d/abf63d25-a582-a1ef-dcc1-65dcda1ecbcb/mzi.klximtlq.jpg Music211/v4/73/27/6d/73276d48-69bd-d691-15df-b2d606cb5784/5056167123125.jpg Music123/v4/6f/ab/10/6fab1076-6c3c-7346-5003-fe902066e2d5/07UMGIM07720.rgb.jpg Music122/v4/6a/6a/83/6a6a8324-100a-1513-09d6-289bb5bc7933/5690738631123_Cover.jpg Music211/v4/00/17/f2/0017f24f-e580-b77a-71a8-1bc7b75881bf/603497822065.jpg Music/72/5b/84/mzi.cpvzvkqh.jpg
@@ -1072,6 +1081,7 @@ let newsV=0;
 addEventListener('scroll',()=>$('guest').classList.toggle('stuck',document.querySelector('.find').getBoundingClientRect().top<70&&scrollY>40),{passive:true});
 function news(o){if(o.end)return gone('The host deleted this Bucket','All songs and photos in it are gone. Thanks for playing! You can create your own Bucket now.');
   if(+o.v<newsV)return;newsV=+o.v||0; // two relays bring the same news, sometimes in the wrong order
+  roundOf(o);if(o.at==1)endCard=null;
   const each=Math.min(MOST,Math.max(0,Math.floor(+o.set)||0));if(each)save('each:'+room,each);
   info={set:each,n:+o.n||0,p:+o.p||0,at:+o.at||0,b:str(o.b,28),pin:/^\d{6}$/.test(o.pin)?o.pin:'',live:o.live&&typeof o.live==='object'?o.live:null,
     who:(Array.isArray(o.who)?o.who:[]).slice(0,40).map(e=>({p:str(e?.p,20),n:str(e?.n,24),in:!!e?.in})),say:(Array.isArray(o.say)?o.say:[]).slice(0,20).map(t=>str(t,60)),pt:cleanPt(o.pt)};drawNews()}
@@ -1110,7 +1120,7 @@ $('name').onkeydown=e=>{if(e.key==='Enter')$('toPhoto').click()};
 $('toPhoto').onclick=()=>{const n=$('name').value.trim();if(!n){say('jmsg','Write your name first.');$('name').focus();return}
   if(/^\d{3}\s?\d{3}$/.test(n)){track('pin_as_name');say('jmsg',"That's the pin, and it already worked. Here we need your name.");$('name').select();return}save('name',n);goStep('photo')};
 // tells the Bucket who this is. A host who plays is their own Bucket, so it doesn't have to go around the relays first
-function sendMe(more){const o={pid,n:load('name',''),img:photo,j:stayNow(),...more};if(isHost)receivePhoto(o);send('/p/'+pid,o)}
+function sendMe(more){const o={pid,n:load('name',''),img:photo,rd,j:stayNow(),...more};if(isHost)receivePhoto(o);send('/p/'+pid,o)}
 const stayNow=()=>load('stay:'+room,0),newStay=()=>save('stay:'+room,Math.max(Date.now(),stayNow()+1));
 // the invite is skipped by someone who was here before
 const skipInvite=r=>{try{sessionStorage.setItem('typed',r)}catch{}};
@@ -1180,7 +1190,7 @@ async function pick(s){const need=needN();if(need&&picks.length>=need)return;if(
 // that was the last one: the search makes room for the list, with Done under it
 function allPicked(){if(step!=='songs'||picks.length<needN())return;$('q').value='';$('q').blur();qN++;found=[];drawFound();drawMine();scrollTo(0,0);$('songsOk').focus({preventScroll:true})}
 function unpick(s){track('song_unpicked');picks=picks.filter(m=>m!==s);keep();drawMine()}
-function dropPicks(){const l=picks.map(o=>({...o,by:load('name','')||'Someone',pid,j:stayNow()}));if(l.length)track('songs_dropped',{songs:l.length,total:mine.length+l.length});picks=[];keep();mine=[...l,...mine];save('mine:'+room,mine);for(const o of[...l].reverse())put(o);drawMine()}
+function dropPicks(){const l=picks.map(o=>({...o,by:load('name','')||'Someone',pid,rd,j:stayNow()}));if(l.length)track('songs_dropped',{songs:l.length,total:mine.length+l.length});picks=[];keep();mine=[...l,...mine];save('mine:'+room,mine);for(const o of[...l].reverse())put(o);drawMine()}
 function drawMine(){const p=picks.length;
   const n=needN(),left=n-p,ok=n?!left:p>0;$('quota').hidden=!n;$('add').toggleAttribute('data-full',!!n&&left<=0&&!found.length);
   if(n){$('quotaN').textContent=p+' of '+n;$('quotaT').textContent=left>0?(p?left+' to go':'Everyone drops '+n):left?'Take out '+-left:'Ready to drop';
@@ -1257,15 +1267,15 @@ function setStage(v){if(v===stage)return;stage=v;stageAt=Date.now();clearInterva
   const keys=[$('next'),$('next2')].includes(document.activeElement);drawBoard();drawHost();tell(0);if(keys)$(!wideScreen.matches?'next':v==='end'?'shareB':'onB').focus({preventScroll:true})}
 const wideScreen=matchMedia('(min-width:860px) and (min-height:501px)');
 const onText=()=>remaining().length?'Next song'+(left5?' in '+left5:''):'See who won',shareText=()=>mySelf()?'Share your card':'Share the result';
-// what else the host can do. On a laptop all of it is on the card. On a phone the big button stays where it always is, and Start over and New Bucket come under it
-function afterButtons(){const a=$('after'),wide=wideScreen.matches,end=stage==='end',on=isHost&&(wide?!!stage:end||overNow()&&!turning);$('host').toggleAttribute('data-stage',!!stage);
-  if(on){const to=wide?$('board'):document.querySelector('.game');if(a.parentNode!==to)to.append(a);a.dataset.stage=stage;$('onB').hidden=!wide||end;$('shareB').hidden=!wide||!end;$('againB').hidden=$('newB').hidden=!end&&!overNow();
-    if($('onB').textContent!==onText())$('onB').textContent=onText();$('shareB').textContent=shareText();$('againB').textContent=remaining().length?'Keep playing':scored()?'Start over':'Play all again'}
+// when the game is over there are two big buttons: Share and a new round. On a laptop both are on the card. On a phone Share is where the big button always is, and the new round comes under it
+function afterButtons(){const a=$('after'),wide=wideScreen.matches,end=stage==='end',on=isHost&&(wide?!!stage:end||overNow()&&!turning);$('host').toggleAttribute('data-stage',!!stage);$('host').toggleAttribute('data-over',isHost&&(end||overNow()));
+  if(on){const to=wide?$('board'):document.querySelector('.game');if(a.parentNode!==to)to.append(a);a.dataset.stage=stage;$('onB').hidden=!wide||end;$('shareB').hidden=!wide||!end;$('againB').hidden=!end&&!overNow();
+    if($('onB').textContent!==onText())$('onB').textContent=onText();$('shareB').textContent=shareText();$('againB').textContent=remaining().length?'Keep playing':AGAIN}
   if(a.hidden===on)stay(()=>a.hidden=!on)}
 // something came in under the card: the card slides to its new place instead of jumping there
 function stay(change){const c=$('card'),was=c.getBoundingClientRect().top;change();const d=was-c.getBoundingClientRect().top;if(!stage&&Math.abs(d)>2&&!still.matches)c.animate([{transform:'translateY('+d+'px)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'})}
 wideScreen.addEventListener('change',()=>buttons());
-$('onB').onclick=$('againB').onclick=()=>onward();
+$('onB').onclick=()=>onward();$('againB').onclick=()=>Date.now()-stageAt>600&&(remaining().length?onward():nextGame());
 // the host is the referee: a tap on a name gives or takes the point of this song. Then the next song waits for a press
 function fix(e){if(!round?.closed)return;round.fix[e.p]=!gains(round)[e.p];clearInterval(stageT);left5=0;keepRounds();track('point_fixed',{question:round.k,given:round.fix[e.p]});drawBoard();buttons();tell(0)}
 
@@ -1354,7 +1364,7 @@ async function paintCard(c,line){const W=1080,H=1920,cv=el('canvas',{width:W,hei
   const w=820,h=1148,k=KINDS.find(v=>v[0]===c.b),text=(t,X,Y,a='left')=>{x.textAlign=a;x.fillText(t,X,Y)},fitTo=(t,max,px,weight,min)=>{do font(weight,px);while(x.measureText(t).width>max&&(px-=2)>min);return px};
   // breaks a text into at most n lines, and makes it smaller if it still doesn't fit
   const wrap=(t,max,px,min,n,set)=>{for(;;px-=2){set(px);const l=[];let cur='';for(const word of t.split(' ')){const next=cur?cur+' '+word:word;if(cur&&x.measureText(next).width>max){l.push(cur);cur=word}else cur=next}l.push(cur);if(px<=min||l.length<=n&&l.every(v=>x.measureText(v).width<=max))return[l.slice(0,n),px]}};
-  x.save();x.translate(W/2,H*.43);x.rotate(-3*Math.PI/180);x.translate(-w/2,-h/2);x.save();x.shadowColor='#12030d99';x.shadowBlur=80;x.shadowOffsetY=24;x.fillStyle=k?k[2]:'#ff6a4d';x.beginPath();x.roundRect(0,0,w,h,60);x.fill();x.restore();
+  x.save();x.translate(W/2,H*.415);x.scale(.92,.92);x.rotate(-3*Math.PI/180);x.translate(-w/2,-h/2);x.save();x.shadowColor='#12030d99';x.shadowBlur=80;x.shadowOffsetY=24;x.fillStyle=k?k[2]:'#ff6a4d';x.beginPath();x.roundRect(0,0,w,h,60);x.fill();x.restore();
   const disc=async(e,X,Y,R,photoOf)=>{x.fillStyle=ink;x.beginPath();x.arc(X,Y,R,0,7);x.fill();x.strokeStyle='#4a1f3d';x.lineWidth=R*.012;for(const f of[.86,.93]){x.beginPath();x.arc(X,Y,R*f,0,7);x.stroke()}x.fillStyle='#ffffff20';for(const a of[-2.22,.92]){x.beginPath();x.moveTo(X,Y);x.arc(X,Y,R*.99,a,a+.38);x.fill()}
     x.fillStyle=cream;x.beginPath();x.arc(X,Y,R*.78,0,7);x.fill();let im=null;if(photoOf)try{im=new Image;im.src=photoOf;await im.decode()}catch{im=null}
     if(im){x.save();x.beginPath();x.arc(X,Y,R*.735,0,7);x.clip();x.drawImage(im,X-R*.735,Y-R*.735,R*1.47,R*1.47);x.restore()}else{x.fillStyle=ink;font(850,R*.7);x.textBaseline='middle';if(e)text(letter(e.n),X,Y+R*.04,'center');else{x.strokeStyle=ink;x.lineWidth=R*.09;x.lineCap='round';x.beginPath();x.arc(X,Y,R*.58,-Math.PI/2,0);x.stroke();x.beginPath();x.arc(X,Y,R*.07,0,7);x.fill()}x.textBaseline='alphabetic'}};
@@ -1367,18 +1377,21 @@ async function paintCard(c,line){const W=1080,H=1920,cv=el('canvas',{width:W,hei
     const cols=[2,1,3].filter(n=>c.l.some(e=>e.s>0&&placeOf(e,c.l)===n)),gap=20,cw=[0,460,344,226][cols.length],x0=(w-cols.length*cw-(cols.length-1)*gap)/2;
     for(const[i,n]of cols.entries()){const X=x0+i*(cw+gap),H0={1:440,2:320,3:215}[n],who=c.l.filter(e=>placeOf(e,c.l)===n),Y=h-H0,R=n===1?112:94,m=X+cw/2;x.fillStyle=ink;x.beginPath();x.roundRect(X,Y,cw,H0,[28,28,0,0]);x.fill();x.fillStyle=cream;font(900,110);text(String(n),m,Y+130,'center');
       x.fillStyle=ink;font(650,36,'');text(points(who[0].s),m,Y-26,'center');const[nl,np]=wrap(listOf(who.map(e=>e.n)),cw,44,24,2,v=>font(850,v));nl.forEach((v,j)=>text(v,m,Y-78-(nl.length-1-j)*np*1.08,'center'));await disc(who[0],m,Y-78-nl.length*np*1.08-R-14,R,'')}}
-  x.restore();x.fillStyle=cream;font(850,84);text('Bop Bucket',W/2,1548,'center');x.fillStyle='#dfbfd2';font(600,44,'');text((location.host+location.pathname).replace(/\/(index\.html)?$/,''),W/2,1616,'center');
+  x.restore();x.fillStyle=cream;font(850,84);text('Bop Bucket',W/2,1454,'center');x.fillStyle='#dfbfd2';font(600,44,'');text((location.host+location.pathname).replace(/\/(index\.html)?$/,''),W/2,1520,'center');
   return new Promise(ok=>cv.toBlob(ok,'image/png'))}
+const handheld=()=>matchMedia('(pointer:coarse)').matches;
 const canShare=f=>{try{return!!navigator.canShare?.({files:[f]})}catch{return false}};
 // the picture is ready before anyone presses Share: an iPhone only opens its share sheet straight from a tap
 async function openShare(c){shareC=c;shareAt=0;shareF=null;say('shareM','');$('shareL').hidden=!(c.say?.length>1);if(!$('shareD').open)$('shareD').showModal();track('card_opened',{of:c.e||c.face?'player':'game',points:!c.name});await makeShare()}
 async function makeShare(){const id=++shareN,c=shareC,b=$('shareGo');b.disabled=true;b.textContent='Making your card';$('shareS').disabled=true;let blob=null;try{blob=await paintCard(c,c.say?.[shareAt%c.say.length]||'')}catch{}if(id!==shareN)return;
   if(!blob){b.textContent='Share';return say('shareM','The picture could not be made. Close this and try again.')}
   shareF=new File([blob],'bop-bucket.png',{type:'image/png'});const u=$('shareI').src;$('shareI').src=URL.createObjectURL(blob);if(u.startsWith('blob:'))URL.revokeObjectURL(u);
-  $('shareI').alt=c.name?c.name+', '+c.pill:c.e?c.e.n+', '+nth(placeOf(c.e,c.l))+' of '+c.l.length+' with '+points(c.e.s):'The winners of this game';const can=canShare(shareF);b.disabled=$('shareS').disabled=false;b.textContent=can?'Share':'Save picture';$('shareS').hidden=!can;const two=$('shareL').parentNode,on=2-$('shareS').hidden-$('shareL').hidden;two.hidden=!on;two.style.gridTemplateColumns=on>1?'':'1fr'}
+  $('shareI').alt=c.name?c.name+', '+c.pill:c.e?c.e.n+', '+nth(placeOf(c.e,c.l))+' of '+c.l.length+' with '+points(c.e.s):'The winners of this game';const can=canShare(shareF);b.disabled=$('shareS').disabled=false;b.textContent=can?'Share':'Save picture';$('shareS').hidden=!can;$('shareN').textContent=!handheld()?'':can?'Pick Instagram to put it in your story':'Then open Instagram and add it to your story';$('shareL').parentNode.style.gridTemplateColumns='repeat('+(3-$('shareS').hidden-$('shareL').hidden)+',1fr)'}
 function saveShare(){const a=el('a',{href:$('shareI').src,download:'bop-bucket.png'});document.body.append(a);a.click();a.remove();track('card_saved');say('shareM','Saved. Nothing there? Hold the picture to save it.')}
 $('shareGo').onclick=async()=>{if(!shareF)return;if(!canShare(shareF))return saveShare();try{await navigator.share({files:[shareF]});track('card_shared',{of:shareC.e||shareC.face?'player':'game',points:!shareC.name})}catch(e){if(e.name!=='AbortError')say('shareM','That did not open. Hold the picture to save it instead.')}};
-$('shareS').onclick=saveShare;$('shareL').onclick=()=>{shareAt++;makeShare()};$('shareX').onclick=()=>$('shareD').close();
+$('shareS').onclick=saveShare;
+// a web page can't put a link on an Instagram story. The person can, with Instagram's link sticker, so the address is one tap away
+$('shareC').onclick=async()=>{const u=location.origin+location.pathname.replace(/index\.html$/,'');try{await navigator.clipboard.writeText(u);track('link_copied');say('shareM',handheld()?'Copied. Paste it into a link sticker on your story.':'Copied. Paste it anywhere.')}catch{say('shareM','The address is '+u.replace(/^https?:\/\/|\/$/g,''))}};$('shareL').onclick=()=>{shareAt++;makeShare()};$('shareX').onclick=()=>$('shareD').close();
 function shareMine(){const l=standings(),e=mySelf()&&l.find(e=>e.p===pid);openShare(!scored()?mySelf()?tasteCard():gameCard():e?{e,l,...resultOf(e,l)}:{l})}
 $('shareB').onclick=shareMine;$('endShare').onclick=()=>openShare(endCard);$('goneShare').onclick=()=>openShare(endCard);
 
@@ -1511,7 +1524,7 @@ function nudge(on){clearTimeout(nudgeT);$('card').classList.remove('nudge');if(o
 lateBye().catch(()=>{});
 if(!room)landing();
 else{if(isHost){wall(400);openOld();openHost();checkYears()}
-  else{wall(200);$('live').append($('card').parentNode);$('live').after($('guess'));show('guest');if(load('joined:'+room,0)&&mine.length)save('done:'+room,1);setStep(load('done:'+room,0)?'in':load('joined:'+room,0)?'songs':'welcome');drawNews();
+  else{wall(200);rd=load('rd:'+room,0);$('live').append($('card').parentNode);$('live').after($('guess'));show('guest');if(load('joined:'+room,0)&&mine.length)save('done:'+room,1);setStep(load('done:'+room,0)?'in':load('joined:'+room,0)?'songs':'welcome');drawNews();
     try{if(sessionStorage.getItem('typed')===room){sessionStorage.removeItem('typed');if(step==='welcome')setStep('name')}}catch{}}connect()}
 addEventListener('hashchange',()=>location.reload());
 }</script></body></html>
