@@ -163,7 +163,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 /* both sides are always laid out and painted, each as its own layer, so a turn has nothing left to draw. The one that is away is invisible */
 .face{will-change:transform,opacity;pointer-events:none}.face.off{opacity:.001}#back{z-index:2}.face :is(a,button){pointer-events:auto}.face.off *{pointer-events:none!important}#front.off .label,.turning .label{animation-play-state:paused!important}
 .slot{min-height:0;container-type:size;display:grid;place-items:center;position:relative}
-#card{--card:#c8a6ff;/* waiting. The five other colors each mean something to guess, see KINDS */position:relative;width:min(100cqw,71cqh);height:min(152cqw,100cqh);container-type:inline-size;color:var(--ink)}
+#card{--card:#ff6a4d;/* waiting: orange, because it is not on a bingo card. The five other colors each mean something to guess, see KINDS */position:relative;width:min(100cqw,71cqh);height:min(152cqw,100cqh);container-type:inline-size;color:var(--ink)}
 .face{position:absolute;inset:0;border-radius:26px;overflow:hidden;background:var(--card)}
 #front{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;justify-items:center;align-items:center;gap:2cqw;padding:5cqw 7cqw 6cqw}
 #ask{grid-row:2;font-size:8.6cqw;text-align:center}
@@ -177,7 +177,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 #scene{grid-row:3;width:100%;height:100%;position:relative}#scene>*{position:absolute;left:50%;top:50%}
 #scene .song{width:var(--w);height:calc(var(--w)*1.4);margin:calc(var(--w)*-.7) 0 0 calc(var(--w)*-.5);border-radius:calc(var(--w)*.09);background:radial-gradient(circle,#240819 0 3%,#fff3df 4% 14%,#0000 15%),radial-gradient(circle,var(--b) 0 26%,var(--a) 27%);--a:#240819;--b:#4a1f3d}
 #scene .song:nth-child(3n){--a:#46193a;--b:#240819}#scene .song:nth-child(3n+1){--a:#6b3459;--b:#240819}
-#scene .ghost{background:#b492e4}#scene .ghost~.ghost{background:#bb99eb}#scene .ghost:has(~.song:not(.ghost)){display:none}
+#scene .ghost{background:#dc563f}#scene .ghost~.ghost{background:#e65d43}#scene .ghost:has(~.song:not(.ghost)){display:none}
 .seat{width:var(--f);margin:calc(var(--f)*-.5) 0 0 calc(var(--f)*-.5);z-index:1;transition:transform .5s var(--ease)}.seat .pic{width:100%;background:#24081924}
 .seat b{position:absolute;top:100%;left:50%;transform:translateX(-50%);max-width:var(--gap2);font-size:max(14px,calc(var(--f)*.2));font-weight:750;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#scene:not(.named) .seat b{display:none}
 .mug .pic{background:var(--ink);color:var(--cream);font-weight:850;font-stretch:108%;line-height:1}.seat.mug .pic{font-size:calc(var(--f)*.44)}.mug.picking .pic{opacity:.45}
@@ -631,8 +631,8 @@ function listen(){if(!sound||audio.paused||audio.ended||loaded!==cur||sound.curr
   l.push(q);turnTo(volume(cur),.4)}
 // at most 3 dB a second, so it is not heard as a jump
 let level=0;function turnTo(db,s){const g=amp.gain,t=sound.currentTime;level=s?Math.max(level-3*s,Math.min(level+3*s,db)):db;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(10**(level/20),t+Math.max(.02,s))}
-// what to guess. Each one has its own color, on the host's screen and on the phones
-const KINDS=[['song','Guess the song name','#ff9ec7','Song name'],['artist','Guess the artist','#ff6a4d','Artist'],['album','Guess the album','#86c5ff','Album'],['year','Guess the year','#ffc83d','Year'],['player','Guess who dropped it','#7fd6a8','Player']];
+// what to guess. Each one has its own color, on the host's screen and on the phones. They are the five colors of a Hitster bingo card in our own shades, so people can play with one: keep yellow, blue, purple, green and pink
+const KINDS=[['song','Guess the song name','#ff9ec7','Song name'],['artist','Guess the artist','#a970ff','Artist'],['album','Guess the album','#86c5ff','Album'],['year','Guess the year','#ffc83d','Year'],['player','Guess who dropped it','#7fd6a8','Player']];
 $('kinds').append(...KINDS.map(k=>{const l=el('li',{textContent:k[3]});l.style.setProperty('--k',k[2]);return l}));
 // all five come around equally often, in random order and never the same twice in a row. A song only gets a question it has a fair answer to
 let bag=[],lastKind=-1;
