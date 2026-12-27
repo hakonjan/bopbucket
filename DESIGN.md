@@ -314,7 +314,7 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 | Time is up | the same, "Time's up!" | "Time's up! Reveal" |
 | Revealed | same color, back | "Next song" |
 | Between songs, only with points | the orange score card | "Next song in 8", counting down |
-| After the last song | the last card stays | "Share your card" (host who plays) or "Share the result" (laptop). Quieter: "Play all again", all songs once more in a new random order with new questions, and "New Bucket": it warns that the old one is deleted, then asks for a name |
+| After the last song | the last card stays | Two equal main buttons: "Share your card" (host who plays) or "Share the result" (laptop), and "New round, new songs". On a phone Share is where the big button always is, and the new round comes under it. On a laptop both are on the card. Exit stands in the corner of the phone, quiet and underlined, where the players have theirs, and asks first |
 
 **One button for the whole game.** Start the game, Reveal, Next song, Reveal: always the same button in the same place, so the host never looks for it. On a phone it is the cream button under the card. On a laptop it is an ink button along the bottom of the card itself, on both sides, also before the first song, and the bar keeps only the small Skip and pause. It gets lighter when the mouse is on the button itself, not anywhere on the card. Tapping anywhere else on the card still turns it. A second tap within 0.6 seconds of a new song doesn't count, so nobody gives the answer away by accident.
 
@@ -353,10 +353,13 @@ A choice when a Bucket is created: "No points" (the default) or "Points" with a 
 - **The score card** comes between two songs, on every screen at once, dealt like a song card. It is orange, because it asks nothing. The best is on top, a darker bar shows how far everyone is, and rows move to their new place. Under each name stands what that person guessed: people laugh about that more than about the score. Your own row is ink. It goes on to the next song by itself after 8 seconds, so it costs no press.
 - **After the last song** the score card shows only the guesses, and the button is "See who won". Never show the scores there: they would spoil the winner.
 - **The winners** stand on three ink steps, with their faces as records: 3rd, then 2nd, then 1st. Equal points share a step. No confetti.
-- **Then the main button is "Share your card"** for every player. The host has "Share" as the main button, with "Start over" and "New Bucket" beside it, quieter.
+- **Then the main button is "Share your card"** for every player. The host has the same two main buttons as in a game without points: Share and "New round, new songs".
 - **The card to share** is a picture, 1080 x 1920, drawn on the phone itself: one tilted card on drawn tiles, with the face on a record, the place, the points and one line about something that really happened ("Said Toto. It was ABBA"). Its color is what that person was best at, so the color still means something. "Another line" picks another remark. It never holds real covers or another player's name. The host's version has the top three with first letters, never photos, because players were told that only people in the Bucket see those.
-- **Without points** (`design/share-without-points.png`) the card is about the person's own music taste, made only from the songs on their own phone. It is orange, because there was nothing to be best at. The pill says how many songs, the line is a remark ("Dropped ABBA twice", "Lives in the 80s"), and the facts are Oldest, Newest and Mostly (the genre). A laptop host gets the same about all songs together, with a plain record and no names or photos.
+- **Without points** (`design/end-of-game.png`) the card is about the person's own music taste, made only from the songs on their own phone. It is orange, because there was nothing to be best at. The pill says how many songs, the line is a remark ("Dropped ABBA twice", "Lives in the 80s"), and the facts are Oldest, Newest and Mostly (the genre). A laptop host gets the same about all songs together, with a plain record and no names or photos.
 - **The share button can't be hit by a double tap on Reveal.** It comes to the same place, so it waits 0.7 seconds.
+- **The share screen** shows the picture, one main button "Share" and under it "Pick Instagram to put it in your story". Then three small ones: "Another line", "Save" and "Copy link", for Instagram's link sticker. A web page can't open the story editor with a picture in it, only the phone's own share sheet can, so never promise "Share to Instagram" on a button. Only the picture is shared, without text or a link, because some phones then share the link and drop the picture.
+- **The picture leaves room for Instagram:** name, card and address stay clear of the top 14% and the bottom 20%.
+- **A new round** keeps the Bucket, its name, pin, people and choices, and takes everyone back to picking songs. The players see "New round! Pick new songs."
 
 ### The fan (the picture of the game)
 
@@ -380,6 +383,23 @@ Filled with lift, 16px corners, 54px high (64px and centered when it is the only
 ### Onboarding notes
 
 Six small notes in the host's first Bucket. A tap anywhere or any key goes on to the next one, and that press does nothing else: it never starts the game or turns the card. Only "Skip" ends them all.
+
+### Picking songs
+
+Everyone drops the same number of songs, chosen by the host with the Bucket ("Songs per player", a minus and a plus, 5 to start with). A player can only enter with that number, so the number is the loudest thing on the screen:
+
+- **The heading is the task:** "Pick 5 songs", then "That's all 5".
+- **One numbered place per song,** filled with its cover. With "2 of 5" on the left and "3 to go" on the right, above the search. All of it stays in view while people scroll.
+- **The button says what is missing:** "Pick 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Done, drop 5 songs".
+- **After the last one** the search makes room for the list, where songs can be taken out again. So nobody can pick too many.
+
+### Coming and going
+
+- **Exit takes the songs along,** and says so first: "Your 5 songs leave with you. You can join again any time. Your phone keeps your picks." The same goes for someone the host removes.
+- **Nobody is locked out.** "You were removed" has "Join again" as the main button, and the start screen offers "Back to Friday party". The name, photo and songs are still filled in.
+- **A song that is playing is finished,** also when the person who dropped it leaves. Taking it away would tell everyone whose it was.
+- **The number on the card never jumps back.** It counts what was played and what is still to come.
+- **After the last song** whoever leaves stays on the podium until the next round.
 
 ### Join card
 
@@ -532,7 +552,7 @@ Checked December 2026 in guides that quote Meta's own. Check again before a camp
 - **Don't** add gradients, glass, neon, glow, outlines around cards, or hard offset shadows.
 - **Don't** add a second font, thin type, or all capitals.
 - **Don't** put cream or white text on a card color.
-- **Don't** put two main buttons on a screen, or a new screen where a sentence would do.
+- **Don't** put two main buttons on a screen, or a new screen where a sentence would do. The one exception, chosen by the owner, is the end of a game on the host's screen: Share and a new round.
 - **Don't** add themes to choose from, or a tutorial before the start screen. They were considered and left out on purpose.
 - **Don't** give guests an onboarding. They join in the middle of a party.
 - **Don't** use emoji, mascots, confetti, music notes, headphones, microphones or disco balls as decoration. The record is the only music symbol.
