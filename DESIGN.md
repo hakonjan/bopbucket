@@ -257,7 +257,7 @@ Big, soft corners on everything, and circles for the record, faces and icon butt
 
 - 26px: song card, join card, dialogs. 28px: the start panel (on a phone only its top corners, because it is attached to the bottom edge).
 - 16px: buttons and inputs. 22px: chips. 12px: small buttons in the laptop bar. 10px: song thumbnails. 99px: pills.
-- Small tilted cards in a graphic: the corner is 5.5% of the card's height. Card proportions are 5 wide to 7 high.
+- Small tilted cards in a graphic: the corner is 5.5% of the card's height. Card proportions are 5 wide to 7 high. In the game on a phone the card may grow to 5 by 7.6, so the cover has room.
 - No borders around boxes. A 2px cream border only marks a focused input.
 
 **Icons:** drawn as SVG on a 24 by 24 grid, line only, 2.2 thick, round ends and corners. They are `<symbol>`s at the top of `index.html`; reuse those, and draw new ones the same way. Without the repository at hand, take them from https://raw.githubusercontent.com/hakonjan/bopbucket/main/index.html. No icon library, no emoji.
@@ -269,8 +269,9 @@ Big, soft corners on everything, and circles for the record, faces and icon butt
 The whole brand in one object. It has a front (the question) and a back (the answer), in the same color.
 
 - **Front, top to bottom:** count pill "Bop #2 of 14", the question, the record, "Tap the card to reveal".
-- **Back, top to bottom:** picture (the photo of whoever dropped the song, or the album cover) filling the top edge to edge with the count pill in its top left corner, song name, artist, a thin line, then Album, Year and Dropped by in one size, and last the Apple row. Always this order.
-- **Only one side exists at a time.** It turns edge-on, swaps, and turns back. Never show both sides of one card, except in the fan.
+- **Back, top to bottom:** the album cover, with the count pill in its top left corner and the photo of whoever dropped the song as a round sticker on its lower right corner, song name, artist, a thin line, then Album, Year and Dropped by in one size, and last the Apple row. Always this order.
+- **The sticker:** a circle, 34% of the card's width on a phone and 17% on a laptop, with a rim in the card's color, hanging slightly over the edge of the cover. Two or three droppers get smaller stickers that overlap. Without a photo there is only the cover, without a cover the photo takes its place. On a phone the cover runs edge to edge; on a laptop it is a whole square beside the text.
+- **Only one side is seen at a time.** It turns edge-on, and the other side turns up from there. Never show both sides of one card, except in the fan. In the code both sides are always painted, so the turn has nothing left to draw: don't go back to showing and hiding them with `display`.
 
 ### The Apple row
 
@@ -302,10 +303,12 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 |---|---|---|
 | Nobody yet | purple, "Who's first?", empty seats and two pale cards | "Waiting for songs", disabled |
 | People and songs arrive | purple, the pile with everyone around it, and a rumor | "Play" once there is a song |
-| Guessing | question color, front, countdown | "Next song" |
-| Time is up | the same, "Time's up! Tap the card to reveal" | "Next song" |
+| Guessing | question color, front, countdown | "Reveal", with a small "Skip" beside it |
+| Time is up | the same, "Time's up!" | "Time's up! Reveal" |
 | Revealed | same color, back | "Next song" |
 | After the last song | the last card stays | "Play all again": all songs once more, in a new random order with new questions |
+
+**One button for the whole game.** Reveal, Next song, Reveal, Next song: always the same button in the same place, so the host never looks for it. On a phone it is the cream button under the card. On a laptop it is an ink button along the bottom of the card itself, on both sides, and the bar keeps only the small Skip and pause. Tapping anywhere else on the card still turns it. A second tap within 0.6 seconds of a new song doesn't count, so nobody gives the answer away by accident.
 
 Friends can join and drop songs in every state. A player's phone shows the same card without buttons.
 
@@ -315,7 +318,7 @@ Two cards side by side, the way they look on the start screen: a front to the le
 
 ### Buttons
 
-- **Main:** cream with ink text on the room; ink with cream text on a panel. One per screen, full width on a phone.
+- **Main:** cream with ink text on the room; ink with cream text on a panel and on the song card. One per screen, full width on a phone.
 - **Second:** lift on the room, panel-lift on a panel.
 - **Text button:** underlined, soft, 600. For skipping, leaving and help pages.
 - **Icon button:** a 48px circle in lift. It always has an `aria-label`.
@@ -349,7 +352,8 @@ Three bars on top, 6px high: done in orange (#ff6a4d), the rest in lift. Only fo
 | What | How |
 |---|---|
 | Standard easing | `cubic-bezier(.16,1,.3,1)`: fast start, soft landing |
-| Card flips | 110ms to the edge, swap, 260ms back, perspective 1100px |
+| Card flips | 520ms in one movement, 40% to the edge and 60% back, equally fast on both sides of the edge, perspective 1100px |
+| Face on the cover | after the flip: the photo is put on the cover in 300ms, from 1.6 times its size |
 | New song | old card slides out left in 150ms, new one in from the right in 320ms, tilted 9 degrees on the way |
 | Record | one round in 2.4s, only while music plays |
 | Dropped song | tossed from the seat to the pile in 550ms, 90ms apart, at most 8 at once |
