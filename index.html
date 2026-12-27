@@ -511,7 +511,8 @@ const view=v=>{$('host').dataset.view=v;if(v!=='add')seen('host-'+v);fitName();t
 function openHost(){show('host');$('addbox').append($('add'));
   const q=qrcode(0,'M');q.addData(link());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});const c=pinOf();$('pin').textContent=c.slice(0,3)+' '+c.slice(3);$('site').textContent=(location.host+location.pathname).replace(/\/(index\.html)?$/,'');view('qr');drawHost()}
 // Deezer clip links expire, so get a new one just before it is needed
-async function freshClip(s){if(s.s==='d'){const r=await jsonp('https://api.deezer.com/track/'+encodeURIComponent(s.id)+'?output=jsonp').catch(()=>null);if(r?.preview)s.p=okUrl(r.preview)}return s}
+async function freshClip(s){if(s.s==='d'){const r=await jsonp('https://api.deezer.com/track/'+encodeURIComponent(s.id)+'?output=jsonp').catch(()=>null);if(r?.preview)s.p=okUrl(r.preview);
+  if(COUNTING&&!s.g&&r?.album?.id)jsonp('https://api.deezer.com/album/'+encodeURIComponent(r.album.id)+'?output=jsonp').then(a=>{s.g=str(a?.genres?.data?.[0]?.name,40)}).catch(()=>{})}return s} // Deezer keeps the genre on the album. The song does not wait for it
 function choose(){const r=remaining();upcoming=!r.length?null:r[Math.floor(Math.random()*r.length)];if(upcoming){upcoming.ready=freshClip(upcoming)}return upcoming}
 const audio=$('audio');let songT=0,revealed=0;
 const songInfo=s=>s?{song:s.t,artist:s.a,album:s.al,year:s.y,genre:s.g||'',song_from:s.s==='d'?'deezer':'apple',song_id:s.id,decade:decadeOf(s.y),dropped_by:s.names.includes('AI')?'ai':'person',dropped_times:s.names.length}:{};
