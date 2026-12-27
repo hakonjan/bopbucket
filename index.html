@@ -344,7 +344,8 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="p-privacy"><p>No accounts, cookies or ads. Everything in a Bucket is encrypted on its way between phones, and only people in it can see names, photos and who dropped what. They are deleted with the Bucket, and the host can remove you, your photo and your songs before that.</p>
   <p>The encrypted copy passes through two public relays, HiveMQ and EMQX, which may keep it until the host deletes the Bucket.</p>
   <p>The game counts how it is used, like which buttons are tapped and which songs are in a Bucket. It goes to PostHog in the EU. Names, photos, searches, pins and who dropped which song are never part of it.</p>
-  <p>Song searches go to Apple and Deezer, who provide the clips and covers. AI requests go to Pollinations, and Apple and MusicBrainz are used to check years. The photo on the start screen is by Singa Karaoke on Unsplash.</p></div>
+  <p>Song searches go to Apple and Deezer, who provide the clips and covers. The clips are streamed from them and never saved by the game, and they are only for private, non-commercial use. Previews from Apple are provided courtesy of iTunes.</p>
+  <p>AI requests go to Pollinations. Apple and MusicBrainz are used to check years, and Deezer to check how loud a song is. The photo on the start screen is by Singa Karaoke on Unsplash.</p></div>
 </div></dialog>
 <audio id="audio" preload="auto" playsinline></audio>
 <script src="vendor/mqtt.min.js"></script>
@@ -524,18 +525,26 @@ const view=v=>{$('host').dataset.view=v;seen('host-'+v);fitName();tourAt()},home
 function openHost(){show('host');
   const q=qrcode(0,'M');q.addData(link());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});const c=pinOf();$('pin').textContent=c.slice(0,3)+' '+c.slice(3);$('site').textContent=(location.host+location.pathname).replace(/\/(index\.html)?$/,'');view('qr');drawHost()}
 // Deezer clip links expire, so get a new one just before it is needed
-async function freshClip(s){await freshLink(s);await loadClip(s);return s}
-async function freshLink(s){if(s.s==='d'){const r=await jsonp('https://api.deezer.com/track/'+encodeURIComponent(s.id)+'?output=jsonp').catch(()=>null);if(r?.preview)s.p=okUrl(r.preview);
+async function freshClip(s){await Promise.all([freshLink(s),Promise.race([knowLoud(s),wait(2000)])]);return s}
+async function freshLink(s){if(s.s==='d'){const r=await jsonp('https://api.deezer.com/track/'+encodeURIComponent(s.id)+'?output=jsonp').catch(()=>null);if(r?.preview){s.p=okUrl(r.preview);s.at=Date.now()}if(r?.gain)s.loud=r.gain;
   if(COUNTING&&!s.g&&r?.album?.id)jsonp('https://api.deezer.com/album/'+encodeURIComponent(r.album.id)+'?output=jsonp').then(a=>{s.g=str(a?.genres?.data?.[0]?.name,40)}).catch(()=>{})}} // Deezer keeps the genre on the album. The song does not wait for it
-// The next clip is downloaded while the current one plays, and measured, so every song can play equally loud.
-// Measured on 12 real clips, the loudest was 10 dB above the quietest. Without a measurement it plays a little below full
-const LOUD=-12;
-async function loadClip(s){try{const a=await fetch(s.p);if(!a.ok)return;const b=await a.arrayBuffer();s.src=URL.createObjectURL(new Blob([b],{type:s.s==='d'?'audio/mpeg':'audio/mp4'}));s.gain=10**(Math.max(-14,Math.min(9,LOUD-await loudness(b)))/20)}catch{}}
-// integrated loudness in LUFS, like streaming services use (ITU-R BS.1770, with blocks that don't overlap): what the ear hears, without the silent parts
-async function loudness(file){const a=await new OfflineAudioContext(2,44100,44100).decodeAudioData(file),c=new OfflineAudioContext(a.numberOfChannels,a.length,a.sampleRate),src=c.createBufferSource(),hi=c.createBiquadFilter(),lo=c.createBiquadFilter();
-  src.buffer=a;hi.type='highshelf';hi.frequency.value=1682;hi.gain.value=4;lo.type='highpass';lo.frequency.value=38;lo.Q.value=-6;src.connect(hi).connect(lo).connect(c.destination);src.start();
-  const o=await c.startRendering(),w=Math.round(a.sampleRate*.4),l=[];for(let i=0;i+w<=o.length;i+=w){let q=0;for(let k=0;k<o.numberOfChannels;k++){const d=o.getChannelData(k);for(let j=i;j<i+w;j++)q+=d[j]*d[j]}l.push(q/w)}
-  const mean=x=>x.reduce((p,q)=>p+q,0)/x.length,lufs=x=>-.691+10*Math.log10(x),heard=l.filter(x=>lufs(x)>-70),gate=lufs(mean(heard))-10,v=lufs(mean(heard.filter(x=>lufs(x)>gate)));if(!isFinite(v))throw Error('silent');return v}
+// The clips are streamed, never downloaded or saved, because Apple and Deezer only allow streaming. So the volume is evened out while a clip plays:
+// it starts from how loud Deezer says the whole song is (its "gain", in LUFS), and then follows what is heard in the clip itself.
+// On 31 real clips, from -26 to -6 LUFS, this is 0.6 dB from the exact volume on average. Without a number from Deezer, 0.8 dB
+const LOUD=-12,TYPICAL=-9.5,heard={}; // heard: the parts of each clip measured so far, so a clip that plays again starts right
+async function knowLoud(s){if(s.loud||s.s==='d')return; // Deezer's own songs get it together with the link
+  try{const A=flat(s.a),T=bare(s.t),x=(await deezer(s.a+' '+clean(s.t.replace(FEAT,'')))).find(x=>{const B=flat(x.a);return B&&bare(x.t)===T&&(A.includes(B)||B.includes(A))});
+    if(x)s.loud=(await jsonp('https://api.deezer.com/track/'+encodeURIComponent(x.id)+'?output=jsonp')).gain||0}catch{}}
+// loudness in LUFS, like streaming services use (ITU-R BS.1770): what the ear hears, without the silent parts. l is the power of each part
+const lufs=l=>{const db=x=>-.691+10*Math.log10(x),mean=x=>x.reduce((p,q)=>p+q,0)/x.length,on=l.filter(x=>db(x)>-70);if(!on.length)return null;const gate=db(mean(on))-10;return db(mean(on.filter(x=>db(x)>gate)))};
+// the starting number counts as much as the first two seconds of the clip
+function volume(s){const l=heard[s.k]||[],v=lufs(l),first=s.loud||TYPICAL,at=v===null?first:(5*first+l.length*v)/(5+l.length);return Math.max(-14,Math.min(9,LOUD-at))}
+let ears=[],listened=0;
+function listen(){if(!sound||audio.paused||audio.ended||loaded!==cur||sound.currentTime-listened<.4)return;listened=sound.currentTime;
+  const l=heard[cur.k]||=[];if(l.length>=75)return;let q=0;for(const e of ears){const d=new Float32Array(e.fftSize);e.getFloatTimeDomainData(d);for(const v of d)q+=v*v/d.length}
+  l.push(q);turnTo(volume(cur),.4)}
+// at most 3 dB a second, so it is not heard as a jump
+let level=0;function turnTo(db,s){const g=amp.gain,t=sound.currentTime;level=s?Math.max(level-3*s,Math.min(level+3*s,db)):db;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(10**(level/20),t+Math.max(.02,s))}
 // what to guess. Each one has its own color, on the host's screen and on the phones
 const KINDS=[['song','Guess the song name','#ff9ec7','Song name'],['artist','Guess the artist','#ff6a4d','Artist'],['album','Guess the album','#86c5ff','Album'],['year','Guess the year','#ffc83d','Year'],['player','Guess who dropped it','#7fd6a8','Player']];
 $('kinds').append(...KINDS.map(k=>{const l=el('li',{textContent:k[3]});l.style.setProperty('--k',k[2]);return l}));
@@ -546,7 +555,7 @@ function pickKind(s){const fair=k=>k!==lastKind&&({album:s.al&&flat(album(s.al))
   return lastKind=bag.splice(i,1)[0]}
 function paintKind(k){const q=KINDS[k]||KINDS[0];$('card').style.setProperty('--card',q[2]);$('ask').textContent=q[1]}
 function idle(t){$('card').style.removeProperty('--card');$('noA').hidden=true;$('ask').textContent=t;ring(0);count('')}
-function choose(){if(upcoming?.src&&upcoming!==cur)URL.revokeObjectURL(upcoming.src);const r=remaining();upcoming=!r.length?null:r[Math.floor(Math.random()*r.length)];if(upcoming){upcoming.ready=freshClip(upcoming)}return upcoming}
+function choose(){const r=remaining();upcoming=!r.length?null:r[Math.floor(Math.random()*r.length)];if(upcoming){upcoming.ready=freshClip(upcoming)}return upcoming}
 const audio=$('audio');let songT=0,revealed=0;
 const songInfo=s=>s?{song:s.t,artist:s.a,album:s.al,year:s.y,genre:s.g||'',song_from:s.s==='d'?'deezer':'apple',song_id:s.id,decade:decadeOf(s.y),dropped_by:s.names.includes('AI')?'ai':'person',dropped_times:s.names.length}:{};
 const songNow=()=>{const n=deck().length;return{...songInfo(cur),question:KINDS[cur.kind]?.[0],song_number:Math.max(1,n-remaining().length),of:n,seconds:secs(songT),clip_second:Math.round(audio.currentTime||0),was_revealed:!!revealed,seconds_to_reveal:revealed?Math.round((revealed-songT)/100)/10:undefined}};
@@ -555,12 +564,12 @@ async function draw(){
   say('gmsg','');
   if(!upcoming||!remaining().some(s=>s.k===upcoming.k))choose();
   if(!upcoming){track('played_all_again',{songs:played.length});played=[];cur=null;choose();if(!upcoming)return drawHost()}
-  if(cur)track('song_done',songNow());songT=Date.now();revealed=0;hostShows=false;const over=cur?.src;cur=upcoming;cur.kind=pickKind(cur);played.push(cur.k);save('played:'+room,played);upcoming=null;
+  if(cur)track('song_done',songNow());songT=Date.now();revealed=0;hostShows=false;cur=upcoming;cur.tries=0;if(cur.at&&Date.now()-cur.at>3e5)cur.ready=freshLink(cur);cur.kind=pickKind(cur);played.push(cur.k);save('played:'+room,played);upcoming=null;
   audio.pause();loaded=null;clock();deal(cur);
   const mineNow=cur;
   await Promise.race([cur.ready,new Promise(ok=>setTimeout(ok,8000))]);
   if(mineNow!==cur)return;
-  audio.src=cur.src||cur.p;loaded=cur;if(over)URL.revokeObjectURL(over);start();choose();drawHost();tell();tourPlay();nudge(true);track('song_played',{...songNow(),people:crowd().filter(e=>e.name!=='AI').length});if(!remaining().length)track('last_song',{songs:played.length});
+  audio.src=cur.p;loaded=cur;if(sound)turnTo(volume(cur),0);start();choose();drawHost();tell();tourPlay();nudge(true);track('song_played',{...songNow(),people:crowd().filter(e=>e.name!=='AI').length});if(!remaining().length)track('last_song',{songs:played.length});
 }
 // Only one side of the card exists on screen at a time: it turns edge-on, swaps, and turns back.
 let shown=false,run=0,last=null,dealing=false;
@@ -590,12 +599,14 @@ $('artist').textContent=s.a+(ft&&!s.a.toLowerCase().includes(ft.toLowerCase())?'
 Guessing: the clip plays once, with the seconds left on the record and a tick for each of the last five, and then it is quiet.
 After the first reveal: the same clip starts by itself and goes around until the next song, fading out and in where it starts over.
 The sound goes through Web Audio, because an iPhone doesn't let a page change the volume of an audio element */
-let sound=null,fader,amp,limit,loaded=null,fading=false,ticked=0,beating=0;const FADE=1.6;audio.crossOrigin='anonymous';
+let sound=null,fader,amp,limit,loaded=null,fading=false,wanted=false,ticked=0,beating=0;const FADE=1.6;audio.crossOrigin='anonymous';
 function engine(){if(sound)return sound.resume();const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{} // iPhone: play also when the ringer is off
   try{const c=new AC;limit=c.createDynamicsCompressor();limit.threshold.value=-3;limit.knee.value=0;limit.ratio.value=20;limit.attack.value=.002;limit.release.value=.12;limit.connect(c.destination);
-    fader=c.createGain();amp=c.createGain();c.createMediaElementSource(audio).connect(fader).connect(amp).connect(limit);sound=c;c.resume()}catch{}
-  audio.load()} // inside the tap, so Safari lets the first clip start after it has been downloaded
+    fader=c.createGain();amp=c.createGain();const from=c.createMediaElementSource(audio);from.connect(fader).connect(amp).connect(limit);
+    const hi=c.createBiquadFilter(),lo=c.createBiquadFilter(),two=c.createChannelSplitter(2);hi.type='highshelf';hi.frequency.value=1682;hi.gain.value=4;lo.type='highpass';lo.frequency.value=38;lo.Q.value=-6;from.connect(hi).connect(lo).connect(two);
+    ears=[0,1].map(n=>{const e=c.createAnalyser(),off=c.createGain();e.fftSize=16384;off.gain.value=0;two.connect(e,n);e.connect(off).connect(c.destination);return e});sound=c;c.resume()}catch{}
+  audio.load()} // inside the tap, so Safari lets the first clip start after its link has been fetched
 function fade(from,to,s){if(!sound)return;const g=fader.gain,t=sound.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(from??g.value,t);g.linearRampToValueAtTime(to,t+Math.max(.02,s))}
 function tick(n){if(!sound)return;const t=sound.currentTime,g=sound.createGain();g.connect(limit);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.5,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+.16);
   for(const[f,v]of n>1?[[1050,1],[2100,.35]]:[[1400,1],[2800,.35]]){const o=sound.createOscillator(),q=sound.createGain();q.gain.value=v;o.frequency.value=f;o.connect(q).connect(g);o.start(t);o.stop(t+.18)}}
@@ -603,19 +614,22 @@ const timeUp=()=>!!cur&&loaded===cur&&!revealed&&audio.ended;
 // the number on the record: seconds left, or empty when there is nothing to count
 function count(n){const t=String(n),e=$('left');if(e.textContent===t)return;e.textContent=t;$('hub').style.opacity=t?0:1;const last=t!==''&&n<=5;$('card').classList.toggle('hurry',last);if(last&&n&&!still.matches)e.animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:350,easing:'ease-out'})}
 const secondsOf=left=>Math.min(30,Math.max(0,Math.ceil(left-.05)));
-function clock(){if(!isHost||!cur)return;const on=loaded===cur,d=on&&audio.duration||30,left=on?Math.max(0,d-audio.currentTime):d;
+function clock(){if(!isHost||!cur)return;listen();const on=loaded===cur,d=on&&audio.duration||30,left=on?Math.max(0,d-audio.currentTime):d;
   if(revealed){ring(0);count('');if(on&&left<FADE&&!fading&&!audio.paused){fading=true;fade(null,0,left-.1)}return}
   const n=secondsOf(left);ring(left/d);count(n);if(n>5)ticked=0;else if(n&&n!==ticked&&on&&!audio.paused){ticked=n;tick(n)}}
 function beat(id){if(id!==beating||audio.paused||audio.ended)return;clock();requestAnimationFrame(()=>beat(id))}
-function start(){fading=false;if(sound){sound.resume();amp.gain.value=loaded?.gain||.7;revealed?fade(0,1,FADE):fade(null,1,.05)}audio.play().catch(e=>{if(e.name==='NotAllowedError'){track('clip_blocked');say('gmsg','Tap play to start the clip.')}else if(e.name!=='AbortError')track('clip_failed',{from:cur?.s==='d'?'deezer':'apple'}),say('gmsg','This clip would not play. Try the next song.')})}
+function start(){fading=false;wanted=true;if(sound){sound.resume();revealed?fade(0,1,FADE):fade(null,1,.05)}audio.play().catch(e=>{if(e.name==='NotAllowedError'){track('clip_blocked');say('gmsg','Tap play to start the clip.')}})}
+// a link can run out, or the connection can drop, in the middle of a clip: get a new link and go on from the same place, once
+audio.addEventListener('error',async()=>{const s=cur,at=audio.currentTime;if(!s||loaded!==s)return;if(!s.tries++){await freshLink(s);if(s!==cur)return;audio.src=s.p;audio.currentTime=at;return wanted&&start()}
+  track('clip_failed',{from:s.s==='d'?'deezer':'apple'});say('gmsg','This clip would not play. Try the next song.')});
 const sync=()=>{const on=!audio.paused&&!audio.ended,b=$('play');b.innerHTML=icon(on?'pause':'play');b.setAttribute('aria-label',on?'Pause':'Play the clip again');$('card').classList.toggle('on',on);if(on)say('gmsg','');if(isHost&&cur)drawHost()};
-audio.addEventListener('ended',()=>{if(revealed&&cur&&loaded===cur){audio.currentTime=0;start()}});audio.addEventListener('playing',()=>beat(++beating));
+audio.addEventListener('ended',()=>{if(revealed&&cur&&loaded===cur){audio.currentTime=0;start()}});audio.addEventListener('playing',()=>{if(sound)listened=sound.currentTime;beat(++beating)});
 for(const e of['play','pause','ended'])audio.addEventListener(e,sync);sync();
 audio.addEventListener('ended',()=>{clock();if(cur&&!revealed)track('clip_ended',songNow())});audio.addEventListener('pause',()=>{if(!audio.ended&&cur&&shownPause)track('clip_paused',songNow());shownPause=false});let shownPause=false;
 for(const e of['playing','pause','ended'])audio.addEventListener(e,()=>{if(isHost&&cur)tell(60)});
 audio.addEventListener('timeupdate',clock);
 try{navigator.mediaSession.metadata=new MediaMetadata({title:'Mystery song'})}catch{}
-const toggle=()=>{if(!cur)return draw();if(loaded!==cur)return;if(audio.paused){track('clip_again',songNow());start()}else{shownPause=true;audio.pause()}};
+const toggle=()=>{if(!cur)return draw();if(loaded!==cur)return;if(audio.paused){track('clip_again',songNow());start()}else{shownPause=true;wanted=false;audio.pause()}};
 $('play').onclick=toggle;
 $('flip').onclick=()=>{if(!cur)return draw();if(!dealing){const first=!shown&&!revealed;if(first)revealed=Date.now();track(shown?'card_hidden':'card_revealed',songNow());hostShows=!shown;if(first){clock();if(loaded===cur&&audio.paused)start()}tell(0);if(!shown){save('turned',1);nudge(false);tourReveal()}}flip(!shown)}; // before the first song the big card is a play button too
 $('next').onclick=draw;
