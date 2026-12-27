@@ -233,7 +233,7 @@ The voice comes from width and weight, not from a second family. CSS: `font-weig
 One question per screen, and one clear next step, always at the bottom on a phone. If a screen needs explaining, remove something from it first.
 
 - **Phone** (up to 859px wide): one column, at most 500px wide, 16px side margin plus the safe areas. Header 48px, then the card or content, then the main button at the bottom. Everything that isn't the next step goes in the menu.
-- **Phone header during a game:** Bucket name on the left, with "3 people, 3 songs" under it until the first song. On the right "Show QR" (only once a song has played) and the menu button. On the QR card the menu button becomes an X.
+- **Phone header during a game:** Bucket name on the left, with "3 people, 3 songs" under it until the first song. On the right "QR" (only once a song has played), the feedback button (a speech bubble) and the menu button. On the QR card the menu button becomes an X.
 - **Laptop** (from 860px wide and 501px high): two big cards, the song card and the join card, and one slim 44px bar on top with small controls. The cards are read from across the room; the bar only by the person at the laptop.
 - **TV** (from 1800 by 900): the laptop layout, 1.5 times bigger.
 - **Phone held sideways** (up to 500px high): two columns, tighter.
@@ -308,7 +308,7 @@ Two cards side by side, the way they look on the start screen: a front to the le
 
 ### Buttons
 
-- **Main:** cream with ink text on the room; ink with cream text on a panel. One per screen, full width on a phone.
+- **Main:** cream with ink text on the room; ink with cream text on a panel and on the song card. One per screen, full width on a phone.
 - **Second:** lift on the room, panel-lift on a panel.
 - **Text button:** underlined, soft, 600. For skipping, leaving and help pages.
 - **Icon button:** a 48px circle in lift. It always has an `aria-label`.
@@ -322,6 +322,12 @@ Filled with lift, 16px corners, 54px high (64px and centered when it is the only
 ### Join card
 
 Cream. "Scan to join", QR in ink, a line with the "OR" pill, "Enter the pin at", the address, the pin. The QR and the pin are clearly either/or.
+
+### Feedback
+
+- **The way in** is on every screen, in the top right corner or among the page links, and always called "Feedback". Quiet: a text button, or the speech bubble icon button where space is short. It never floats over the game.
+- **The page** has one text field and one button. If sending fails, the text stays and the message says what to do.
+- **"How was the game?"** is a small light purple card with three equal answers and an X. It comes once per game, 5 seconds after the last reveal or when the Bucket is gone, on the host's screen and on every player's phone. It never covers a button and never stops the game.
 
 ### Messages
 
