@@ -361,6 +361,10 @@ Typing never takes anyone anywhere: the player presses the button. When all six 
 
 Filled with lift, 16px corners, 54px high (64px and centered when it is the only thing on the screen). A cream border when focused. The placeholder is a real example ("Friday party", "80s rock for a party"). One input per screen.
 
+### Onboarding notes
+
+Six small notes in the host's first Bucket. A tap anywhere or any key goes on to the next one, and that press does nothing else: it never starts the game or turns the card. Only "Skip" ends them all.
+
 ### Join card
 
 Cream. "Scan to join", QR in ink, a line with the "OR" pill, "Enter the pin at", the address, the pin. The QR and the pin are clearly either/or. Every player who is in can open the same card from "QR" on their own phone, with a Close button, so a big group doesn't line up at the host's phone.
