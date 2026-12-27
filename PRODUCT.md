@@ -23,7 +23,7 @@ The music party game to uncover your friends' real music taste. The songs come f
 1. The host creates a Bucket and names it.
 2. Friends scan the QR or enter the 6-digit pin, choose a name, a photo if they like, and their songs.
 3. The host presses play. The card's color and words say what to guess: song name, artist, album, year, or who dropped it.
-4. Everyone shouts. The host taps the card to reveal.
+4. Everyone shouts, or guesses on their phone in a game with points. The host taps the card to reveal.
 5. When the Bucket is empty, the host can play all again. Exit deletes the Bucket for everyone.
 6. Everyone is asked once how the game was. Feedback can be sent from any screen, any time.
 
@@ -33,7 +33,7 @@ The room is dim and loud. A big screen is nice but never needed: the host may ha
 
 - You are either the host or a player. The host has no name or photo and can't add songs, except by letting AI fill a new Bucket. A host who wants to play joins from their own phone. The exception is a host on a phone: they can add a name, photo and songs on that same phone and play too.
 - A player's name, photo and songs are fixed once they are in. They can always leave; their songs stay.
-- No scoring in the app. People keep points themselves, or don't.
+- Points are a choice when a Bucket is created, marked as beta. Then everyone guesses on their own phone, the game checks and counts, and at the end there is a podium and a card to share. Without points, people keep score themselves, or don't.
 - Theme ideas are inspiration only. Nothing enforces them.
 - Songs, clips and covers come only from Apple's search. Clips are 30 seconds. There are no full songs, but the back of each card links to the song on Apple Music. Apple is not a partner and has not approved the game: never suggest it.
 - No accounts, no installation, no cookies, no ads. The game counts how it is used, as described on its Privacy page. Don't call it anonymous or untracked.
