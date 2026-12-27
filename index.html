@@ -168,7 +168,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 #front{display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);justify-items:center;align-items:center;gap:2cqw;padding:5cqw 7cqw 6cqw}
 :where(#front>*){grid-column:1}#ask{grid-row:2;font-size:8.6cqw;text-align:center}
 /* a new card says only what to guess, as big as it gets. Then its two lines move up to their place, the record is put on and the music starts, see draw() */
-#ask>span{display:inline-block;white-space:nowrap}#card.intro #ask>span{display:block;width:max-content;margin:auto}#card.intro :is(.disc,#tip){visibility:hidden}#card.intro #ask{grid-row:2/5;font-size:13.4cqw;line-height:1}
+#card:not([data-lobby]) #ask>span{display:inline-block;white-space:nowrap}#card.intro #ask>span{display:block;width:max-content;margin:auto}#card.intro :is(.disc,#tip){visibility:hidden}#card.intro #ask{grid-row:2/5;font-size:13.4cqw;line-height:1}
 #pics{grid-area:1/1}.info{grid-area:2/1}#noA,#noB{white-space:nowrap;padding:.35em .7em;border-radius:99px;background:var(--ink);color:var(--cream);font-size:max(14px,4.2cqw);line-height:1.2}#noA{grid-row:1}#noB{grid-area:1/1;place-self:start;margin:3.4cqw}
 #act{grid-row:4;width:100%;position:relative;z-index:1;/* songs fly in from behind it */display:grid;gap:1.6cqh;text-align:center}#front .tap{font-weight:700;font-size:max(15px,4.600cqw);line-height:1.25}.tap:empty{display:none}
 .disc{grid-row:3;width:min(78cqw,100%);max-height:100%;aspect-ratio:1;display:block}.disc .label{transform-box:fill-box;transform-origin:center;animation:spin 2.400s linear infinite paused}.on .disc .label{animation-play-state:running}@keyframes spin{to{transform:rotate(1turn)}}
@@ -321,10 +321,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 /* ---- joining and adding songs: one question per screen, the next step always at the bottom ---- */
 #guest{max-width:500px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 /* guests can always leave, from the same corner on every step. Their songs stay in the Bucket */
-#guest{flex-direction:column}#gHead{display:flex;align-items:center;gap:12px;flex:none;margin:-6px 0 2px;position:relative;z-index:3}#gFb{margin-left:auto}#leave{margin-right:-8px}#guest:has(#add[data-step=gone]) #gHead{display:none}@media(max-height:500px){#gHead{margin-bottom:-8px}}
+#guest{flex-direction:column}#gHead{display:flex;align-items:center;gap:12px;flex:none;margin:-6px 0 2px;position:relative;z-index:3}#gFb{margin-left:auto}#gFb svg,#gQr{display:none}
+/* once in, every phone has the QR too, so a big group doesn't have to line up at the host's phone. The bubble makes room for it */
+#guest:has(#add[data-step=in]) #gHead{gap:8px}#guest:has(#add[data-step=in]) #gQr:not([hidden]){display:flex;min-height:48px}#guest:has(#add[data-step=in]) #gFb{width:48px;height:48px;padding:0;margin:0;border-radius:50%;background:var(--lift);color:var(--cream);flex:none}#guest:has(#add[data-step=in]) #gFb svg{display:block}#guest:has(#add[data-step=in]) #gFb span{display:none}@media(hover:hover){#guest:has(#add[data-step=in]) #gFb:hover{background:#582349}}
+#invite{padding:0;background:none;width:fit-content;max-width:calc(100% - 32px);border-radius:26px}#invite .ticket{min-width:min(300px,100%)}#invite #qr2{width:clamp(110px,min(70vw,100dvh - 400px),340px);aspect-ratio:1}#qr2 svg{display:block;width:100%;height:100%}#qr2 rect{fill:none}#qr2 path{fill:var(--ink)}#invite h2{margin:0}#invite .pin b{font-size:min(23px,6vw)}#invite .pin strong{font-size:40px}#invite .ticket p{color:inherit}#invite button:focus-visible{outline-color:var(--ink);outline-offset:-5px}
+@media(orientation:landscape) and (max-height:500px){#invite .ticket{grid-template-columns:auto 230px;gap:8px 24px;align-items:center}#invite .ticket{grid-template-rows:repeat(4,auto);align-content:center}#invite h2{grid-area:1/2}#invite #qr2{grid-area:1/1/5/2;width:min(100dvh - 72px,300px)}#invite .or{grid-area:2/2;width:100%;height:auto;flex-direction:row}#invite .or::before,#invite .or::after{width:auto;height:3px}#invite .pin{grid-area:3/2}#invite button{grid-area:4/2}#invite .pin strong{font-size:34px}}
+@media(max-width:359px){#guest:has(#add[data-step=in]) #gQr{font-size:0;gap:0;width:48px;padding:0;border-radius:50%}}#leave{margin-right:-8px}#guest:has(#add[data-step=gone]) #gHead{display:none}@media(max-height:500px){#gHead{margin-bottom:-8px}#guest:has(#add[data-step=in]) #gHead{margin-bottom:0}}
 /* once in: the same card as on the host's screen, moving together with it. Name, photo and songs are fixed from here on */
 #guest:has(#add[data-step=in]){height:100vh;height:100dvh}#guest #add[data-step=in]{min-height:0;gap:8px;padding:6px 0 calc(16px + env(safe-area-inset-bottom))}#add[data-step=in] #live{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
-#guest:not(:has(#add[data-step=in])) #gWho{display:none}#gWho{flex:1;min-width:0;text-align:left}#gName{display:block;font-size:20px;line-height:1.3;white-space:nowrap;overflow:hidden}#gTally{display:block;font-size:14px;line-height:1.25;color:var(--soft)}
+#guest:not(:has(#add[data-step=in])) #gWho{display:none}#gWho{flex:1;min-width:0;text-align:left}#gName{display:block;font-size:18px;line-height:1.15;overflow-wrap:anywhere}#guest[data-live] #gTally{display:none}#endNote{text-align:center;padding:6px 0;font-weight:650}#gTally{display:block;font-size:14px;line-height:1.25;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #photoOk:not([hidden])~.pair button{background:var(--lift);color:var(--cream)}#guest #flip{display:none}#guest .find{top:env(safe-area-inset-top);background:none}#guest.stuck .find{background:#2a0c20;box-shadow:0 -70px 0 #2a0c20}#guest .disc{width:min(78cqw,100%);height:auto}
 #add{flex:1;display:flex;flex-direction:column;gap:16px;min-height:100%}
 #add>*{display:none}
@@ -361,13 +366,14 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 </style>
 <section id="rate" aria-labelledby="rateT" hidden><h2 id="rateT">How was the game?</h2><button class="icon" id="rateX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button><div><button data-rate="loved it">Loved it</button><button data-rate="ok">It was OK</button><button data-rate="not for me">Not for me</button></div></section>
 <div id="spot" hidden></div><section id="tour" role="dialog" aria-labelledby="tourT" aria-describedby="tourP" tabindex="-1" hidden><h2 id="tourT"></h2><p id="tourP"></p><div><i id="tourN"></i><button class="bare" id="tourX">Skip</button><button class="hot" id="tourGo"></button></div></section>
-<main id="guest" hidden><header id="gHead"><div class="who" id="gWho"><b class="loud" id="gName"></b><span id="gTally"></span></div><button class="bare" id="gFb" data-page="feedback">Feedback</button><button class="bare" id="leave">Exit</button></header><div id="add" data-step="welcome">
+<main id="guest" hidden><header id="gHead"><div class="who" id="gWho"><b class="loud" id="gName"></b><span id="gTally"></span></div><button id="gQr" aria-label="Show QR"><svg class="i"><use href="#qr-i"/></svg>QR</button><button class="bare" id="gFb" data-page="feedback" aria-label="Feedback"><svg class="i"><use href="#talk-i"/></svg><span>Feedback</span></button><button class="bare" id="leave">Exit</button></header><div id="add" data-step="welcome">
   <ol class="steps" aria-hidden="true"><li></li><li></li><li></li></ol>
-  <section class="ask s-welcome"><h1 id="inviteT">Join the Bucket</h1><p>Drop in songs from your phone. The host plays them on the main screen, and everyone guesses.</p><p class="note" id="inviteN"></p></section>
+  <section class="ask s-welcome"><h1 id="inviteT">Join the Bucket</h1><p>Drop in songs from your phone. The host plays them out loud, and you guess along on your own screen.</p><p class="note" id="inviteN"></p></section>
   <section class="ask s-name"><h1>What's your name?</h1><input id="name" placeholder="Your name" autocomplete="given-name" maxlength="24" aria-label="Your name" enterkeyhint="next"><p class="msg" id="jmsg" role="status" hidden></p></section>
   <section class="ask s-photo"><h1 id="photoT">Add a photo</h1><div class="pic big" id="preview"></div><p class="note">Your face shows up before the game and when your song is revealed. Only people in this Bucket can see it.</p><p class="msg" id="pmsg" role="status" hidden></p></section>
   <section class="ask s-gone"><h1 id="goneT"></h1><p id="goneP"></p></section>
   <section class="s-in" id="live"></section>
+  <p class="s-in" id="endNote" role="status" hidden>That was the last song. What's next is up to the host.</p>
   <h1 class="s-songs" id="songsT">Add your songs</h1>
   <div class="find s-songs"><input id="q" type="search" placeholder="Search song or artist" autocomplete="off" aria-label="Search song or artist" enterkeyhint="search"></div>
   <p class="msg s-songs" id="amsg" role="status" hidden></p>
@@ -383,12 +389,13 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="foot s-gone"><button class="hot" id="own">Back to start screen</button><button class="bare" data-page="feedback">Feedback</button></div>
 </div></main>
 <dialog id="sure" aria-labelledby="sureT" aria-describedby="sureP"><h2 id="sureT"></h2><p id="sureP"></p><button class="stop" id="sureY"></button><button id="sureN" autofocus></button></dialog>
+<dialog id="invite" aria-labelledby="inviteH"><div class="ticket"><h2 id="inviteH">Scan to join</h2><div id="qr2"></div><div class="or"><span>OR</span></div><div class="pin"><p>Enter the pin at</p><b id="site2"></b><strong id="pin2" aria-label="Pin to join"></strong></div><button id="inviteX">Close</button></div></dialog>
 <dialog id="menu" aria-labelledby="menuT"><div class="sheet">
   <header class="head"><button class="icon" id="menuBack" aria-label="Back to menu"><svg class="i"><use href="#back-i"/></svg></button><h2 class="loud" id="menuT" tabindex="-1" autofocus></h2><button class="icon" id="menuX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button></header>
   <nav class="p-list"><button id="mPeople"><svg class="i"><use href="#people-i"/></svg>People<span id="mN"></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="how"><svg class="i"><use href="#help-i"/></svg>How it works<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="ideas"><svg class="i"><use href="#spark-i"/></svg>Game ideas<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="privacy"><svg class="i"><use href="#lock-i"/></svg>Privacy<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="feedback"><svg class="i"><use href="#talk-i"/></svg>Feedback<span></span><svg class="i"><use href="#go-i"/></svg></button><button id="mExit"><svg class="i"><use href="#exit-i"/></svg>Exit and delete Bucket</button></nav>
   <nav class="p-list p-info"><button data-page="how"><svg class="i"><use href="#help-i"/></svg>How it works<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="ideas"><svg class="i"><use href="#spark-i"/></svg>Game ideas<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="privacy"><svg class="i"><use href="#lock-i"/></svg>Privacy<span></span><svg class="i"><use href="#go-i"/></svg></button></nav>
   <div class="p-people"><p id="nobody">Nobody here yet. Friends join with the QR or the pin under it.</p><ul id="crowd"></ul></div>
-  <div class="p-how"><ol><li>Create a Bucket on the device that plays the music.</li><li>Invite friends to enter your Bucket and drop songs into it using the QR or the game pin at <b class="site">hakonjan.github.io/<wbr>bopbucket</b></li><li>Start the game and get guessing.</li><li>Tap the card to reveal the song.</li></ol>
+  <div class="p-how"><ol><li>Create a Bucket on the device that plays the music. A phone and a speaker will do.</li><li>Invite friends to enter your Bucket and drop songs into it using the QR or the game pin at <b class="site">hakonjan.github.io/<wbr>bopbucket</b>. Everyone who is in has the QR on their phone too.</li><li>Start the game and get guessing.</li><li>Tap the card to reveal the song. Everyone sees it on their own phone, so you don't need a big screen.</li></ol>
   <h2>The color says what to guess</h2><ul class="kinds" id="kinds"></ul>
   <h2>The format is open</h2><p>You can also ignore the color and guess the decade, or something completely different.</p><p>Keep track of points in your notes, on paper, or don't keep track at all and just shout it out!</p>
   <h2>For a more strategic twist</h2><p>Give a point for your song if someone guesses it, but not if everyone does. So pick songs that aren't too easy, but also not too hard.</p></div>
@@ -493,9 +500,9 @@ async function connect(){
       if(isHost)tell();status()});
     c.on('close',status);c.on('error',()=>{});
     let inbox=Promise.resolve();
-    c.on('message',(t,m)=>{const x=m.toString();if(d&&t===d+'/q'){if(r===R)answerDoor(c,d,x,r).catch(()=>{});return}if(x)inbox=inbox.then(async()=>{const o=await unseal(x,r);if(r!==R)return;
+    c.on('message',(t,m,pk)=>{const x=m.toString(),came=Date.now();if(d&&t===d+'/q'){if(r===R)answerDoor(c,d,x,r).catch(()=>{});return}if(x)inbox=inbox.then(async()=>{const o=await unseal(x,r);if(r!==R)return;
       if(t.includes('/k/')){if(!isHost)gone('You were removed','The host took you and your songs out of this Bucket.')}
-      else if(t.endsWith('/n')){if(!isHost)news(o)}
+      else if(t.endsWith('/n')){if(!isHost){if(!pk.retain&&o.live)o.live.z=came;news(o)}}
       else if(isHost)t.includes('/p/')?receivePhoto(o):receive(o);else if(t.includes('/p/'))gotPhoto(o)}).catch(()=>{})});
     return c});
 }
@@ -538,7 +545,7 @@ let sizeWas='';function bucketSize(){const all=deck(),l=crowd().filter(e=>e.name
 let hostShows=false;
 const liveCard=()=>({q:songT,c:cur.kind,l:!!revealed,w:opening,on:!audio.paused&&!audio.ended,s:Math.round((audio.currentTime||0)*10)/10,d:Math.round(audio.duration||30),z:Date.now(),
   r:hostShows?{t:cur.t,a:cur.a,al:cur.al,y:cur.y,art:cur.art,u:storeOf(cur),names:cur.names,pids:cur.pids.slice(0,3)}:null});
-let tellT;function tell(ms=300){clearTimeout(tellT);tellT=setTimeout(()=>{if(!room)return;const n=deck().length;bucketSize();send('/n',{v:Date.now(),live:cur?liveCard():null,n,p:crowd().filter(e=>e.name!=='AI').length,at:cur?Math.max(1,n-remaining().length):0,b:load('bname:'+room,''),...(cur?{}:{who:around().slice(0,40),say:rumors()})})},ms)}
+let tellT;function tell(ms=300){clearTimeout(tellT);tellT=setTimeout(()=>{if(!room)return;const n=deck().length;bucketSize();send('/n',{v:Date.now(),live:cur?liveCard():null,n,p:crowd().filter(e=>e.name!=='AI').length,at:cur?Math.max(1,n-remaining().length):0,b:load('bname:'+room,''),pin:pinOf(),...(cur?{}:{who:around().slice(0,40),say:rumors()})})},ms)}
 const key=s=>(s.t.replace(/[([].*$/,'').replace(/ - .*$/,'')+'|'+s.a.split(/,|&| feat/i)[0]).toLowerCase().replace(/[^\p{L}\p{N}|]/gu,'');
 function deck(){const m=new Map();for(const s of Object.values(songs)){const k=key(s),h=m.get(k);if(h){if(!h.names.includes(s.by))h.names.push(s.by);if(s.pid&&!h.pids.includes(s.pid))h.pids.push(s.pid)}else m.set(k,rightYear({...s,k,names:[s.by],pids:s.pid?[s.pid]:[]}))}return[...m.values()]}
 const remaining=()=>deck().filter(s=>!played.includes(s.k)&&s.k!==cur?.k);
@@ -595,7 +602,7 @@ $('rateX').onclick=()=>{track('rating_closed');rated()};
 for(const b of document.querySelectorAll('[data-rate]'))b.onclick=async()=>{rating=b.dataset.rate;rated();panel('feedback');try{await post(await fbMake('feedback_rating',{}))}catch{}};
 // the whole name must be readable: shrink the text until it fits the space it has
 function fit(e){if(!e.clientWidth)return;e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>12&&(e.scrollWidth>e.clientWidth||e.scrollHeight>46))e.style.fontSize=(f-=.5)+'px'}
-const fitName=()=>{fit($('bucketName'));if($('menu').open)fit($('menuT'))};addEventListener('resize',fitName);document.fonts?.ready.then(fitName);
+const fitName=()=>{fit($('bucketName'));fit($('gName'));if($('menu').open)fit($('menuT'))};addEventListener('resize',fitName);document.fonts?.ready.then(fitName);
 // one big button for the whole game, always in the same place: Reveal, Next song, Reveal, Next song. Under the card on a phone, on the card on a laptop
 function buttons(){if(!isHost)return;const r=remaining().length,guess=!!cur&&!shown,n=deck().length,go=r?'Next song'+icon('next'):'Play all again',begin=!n?'Waiting for songs':r===n?'Start the game'+icon('play'):r?'Keep playing':'Play all again',show=!cur?begin:opening?'Play now'+icon('play'):(timeUp()?"Time's up! ":'')+'Reveal';
   for(const[i,t]of[['go',begin],['next',!cur||guess?show:go],['next2',go],['show',show]])if($(i).innerHTML!==t)$(i).innerHTML=t;$('skip').hidden=!guess||!r;$('new').hidden=$('new2').hidden=!cur||guess||r>0}
@@ -613,8 +620,11 @@ if($('menu').open)drawCrowd();
 const PERSON='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>';
 const link=()=>location.href.split('#')[0].split('?')[0]+(TEST?'?test':'')+'#'+room;
 const view=v=>{$('host').dataset.view=v;seen('host-'+v);fitName();tourAt()},home=()=>view(cur?'record':'qr');
-function openHost(){show('host');
-  const q=qrcode(0,'M');q.addData(link());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});const c=pinOf();$('pin').textContent=c.slice(0,3)+' '+c.slice(3);$('site').textContent=(location.host+location.pathname).replace(/\/(index\.html)?$/,'');view('qr');drawHost()}
+// the ways in: on the host's screen, and on the phone of everyone who is in
+function ticket(n,c){const q=qrcode(0,'M');q.addData(link());q.make();$('qr'+n).innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});$('pin'+n).textContent=c.slice(0,3)+' '+c.slice(3);$('site'+n).textContent=(location.host+location.pathname).replace(/\/(index\.html)?$/,'')}
+$('gQr').onclick=()=>{ticket('2',info.pin);$('invite').showModal();track('page_opened',{page:'invite',from:''})};$('inviteX').onclick=()=>$('invite').close();$('invite').onclick=e=>{if(e.target===$('invite'))$('invite').close()};
+function openHost(){show('host');awake();
+  ticket('',pinOf());view('qr');drawHost()}
 // a song without a clip is an old one from Deezer: take the clip, cover and link of the same song from Apple
 async function freshClip(s){for(let i=0;!s.p&&i<2;i++){if(i)await wait(3000);
   try{const x=(await apple(s.a+' '+clean(s.t.replace(FEAT,'')))).find(x=>fitsSong(x,s)&&!altered(x,s));if(!x)break;const{p,art,id,u,g}=x,got={p,art,id,u,g,s:'a'};
@@ -859,7 +869,7 @@ const digits=()=>$('code').value.replace(/\D/g,'').slice(0,6);let knocking=false
 // nobody is taken into a Bucket by typing: with all six digits in, Join becomes the main button of the screen and waits for a tap
 const pinReady=()=>$('land').toggleAttribute('data-pin',digits().length===6);
 $('code').oninput=()=>{const c=digits();$('code').value=c.length>3?c.slice(0,3)+' '+c.slice(3):c;say('codeMsg','');pinReady()};
-$('codeForm').onsubmit=async e=>{e.preventDefault();const c=digits();if(knocking)return;if(c.length<6){say('codeMsg','The pin has 6 digits. You find it on the host\'s screen.');$('code').focus();return}
+$('codeForm').onsubmit=async e=>{e.preventDefault();const c=digits();if(knocking)return;if(c.length<6){say('codeMsg','The pin has 6 digits. The host has it, and so does everyone who is in.');$('code').focus();return}
   const kT=Date.now();knocking=true;$('codeGo').disabled=true;$('codeGo').textContent='Joining';
   try{const to=await knock(c);track('pin_tried',{result:'ok',seconds:secs(kT)});flush();try{sessionStorage.setItem('typed',to)}catch{}location.hash=to}
   catch(e){track('pin_tried',{result:e.message==='offline'?'offline':'no such pin',seconds:secs(kT)});say('codeMsg',e.message==='offline'?'You seem to be offline. Check your connection and try again.':'No open Bucket has that pin. Check the digits, and that the host has the Bucket open.')}
@@ -874,7 +884,7 @@ $('createForm').onsubmit=e=>{e.preventDefault();if(bucketNamed())launch([])};
 $('withAI').onclick=()=>{if(bucketNamed()){history.pushState({st:'mix'},'');mixing()}};
 // a Bucket this device already hosts
 function openOld(){room=load('host',null);isHost=true;songs=load('songs:'+room,{});for(const i in songs)songs[i]=notDeezer(songs[i]);played=load('played:'+room,[]);photos=load('photos:'+room,{});people=load('people:'+room,{});doneIn=load('ready:'+room,{});blocked=load('blocked:'+room,{});years=load('years:'+room,{});mine=[];picks=[];cur=upcoming=null;idle('')}
-$('resume').onclick=()=>{openOld();track('bucket_opened_again',{songs:deck().length,played:played.length});openHost();connect();checkYears()};
+$('resume').onclick=()=>{if(!load('host',null)){const i=lastIn();if(i){track('guest_came_back');flush();location.hash=i.r}return}openOld();track('bucket_opened_again',{songs:deck().length,played:played.length});openHost();connect();checkYears()};
 $('exit').onclick=async()=>{const n=deck().length;
   if(await sure('Exit and delete this Bucket?','Everyone is removed, and '+(n?(n===1?'the song':'all '+plural(n))+' and photos are':'everything in it is')+' deleted. You can\'t undo this.','Delete Bucket','Stay')){$('menu').close();endRoom()}};
 function startRoom(n){
@@ -891,14 +901,24 @@ Music211/v4/10/07/f5/1007f5f4-71b2-6ba1-65e0-52e75b450980/602567826309_Cover.jpg
 Music124/v4/1a/99/d8/1a99d83b-8949-029b-302b-ec6b62689b4e/886443461536.jpg Music112/v4/26/61/32/266132ff-bdd2-8189-27f4-a95b1ee541bd/5690738058593_Cover.jpg Music221/v4/a3/78/83/a3788355-9932-b0b0-8314-f0717a13b8a6/888880333476.jpg Music221/v4/71/ae/6a/71ae6a46-99a6-e9d8-d7f3-41c0f2df45c4/196872579123.jpg Music122/v4/4c/c3/d2/4cc3d246-ab55-c618-d5e3-67b91239ad2a/5690452915530_Cover.jpg Music115/v4/0b/5b/69/0b5b6991-cd46-7222-fca7-680b17318721/603497888191.jpg Music122/v4/e9/1a/4e/e91a4eb9-31e7-89fb-3aad-e8172e534bb6/09UMGIM42295.rgb.jpg Music112/v4/a3/a8/c2/a3a8c2ee-79ca-f4f0-8adb-0060e04432fd/12UMGIM10062.rgb.jpg Music113/v4/74/c1/73/74c17380-b75d-4d74-31d8-99f8e8b20c36/17UM1IM27905.rgb.jpg Music124/v4/c5/4b/ff/c54bffa0-2333-1a55-e67e-a9c640e06f6f/mzi.hwxgzhsl.jpg Music221/v4/c6/8d/ec/c68decbd-3cba-c3ee-27e3-e292d8645cbc/5690738065102_Cover.jpg Features115/v4/34/8d/c7/348dc71c-d75e-9baf-671a-994e9e74b018/dj.pimdxdmf.jpg`.split('\n').map(l=>l.split(' '));
 function wall(px){if(navigator.connection?.saveData)return;[...document.querySelectorAll('#wall .row')].forEach((row,i)=>{if(row.children.length)return;const l=COVERS[i].map(p=>'https://is1-ssl.mzstatic.com/image/thumb/'+p+'/'+px+'x'+px+'bb.jpg');
   for(const src of[...l,...l]){const m=el('img',{alt:'',decoding:'async',src});m.onerror=()=>row.querySelectorAll('img').forEach(x=>x.src===src&&x.remove());row.append(m)}})}
-function landing(){hideRate();tourN=0;tourAt();nudge(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wall(400);const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new Bucket':'Create a Bucket';pinReady();show('land')}
+// a player who pressed Exit, or closed the page, gets back in without the QR. After a night it is not offered any more
+const lastIn=()=>{const i=load('in',null);return i&&/^[a-z0-9]{8,24}$/.test(i.r)&&Date.now()-i.z<432e5?i:null};
+function landing(){hideRate();tourN=0;tourAt();nudge(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wall(400);const o=load('host',null),i=o?null:lastIn();$('resume').hidden=!o&&!i;if(o)$('resume').textContent='Continue '+nameOf(o);else if(i)$('resume').textContent='Back to '+(i.b||'the Bucket');$('begin').className=o||i?'':'hot';$('begin').textContent=o?'Create a new Bucket':'Create a Bucket';pinReady();show('land')}
 // laptop only: hides the browser's own bars. An icon, since "Exit full screen" next to "Exit" could make a host delete the Bucket by mistake
 const FS=document.documentElement,isFull=()=>!!document.fullscreenElement,drawFull=()=>{const t=isFull()?'Leave full screen':'Full screen';$('full').title=t;$('full').setAttribute('aria-label',t);$('full').querySelector('use').setAttribute('href',isFull()?'#small-i':'#full-i')};
 $('full').hidden=!document.fullscreenEnabled;drawFull();document.addEventListener('fullscreenchange',()=>{drawFull();track('full_screen',{on:isFull()})});
 $('full').onclick=()=>(isFull()?document.exitFullscreen():FS.requestFullscreen()).catch(()=>{});
-// keep the main screen awake
-const awake=()=>{if(isHost&&document.visibilityState==='visible')navigator.wakeLock?.request('screen').catch(()=>{})};
-document.addEventListener('visibilitychange',awake);addEventListener('click',awake,{once:true});
+// keep the screen awake: the host's, since the music stops with it, and every player's, since the game may have no other screen
+let lock=null,asking=false;
+async function awake(){const on=isHost||!!room&&step==='in';if(!on){lock?.release().catch(()=>{});lock=null;return}
+  if(asking||document.visibilityState!=='visible'||lock&&!lock.released)return;asking=true;try{lock=await navigator.wakeLock?.request('screen')}catch{}asking=false}
+addEventListener('click',()=>awake());
+// a phone that was locked or in another app often has a dead line that still looks open, and would show an old card for a minute. So it asks for an answer, and connects again if none comes
+let checking=0;
+function recheck(){if(!room||step==='gone'||!R)return;const id=++checking,at=room;if(!online())return void connect();
+  let ok=false;for(const c of clients)if(c.connected)c.publish(R.topic+'/ping','',{qos:1},e=>{if(!e)ok=true});
+  setTimeout(()=>{if(!ok&&id===checking&&room===at&&step!=='gone'&&!document.hidden){track('line_was_dead');connect()}},2500)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;awake();recheck()});addEventListener('pageshow',e=>{if(e.persisted){awake();recheck()}});
 
 /* ---------- adding songs ---------- */
 let mine=room?load('mine:'+room,[]):[];
@@ -914,31 +934,32 @@ let step='',info={who:[],say:[]};
 function setStep(st){if(step==='gone')return;if(st!=='gone'&&load('done:'+room,0))st='in';step=st;seen('add-'+st);const a=$('add');a.dataset.step=st;a.classList.toggle('first',st!=='in');
   const k=['name','photo','songs'].indexOf(st);[...document.querySelectorAll('#add .steps li')].forEach((l,i)=>l.className=i<=k?'on':'');
   say('jmsg','');say('pmsg','');say('amsg','');if(st!=='songs'){$('q').value='';qN++;found=[];drawFound()}
-  drawMe();drawMine();scrollTo(0,0);if(st==='in')drawNews();if(st==='name')$('name').focus({preventScroll:true})}
+  drawMe();drawMine();scrollTo(0,0);if(st==='in'){drawNews();awake()}if(st==='name')$('name').focus({preventScroll:true})}
 // phone back button steps back through the screens instead of leaving
 function goStep(st){history.pushState({st},'');setStep(st)}
 addEventListener('popstate',e=>{if(!room)return e.state?.st==='mix'&&$('bname').value?mixing():/create|mix/.test(e.state?.st)?creating():landing();if(!isHost&&room&&step&&step!=='gone')setStep(e.state?.st||(load('done:'+room,0)?'in':'welcome'))});
-function gone(t,p){track('thrown_out',{why:/removed/.test(t)?'removed by host':'Bucket deleted'});setStep('gone');$('goneT').textContent=t;$('goneP').textContent=p;hideRate();if(info.at>2&&!/removed/.test(t)){ratedGame={room,role:'guest'};askRate($('add'),document.querySelector('.foot.s-gone'),600)}for(const k of['mine','picks','joined','done'])save(k+':'+room,/mine|picks/.test(k)?[]:0);mine=[];picks=[]}
+function gone(t,p){track('thrown_out',{why:/removed/.test(t)?'removed by host':'Bucket deleted'});setStep('gone');save('in',null);$('invite').close();awake();$('goneT').textContent=t;$('goneP').textContent=p;hideRate();if(info.at>2&&!/removed/.test(t)){ratedGame={room,role:'guest'};askRate($('add'),document.querySelector('.foot.s-gone'),600)}for(const k of['mine','picks','joined','done'])save(k+':'+room,/mine|picks/.test(k)?[]:0);mine=[];picks=[]}
 let newsV=0;
 // the search box gets a solid backing, up behind the clock, only once songs slide under it
 addEventListener('scroll',()=>$('guest').classList.toggle('stuck',$('q').getBoundingClientRect().top<70&&scrollY>40),{passive:true});
 function news(o){if(o.end)return gone('The host deleted this Bucket','All songs and photos in it are gone. Thanks for playing! You can create your own Bucket now.');
   if(+o.v<newsV)return;newsV=+o.v||0; // two relays bring the same news, sometimes in the wrong order
-  info={n:+o.n||0,p:+o.p||0,at:+o.at||0,b:str(o.b,28),live:o.live&&typeof o.live==='object'?o.live:null,
+  info={n:+o.n||0,p:+o.p||0,at:+o.at||0,b:str(o.b,28),pin:/^\d{6}$/.test(o.pin)?o.pin:'',live:o.live&&typeof o.live==='object'?o.live:null,
     who:(Array.isArray(o.who)?o.who:[]).slice(0,40).map(e=>({p:str(e?.p,20),n:str(e?.n,24),in:!!e?.in})),say:(Array.isArray(o.say)?o.say:[]).slice(0,20).map(t=>str(t,60))};drawNews()}
 function drawNews(){
   $('inviteT').textContent=info.b?'Join '+info.b:'Join the Bucket';
   $('inviteN').textContent=info.n?plural(info.n)+' in it so far':'';
-  $('gName').textContent=info.b||'Bop Bucket';$('gTally').textContent=(info.p?(info.p===1?'1 person':info.p+' people')+', ':'')+(info.n?plural(info.n):'no songs yet');if(step==='in')fit($('gName'));
+  $('gQr').hidden=!info.pin;$('gName').textContent=info.b||'Bop Bucket';if(step==='in')save('in',{r:room,b:info.b,z:Date.now()});$('gTally').textContent=(info.p?(info.p===1?'1 person':info.p+' people')+', ':'')+(info.n?plural(info.n):'no songs yet');if(step==='in')fit($('gName'));
   if($('live').contains($('card')))drawLive()}
 // the player's card follows the host's: same color, same number, spinning while the song plays, and turned when the host turns it
 let liveQ=null,beatT=0,rateQ=null;
 function drawLive(){const L=info.live,on=!!info.at;$('guest').toggleAttribute('data-live',on);
-  if(!on){liveQ=null;run++;last?.cancel();last=null;side(false);cur=null;clearInterval(beatT);$('card').classList.remove('on');lobby();if(step==='in')askFaces(info.who.slice(0,SEATS).map(e=>e.p));return}
+  if(!on){$('endNote').hidden=true;liveQ=null;run++;last?.cancel();last=null;side(false);cur=null;clearInterval(beatT);$('card').classList.remove('on');lobby();if(step==='in')askFaces(info.who.slice(0,SEATS).map(e=>e.p));return}
   const q=L?.q||info.at,back=L?.r&&typeof L.r==='object'?L.r:null;
   opening=!!L?.w&&!back;if(!opening&&q===liveQ)settle();
   if(q!==liveQ){const first=liveQ===null;liveQ=q;cur=null;deal(null,()=>{bopNo();$('title').textContent='';paintKind(L?.c)},first?'':'x').then(()=>{if(q===liveQ)turnLive(q)})}
   else{bopNo();turnLive(q)}
+  $('endNote').hidden=!back||info.at<info.n;
   if(back&&info.at>2&&info.at>=info.n){if(rateQ!==q){rateQ=q;askRate($('add'),null,5000)}}else{rateQ=null;hideRate()}
   spinLive(L);if(!back)return;fetchFaces(back)}
 function turnLive(q){const r=info.live?.r;if(dealing||q!==liveQ)return;if(!r){if(shown)flip(false);return}if(shown&&cur)return;
@@ -952,7 +973,7 @@ function gotPhoto(o){if(!o||typeof o.pid!=='string'||o.pid===pid)return;photos[o
 function spinLive(L){clearInterval(beatT);const on=!!L?.on,tip=t=>$('tip').textContent=t;$('card').classList.toggle('on',on);tip('Shout out your guess');
   if(L?.l){ring(0);count('');return} // turned once: the clip goes around, so there is no time to count
   const d=Math.min(60,Math.max(5,+L?.d||30)),late=on?Math.min(d,Math.max(0,(Date.now()-(+L.z||Date.now()))/1000)):0,at=Math.min(d,Math.max(0,+L?.s||0)+late),t0=performance.now();
-  const now=()=>{const left=Math.max(0,d-at-(on?(performance.now()-t0)/1000:0));ring(left/d);count(secondsOf(left));if(left<=.05){clearInterval(beatT);$('card').classList.remove('on');tip("Time's up!")}};
+  const now=()=>{const left=Math.max(0,d-at-(on?(performance.now()-t0)/1000:0));ring(left/d);count(secondsOf(left));if(left<=.05){clearInterval(beatT);$('card').classList.remove('on');tip("Time's up!")}else if(!on&&at>0)tip('The host paused the song')};
   if(on)beatT=setInterval(now,100);now()}
 $('toName').onclick=()=>goStep('name');
 $('name').onkeydown=e=>{if(e.key==='Enter')$('toPhoto').click()};

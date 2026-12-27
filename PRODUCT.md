@@ -27,7 +27,7 @@ The music party game to uncover your friends' real music taste. The songs come f
 5. When the Bucket is empty, the host can play all again. Exit deletes the Bucket for everyone.
 6. Everyone is asked once how the game was. Feedback can be sent from any screen, any time.
 
-The room is dim and loud. The big screen is read from the sofa, the phone at a glance.
+The room is dim and loud. A big screen is nice but never needed: the host may have only a phone and a speaker, and then every player follows the whole game on their own phone. A big screen is read from the sofa, a phone at a glance.
 
 ## Capabilities and Constraints
 
