@@ -17,11 +17,11 @@ colors:
   panel-soft: "#4a1f40"
   panel-accent: "#7a2f98"
   card-song: "#ff9ec7"
-  card-artist: "#ff6a4d"
+  card-artist: "#a970ff"
   card-album: "#86c5ff"
   card-year: "#ffc83d"
   card-player: "#7fd6a8"
-  card-waiting: "#c8a6ff"
+  card-waiting: "#ff6a4d"
   danger: "#ff6a4d"
   danger-text: "#ff8f78"
   icon-purple: "#b65fd0"
@@ -183,11 +183,13 @@ Each color means one thing to guess. The card also says it in words, so nobody h
 | Token | Hex | Meaning | Words on the card |
 |---|---|---|---|
 | card-song | #ff9ec7 pink | Song name | Guess the song name |
-| card-artist | #ff6a4d orange | Artist | Guess the artist |
+| card-artist | #a970ff purple | Artist | Guess the artist |
 | card-album | #86c5ff blue | Album | Guess the album |
 | card-year | #ffc83d yellow | Year | Guess the year |
 | card-player | #7fd6a8 green | Player | Guess who dropped it |
-| card-waiting | #c8a6ff purple | No question: before the first song | Who's first? / You're in, Leo / a rumor |
+| card-waiting | #ff6a4d orange | No question: before the first song | Who's first? / You're in, Leo / a rumor |
+
+Yellow, blue, purple, green and pink are the five colors of a printed Hitster bingo card, in our own shades. The owner plays with one, so keep these five and keep them easy to tell apart from across a room. The card before the first song is orange because orange is not on the bingo card. The purple of the artist card is stronger than the light purple of the panels: don't mix them up.
 
 ### Tertiary: the light purple panel
 
@@ -195,7 +197,7 @@ Each color means one thing to guess. The card also says it in words, so nobody h
 
 ### Small roles
 
-- **danger** (#ff6a4d with ink text): only the button that confirms deleting or removing something. **danger-text** (#ff8f78) for "Exit and delete Bucket" on the dark menu. The orange is shared with the artist card; the two never appear as neighbors.
+- **danger** (#ff6a4d with ink text): only the button that confirms deleting or removing something. **danger-text** (#ff8f78) for "Exit and delete Bucket" on the dark menu. The orange is shared with the card before the first song. A warning lies on a dimmed screen, so the two don't compete.
 - **groove** (#4a1f3d): the rings in the record.
 - **shadow** (#12030d): the color of every shadow and of the dimming behind dialogs.
 - **icon-purple** (#b65fd0): the app icon only.
@@ -289,7 +291,7 @@ A circle in ink with five thin groove rings, two soft light wedges, and a cream 
 
 ### The pile (before the first song)
 
-The wait has a job: **suspense**. People should suspect each other before the first song plays. The same purple card is on the host's big screen and on the phone of every player who is in.
+The wait has a job: **suspense**. People should suspect each other before the first song plays. The same orange card is on the host's big screen and on the phone of every player who is in.
 
 - **The pile:** one small face-down card per song (ink, lift or line color, with a mini record), tossed from the seat of whoever dropped it. More songs make the pile wider and fuller, up to 60 cards. The count pill says "14 songs".
 - **The seats:** a circle per person around the pile, with the photo, or the first letter of the name in cream on ink. Names are under them when there is room. Someone still choosing songs is at 45% opacity and named at the bottom: "Anna is picking songs". There are always at least five seats, and at most 16; the last one then says how many more there are.
@@ -304,8 +306,8 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 
 | State | Card | Main button |
 |---|---|---|
-| Nobody yet | purple, "Who's first?", empty seats and two pale cards | "Waiting for songs", disabled |
-| People and songs arrive | purple, the pile with everyone around it, and a rumor | "Start the game" with a play icon, once there is a song |
+| Nobody yet | orange, "Who's first?", empty seats and two faint cards | "Waiting for songs", disabled |
+| People and songs arrive | orange, the pile with everyone around it, and a rumor | "Start the game" with a play icon, once there is a song |
 | Guessing | question color, front, countdown | "Reveal", with a small "Skip" beside it |
 | Time is up | the same, "Time's up!" | "Time's up! Reveal" |
 | Revealed | same color, back | "Next song" |
