@@ -393,7 +393,7 @@ Everyone drops the same number of songs, chosen by the host with the Bucket ("So
 
 ### How long the game takes
 
-The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from two real games: 75 seconds per song, 83 with points. Under 10 minutes it is to the minute, above that to five. It always says "about".
+Picture: [design/game-length.png](design/game-length.png). The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from two real games: 75 seconds per song, 83 with points. Under 10 minutes it is to the minute, above that to five. It always says "about".
 
 - **When choosing "Songs per player"** three lengths stand under it, for 4, 8 and 12 players. They change with every press.
 - **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a slider, "Too long? Make it shorter". While it moves, the time and the songs per player change with it: "Now 7 or 8 songs per player. 40 random songs stay out."
