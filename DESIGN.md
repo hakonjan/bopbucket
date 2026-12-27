@@ -275,10 +275,10 @@ The whole brand in one object. It has a front (the question) and a back (the ans
 
 ### The Apple row
 
-Every song, clip and cover comes from Apple, so the last thing on every back is Apple's badge, alone and on the left, in line with the text. The owner removed the lines "Want the whole song?" and "Preview provided courtesy of iTunes" from the card on 2026-12-27: don't put them back without asking. The credit is on the Privacy page and under the lists with covers.
+Every song, clip and cover comes from Apple, so the last thing on every back is a link to that song, on the right edge: "Listen on" in the size of the facts, and after it Apple's box with the icon and the name. The owner chose this on 2026-12-27 and had the lines "Want the whole song?" and "Preview provided courtesy of iTunes" removed: don't put them back without asking. The credit is on the Privacy page and under the lists with covers.
 
-- **The badge** is `vendor/listen-on-apple-music.svg`, Apple's own file. Never redraw, recolor, tilt, animate or add effects to it. At least 36px high, with free space of a tenth of its height around it, below or to the right of the picture and text. One per card, smaller than the song name's block and the picture.
-- **It always links to that song** in Apple's store. The link is the answer, so it never exists on the front or on a player's phone before the reveal.
+- **The box** is `vendor/apple-music-box.svg`: Apple's badge with the words "Listen on" taken out, because the game writes them itself. Apple only offers badges with those words inside, so this version is the owner's choice and not one of Apple's. The badge as Apple made it is `vendor/listen-on-apple-music.svg`; use that one if Apple asks. Never recolor, tilt, animate or add effects to either. At least 30px high, with free space of a tenth of its height around it. One per card, smaller than the song name's block and the picture.
+- **It always links** to that song in Apple's store, or to Apple Music itself from the start card. The song's link is the answer, so it never exists on the front or on a player's phone before the reveal.
 - **Lists with covers** (search, a player's songs, the AI's songs) end with the note "Songs and covers provided courtesy of iTunes".
 - **Don't suggest that Apple sponsors, approves or works with Bop Bucket.** The Privacy page has the trademark line. Don't use Apple's logo or the music note on its own.
 - Checked December 2026: [Apple Music guidelines](https://marketing.services.apple/apple-music-identity-guidelines), [Search API terms](https://performance-partners.apple.com/search-api).
@@ -293,8 +293,11 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 
 - **The pile:** one small face-down card per song (ink, lift or line color, with a mini record), tossed from the seat of whoever dropped it. More songs make the pile wider and fuller, up to 60 cards. The count pill says "14 songs".
 - **The seats:** a circle per person around the pile, with the photo, or the first letter of the name in cream on ink. Names are under them when there is room. Someone still choosing songs is at 45% opacity and named at the bottom: "Anna is picking songs". There are always at least five seats, and at most 16; the last one then says how many more there are.
-- **The headline** says "Leo is in" for 4 seconds, and otherwise shows a rumor or a question, a new one every 8 seconds: "Somebody went back to the 60s" / "Two of you dropped the same song" / "Who's hiding a guilty pleasure?" At most about 32 characters.
-- **Never spoil.** A rumor never names a song, an artist, or a person. It needs five songs from two people, and new songs only count once two more people have dropped theirs, so the timing doesn't give anyone away. Never show how many songs each person dropped.
+- **The headline** says "Leo is in" for 4 seconds. Otherwise it changes every 8 seconds, and takes turns: first something about this Bucket (a rumor or a question: "Somebody went back to the 60s" / "Two of you dropped the same song" / "Who's hiding a guilty pleasure?"), then a line that is the same in every Bucket. Those are party sayings ("They say the quiet one has the worst taste"), music facts, quotes, and what you can do on Apple Music, with Apple's box after the words. They are the list `LINES` in `index.html`.
+- **Facts and quotes** are about real people, so each one needs a source with the exact words, noted beside it in the code. No insults of groups, no swearing, nothing about illness, crime or private lives. If you can't find the source, leave it out. Never use them in ads.
+- **Apple lines** only promise what Apple Music's own page says. No superlatives, and nothing that sounds like Apple sponsors the game.
+- **Size:** a line of up to 26 characters is full size, up to 32 is 88%, longer ones and quotes are 66%, at most about 55 characters. Who said it stands under the quote at 50%. The box keeps its height, so the pile never jumps.
+- **Never spoil.** A rumor never names a song, an artist, or a person. (Facts and quotes may, because they are the same in every Bucket and say nothing about this one.) It needs five songs from two people, and new songs only count once two more people have dropped theirs, so the timing doesn't give anyone away. Never show how many songs each person dropped.
 - **On a phone that hosts** the join card keeps the screen. One row above "Start the game" shows up to five faces and who is still picking. It opens the People page.
 
 ### The states of a game
@@ -306,7 +309,7 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 | Guessing | question color, front, countdown | "Reveal", with a small "Skip" beside it |
 | Time is up | the same, "Time's up!" | "Time's up! Reveal" |
 | Revealed | same color, back | "Next song" |
-| After the last song | the last card stays | "Play all again": all songs once more, in a new random order with new questions |
+| After the last song | the last card stays | "Play all again": all songs once more, in a new random order with new questions. Beside it, quieter and just as big, "New Bucket": it warns that the old one is deleted, then asks for a name |
 
 **One button for the whole game.** Start the game, Reveal, Next song, Reveal: always the same button in the same place, so the host never looks for it. On a phone it is the cream button under the card. On a laptop it is an ink button along the bottom of the card itself, on both sides, also before the first song, and the bar keeps only the small Skip and pause. It gets lighter when the mouse is on the button itself, not anywhere on the card. Tapping anywhere else on the card still turns it. A second tap within 0.6 seconds of a new song doesn't count, so nobody gives the answer away by accident.
 
@@ -373,7 +376,7 @@ Like a friend explaining the game over the music: short, plain, a bit cheeky. Se
 - **Buttons** say what happens: "Create a Bucket", "Done, drop 3 songs", "Join without songs".
 - **Errors** say what to do: "No songs found. Try the artist and title together." / "Lots of searching right now. Hang on, trying again..."
 - **Jokes** go in the calm moments (themes, the first reveal), never in errors or warnings.
-- **Real lines to match:** "Steal one from Game ideas, or go completely rogue." / "Didn't know Leo had such good taste!" / "Pick songs your friends will know, or fight about." / "Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public."
+- **Real lines to match:** "Steal one from Game ideas, or go completely rogue." / "Didn't know Leo had such good taste!" / "Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public."
 
 **Words**
 
@@ -496,6 +499,6 @@ Answer each with yes before you deliver. If one is no, fix it first.
 3. Is all text on color, cream and panel ink, and all text on the room cream or soft?
 4. Is everything in Archivo, with headings heavy and wide?
 5. Are the words from the word table, in sentence case, with no emoji, and the tagline without a full stop?
-6. Game screen: the Apple row on every back and never on a front, one main button, 44px touch targets, visible focus, still usable with reduced motion, no sideways scrolling on a phone?
+6. Game screen: the Apple row on every back and no link to the song on a front, one main button, 44px touch targets, visible focus, still usable with reduced motion, no sideways scrolling on a phone?
 7. Ad: no real covers, songs, artists, players or logos, only true claims, and the text inside the safe area?
 8. Did you look at the finished picture yourself, not only at the code?
