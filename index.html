@@ -28,8 +28,9 @@ button:active,.btn:active{transform:scale(.97)}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--cream);outline-offset:3px}.hot:focus-visible{outline-color:var(--card)}
 label.f{display:grid;gap:8px;font-weight:700}
-input{font:600 17px Archivo,system-ui,sans-serif;color:var(--cream);caret-color:var(--card);background:var(--lift);border:2px solid transparent;border-radius:16px;width:100%;min-height:54px;padding:0 16px;-webkit-appearance:none;appearance:none}
-input::placeholder{color:var(--soft);opacity:1}input:focus{outline:0;border-color:var(--cream)}
+input,textarea{font:600 17px Archivo,system-ui,sans-serif;color:var(--cream);caret-color:var(--card);background:var(--lift);border:2px solid transparent;border-radius:16px;width:100%;min-height:54px;padding:0 16px;-webkit-appearance:none;appearance:none}
+textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
+:is(input,textarea)::placeholder{color:var(--soft);opacity:1}:is(input,textarea):focus{outline:0;border-color:var(--cream)}
 input[type=range]{padding:0;background:none;border:0;min-height:44px}
 input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--line)}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:var(--cream)}input[type=range]::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:var(--cream)}
@@ -44,7 +45,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 <symbol id="qr-i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v2h-2M14 20h2M20 20h-1"/></symbol><symbol id="more-i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 <symbol id="exit-i" viewBox="0 0 24 24"><path d="M14 4H5v16h9M10 12h10M16.500 8.500L20 12l-3.500 3.500"/></symbol><symbol id="up-i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="go-i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="back-i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="plus-i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="check-i" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol><symbol id="x-i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="spark-i" viewBox="0 0 24 24"><path d="M12 3l2.200 6.300L20.500 12l-6.300 2.500L12 21l-2.200-6.500L3.500 12l6.300-2.700z"/></symbol><symbol id="people-i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 2.900-6.200 6.500-6.200s6.500 2.200 6.500 6.200M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.300c2.200.8 3.500 2.800 3.500 5.700"/></symbol><symbol id="help-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800M12 16.700v.1"/></symbol><symbol id="lock-i" viewBox="0 0 24 24"><path d="M5.500 11h13v9h-13zM8.500 11V7.500a3.500 3.500 0 0 1 7 0V11"/></symbol><symbol id="link-i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></symbol>
-<symbol id="cam-i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.300"/></symbol><symbol id="next-i" viewBox="0 0 24 24"><path d="M5 5v14l10-7z" fill="currentColor"/><path d="M19 5v14"/></symbol>
+<symbol id="talk-i" viewBox="0 0 24 24"><path d="M4 5h16v11h-8.500L7 20v-4H4zM8 10.500h8"/></symbol><symbol id="cam-i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.300"/></symbol><symbol id="next-i" viewBox="0 0 24 24"><path d="M5 5v14l10-7z" fill="currentColor"/><path d="M19 5v14"/></symbol>
 </defs></svg>
 <div id="wall" aria-hidden="true"><div class="row"></div><div class="row"></div><div class="row"></div></div>
 <p class="msg" id="net" role="status" hidden></p>
@@ -63,7 +64,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 .gc .gt{font-size:10.5cqw;font-weight:900;font-stretch:108%;letter-spacing:-.025em;line-height:1.04}.gc .ga{font-size:6.4cqw;font-weight:700;line-height:1.2;margin-top:1cqw}.gc .facts{font-size:5cqw}
 /* everything you read or press sits on its own solid panel */
 /* boxes on top of the covers are as light as the yellow and green cards, so they stand out with them. The room behind stays dark */
-.panel,#sure,#tour{--room:#dcb0f5;--cream:#240819;--ink:#fff3df;--soft:#4a1f40;--lift:#efdcfa;--line:#b684d3;--card:#7a2f98;color:#240819;color-scheme:light;background:var(--room)}
+.panel,#sure,#tour,#rate{--room:#dcb0f5;--cream:#240819;--ink:#fff3df;--soft:#4a1f40;--lift:#efdcfa;--line:#b684d3;--card:#7a2f98;color:#240819;color-scheme:light;background:var(--room)}
 /* iPhone: Safari colours the strip behind its search bar like whatever is fixed to the bottom edge, so the box continues to the end of the screen */
 .edge{position:fixed;z-index:1;inset:auto 0 0;height:10px;background:#dcb0f5}@media(min-width:561px){.edge{display:none}}
 .panel{position:relative;width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:22px 20px calc(16px + env(safe-area-inset-bottom));display:grid;gap:14px}
@@ -97,14 +98,14 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
     <div class="gc b"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-1738156684532-b79bfb589344?auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-x=.4&amp;fp-y=.62&amp;fp-z=1.25&amp;w=720&amp;h=660&amp;q=70"><div class="info"><div class="gt">Dancing Queen</div><div class="ga">ABBA</div><dl class="facts"><dt>Album</dt><dd>Arrival</dd><dt>Year</dt><dd>1976</dd><dt>Dropped by</dt><dd>Leo</dd></dl></div></div>
   </div>
   <div class="edge"></div><div class="panel"><div class="say"><h1>Bop Bucket</h1><p>The music party game to uncover your friends' real music taste</p></div>
-  <div class="end"><button class="hot" id="resume" hidden></button><button class="hot" id="begin">Create a Bucket</button><form id="codeForm"><label for="code">Joining a friend?</label><div><input id="code" inputmode="numeric" autocomplete="off" placeholder="Enter pin" maxlength="7" enterkeyhint="go"><button id="codeGo">Join</button></div><p class="msg" id="codeMsg" role="status" hidden></p></form><div class="links"><button class="bare" data-page="how">How it works</button><button class="bare" data-page="ideas">Game ideas</button><button class="bare" data-page="privacy">Privacy</button></div></div></div>
+  <div class="end"><button class="hot" id="resume" hidden></button><button class="hot" id="begin">Create a Bucket</button><form id="codeForm"><label for="code">Joining a friend?</label><div><input id="code" inputmode="numeric" autocomplete="off" placeholder="Enter pin" maxlength="7" enterkeyhint="go"><button id="codeGo">Join</button></div><p class="msg" id="codeMsg" role="status" hidden></p></form><div class="links"><button class="bare" data-page="how">How it works</button><button class="bare" data-page="ideas">Game ideas</button><button class="bare" data-page="privacy">Privacy</button><button class="bare" data-page="feedback">Feedback</button></div></div></div>
 </main>
 <main id="create" hidden>
-  <button class="icon" id="createBack" aria-label="Back"><svg class="i"><use href="#back-i"/></svg></button>
+  <header class="head"><button class="icon" id="createBack" aria-label="Back"><svg class="i"><use href="#back-i"/></svg></button><span class="loud"></span><button class="bare" data-page="feedback">Feedback</button></header>
   <form id="createForm"><h1>Name your Bucket</h1><p>Your friends see this when they join.</p><input id="bname" placeholder="Friday party" maxlength="24" autocomplete="off" aria-label="Name of your Bucket" enterkeyhint="go"><p class="msg" id="cmsg" role="status" hidden></p><button class="hot" id="startB">Start</button><button type="button" id="withAI"><svg class="i"><use href="#spark-i"/></svg>Fill it with AI first</button></form>
 </main>
 <main id="mix" hidden>
-  <header class="head"><button class="icon" id="mixBack" aria-label="Back"><svg class="i"><use href="#back-i"/></svg></button><b class="loud">Fill it with AI</b><button id="undo" hidden>Undo</button></header>
+  <header class="head"><button class="icon" id="mixBack" aria-label="Back"><svg class="i"><use href="#back-i"/></svg></button><b class="loud">Fill it with AI</b><button id="undo" hidden>Undo</button><button class="icon" data-page="feedback" aria-label="Feedback"><svg class="i"><use href="#talk-i"/></svg></button></header>
   <div class="tracks" id="tracks">
     <div id="mixIntro"><h1>What are you in the mood for?</h1><p class="note">Describe it, see the songs, and keep asking until it's right.</p><div class="chips" id="ideas"></div></div>
     <div class="bar" id="mixBar" hidden><h2 id="mixN"></h2><button class="bare" id="hide" aria-pressed="false">Hide titles</button></div>
@@ -126,7 +127,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 .head .who{flex:1}.head .who b{display:block}/* while a song plays on a phone, the name gets both lines */[data-live][data-view=record] .head .who b{white-space:normal;font-size:17px;line-height:1.15;overflow-wrap:anywhere}[data-live][data-view=record] #tally{display:none}
 #tally{display:block;font-size:14px;line-height:1.25;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* phone: the menu holds every action except play and the QR code. Closing anything is the X, where the menu button was */
-#exit,#help,.head .pg,#who,#full,#shut,#host:not([data-view=record]) #toQr,#host[data-view=qr][data-live] #menuB,[data-live] #go{display:none}
+#exit,#help,.head .pg,#who,#full,#shut,#host:not([data-view=record]) #toQr,#host[data-view=qr][data-live] #menuB,[data-live] #go,#fb span{display:none}
 #host[data-view=qr][data-live] #shut{display:flex}
 .cols{min-height:0;display:grid}.pane{grid-area:1/1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:var(--gap)}
 #host[data-view=record] .side,#host:not([data-view=record]) .game{display:none}
@@ -149,6 +150,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 /* on a phone the QR card makes room, so the note never covers the pin it talks about */
 @media(max-width:859px) and (orientation:portrait){#host[data-tour1] .mid{padding-bottom:112px}#host[data-tour1] #qr{width:clamp(90px,min(74vw,100dvh - 500px),340px)}}
 @media(prefers-reduced-motion:reduce){#spot.move{transition:none}#tour#tour,#card.nudge #tip,#card.nudge #front{animation:none}}
+/* how was it? Asked once per game: after the last song, or when the Bucket is gone. A small light purple card like the notes, never in the way of a button */
+#rate{position:relative;z-index:4;padding:14px 16px 16px;border-radius:22px;display:grid;gap:12px;box-shadow:0 12px 34px #12030d80;transform:rotate(-1.5deg);animation:dealA .5s var(--ease)}
+#rate h2{font-size:21px;line-height:1.15;padding-right:44px;min-height:32px;display:grid;align-items:center}#rate .icon{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none}
+#rate div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#rate div button{min-height:50px;padding:0 4px;font-size:16px}@media(hover:hover){#rate button:hover{background:#fff}}
+#add>#rate{display:grid;margin-inline:6px}#land>#rate{position:absolute;top:calc(22px + env(safe-area-inset-top));left:0;right:0;margin:auto;width:min(360px,100vw - 36px);text-align:left}
+@media(min-width:860px) and (min-height:501px){#host #rate{position:fixed;width:340px;bottom:36px;right:calc(20px + (var(--qr) + 44px - 340px)/2)}#land>#rate{left:6vw;right:auto;top:32px}}
+@media(orientation:landscape) and (max-height:500px){#host #rate{display:none}#land>#rate{right:50%}}
 /* the card. It swings outside its place while it turns, and that must never make the page scroll or push the rest aside */
 #host,#guest{overflow:clip}.slot{contain:layout}#card{will-change:transform}
 .slot{min-height:0;container-type:size;display:grid;place-items:center;position:relative}
@@ -200,7 +208,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
   .pane{grid-area:auto;grid-template-rows:minmax(0,1fr)}.game,.side{display:grid!important}.side{position:relative;z-index:1}
   /* the bar: Bucket name and song count big, the host's own buttons small, Next song last */
   #host>.head{padding-right:236px;gap:8px}#host :is(#toQr,#go,#menuB){display:none}#host .head .who{display:flex!important;align-items:baseline;gap:14px;flex:0 1 auto}#host #tally{display:none}#host .head .who b.loud{white-space:nowrap;line-height:1.3;font-size:clamp(22px,2.5vw,32px)}
-  #host .head button{min-height:44px;font-size:15px;padding:0 14px;border-radius:12px}#host .head>button:not(#shut){display:flex;background:none;color:var(--soft)}#host .head>button:is(#toQr,#menuB){display:none}#host #exit{margin-left:auto}
+  #host .head button{min-height:44px;font-size:15px;padding:0 14px;border-radius:12px}#host .head>button:not(#shut){display:flex;background:none;color:var(--soft)}#host .head>button:is(#toQr,#menuB){display:none}#host #exit{margin-left:auto}#host #fb{width:auto;order:1}#fb span{display:inline}#fb svg{display:none}#host :is(#who,#full){order:2}
   /* the help pages are in the bar itself; only a narrow window falls back to one Help button */
   #host .head>button{white-space:nowrap;flex:none;padding-inline:11px}#host>.head{gap:2px}#host .head .who{margin-right:16px}
   @media(min-width:1240px){#host #help{display:none!important}}@media(max-width:1239px){#host .head>.pg{display:none!important}}
@@ -245,7 +253,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 <main id="host" data-view="qr" hidden>
   <header class="head">
     <div class="who"><b class="loud" id="bucketName"></b><span id="tally" aria-live="polite"></span></div>
-    <button id="toQr"><svg class="i"><use href="#qr-i"/></svg>Show QR</button>
+    <button id="toQr" aria-label="Show QR"><svg class="i"><use href="#qr-i"/></svg>QR</button>
+    <button class="icon" id="fb" data-page="feedback" aria-label="Feedback"><svg class="i"><use href="#talk-i"/></svg><span>Feedback</span></button>
     <button id="exit">Exit</button><button id="help">Help</button><button class="pg" data-page="how">How it works</button><button class="pg" data-page="ideas">Game ideas</button><button class="pg" data-page="privacy">Privacy</button><button id="who">People</button><button id="full" hidden><svg class="i"><use href="#full-i"/></svg></button>
     <button class="icon" id="menuB" aria-label="Menu"><svg class="i"><use href="#more-i"/></svg></button><button class="icon" id="shut" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button>
   </header>
@@ -279,7 +288,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 /* ---- joining and adding songs: one question per screen, the next step always at the bottom ---- */
 #guest{max-width:500px;margin:auto;min-height:100vh;min-height:100dvh;display:flex;padding:calc(14px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 /* guests can always leave, from the same corner on every step. Their songs stay in the Bucket */
-#guest{flex-direction:column}#gHead{display:flex;align-items:center;gap:12px;flex:none;margin:-6px 0 2px;position:relative;z-index:3}#leave{margin:0 -8px 0 auto}#guest:has(#add[data-step=gone]) #gHead{display:none}@media(max-height:500px){#gHead{margin-bottom:-8px}}
+#guest{flex-direction:column}#gHead{display:flex;align-items:center;gap:12px;flex:none;margin:-6px 0 2px;position:relative;z-index:3}#gFb{margin-left:auto}#leave{margin-right:-8px}#guest:has(#add[data-step=gone]) #gHead{display:none}@media(max-height:500px){#gHead{margin-bottom:-8px}}
 /* once in: the same card as on the host's screen, moving together with it. Name, photo and songs are fixed from here on */
 #guest:has(#add[data-step=in]){height:100vh;height:100dvh}#guest #add[data-step=in]{min-height:0;gap:8px;padding:6px 0 calc(16px + env(safe-area-inset-bottom))}#add[data-step=in] #live{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
 #guest:not(:has(#add[data-step=in])) #gWho{display:none}#gWho{flex:1;min-width:0;text-align:left}#gName{display:block;font-size:20px;line-height:1.3;white-space:nowrap;overflow:hidden}#gTally{display:block;font-size:14px;line-height:1.25;color:var(--soft)}
@@ -307,8 +316,9 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 #menu{padding:0;background:var(--room);border-radius:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}#menu[open]{animation:pop .16s ease-out}@keyframes pop{from{opacity:0}}
 .sheet{min-height:100%;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right),50vw - 234px) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left),50vw - 234px);display:grid;grid-template-rows:auto 1fr;gap:12px}
 #menu .head{position:sticky;top:0;background:inherit}#menu .head h2{margin:0}/* with a back arrow, the title sits in the middle, clear of both buttons */#menuBack:not([hidden])+h2{text-align:center}.sheet>.head{margin-bottom:6px}#menu .head{background:var(--room);min-height:48px}
-.sheet>:not(.head){display:none}[data-page=list] .p-list,[data-page=people] .p-people,[data-page=info] .p-info,[data-page=how] .p-how,[data-page=ideas] .p-ideas,[data-page=privacy] .p-privacy{display:block}#menu[data-page=list] .p-info{display:none}
-#menu .p-how h2{margin:26px 0 8px}.p-ideas dl{margin:0}.p-how p,.p-privacy p{text-wrap:pretty}.p-ideas dt{font-weight:850;font-stretch:108%;font-size:18px}.p-ideas dd{margin:2px 0 18px;text-wrap:pretty}.links{display:flex;justify-content:center;gap:2px 20px;flex-wrap:wrap}.links .bare.bare.bare{width:auto;padding:0;font-size:16px}
+.sheet>:not(.head){display:none}[data-page=list] .p-list,[data-page=people] .p-people,[data-page=info] .p-info,[data-page=how] .p-how,[data-page=ideas] .p-ideas,[data-page=privacy] .p-privacy,[data-page=feedback] .p-feedback{display:block}#menu[data-page=list] .p-info{display:none}
+#menu .p-how h2{margin:26px 0 8px}.p-ideas dl{margin:0}.p-how p,.p-privacy p{text-wrap:pretty}.p-ideas dt{font-weight:850;font-stretch:108%;font-size:18px}.p-ideas dd{margin:2px 0 18px;text-wrap:pretty}.links{display:flex;justify-content:center;gap:2px 20px;flex-wrap:wrap}.links .bare.bare.bare{width:auto;padding:0;font-size:16px}@media(max-width:430px){#land .links{gap:2px 10px;justify-content:space-between}#land .links .bare.bare.bare{font-size:15px}}
+#fbForm{display:grid;gap:12px}#fbForm .hot{margin-top:6px}.p-feedback .hot,.p-feedback .bare{width:100%}#fbDone p{margin-bottom:0}#fbDone .bare{margin-top:6px}
 .p-list button{width:100%;min-height:64px;justify-content:flex-start;gap:14px;background:none;border-radius:0;padding:0 4px;font-size:19px;text-align:left;border-bottom:1px solid var(--lift)}.p-list span{flex:1;text-align:right;color:var(--soft);font-weight:600}.p-list span+svg{color:var(--soft);width:20px}.p-list #mExit{margin-top:28px;border:0;color:#ff8f78}
 @media(hover:hover){.p-list button:hover{background:var(--lift)}}
 #crowd li .pic{width:48px}#crowd li button{min-height:44px;font-size:15px;padding:0 14px}
@@ -316,8 +326,9 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 @media(min-width:860px) and (min-height:501px){#menu{--room:#dcb0f5;--cream:#240819;--ink:#fff3df;--soft:#4a1f40;--lift:#efdcfa;--line:#b684d3;--card:#7a2f98;color:#240819;color-scheme:light;margin:auto;height:fit-content;max-height:calc(100dvh - 32px);max-width:520px;border-radius:26px;background:var(--room)}.sheet{min-height:0;padding:20px 24px 26px}#crowd li{border-color:var(--line)}}@media(min-width:860px) and (min-height:501px) and (hover:hover){#menu button:hover{background:#fff!important}}
 
 </style>
+<section id="rate" aria-labelledby="rateT" hidden><h2 id="rateT">How was the game?</h2><button class="icon" id="rateX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button><div><button data-rate="loved it">Loved it</button><button data-rate="ok">It was OK</button><button data-rate="not for me">Not for me</button></div></section>
 <div id="spot" hidden></div><section id="tour" role="dialog" aria-labelledby="tourT" aria-describedby="tourP" tabindex="-1" hidden><h2 id="tourT"></h2><p id="tourP"></p><div><i id="tourN"></i><button class="bare" id="tourX">Skip</button><button class="hot" id="tourGo"></button></div></section>
-<main id="guest" hidden><header id="gHead"><div class="who" id="gWho"><b class="loud" id="gName"></b><span id="gTally"></span></div><button class="bare" id="leave">Exit</button></header><div id="add" data-step="welcome">
+<main id="guest" hidden><header id="gHead"><div class="who" id="gWho"><b class="loud" id="gName"></b><span id="gTally"></span></div><button class="bare" id="gFb" data-page="feedback">Feedback</button><button class="bare" id="leave">Exit</button></header><div id="add" data-step="welcome">
   <ol class="steps" aria-hidden="true"><li></li><li></li><li></li></ol>
   <section class="ask s-welcome"><h1 id="inviteT">Join the Bucket</h1><p>Drop in songs from your phone. The host plays them on the main screen, and everyone guesses.</p><p class="note" id="inviteN"></p></section>
   <section class="ask s-name"><h1>What's your name?</h1><input id="name" placeholder="Your name" autocomplete="given-name" maxlength="24" aria-label="Your name" enterkeyhint="next"><p class="msg" id="jmsg" role="status" hidden></p></section>
@@ -336,12 +347,12 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="foot s-name"><button class="hot" id="toPhoto">Next</button></div>
   <div class="foot s-photo"><button class="hot" id="photoOk">Use this photo</button><div class="pair" id="photoBtns"><button id="take"><svg class="i"><use href="#cam-i"/></svg>Take photo</button><button id="upload">Choose photo</button></div><button class="bare" id="noPhoto">Skip photo</button></div>
   <div class="foot s-songs"><p class="note" id="final">You can't change your songs, name or photo after this.</p><button class="hot" id="songsOk">Join without songs</button></div>
-  <div class="foot s-gone"><button class="hot" id="own">Back to start screen</button></div>
+  <div class="foot s-gone"><button class="hot" id="own">Back to start screen</button><button class="bare" data-page="feedback">Feedback</button></div>
 </div></main>
 <dialog id="sure" aria-labelledby="sureT" aria-describedby="sureP"><h2 id="sureT"></h2><p id="sureP"></p><button class="stop" id="sureY"></button><button id="sureN" autofocus></button></dialog>
 <dialog id="menu" aria-labelledby="menuT"><div class="sheet">
   <header class="head"><button class="icon" id="menuBack" aria-label="Back to menu"><svg class="i"><use href="#back-i"/></svg></button><h2 class="loud" id="menuT" tabindex="-1" autofocus></h2><button class="icon" id="menuX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button></header>
-  <nav class="p-list"><button id="mPeople"><svg class="i"><use href="#people-i"/></svg>People<span id="mN"></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="how"><svg class="i"><use href="#help-i"/></svg>How it works<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="ideas"><svg class="i"><use href="#spark-i"/></svg>Game ideas<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="privacy"><svg class="i"><use href="#lock-i"/></svg>Privacy<span></span><svg class="i"><use href="#go-i"/></svg></button><button id="mExit"><svg class="i"><use href="#exit-i"/></svg>Exit and delete Bucket</button></nav>
+  <nav class="p-list"><button id="mPeople"><svg class="i"><use href="#people-i"/></svg>People<span id="mN"></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="how"><svg class="i"><use href="#help-i"/></svg>How it works<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="ideas"><svg class="i"><use href="#spark-i"/></svg>Game ideas<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="privacy"><svg class="i"><use href="#lock-i"/></svg>Privacy<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="feedback"><svg class="i"><use href="#talk-i"/></svg>Feedback<span></span><svg class="i"><use href="#go-i"/></svg></button><button id="mExit"><svg class="i"><use href="#exit-i"/></svg>Exit and delete Bucket</button></nav>
   <nav class="p-list p-info"><button data-page="how"><svg class="i"><use href="#help-i"/></svg>How it works<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="ideas"><svg class="i"><use href="#spark-i"/></svg>Game ideas<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="privacy"><svg class="i"><use href="#lock-i"/></svg>Privacy<span></span><svg class="i"><use href="#go-i"/></svg></button></nav>
   <div class="p-people"><p id="nobody">Nobody here yet. Friends join with the QR or the pin under it.</p><ul id="crowd"></ul></div>
   <div class="p-how"><ol><li>Create a Bucket on the device that plays the music.</li><li>Invite friends to enter your Bucket and drop songs into it using the QR or the game pin at <b class="site">hakonjan.github.io/<wbr>bopbucket</b></li><li>Press play and start guessing.</li><li>Tap the card to reveal the song.</li></ol>
@@ -349,9 +360,12 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <h2>The format is open</h2><p>You can also ignore the color and guess the decade, or something completely different.</p><p>Keep track of points in your notes, on paper, or don't keep track at all and just shout it out!</p>
   <h2>For a more strategic twist</h2><p>Give a point for your song if someone guesses it, but not if everyone does. So pick songs that aren't too easy, but also not too hard.</p></div>
   <div class="p-ideas"><dl><dt>Desert Island</dt><dd>You're going to a desert island and can only bring 10 songs. Drop them in and see if your friends really know you.</dd><dt>Guilty Pleasures</dt><dd>Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public. (Close circle only.)</dd><dt>All-time Favs</dt><dd>Drop your TOP 10 favorite songs EVER (no pressure). It can also be your 10 most played from last year, or just 10 songs you like right now.</dd><dt>Blast from the Past</dt><dd>Drop the bangers we have all somehow forgotten about.</dd><dt>Slept-on</dt><dd>Drop songs or artists that are criminally underrated but actually slap.</dd><dt>Artist Special</dt><dd>Going to a concert? Warm up by dropping your favorite songs by the artist, and see if your friends agree with you.</dd><dt>Movies and TV Shows</dt><dd>Drop an iconic movie or TV soundtrack that also hits hard beyond the screen.</dd><dt>Adult Time</dt><dd>Songs you would put on when... you know.</dd><dt>Gym PR</dt><dd>You have to set a PR (personal record) in the gym to save your life. What songs are blasting in your headphones?</dd><dt>Deep Cuts</dt><dd>Drop an OG or underrated track from a big artist, and see who's a real fan and who's just riding the hype. (Goes well with Artist Special.)</dd><dt>3AM Drive</dt><dd>The kind of music that makes you take an extra lap around the block just to finish the song.</dd><dt>Anything else</dt><dd>Do your thing, get creative with it!</dd></dl></div>
+  <div class="p-feedback"><form id="fbForm"><label class="f"><span id="fbQ"></span><textarea id="fbText" rows="5" maxlength="1000" placeholder="The pin was hard to read from the sofa" enterkeyhint="enter"></textarea></label><p class="note">It goes to the person who makes the game. Leave out names and anything private.</p><p class="msg" id="fbMsg" role="status" hidden></p><button class="hot" id="fbGo">Send feedback</button></form>
+  <div id="fbDone" role="status" hidden><h2 tabindex="-1" id="fbDoneT">Got it, thank you!</h2><p>That's how the next party gets better.</p><button class="hot" id="fbClose">Done</button><button class="bare" id="fbMore">Send something else</button></div></div>
   <div class="p-privacy"><p>No accounts, cookies or ads. Everything in a Bucket is encrypted on its way between phones, and only people in it can see names, photos and who dropped what. They are deleted with the Bucket, and the host can remove you, your photo and your songs before that.</p>
   <p>The encrypted copy passes through two public relays, HiveMQ and EMQX, which may keep it until the host deletes the Bucket.</p>
   <p>The game counts how it is used, like which buttons are tapped and which songs are in a Bucket. It goes to PostHog in the EU. Names, photos, searches, pins and who dropped which song are never part of it.</p>
+  <p>Feedback is only sent when you press Send, or tap an answer to "How was the game?". It goes to PostHog too, together with the kind of phone or computer you use and a number for the game you were in. The person who makes the game reads it, with help from AI. Please leave out names and anything private.</p>
   <p>The songs, clips and covers come from Apple, and song searches go there. The clips are 30-second previews, streamed from Apple and never saved by the game. Each one comes with a link to the song on Apple Music. They are only for private, non-commercial use. Previews provided courtesy of iTunes.</p>
   <p>AI requests go to Pollinations. Apple and MusicBrainz are used to check years. The photo on the start screen is by Singa Karaoke on Unsplash.</p>
   <p>Apple, Apple Music and iTunes are trademarks of Apple Inc., registered in the U.S. and other countries. Apple has not sponsored or approved Bop Bucket.</p></div>
@@ -381,7 +395,7 @@ Songs are only counted by the host's device, when they are played or the Bucket 
 Nothing is stored on the phone for it: the visit id is random, lives in memory and is new on every page load. Add ?test to the address to not be counted. */
 const COUNT=window.COUNT||{key:location.hostname==='hakonjan.github.io'?'phc_snKsSkiY9zNqgjXEnZuMdrEG4PiEt2CAECwSedQ9iVE6':''/* public by design: it can only send numbers in, not read them */,url:'https://eu.i.posthog.com/batch/'},TEST=/[?&]test\b/.test(location.search),COUNTING=!!COUNT.key&&!TEST;
 const visit=rid(20),born=Date.now(),secs=t=>Math.round((Date.now()-t)/100)/10;
-const session=(()=>{const h=born.toString(16).padStart(12,'0'),x=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8)+'-7'+x.slice(0,3)+'-a'+x.slice(3,6)+'-'+x.slice(6,18)})();
+const newId=()=>{const h=Date.now().toString(16).padStart(12,'0'),x=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8)+'-7'+x.slice(0,3)+'-a'+x.slice(3,6)+'-'+x.slice(6,18)},session=newId();
 const UA=navigator.userAgent,about=()=>{const w=innerWidth,h=innerHeight,touch=matchMedia('(pointer:coarse)').matches,small=Math.min(screen.width,screen.height);return{
   $device_type:touch?small<600?'Mobile':'Tablet':'Desktop',big_screen:w>=1800&&h>=900,sideways:w>h,width:Math.round(w/50)*50,height:Math.round(h/50)*50,full_screen:!!document.fullscreenElement,
   $os:/iPhone|iPad/.test(UA)||/Mac/.test(UA)&&touch?'iOS':/Android/.test(UA)?'Android':/Windows/.test(UA)?'Windows':/Mac/.test(UA)?'Mac OS X':/CrOS/.test(UA)?'Chrome OS':/Linux/.test(UA)?'Linux':'Other',
@@ -390,7 +404,8 @@ const UA=navigator.userAgent,about=()=>{const w=innerWidth,h=innerHeight,touch=m
 let waiting=[],sendT,where='',whereT=born;const numbers=new Map;
 // a Bucket is counted under a one-way number, so its key cannot be found from it
 const numberOf=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('songbucket count '+b))).subarray(0,8),x=>x.toString(16).padStart(2,'0')).join('');
-function track(event,more={}){if(!COUNTING)return;try{const b=room,e={event,timestamp:new Date().toISOString(),properties:{distinct_id:visit,$session_id:session,$process_person_profile:false,$geoip_disable:true,$ip:'0.0.0.0',$current_url:location.origin+location.pathname,screen_name:where,role:!b?'none':isHost?'host':'guest',bucket:numbers.get(b)||'',seconds_in:secs(born),...about(),...more}};
+const eventOf=(event,b,more)=>({event,uuid:newId(),timestamp:new Date().toISOString(),properties:{distinct_id:visit,$session_id:session,$process_person_profile:false,$geoip_disable:true,$ip:'0.0.0.0',$current_url:location.origin+location.pathname,screen_name:where,role:!b?'none':isHost?'host':'guest',bucket:numbers.get(b)||'',seconds_in:secs(born),...about(),...more}});
+function track(event,more={}){if(!COUNTING)return;try{const b=room,e=eventOf(event,b,more);
   waiting.push(e);if(b&&!numbers.has(b))numberOf(b).then(n=>{numbers.set(b,n);e.properties.bucket=n}).catch(()=>{});
   if(waiting.length>=40)flush();else if(!sendT)sendT=setTimeout(flush,4000)}catch{}}
 function flush(){clearTimeout(sendT);sendT=0;while(waiting.length){const l=waiting.splice(0,40),body=JSON.stringify({api_key:COUNT.key,batch:l});
@@ -513,12 +528,38 @@ const wipe=t=>R&&clients.forEach(c=>c.publish(R.topic+t,'',{retain:true}));
 let answer,asked='';function sure(title,text,yes,no){asked=yes.replace(/\d+ /,'');$('sureT').textContent=title;$('sureP').textContent=text;$('sureY').textContent=yes;$('sureN').textContent=no;$('sure').showModal();return new Promise(ok=>answer=ok)}
 $('sureY').onclick=()=>{track('warning_answered',{yes:true,about:asked});answer(true);answer=null;$('sure').close()};$('sureN').onclick=()=>$('sure').close();$('sure').onclose=()=>{if(answer)track('warning_answered',{yes:false,about:asked});answer?.(false);answer=null};
 // one panel with three pages. The back arrow shows only when the page was opened from the menu
-const PAGES={people:'People',how:'How it works',ideas:'Game ideas',privacy:'Privacy',info:'Help'};let backTo='list';
-function panel(page,from){const m=$('menu');m.dataset.page=page;backTo=from;$('menuBack').hidden=!from;$('menuT').textContent=PAGES[page]||$('bucketName').textContent;if(isHost)drawCrowd();if(!m.open)m.showModal();track('page_opened',{page,from:from||''});m.scrollTop=0;fit($('menuT'));$('menuT').focus({preventScroll:true})}
+const PAGES={people:'People',how:'How it works',ideas:'Game ideas',privacy:'Privacy',feedback:'Feedback',info:'Help'};let backTo='list';
+function panel(page,from){const m=$('menu');if(page==='feedback')fbOpen();m.dataset.page=page;backTo=from;$('menuBack').hidden=!from;$('menuT').textContent=PAGES[page]||$('bucketName').textContent;if(isHost)drawCrowd();if(!m.open)m.showModal();track('page_opened',{page,from:from||''});m.scrollTop=0;fit($('menuT'));$('menuT').focus({preventScroll:true})}
 // links outside the panel open a page on its own, rows inside it can go back to the list they came from
 for(const b of document.querySelectorAll('[data-page]:not(dialog)'))b.onclick=()=>panel(b.dataset.page,b.closest('.p-info')?'info':b.closest('.p-list')?'list':undefined);
 $('who').onclick=()=>panel('people');$('menuB').onclick=()=>panel('list');$('menuBack').onclick=()=>panel(backTo);$('mPeople').onclick=()=>panel('people','list');$('help').onclick=()=>panel('info');$('menuX').onclick=()=>$('menu').close();
 $('mExit').onclick=()=>$('exit').click();
+/* ---------- feedback ----------
+Only sent when someone presses Send, or answers "How was the game?". It goes to the same place as the counting, but on its own, so the person gets to know if it did not arrive.
+With ?test it is sent too, marked as a test. What people write is never put on a page as code, only as text */
+let rating='',ratedGame=null,fbEvent=null,rateT=0;
+const ASK={'':'What should we fix, add or keep?','loved it':'Glad you did! What should we keep, or add?',ok:'What would make it better?','not for me':'Fair enough. What went wrong?'};
+async function post(e){if(!COUNT.key)throw Error('no key');const c=new AbortController,t=setTimeout(()=>c.abort(),12000);
+  try{if(!(await fetch(COUNT.url,{method:'POST',body:JSON.stringify({api_key:COUNT.key,batch:[e]}),credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal})).ok)throw Error('refused')}finally{clearTimeout(t)}}
+// the game it is about: the one that is open, or the one that just ended
+const gameNow=()=>room&&step!=='gone'?{room,role:isHost?'host':'guest'}:ratedGame;
+async function fbMake(event,more){const g=gameNow(),e=eventOf(event,g?.room,{...more,rating,test:TEST});if(g){e.properties.role=g.role;e.properties.bucket=await numberOf(g.room).catch(()=>'')}return e}
+function fbOpen(){$('fbQ').textContent=ASK[rating];$('fbForm').hidden=false;$('fbDone').hidden=true;say('fbMsg','')}
+$('fbText').oninput=()=>{fbEvent=null;say('fbMsg','')};
+$('fbForm').onsubmit=async e=>{e.preventDefault();const b=$('fbGo'),text=$('fbText').value.trim();if(b.disabled)return;if(!text){say('fbMsg','Write a few words first.');$('fbText').focus();return}
+  b.disabled=$('fbText').readOnly=true;b.textContent='Sending';say('fbMsg','');
+  try{fbEvent||=await fbMake('feedback',{text});await post(fbEvent); // a second try sends the same event, so it is only counted once
+    fbEvent=null;rating='';$('fbText').value='';$('fbForm').hidden=true;$('fbDone').hidden=false;$('fbDoneT').focus({preventScroll:true})}
+  catch{say('fbMsg',"That didn't send. Check your connection, or pause your ad blocker, and try again. Your text is still here.")}
+  finally{b.disabled=$('fbText').readOnly=false;b.textContent='Send feedback'}};
+$('fbClose').onclick=()=>$('menu').close();$('fbMore').onclick=()=>{fbOpen();$('fbText').focus()};
+// asked once per game, and only after a real one: at least three songs. A game that was answered or closed is not asked about again
+function askRate(box,before,ms=0){clearTimeout(rateT);const g=gameNow();if(!g||load('rated','')===g.room)return;
+  rateT=setTimeout(()=>{ratedGame=g;box.insertBefore($('rate'),before);$('rate').hidden=false;track('rating_asked')},ms)}
+function hideRate(){clearTimeout(rateT);$('rate').hidden=true}
+function rated(){save('rated',ratedGame?.room||'');hideRate()}
+$('rateX').onclick=()=>{track('rating_closed');rated()};
+for(const b of document.querySelectorAll('[data-rate]'))b.onclick=async()=>{rating=b.dataset.rate;rated();panel('feedback');try{await post(await fbMake('feedback_rating',{}))}catch{}};
 // the whole name must be readable: shrink the text until it fits the space it has
 function fit(e){if(!e.clientWidth)return;e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>12&&(e.scrollWidth>e.clientWidth||e.scrollHeight>46))e.style.fontSize=(f-=.5)+'px'}
 const fitName=()=>{fit($('bucketName'));if($('menu').open)fit($('menuT'))};addEventListener('resize',fitName);document.fonts?.ready.then(fitName);
@@ -572,7 +613,7 @@ const audio=$('audio');let songT=0,revealed=0;
 const songInfo=s=>s?{song:s.t,artist:s.a,album:s.al,year:s.y,genre:s.g||'',song_from:'apple',song_id:s.id,decade:decadeOf(s.y),dropped_by:s.names.includes('AI')?'ai':'person',dropped_times:s.names.length}:{};
 const songNow=()=>{const n=deck().length;return{...songInfo(cur),question:KINDS[cur.kind]?.[0],song_number:Math.max(1,n-remaining().length),of:n,seconds:secs(songT),clip_second:Math.round(audio.currentTime||0),was_revealed:!!revealed,seconds_to_reveal:revealed?Math.round((revealed-songT)/100)/10:undefined}};
 async function draw(){
-  nudge(false);engine();
+  hideRate();nudge(false);engine();
   say('gmsg','');
   if(!upcoming||!remaining().some(s=>s.k===upcoming.k))choose();
   if(!upcoming){track('played_all_again',{songs:played.length});played=[];cur=null;choose();if(!upcoming)return drawHost()}
@@ -645,7 +686,7 @@ audio.addEventListener('timeupdate',clock);
 try{navigator.mediaSession.metadata=new MediaMetadata({title:'Mystery song'})}catch{}
 const toggle=()=>{if(!cur)return draw();if(loaded!==cur)return;if(audio.paused){track('clip_again',songNow());start()}else{shownPause=true;wanted=false;audio.pause()}};
 $('play').onclick=toggle;
-$('flip').onclick=()=>{if(!cur)return draw();if(!dealing){const first=!shown&&!revealed;if(first)revealed=Date.now();track(shown?'card_hidden':'card_revealed',songNow());hostShows=!shown;if(first){clock();if(loaded===cur&&audio.paused)start()}tell(0);if(!shown){save('turned',1);nudge(false);tourReveal()}}flip(!shown)}; // before the first song the big card is a play button too
+$('flip').onclick=()=>{if(!cur)return draw();if(!dealing){const first=!shown&&!revealed;if(first)revealed=Date.now();track(shown?'card_hidden':'card_revealed',songNow());hostShows=!shown;if(first){clock();if(loaded===cur&&audio.paused)start()}tell(0);if(!shown){save('turned',1);nudge(false);tourReveal()}if(first&&!remaining().length&&played.length>2)askRate(document.querySelector('.game'),document.querySelector('.dock'),5000)}flip(!shown)}; // before the first song the big card is a play button too
 $('next').onclick=draw;
 $('go').onclick=()=>{view('record');if(!cur)draw()};
 $('toQr').onclick=()=>view('qr');
@@ -675,18 +716,18 @@ $('exit').onclick=async()=>{const n=deck().length;
 function startRoom(n){
   room=rid(16);isHost=true;save('host',room);save('bname:'+room,n);songs={};photos={};people={};blocked={};years={};played=[];cur=upcoming=null;mine=[];picks=[];audio.pause();$('title').textContent='';side(false);idle('');
   history.replaceState(null,'',location.pathname+(TEST?'?test':''));connect();openHost()}
-function endRoom(){for(const s of remaining())track('song_waiting_at_end',songInfo(s));track('bucket_deleted',{songs:deck().length,people:crowd().filter(e=>e.name!=='AI').length,played:played.length});audio.pause();send('/n',{end:1});
+function endRoom(){hideRate();const g=played.length>2&&load('rated','')!==room&&{room,role:'host'};for(const s of remaining())track('song_waiting_at_end',songInfo(s));track('bucket_deleted',{songs:deck().length,people:crowd().filter(e=>e.name!=='AI').length,played:played.length});audio.pause();send('/n',{end:1});
   for(const t of[...Object.keys(songs).map(i=>'/s/'+i),...Object.keys(photos).map(i=>'/p/'+i)])wipe(t);
   const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;clearTimeout(tellT);stopWait();say('net','');setTimeout(()=>old.forEach(c=>c.end()),8000);
   try{localStorage.removeItem('host');for(const k of['songs','photos','people','blocked','played','years','mine','picks','joined','bname','code'])localStorage.removeItem(k+':'+was)}catch{}
-  landing()}
+  landing();if(g){ratedGame=g;askRate($('land'),null,600)}}
 // party covers behind the start screen, 1970s to 2020s, mixed with Icelandic ones. Shown from Apple's own servers, like the covers in the game
 const COVERS=`Music125/v4/69/4d/b4/694db440-1fdd-0112-16a0-ae501501cb32/14UMGIM07610.rgb.jpg Music112/v4/0c/f3/fe/0cf3fea7-5d28-d10f-93a8-f2188866b68d/5690738001322_Cover.jpg Music115/v4/ee/49/ac/ee49accc-78bd-bcdb-1aff-c40c1ac3ccc4/074643959520.jpg Music221/v4/88/85/6e/88856e99-7323-7737-3634-435da9fcefa0/13UABIM59225.rgb.jpg Music122/v4/92/5d/89/925d89ee-fd6f-46e6-32eb-ef61ef8d80bf/5690738058586_Cover.jpg Music115/v4/ab/f6/3d/abf63d25-a582-a1ef-dcc1-65dcda1ecbcb/mzi.klximtlq.jpg Music211/v4/73/27/6d/73276d48-69bd-d691-15df-b2d606cb5784/5056167123125.jpg Music123/v4/6f/ab/10/6fab1076-6c3c-7346-5003-fe902066e2d5/07UMGIM07720.rgb.jpg Music122/v4/6a/6a/83/6a6a8324-100a-1513-09d6-289bb5bc7933/5690738631123_Cover.jpg Music211/v4/00/17/f2/0017f24f-e580-b77a-71a8-1bc7b75881bf/603497822065.jpg Music/72/5b/84/mzi.cpvzvkqh.jpg
 Music211/v4/10/07/f5/1007f5f4-71b2-6ba1-65e0-52e75b450980/602567826309_Cover.jpg Music116/v4/58/30/6e/58306e6c-deba-df87-423b-07c0a5fca918/075596146869.jpg Features115/v4/ac/53/e6/ac53e697-0950-c70c-30eb-da54d8fad9f3/dj.zlkkztnc.jpg Music125/v4/e3/47/a0/e347a0cc-87ce-5d05-d560-176c7d48f66e/075679904119.jpg Music/v4/e1/72/17/e172179e-52b4-41ec-9e53-63ad934614d1/5053760001867_Cover.jpg Music115/v4/8a/8c/13/8a8c13e0-06af-1710-7b7d-ebec65fb8361/074643893022.jpg Music/03/c5/d4/mzi.ldvrmhxt.jpg Music122/v4/89/43/4e/89434eea-4db5-d26f-60f1-8b9dff8054a8/5690713205622_Cover.jpg Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg Music124/v4/3a/1a/38/3a1a38cc-48d1-efb2-9657-31f6844f44f7/724353767051.jpg Music/7d/c0/2e/mzi.pgtvrozl.jpg Music115/v4/86/b5/25/86b525b1-bff1-4bf6-6112-531251b3d672/dj.hthdmusj.jpg
 Music124/v4/1a/99/d8/1a99d83b-8949-029b-302b-ec6b62689b4e/886443461536.jpg Music112/v4/26/61/32/266132ff-bdd2-8189-27f4-a95b1ee541bd/5690738058593_Cover.jpg Music221/v4/a3/78/83/a3788355-9932-b0b0-8314-f0717a13b8a6/888880333476.jpg Music221/v4/71/ae/6a/71ae6a46-99a6-e9d8-d7f3-41c0f2df45c4/196872579123.jpg Music122/v4/4c/c3/d2/4cc3d246-ab55-c618-d5e3-67b91239ad2a/5690452915530_Cover.jpg Music115/v4/0b/5b/69/0b5b6991-cd46-7222-fca7-680b17318721/603497888191.jpg Music122/v4/e9/1a/4e/e91a4eb9-31e7-89fb-3aad-e8172e534bb6/09UMGIM42295.rgb.jpg Music112/v4/a3/a8/c2/a3a8c2ee-79ca-f4f0-8adb-0060e04432fd/12UMGIM10062.rgb.jpg Music113/v4/74/c1/73/74c17380-b75d-4d74-31d8-99f8e8b20c36/17UM1IM27905.rgb.jpg Music124/v4/c5/4b/ff/c54bffa0-2333-1a55-e67e-a9c640e06f6f/mzi.hwxgzhsl.jpg Music221/v4/c6/8d/ec/c68decbd-3cba-c3ee-27e3-e292d8645cbc/5690738065102_Cover.jpg Features115/v4/34/8d/c7/348dc71c-d75e-9baf-671a-994e9e74b018/dj.pimdxdmf.jpg`.split('\n').map(l=>l.split(' '));
 function wall(px){if(navigator.connection?.saveData)return;[...document.querySelectorAll('#wall .row')].forEach((row,i)=>{if(row.children.length)return;const l=COVERS[i].map(p=>'https://is1-ssl.mzstatic.com/image/thumb/'+p+'/'+px+'x'+px+'bb.jpg');
   for(const src of[...l,...l]){const m=el('img',{alt:'',decoding:'async',src});m.onerror=()=>row.querySelectorAll('img').forEach(x=>x.src===src&&x.remove());row.append(m)}})}
-function landing(){tourN=0;tourAt();nudge(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wall(400);const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new Bucket':'Create a Bucket';show('land')}
+function landing(){hideRate();tourN=0;tourAt();nudge(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wall(400);const o=load('host',null);$('resume').hidden=!o;if(o){$('resume').textContent='Continue '+nameOf(o)}$('begin').className=o?'':'hot';$('begin').textContent=o?'Create a new Bucket':'Create a Bucket';show('land')}
 // laptop only: hides the browser's own bars. An icon, since "Exit full screen" next to "Exit" could make a host delete the Bucket by mistake
 const FS=document.documentElement,isFull=()=>!!document.fullscreenElement,drawFull=()=>{const t=isFull()?'Leave full screen':'Full screen';$('full').title=t;$('full').setAttribute('aria-label',t);$('full').querySelector('use').setAttribute('href',isFull()?'#small-i':'#full-i')};
 $('full').hidden=!document.fullscreenEnabled;drawFull();document.addEventListener('fullscreenchange',()=>{drawFull();track('full_screen',{on:isFull()})});
@@ -713,7 +754,7 @@ function setStep(st){if(step==='gone')return;if(st!=='gone'&&load('done:'+room,0
 // phone back button steps back through the screens instead of leaving
 function goStep(st){history.pushState({st},'');setStep(st)}
 addEventListener('popstate',e=>{if(!room)return e.state?.st==='mix'&&$('bname').value?mixing():/create|mix/.test(e.state?.st)?creating():landing();if(!isHost&&room&&step&&step!=='gone')setStep(e.state?.st||(load('done:'+room,0)?'in':'welcome'))});
-function gone(t,p){track('thrown_out',{why:/removed/.test(t)?'removed by host':'Bucket deleted'});setStep('gone');$('goneT').textContent=t;$('goneP').textContent=p;for(const k of['mine','picks','joined','done'])save(k+':'+room,/mine|picks/.test(k)?[]:0);mine=[];picks=[]}
+function gone(t,p){track('thrown_out',{why:/removed/.test(t)?'removed by host':'Bucket deleted'});setStep('gone');$('goneT').textContent=t;$('goneP').textContent=p;hideRate();if(info.at>2&&!/removed/.test(t)){ratedGame={room,role:'guest'};askRate($('add'),document.querySelector('.foot.s-gone'),600)}for(const k of['mine','picks','joined','done'])save(k+':'+room,/mine|picks/.test(k)?[]:0);mine=[];picks=[]}
 let newsV=0;
 // the search box gets a solid backing, up behind the clock, only once songs slide under it
 addEventListener('scroll',()=>$('guest').classList.toggle('stuck',$('q').getBoundingClientRect().top<70&&scrollY>40),{passive:true});
@@ -726,12 +767,13 @@ function drawNews(){
   $('gName').textContent=info.b||'Bop Bucket';$('gTally').textContent=(info.p?(info.p===1?'1 person':info.p+' people')+', ':'')+(info.n?plural(info.n):'no songs yet');if(step==='in')fit($('gName'));
   if($('live').contains($('card')))drawLive()}
 // the player's card follows the host's: same color, same number, spinning while the song plays, and turned when the host turns it
-let liveQ=null,beatT=0;
+let liveQ=null,beatT=0,rateQ=null;
 function drawLive(){const L=info.live,on=!!info.at;$('guest').toggleAttribute('data-live',on);
   if(!on){liveQ=null;run++;last?.cancel();last=null;side(false);cur=null;clearInterval(beatT);$('card').classList.remove('on');idle("You're in, "+(load('name','')||'friend'));$('tip').textContent='Waiting for host to start';return}
   const q=L?.q||info.at,back=L?.r&&typeof L.r==='object'?L.r:null;
   if(q!==liveQ){const first=liveQ===null;liveQ=q;cur=null;deal(null,()=>{bopNo();$('title').textContent='';paintKind(L?.c)},first?'':'x').then(()=>{if(q===liveQ)turnLive(q)})}
   else{bopNo();turnLive(q)}
+  if(back&&info.at>2&&info.at>=info.n){if(rateQ!==q){rateQ=q;askRate($('add'),null,5000)}}else{rateQ=null;hideRate()}
   spinLive(L);if(!back)return;fetchFaces(back)}
 function turnLive(q){const r=info.live?.r;if(dealing||q!==liveQ)return;if(!r){if(shown)flip(false);return}if(shown&&cur)return;
   const s=cur={t:str(r.t,200),a:str(r.a,200),al:str(r.al,200),y:str(r.y,4),art:okUrl(r.art),u:okStore(r.u),names:(Array.isArray(r.names)?r.names:[]).slice(0,9).map(x=>str(x,24)),pids:(Array.isArray(r.pids)?r.pids:[]).slice(0,3).map(x=>str(x,20))};
@@ -882,27 +924,29 @@ $('mixDone').onclick=async()=>{await launch(mix.songs.map(({fresh,i,...s})=>s));
 
 for(const d of['menu','sure'])$(d).addEventListener('click',e=>{if(e.target===$(d))$(d).close()});
 
-/* ---------- the first Bucket on this device: five short notes ----------
-Three before the first song, next to the real QR, Game ideas and Play. Two during it: one while people guess, one when the card is turned.
+/* ---------- the first Bucket on this device: six short notes ----------
+Four before the first song, next to the real QR, Game ideas, Feedback and Play. Two during it: one while people guess, one when the card is turned.
 Only for the host. Guests join in the middle of a party, and their steps explain themselves. Pressing the real button counts as Next.
 Saved as "tour": 2 = the notes about the card are still to come, 1 = all done or skipped */
+const LOBBY=4; // how many of the notes come before the first song
 let tourN=0,tourT0=0,tourOff=false,nudgeT=0;
 const ideasB=()=>[document.querySelector('#host .head [data-page=ideas]'),$('help'),$('menuB')].find(b=>b.offsetWidth);
 const TOUR=[
   ['Drop your songs','Everyone drops their own songs from their phone into the Bucket. Playing too? Join from your own phone, like the others.',()=>document.querySelector('.ticket')],
   ['Want a theme?','Guilty Pleasures? 3AM Drive? Gym PR? Steal one from Game ideas, or go completely rogue.',ideasB],
+  ['Got feedback?','Something broken, or a brilliant idea? Tap here any time, and it goes to the person who makes the game.',()=>$('fb')],
   ['Press play','The songs play in a random order. The color of the card says what to guess: song name, artist, album, year or player.',()=>$('go').offsetWidth?$('go'):$('next')],
   ['Know this one?','Keep track of points in your notes, or just shout it out! The game format is loose.'],
   [()=>who()+' dropped that?',()=>"Didn't know "+(cur?.names.length>1?'they':who()==='The AI'?'robots':who())+' had such good taste! Continue until the Bucket is empty. More friends can join with their songs at any time.']];
 const who=()=>(cur?.names||[]).map(n=>n==='AI'?'The AI':n).join(' and ')||'Who';
-function tour(n){tourN=n;tourOff=false;$('spot').classList.toggle('move',n>1);if(n===1){tourT0=Date.now();track('tour_started')}else track('tour_step',{step:n});if(n===4)save('tour',2);
-  const b=$('tour');b.className='';b.style.setProperty('--tilt',(n%2?-1.5:1.5)+'deg');tourAt();void b.offsetWidth;b.className=n%2?'a':'b';if(!b.hidden&&n<4)b.focus({preventScroll:true})}
+function tour(n){tourN=n;tourOff=false;$('spot').classList.toggle('move',n>1);if(n===1){tourT0=Date.now();track('tour_started')}else track('tour_step',{step:n});if(n===LOBBY+1)save('tour',2);
+  const b=$('tour');b.className='';b.style.setProperty('--tilt',(n%2?-1.5:1.5)+'deg');tourAt();void b.offsetWidth;b.className=n%2?'a':'b';if(!b.hidden&&n<=LOBBY)b.focus({preventScroll:true})}
 function tourEnd(how){if(!tourN)return;track(how==='skip'?'tour_skipped':'tour_finished',{how,step:tourN,seconds:secs(tourT0)});tourN=0;save('tour',1);tourAt()}
 // put the note beside its button, on the side where there is room. Hidden while the host is doing something else
-function tourAt(){const H0=$('host'),card=tourN>3,on=tourN&&!tourOff&&!H0.hidden&&(card?!!$('card').offsetWidth:H0.dataset.view==='qr');
+function tourAt(){const H0=$('host'),card=tourN>LOBBY,on=tourN&&!tourOff&&!H0.hidden&&(card?!!$('card').offsetWidth:H0.dataset.view==='qr');
   $('tour').hidden=!on;$('spot').hidden=!on||card;H0.toggleAttribute('data-tour1',on&&tourN===1);H0.toggleAttribute('data-note',on&&card);$('tour').toggleAttribute('data-card',card);if(!on)return;
   const[t,p,at]=TOUR[tourN-1],b=$('tour'),say=v=>typeof v==='string'?v:v();
-  $('tourT').textContent=say(t);$('tourP').textContent=say(p);$('tourN').textContent=card?'':tourN+' of 3';$('tourGo').textContent=tourN<3?'Next':'Got it';$('tourX').hidden=tourN>2;
+  $('tourT').textContent=say(t);$('tourP').textContent=say(p);$('tourN').textContent=card?'':tourN+' of '+LOBBY;$('tourGo').textContent=tourN<LOBBY?'Next':'Got it';$('tourX').hidden=tourN>=LOBBY;
   const w=b.offsetWidth,h=b.offsetHeight,W=innerWidth,H=innerHeight,g=16,m=14,fit=(v,max)=>Math.max(m,Math.min(v,max-m)),put=(x,y)=>{b.style.left=fit(x,W-w)+'px';b.style.top=fit(y,H-h)+'px'};
   if(card){H0.style.setProperty('--noteH',h+8+'px');const q=document.querySelector('.ticket').getBoundingClientRect(),d=document.querySelector('.dock').getBoundingClientRect(),c=$('card').getBoundingClientRect();
     // laptop: over the pin, so the song card stays free and the QR can still be scanned. Phone: between the card and the buttons, or beside the card when held sideways
@@ -911,11 +955,12 @@ function tourAt(){const H0=$('host'),card=tourN>3,on=tourN&&!tourOff&&!H0.hidden
   S.left=r.left-pad+'px';S.top=r.top-pad+'px';S.width=r.width+2*pad+'px';S.height=r.height+2*pad+'px';S.setProperty('--r',(parseFloat(getComputedStyle(at()).borderRadius)||16)+pad+'px');
   r.bottom+g+h+m<=H?put(cx,r.bottom+g):r.top-g-h>=m?put(cx,r.top-g-h):r.left-g-w>=m?put(r.left-g-w,cy):r.right+g+w+m<=W?put(r.right+g,cy):put(cx,H-h-m)}
 // closing a note only hides it: the next one comes when its moment does
-$('tourGo').onclick=()=>{if(tourN<3)return tour(tourN+1);if(tourN===3)save('tour',2);if(tourN===5)return tourEnd('read');tourOff=true;tourAt()};$('tourX').onclick=()=>tourEnd('skip');
+$('tourGo').onclick=()=>{if(tourN<LOBBY)return tour(tourN+1);if(tourN===LOBBY)save('tour',2);if(tourN===LOBBY+2)return tourEnd('read');tourOff=true;tourAt()};$('tourX').onclick=()=>tourEnd('skip');
 addEventListener('resize',tourAt);new ResizeObserver(tourAt).observe(document.querySelector('.ticket'));addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tour').hidden&&!document.querySelector('dialog[open]'))tourEnd('skip')});
 for(const b of document.querySelectorAll('[data-page=ideas]:not(dialog)'))b.addEventListener('click',()=>{if(tourN===2)tour(3)});
-function tourPlay(){if(tourN===5)return tourEnd('played');if(tourN===4)return;if(tourN||load('tour',0)===2)tour(4)}
-function tourReveal(){if(tourN===4)setTimeout(()=>{if(tourN===4&&shown&&cur)tour(5)},900)}
+$('fb').addEventListener('click',()=>{if(tourN===3)tour(4)});
+function tourPlay(){if(tourN===LOBBY+2)return tourEnd('played');if(tourN===LOBBY+1)return;if(tourN||load('tour',0)===2)tour(LOBBY+1)}
+function tourReveal(){if(tourN===LOBBY+1)setTimeout(()=>{if(tourN===LOBBY+1&&shown&&cur)tour(LOBBY+2)},900)}
 // until the host has turned a card once on this device, a card left alone for 5 seconds asks to be tapped
 function nudge(on){clearTimeout(nudgeT);$('card').classList.remove('nudge');if(on&&isHost&&!load('turned',0))nudgeT=setTimeout(()=>{if(cur&&!shown){$('card').classList.add('nudge');track('tap_hint_shown')}},5000)}
 

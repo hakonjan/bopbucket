@@ -25,6 +25,7 @@ The music party game to uncover your friends' real music taste. The songs come f
 3. The host presses play. The card's color and words say what to guess: song name, artist, album, year, or who dropped it.
 4. Everyone shouts. The host taps the card to reveal.
 5. When the Bucket is empty, the host can play all again. Exit deletes the Bucket for everyone.
+6. Everyone is asked once how the game was. Feedback can be sent from any screen, any time.
 
 The room is dim and loud. The big screen is read from the sofa, the phone at a glance.
 
