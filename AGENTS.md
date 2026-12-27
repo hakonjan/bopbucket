@@ -1,0 +1,28 @@
+# Instructions for AI agents
+
+## Before you design anything
+
+This covers every change people can see: screens, texts, animations, ads, graphics.
+
+1. Read `DESIGN.md` (look, voice, ads, final check) and `PRODUCT.md` (what the game is, which claims are true). Both are binding.
+2. Use the skills **impeccable** and **ui-ux-pro-max**, every time. The owner made this a rule. If they aren't in your skill list, get them:
+
+   ```bash
+   mkdir -p /tmp/skills && cd /tmp/skills
+   git clone --depth 1 https://github.com/pbakaus/impeccable
+   git clone --depth 1 https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+   ```
+
+   Then read, and follow as if they were installed:
+   - `/tmp/skills/impeccable/.claude/skills/impeccable/SKILL.md`, and before any edit `reference/craft-floor.md` beside it
+   - `/tmp/skills/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max/SKILL.md`. For graphics and ads its neighbor `banner-design` can help too. Search from the ui-ux-pro-max folder: `python3 scripts/search.py "<topic>" --domain ux`
+
+   Don't commit the skills to this repository.
+3. `DESIGN.md` wins over both skills. Don't run ui-ux-pro-max with `--design-system` or `--persist`: it would suggest another look.
+4. Look at the result as a picture (screens at 390 x 844 and 1440 x 900, graphics at their final size), then go through "Final check" in `DESIGN.md`.
+5. If you change the look on purpose, update `DESIGN.md` and the pictures in `design/` in the same pull request.
+
+## Good to know
+
+- This repository is public. Keep private notes, keys and names of players out of it.
+- `main` is the live site. Test with `?test` in the address.

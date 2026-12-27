@@ -1,0 +1,61 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Friends aged about 18 to 35, together in one room, in a party mood. One of them hosts on a laptop, TV or phone that plays the music. The others join on their phones. Many have a drink in one hand, are talking, and see the game for the first time.
+
+## Product Purpose
+
+Bop Bucket is a free music party game in the browser. Everyone drops songs from their phone into a shared Bucket. The host's device plays 30-second clips in random order, everyone guesses out loud, and the host taps the card to reveal the song and who dropped it. It works when people laugh about each other's taste and want another round.
+
+## Positioning
+
+The music party game to uncover your friends' real music taste. The songs come from the people in the room, not from a ready-made deck, so every game is about them.
+
+## Operating Context
+
+1. The host creates a Bucket and names it.
+2. Friends scan the QR or enter the 6-digit pin, choose a name, a photo if they like, and their songs.
+3. The host presses play. The card's color and words say what to guess: song name, artist, album, year, or who dropped it.
+4. Everyone shouts. The host taps the card to reveal.
+5. When the Bucket is empty, the host can play all again. Exit deletes the Bucket for everyone.
+
+The room is dim and loud. The big screen is read from the sofa, the phone at a glance.
+
+## Capabilities and Constraints
+
+- You are either the host or a player. The host has no name or photo and can't add songs, except by letting AI fill a new Bucket. A host who wants to play joins from their own phone.
+- A player's name, photo and songs are fixed once they are in. They can always leave; their songs stay.
+- No scoring in the app. People keep points themselves, or don't.
+- Theme ideas are inspiration only. Nothing enforces them.
+- Clips are 30 seconds. There are no full songs.
+- No accounts, no installation, no cookies, no ads. The game counts how it is used, as described on its Privacy page. Don't call it anonymous or untracked.
+- One file, `index.html`, without a build step or framework. Fonts and two libraries are in `vendor/`. Pushing to `main` publishes it.
+
+## Brand Commitments
+
+- Name: Bop Bucket. Tagline: "The music party game to uncover your friends' real music taste", with no dot at the end.
+- Words: "Bucket", "drop", "pin". Voice: short, casual, playful. See DESIGN.md.
+- Address: https://hakonjan.github.io/bopbucket/ (add `?test` when testing, so the visit isn't counted).
+
+## Evidence on Hand
+
+There are no reviews, press quotes, player counts or awards to show. Don't invent any.
+
+## Product Principles
+
+1. One clear next step on every screen.
+2. Readable at a glance, from across the room on the big screen and with one thumb on the phone.
+3. The people are the content. Their faces, names and songs come before our interface.
+4. Leave things out. If the party can handle it by shouting, the app doesn't need it.
+5. Never spoil the answer. Phones don't get the song before the host reveals it.
+
+## Accessibility & Inclusion
+
+Text contrast of at least 4.5:1, touch targets of at least 44px, visible keyboard focus, `prefers-reduced-motion` respected, and color never the only way to tell what to guess.

@@ -1,0 +1,467 @@
+---
+name: Bop Bucket
+description: The music party game to uncover your friends' real music taste
+colors:
+  room: "#2a0c20"
+  lift: "#46193a"
+  lift-hover: "#582349"
+  line: "#6b3459"
+  cream: "#fff3df"
+  soft: "#dfbfd2"
+  ink: "#240819"
+  groove: "#4a1f3d"
+  shadow: "#12030d"
+  panel: "#dcb0f5"
+  panel-lift: "#efdcfa"
+  panel-line: "#b684d3"
+  panel-soft: "#4a1f40"
+  panel-accent: "#7a2f98"
+  card-song: "#ff9ec7"
+  card-artist: "#ff6a4d"
+  card-album: "#86c5ff"
+  card-year: "#ffc83d"
+  card-player: "#7fd6a8"
+  card-waiting: "#c8a6ff"
+  danger: "#ff6a4d"
+  danger-text: "#ff8f78"
+  icon-purple: "#b65fd0"
+typography:
+  display:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(32px, min(11vw, 7dvh), 56px)"
+    fontWeight: 850
+    lineHeight: 0.98
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 118"
+  headline:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "32px"
+    fontWeight: 850
+    lineHeight: 1.08
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 118"
+  title:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 850
+    lineHeight: 1.08
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 118"
+  body:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 500
+    lineHeight: 1.4
+  button:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 700
+    lineHeight: 1.15
+  note:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 500
+    lineHeight: 1.4
+rounded:
+  thumb: "10px"
+  bar-button: "12px"
+  message: "14px"
+  control: "16px"
+  chip: "22px"
+  card: "26px"
+  panel: "28px"
+  pill: "99px"
+spacing:
+  xs: "6px"
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  xl: "20px"
+components:
+  button-main:
+    backgroundColor: "{colors.cream}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    height: "60px"
+    padding: "0 16px"
+  button-main-on-panel:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.cream}"
+    rounded: "{rounded.control}"
+    height: "60px"
+  button-second:
+    backgroundColor: "{colors.lift}"
+    textColor: "{colors.cream}"
+    rounded: "{rounded.control}"
+    height: "52px"
+    padding: "0 16px"
+  button-second-on-panel:
+    backgroundColor: "{colors.panel-lift}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    height: "52px"
+  button-danger:
+    backgroundColor: "{colors.danger}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.control}"
+    height: "60px"
+  input:
+    backgroundColor: "{colors.lift}"
+    textColor: "{colors.cream}"
+    rounded: "{rounded.control}"
+    height: "54px"
+  song-card:
+    backgroundColor: "{colors.card-song}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+  count-pill:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.cream}"
+    rounded: "{rounded.pill}"
+  join-card:
+    backgroundColor: "{colors.cream}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+    padding: "16px"
+  message:
+    backgroundColor: "{colors.cream}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.message}"
+    padding: "12px 14px"
+---
+
+# Design System: Bop Bucket
+
+This brief is written for AI agents. Use it for anything Bop Bucket shows to people: game screens, ads, social posts, posters, slides, emails.
+
+**How to use it**
+
+1. Read [PRODUCT.md](PRODUCT.md) for what the game is and which claims are true.
+2. Look at the pictures: [phone screens](design/screens-phone.png), [laptop screens](design/screens-laptop.png), [example ad](design/example-ad.png). In the screens, drawn tiles and a person symbol stand in for real album covers and photos. "Dancing Queen" by ABBA on the start screen is a real song: never copy it into an ad.
+3. Load the skills **impeccable** and **ui-ux-pro-max** ([AGENTS.md](AGENTS.md) says how).
+4. For a game screen, read everything except Ads and Graphics. For an ad or graphic, read Overview, Colors, Typography, the song card, the record, the fan, Voice and [Ads and Graphics](#ads-and-graphics), and start from [design/kit.html](design/kit.html).
+5. Run the [final check](#final-check) before you deliver.
+
+**When sources disagree:** the owner's latest words, then the live code in `index.html`, then this file, then the skills, then your own taste. The skills are there for craft (contrast, spacing, states, motion). They must not change the palette, the font or the layout. ui-ux-pro-max will suggest a new palette and font pairing if you ask it for a design system: don't ask it for one, use its `--domain ux` search instead.
+
+**If you change the design in `index.html`, update this file in the same pull request.**
+
+## Overview
+
+**Creative North Star: "A loud card in a dim room"**
+
+A living room at night, halfway through a party. The room is dark plum. Album covers drift by, dimmed. In the middle sits one big, bright card with a record on it, and everyone is looking at it.
+
+Everything follows from that. The room stays dark and quiet so the card can be loud. Text is huge because people read it from the sofa. Controls are few and thumb-sized, because the person pressing them is holding a drink and talking.
+
+**Key Characteristics:**
+
+- One bright card is always the hero. Never two competing ideas on a screen.
+- Flat, solid color. No gradients as decoration, no glass, no glow, no neon.
+- Very heavy, wide type, set tight.
+- A little crooked: cards that are dealt or fanned are tilted by 1.5 to 6 degrees. Controls, headlines and running text are straight; only what is printed on a card tilts with it.
+- Funny in the words, not in the drawings. No mascots, no confetti, no emoji.
+
+**It must not look like:** a neon nightclub, a Spotify or Kahoot copy, a children's quiz, a startup landing page, or purple-gradient "AI" design.
+
+## Colors
+
+A dark plum room, cream controls, and one loud card whose color carries meaning.
+
+### Primary: the room
+
+- **room** (#2a0c20): every background. Never pure black, never gray.
+- **lift** (#46193a): secondary buttons, inputs and list lines on the room. Hover is **lift-hover** (#582349).
+- **cream** (#fff3df): text on the room, the main button, the join card. It is the "white" of this brand. Pure #ffffff is only the hover of a cream button.
+- **soft** (#dfbfd2): secondary text on the room.
+- **ink** (#240819): all text on cream, on panels and on every card color. It is the "black" of this brand.
+
+### Secondary: the card colors
+
+Each color means one thing to guess. The card also says it in words, so nobody has to rely on color.
+
+| Token | Hex | Meaning | Words on the card |
+|---|---|---|---|
+| card-song | #ff9ec7 pink | Song name | Guess the song name |
+| card-artist | #ff6a4d orange | Artist | Guess the artist |
+| card-album | #86c5ff blue | Album | Guess the album |
+| card-year | #ffc83d yellow | Year | Guess the year |
+| card-player | #7fd6a8 green | Player | Guess who dropped it |
+| card-waiting | #c8a6ff purple | No question: before the first song, or on a player's phone until the host starts | Ready? / Waiting for songs / You're in, Leo |
+
+### Tertiary: the light purple panel
+
+**panel** (#dcb0f5) is for boxes that lie on top of the covers and ask for a decision: the start box, warnings, onboarding notes, the laptop menu. Inside a panel the roles flip: text and main button are ink, the main button's text is cream, secondary buttons and inputs are **panel-lift** (#efdcfa), secondary text is **panel-soft** (#4a1f40), lines are **panel-line** (#b684d3), and the accent for text selection and the typing cursor is **panel-accent** (#7a2f98).
+
+### Small roles
+
+- **danger** (#ff6a4d with ink text): only the button that confirms deleting or removing something. **danger-text** (#ff8f78) for "Exit and delete Bucket" on the dark menu. The orange is shared with the artist card; the two never appear as neighbors.
+- **groove** (#4a1f3d): the rings in the record.
+- **shadow** (#12030d): the color of every shadow and of the dimming behind dialogs.
+- **icon-purple** (#b65fd0): the app icon only.
+
+### Named Rules
+
+**The Color Means Something Rule.** Never use a card color as decoration, and never put a question on the wrong color. A yellow card asks for the year, always, in ads too. A new kind of question needs a new color and the owner's yes.
+
+**The Ink On Color Rule.** Text on a card color, on cream or on a panel is always ink. Cream or white text on a card color fails contrast.
+
+**The One Loud Thing Rule.** One card color per view. Two exceptions: the fan on the start screen (yellow front, green back), and the list that explains the five colors. In ads, both cards of the fan have the same color.
+
+## Typography
+
+**One font: Archivo**, the variable version with weight 100 to 900 and width 62 to 125. It is stored in `vendor/` (`archivo-latin-full-normal.woff2`, plus `latin-ext` for Icelandic and other letters). It is also free on Google Fonts under the name Archivo; pick the version with the width axis. Never add a second font.
+
+The voice comes from width and weight, not from a second family. CSS: `font-weight:850; font-stretch:118%; letter-spacing:-.02em; line-height:1.08`. In tools without variable fonts, use **Archivo Expanded ExtraBold or Black** for headings and plain **Archivo** for the rest.
+
+### Hierarchy
+
+- **Display** (850, width 118%, 32 to 56px, line height .98): the name "Bop Bucket" on the start screen.
+- **Headline** (850, width 118%, 32px): the one question or statement of a screen.
+- **Title** (850, width 118%, 20px): Bucket name, section headings.
+- **Card question** (850, width 118%, 8.6% of the card's width): "Guess the year".
+- **Card answer** (900, width 108%, 9.5% of the card's width, line height 1.04): the song name. The artist is 700 at 6%. The facts are 4.4%, labels 500 and values 750.
+- **Body** (500, 17px, line height 1.4). **Note** (500, 15px, soft). The smallest text on a screen is 14px.
+- **Buttons** (700, 17px). The main button is 800, 19px.
+- **Numbers** that change or are read aloud (pin, countdown): 900, `font-variant-numeric:tabular-nums`. A pin is written with a space in the middle: 123 456.
+- **The site address**: 800, width 72% (narrow), so it fits on one line.
+
+**Rules:** Sentence case everywhere, never all capitals except the "OR" between QR and pin. Headings are balanced (`text-wrap:balance`). A long name gets smaller; it is never cut with dots if it is the answer. No label or kicker above a heading.
+
+## Layout
+
+One question per screen, and one clear next step, always at the bottom on a phone. If a screen needs explaining, remove something from it first.
+
+- **Phone** (up to 859px wide): one column, at most 500px wide, 16px side margin plus the safe areas. Header 48px, then the card or content, then the main button at the bottom. Everything that isn't the next step goes in the menu.
+- **Phone header during a game:** Bucket name on the left, with "3 people, 3 songs" under it until the first song. On the right "Show QR" (only once a song has played) and the menu button. On the QR card the menu button becomes an X.
+- **Laptop** (from 860px wide and 501px high): two big cards, the song card and the join card, and one slim 44px bar on top with small controls. The cards are read from across the room; the bar only by the person at the laptop.
+- **TV** (from 1800 by 900): the laptop layout, 1.5 times bigger.
+- **Phone held sideways** (up to 500px high): two columns, tighter.
+- **Gaps:** 12px between blocks, 8 to 10px between controls that belong together, 14 to 20px inside boxes.
+- **Touch:** nothing you press is smaller than 44px high. Main buttons are 60px, others 52px.
+
+**The wall:** behind every screen, three equal rows of square album covers drift slowly sideways (110 and 140 seconds per round, the middle row the other way). A layer of room color lies on top: 50% on the start screen, 75% during the game, so text on it stays readable. In graphics, replace the covers with the drawn tiles from the kit.
+
+## Elevation & Depth
+
+Flat. Depth comes from the dark room against solid cards, not from effects. There are only two shadows:
+
+- **Lifted card** (`box-shadow:0 12px 40px #12030d99`): only tilted cards that lie on the wall.
+- **Note** (`box-shadow:0 12px 34px #12030d80`): onboarding notes.
+
+Behind a dialog the screen is dimmed with `#12030dcc`. Straight cards, buttons and panels have no shadow. Never add blur, inner shadows or colored glow.
+
+## Shapes
+
+Big, soft corners on everything, and circles for the record, faces and icon buttons.
+
+- 26px: song card, join card, dialogs. 28px: the start panel (on a phone only its top corners, because it is attached to the bottom edge).
+- 16px: buttons and inputs. 22px: chips. 12px: small buttons in the laptop bar. 10px: song thumbnails. 99px: pills.
+- Small tilted cards in a graphic: the corner is 5.5% of the card's height. Card proportions are 5 wide to 7 high.
+- No borders around boxes. A 2px cream border only marks a focused input.
+
+**Icons:** drawn as SVG on a 24 by 24 grid, line only, 2.2 thick, round ends and corners. They are `<symbol>`s at the top of `index.html`; reuse those, and draw new ones the same way. Without the repository at hand, take them from https://raw.githubusercontent.com/hakonjan/bopbucket/main/index.html. No icon library, no emoji.
+
+## Components
+
+### The song card (the signature)
+
+The whole brand in one object. It has a front (the question) and a back (the answer), in the same color.
+
+- **Front, top to bottom:** count pill "Bop #2 of 14", the question, the record, "Tap the card to reveal".
+- **Back, top to bottom:** picture (the photo of whoever dropped the song, or the album cover) filling the top edge to edge with the count pill in its top left corner, song name, artist, a thin line, then Album, Year and Dropped by in one size. Always this order.
+- **Only one side exists at a time.** It turns edge-on, swaps, and turns back. Never show both sides of one card, except in the fan.
+
+### The record
+
+A circle in ink with five thin groove rings, two soft light wedges, and a cream label with one dark arc that makes the spinning visible. Before the first song it stands still with a small ink dot in the middle and no ring. While guessing, the seconds left stand in the label instead of the dot, and a cream ring around the record empties clockwise. In the last five seconds the label turns ink and the number takes the card's color. Copy the SVG from the kit; don't redraw it.
+
+### The states of a game
+
+| State | Card | Main button |
+|---|---|---|
+| No songs yet | purple, "Waiting for songs" | "Waiting for songs", disabled |
+| Songs are in | purple, "Ready?", record without a number | "Play" |
+| Guessing | question color, front, countdown | "Next song" |
+| Time is up | the same, "Time's up! Tap the card to reveal" | "Next song" |
+| Revealed | same color, back | "Next song" |
+| After the last song | the last card stays | "Play all again": all songs once more, in a new random order with new questions |
+
+Friends can join and drop songs in every state. A player's phone shows the same card without buttons.
+
+### The fan (the picture of the game)
+
+Two cards side by side, the way they look on the start screen: a front to the left tilted -6 degrees, a back to the right tilted 4 degrees, overlapping slightly, the back on top. Use it when someone sees the game for the first time.
+
+### Buttons
+
+- **Main:** cream with ink text on the room; ink with cream text on a panel. One per screen, full width on a phone.
+- **Second:** lift on the room, panel-lift on a panel.
+- **Text button:** underlined, soft, 600. For skipping, leaving and help pages.
+- **Icon button:** a 48px circle in lift. It always has an `aria-label`.
+- **Delete:** danger, and only inside a warning that names what is lost. The safe choice sits next to it and has the focus.
+- **States:** pressed shrinks to 97%. Hover (only where a mouse exists) gets lighter on the room. Disabled is 45% opacity and says why in its text ("Waiting for songs"). Focus is a 3px outline with 3px of air.
+
+### Inputs
+
+Filled with lift, 16px corners, 54px high (64px and centered when it is the only thing on the screen). A cream border when focused. The placeholder is a real example ("Friday party", "80s rock for a party"). One input per screen.
+
+### Join card
+
+Cream. "Scan to join", QR in ink, a line with the "OR" pill, "Enter the pin at", the address, the pin. The QR and the pin are clearly either/or.
+
+### Messages
+
+Cream box with ink text, 15px and 600. Says what happened and what to do next, near the thing it is about.
+
+### Progress
+
+Three bars on top, 6px high: done in orange (#ff6a4d), the rest in lift. Only for the guest's three steps.
+
+### Motion
+
+| What | How |
+|---|---|
+| Standard easing | `cubic-bezier(.16,1,.3,1)`: fast start, soft landing |
+| Card flips | 110ms to the edge, swap, 260ms back, perspective 1100px |
+| New song | old card slides out left in 150ms, new one in from the right in 320ms, tilted 9 degrees on the way |
+| Record | one round in 2.4s, only while music plays |
+| Button | 120ms |
+| Onboarding note | thrown in from the side in 500ms, lands tilted 1.5 degrees |
+
+Motion copies real cards and records. Nothing bounces, pulses or fades in on scroll. With `prefers-reduced-motion`, everything stands still and still works.
+
+## Voice
+
+Like a friend explaining the game over the music: short, plain, a bit cheeky. Second person. Contractions.
+
+- **Length:** a heading is at most 6 words, a sentence at most about 15.
+- **Buttons** say what happens: "Create a Bucket", "Done, drop 3 songs", "Join without songs".
+- **Errors** say what to do: "No songs found. Try the artist and title together."
+- **Jokes** go in the calm moments (themes, the first reveal), never in errors or warnings.
+- **Real lines to match:** "Steal one from Game ideas, or go completely rogue." / "Didn't know Leo had such good taste!" / "Pick songs your friends will know, or fight about." / "Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public."
+
+**Words**
+
+| Write | Not |
+|---|---|
+| Bop Bucket | BopBucket, bop bucket, BOP BUCKET |
+| Bucket (capital B) | room, lobby, playlist, game session |
+| drop a song into the Bucket | add, upload, submit |
+| pin | code, game code |
+| host, player, friends | admin, users, participants |
+| reveal, tap the card | flip, show answer |
+| Bop #2 of 14 | Track 2/14, Round 2 |
+
+**The tagline** is exactly: The music party game to uncover your friends' real music taste. In a design it stands **without a full stop at the end**.
+
+Never write: "ultimate", "revolutionary", "take your party to the next level", "vibes", exclamation marks in a row, hashtags in the design, emoji.
+
+## Ads and Graphics
+
+An ad is one loud card in a dim room, plus one line. Same colors, font, card and voice as the game.
+
+### Build it like this
+
+1. **Pick one idea** from the angles below. One ad, one idea.
+2. **Start from `design/kit.html`.** It draws the wall, the front, the back, the record and the text, in all sizes. Open it in a browser with `?size=4x5`, `9x16`, `1x1` or `og`. The comment on top of the file lists the other settings (hero, kind, headline, line) and how to turn it into a picture. If you use another tool, copy its proportions.
+3. **Background:** room color with the wall of drawn tiles under 75% room color.
+4. **Hero:** one card front, or the fan. In 4:5 and 1:1 it takes about half of the height. In 9:16 it is as big as the safe area allows, so keep the headline to two lines.
+5. **Headline:** display type in cream, at most 7 words, font size 8 to 10% of the picture's width (6% in the wide format).
+6. **Below or beside it:** the name "Bop Bucket" and one short line, font size at least 3% of the picture's width (2.5% in the wide format). Nothing else. What is printed on the card may be smaller, because the card is a picture; if a message depends on it (who dropped it, a funny song), use a single back instead of the fan. No fake button drawn into the picture: the ad platform adds a real one.
+
+### Angles that fit the game
+
+| Angle | Headline examples | Hero |
+|---|---|---|
+| Who dropped it | "Who dropped this?" | green card, "Guess who dropped it" |
+| Guilty secrets | "Your friends have terrible taste" | the fan, with a silly made-up song on the back |
+| Rivalry | "You don't know your friends' music" | green card |
+| Simple | "Everyone drops songs. Everyone guesses." | the fan |
+| Themes | "Drop the song you'd deny liking" | pink card |
+
+These lines are drafts, not approved slogans. The only approved line is the tagline.
+
+### What you may put in a public ad
+
+| Allowed | Not allowed |
+|---|---|
+| Cards, record, wall tiles and icon drawn from this brief | Real album covers |
+| Made-up songs, artists and albums (list below) | Song clips, or any music without a license for ads |
+| Music with a license that covers ads | Names, photos or lookalikes of real artists |
+| Photos the owner supplies, with a yes from everyone in them | Photos of players from a game, or anything from a real Bucket |
+| Stock photos with a model release that covers ads | The singing group on the start screen, until its release has been checked with the photographer |
+| First names from the list below | Logos of Spotify, Apple, Kahoot or others, or hints that they are partners |
+
+`bopbucket-preview.png` is the picture shown when the link is shared. It contains that photo and a real song, so don't use it as an ad.
+
+**Made-up content to use:**
+
+| Song | Artist | Album | Year | Dropped by |
+|---|---|---|---|---|
+| Glitter on the Bus | The Late Taxis | Night Shift | 1984 | Leo |
+| Two Left Shoes | Mona Vale | Kitchen Disco | 1999 | Anna |
+| Window Seat | Paper Tigers | Long Way Round | 2011 | Sam |
+
+Where the card needs a face, use the person symbol from the kit: soft on lift.
+
+**True claims:** free, no app to install, no account, no ads in the game, works in the phone's browser, one device plays the music and everyone else joins with a QR or a pin. **Never claim:** full songs (clips are 30 seconds), automatic scoring, number of players, reviews, awards, or anything else that isn't in PRODUCT.md.
+
+### Sizes for Meta (Facebook and Instagram)
+
+Checked December 2026 in guides that quote Meta's own. Check again before a campaign.
+
+| Where | Size | Text next to the ad |
+|---|---|---|
+| Feed | 1440 x 1800 (4:5) | main text up to 125 characters, headline up to 27 |
+| Stories and Reels | 1440 x 2560 (9:16) | main text up to 125 in Stories, 44 in Reels; headline up to 27 is safe everywhere |
+| Carousel | 1080 x 1080 (1:1) or larger | main text up to 80, headline up to 20 |
+| Link preview | 1200 x 630 | none |
+
+- **9:16 safe area:** keep all text, faces and the important part of the card out of the top 14%, the bottom 35% and 6% on each side. On 1440 x 2560 that leaves x 87 to 1353 and y 359 to 1664. The wall fills the rest.
+- **Meta rejects** ads that say or imply something personal about the reader (age, religion, sexuality, health, money, name). Talk about the game and "your friends", not about who the reader is.
+- **Video:** show in this order: a card with the question, the countdown, the flip, the name of who dropped it. The first second must already show the card. It must work without sound. 6 to 15 seconds.
+- **Button:** suggest the one closest to "play" in Meta's own list, otherwise "Learn more". It leads to https://hakonjan.github.io/bopbucket/.
+- **Deliver** PNG or JPG in 4:5 and 9:16, two or three different ideas rather than one idea in different colors, and the main text and headline as plain text beside each one.
+- **Agents make drafts.** Publishing an ad or spending money needs the owner's yes.
+
+### Other graphics
+
+- **Icon:** `icon.svg`, a round purple record without a square. Never tilt, recolor or outline it.
+- **There is no separate logo.** The name is written "Bop Bucket" in display type, on one line or as two lines, "Bop" over "Bucket".
+- **Slides, posters, emails:** room background or a cream page, one card color per page with its meaning kept, Archivo.
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** start every design with the question: what is the one loud thing here?
+- **Do** use the hex values above exactly.
+- **Do** keep the words on the card matching its color.
+- **Do** keep text at 4.5:1 contrast or better. Ink on any card color, and cream or soft on room or lift, all pass.
+- **Do** test at 390 x 844 and 1440 x 900, with a long song name (such as "Supercalifragilisticexpialidocious") and an empty state.
+- **Do** say which real devices you did not test on.
+
+### Don't:
+
+- **Don't** add gradients, glass, neon, glow, outlines around cards, or hard offset shadows.
+- **Don't** add a second font, thin type, or all capitals.
+- **Don't** put cream or white text on a card color.
+- **Don't** put two main buttons on a screen, or a new screen where a sentence would do.
+- **Don't** add scoring, themes to choose from, or a tutorial before the start screen. They were considered and left out on purpose.
+- **Don't** give guests an onboarding. They join in the middle of a party.
+- **Don't** use emoji, mascots, confetti, music notes, headphones, microphones or disco balls as decoration. The record is the only music symbol.
+- **Don't** redesign the look unless the owner asks for exactly that.
+
+## Final check
+
+Answer each with yes before you deliver. If one is no, fix it first.
+
+1. Is there exactly one loud thing, and do you see it first at thumbnail size?
+2. Does each card's color match its question?
+3. Is all text on color, cream and panel ink, and all text on the room cream or soft?
+4. Is everything in Archivo, with headings heavy and wide?
+5. Are the words from the word table, in sentence case, with no emoji, and the tagline without a full stop?
+6. Game screen: one main button, 44px touch targets, visible focus, still usable with reduced motion, no sideways scrolling on a phone?
+7. Ad: no real covers, songs, artists, players or logos, only true claims, and the text inside the safe area?
+8. Did you look at the finished picture yourself, not only at the code?
