@@ -342,7 +342,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="p-privacy"><p>No accounts, cookies or ads. Everything in a Bucket is encrypted on its way between phones, and only people in it can see names, photos and who dropped what. They are deleted with the Bucket, and the host can remove you, your photo and your songs before that.</p>
   <p>The encrypted copy passes through two public relays, HiveMQ and EMQX, which may keep it until the host deletes the Bucket.</p>
   <p>The game counts how it is used, like which buttons are tapped and which songs are in a Bucket. It goes to PostHog in the EU. Names, photos, searches, pins and who dropped which song are never part of it.</p>
-  <p>Song searches go to Apple and Deezer, who provide the clips and covers. AI requests go to Pollinations, and MusicBrainz is used to check years. The photo on the start screen is by Singa Karaoke on Unsplash.</p></div>
+  <p>Song searches go to Apple and Deezer, who provide the clips and covers. AI requests go to Pollinations, and Apple and MusicBrainz are used to check years. The photo on the start screen is by Singa Karaoke on Unsplash.</p></div>
 </div></dialog>
 <audio id="audio" preload="auto" playsinline></audio>
 <script src="vendor/mqtt.min.js"></script>
@@ -451,8 +451,18 @@ function receive(o){
   if(o.pid&&blocked[o.pid])return;
   if(o.del)delete songs[o.i];
   else songs[o.i]={i:o.i,t:str(o.t,200),a:str(o.a,200),al:str(o.al,200),y:str(o.y,4),p:okUrl(o.p),art:okUrl(o.art),s:o.s==='d'?'d':'a',id:str(o.id,20),g:str(o.g,40),by:str(o.by,24),pid:str(o.pid,20)};
-  save('songs:'+room,songs);tell();drawHost();
+  save('songs:'+room,songs);tell();drawHost();checkYears();
 }
+// the host looks up the year each song first came out, because a phone may only know the year of the album. One at a time, the next song first, since Apple allows about 20 requests a minute
+let years={},yearsOn=false;const noYear={};
+const rightYear=s=>{const y=years[s.k];if(y&&(!s.y||y<s.y))s.y=y;return s};
+async function checkYears(){if(yearsOn)return;yearsOn=true;
+  try{while(isHost&&room){const at=room,l=deck().filter(s=>!(s.k in years)&&(noYear[at+s.k]||0)<3&&s.names.some(n=>n!=='AI'));if(!l.length)break; // the AI's songs already have theirs
+    const s=l.find(x=>x.k===cur?.k)||l.find(x=>x.k===upcoming?.k)||l[0];
+    if(Date.now()>appleDown){let y;try{y=firstYear(await apple(s.a+' '+clean(s.t.replace(FEAT,''))),s)}catch{appleDown=Date.now()+60000;noYear[at+s.k]=(noYear[at+s.k]||0)+1}
+      if(room!==at)continue;
+      if(y!==undefined){years[s.k]=y;save('years:'+room,years);if(upcoming?.k===s.k)rightYear(upcoming);if(cur?.k===s.k){rightYear(cur);if(onCard===cur)$('year').textContent=cur.y||'?';tell()}}}
+    await wait(5000)}}finally{yearsOn=false}}
 function receivePhoto(o){
   if(!o||typeof o.pid!=='string'||!o.pid||o.pid.length>20||blocked[o.pid])return;
   if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(o.img)&&o.img.length<200000)photos[o.pid]=o.img;else delete photos[o.pid];
@@ -465,7 +475,7 @@ const liveCard=()=>({q:songT,c:cur.kind,l:!!revealed,on:!audio.paused&&!audio.en
   r:hostShows?{t:cur.t,a:cur.a,al:cur.al,y:cur.y,art:cur.art,names:cur.names,pids:cur.pids.slice(0,3)}:null});
 let tellT;function tell(ms=300){clearTimeout(tellT);tellT=setTimeout(()=>{if(!room)return;const n=deck().length;bucketSize();send('/n',{v:Date.now(),live:cur?liveCard():null,n,p:crowd().filter(e=>e.name!=='AI').length,at:cur?Math.max(1,n-remaining().length):0,b:load('bname:'+room,'')})},ms)}
 const key=s=>(s.t.replace(/[([].*$/,'').replace(/ - .*$/,'')+'|'+s.a.split(/,|&| feat/i)[0]).toLowerCase().replace(/[^\p{L}\p{N}|]/gu,'');
-function deck(){const m=new Map();for(const s of Object.values(songs)){const k=key(s),h=m.get(k);if(h){if(!h.names.includes(s.by))h.names.push(s.by);if(s.pid&&!h.pids.includes(s.pid))h.pids.push(s.pid)}else m.set(k,{...s,k,names:[s.by],pids:s.pid?[s.pid]:[]})}return[...m.values()]}
+function deck(){const m=new Map();for(const s of Object.values(songs)){const k=key(s),h=m.get(k);if(h){if(!h.names.includes(s.by))h.names.push(s.by);if(s.pid&&!h.pids.includes(s.pid))h.pids.push(s.pid)}else m.set(k,rightYear({...s,k,names:[s.by],pids:s.pid?[s.pid]:[]}))}return[...m.values()]}
 const remaining=()=>deck().filter(s=>!played.includes(s.k)&&s.k!==cur?.k);
 const clean=t=>t.replace(/\s*([([]| - ).*(remaster|version|edit|mono|stereo).*$/i,'');
 const plural=n=>n===1?'1 song':n+' songs';
@@ -628,17 +638,17 @@ async function launch(list){const n=$('bname').value.trim(),old=load('host',null
 $('createForm').onsubmit=e=>{e.preventDefault();if(bucketNamed())launch([])};
 $('withAI').onclick=()=>{if(bucketNamed()){history.pushState({st:'mix'},'');mixing()}};
 // a Bucket this device already hosts
-function openOld(){room=load('host',null);isHost=true;songs=load('songs:'+room,{});played=load('played:'+room,[]);photos=load('photos:'+room,{});people=load('people:'+room,{});blocked=load('blocked:'+room,{});mine=[];picks=[];cur=upcoming=null;idle('')}
-$('resume').onclick=()=>{openOld();track('bucket_opened_again',{songs:deck().length,played:played.length});openHost();connect()};
+function openOld(){room=load('host',null);isHost=true;songs=load('songs:'+room,{});played=load('played:'+room,[]);photos=load('photos:'+room,{});people=load('people:'+room,{});blocked=load('blocked:'+room,{});years=load('years:'+room,{});mine=[];picks=[];cur=upcoming=null;idle('')}
+$('resume').onclick=()=>{openOld();track('bucket_opened_again',{songs:deck().length,played:played.length});openHost();connect();checkYears()};
 $('exit').onclick=async()=>{const n=deck().length;
   if(await sure('Exit and delete this Bucket?','Everyone is removed, and '+(n?(n===1?'the song':'all '+plural(n))+' and photos are':'everything in it is')+' deleted. You can\'t undo this.','Delete Bucket','Stay')){$('menu').close();endRoom()}};
 function startRoom(n){
-  room=rid(16);isHost=true;save('host',room);save('bname:'+room,n);songs={};photos={};people={};blocked={};played=[];cur=upcoming=null;mine=[];picks=[];audio.pause();$('title').textContent='';side(false);idle('');
+  room=rid(16);isHost=true;save('host',room);save('bname:'+room,n);songs={};photos={};people={};blocked={};years={};played=[];cur=upcoming=null;mine=[];picks=[];audio.pause();$('title').textContent='';side(false);idle('');
   history.replaceState(null,'',location.pathname+(TEST?'?test':''));connect();openHost()}
 function endRoom(){for(const s of remaining())track('song_waiting_at_end',songInfo(s));track('bucket_deleted',{songs:deck().length,people:crowd().filter(e=>e.name!=='AI').length,played:played.length});audio.pause();send('/n',{end:1});
   for(const t of[...Object.keys(songs).map(i=>'/s/'+i),...Object.keys(photos).map(i=>'/p/'+i)])wipe(t);
   const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;clearTimeout(tellT);stopWait();say('net','');setTimeout(()=>old.forEach(c=>c.end()),8000);
-  try{localStorage.removeItem('host');for(const k of['songs','photos','people','blocked','played','mine','picks','joined','bname','code'])localStorage.removeItem(k+':'+was)}catch{}
+  try{localStorage.removeItem('host');for(const k of['songs','photos','people','blocked','played','years','mine','picks','joined','bname','code'])localStorage.removeItem(k+':'+was)}catch{}
   landing()}
 // party covers behind the start screen, 1970s to 2020s, mixed with Icelandic ones. Shown from Apple's own servers, like the covers in the game
 const COVERS=`Music125/v4/69/4d/b4/694db440-1fdd-0112-16a0-ae501501cb32/14UMGIM07610.rgb.jpg Music112/v4/0c/f3/fe/0cf3fea7-5d28-d10f-93a8-f2188866b68d/5690738001322_Cover.jpg Music115/v4/ee/49/ac/ee49accc-78bd-bcdb-1aff-c40c1ac3ccc4/074643959520.jpg Music221/v4/88/85/6e/88856e99-7323-7737-3634-435da9fcefa0/13UABIM59225.rgb.jpg Music122/v4/92/5d/89/925d89ee-fd6f-46e6-32eb-ef61ef8d80bf/5690738058586_Cover.jpg Music115/v4/ab/f6/3d/abf63d25-a582-a1ef-dcc1-65dcda1ecbcb/mzi.klximtlq.jpg Music211/v4/73/27/6d/73276d48-69bd-d691-15df-b2d606cb5784/5056167123125.jpg Music123/v4/6f/ab/10/6fab1076-6c3c-7346-5003-fe902066e2d5/07UMGIM07720.rgb.jpg Music122/v4/6a/6a/83/6a6a8324-100a-1513-09d6-289bb5bc7933/5690738631123_Cover.jpg Music211/v4/00/17/f2/0017f24f-e580-b77a-71a8-1bc7b75881bf/603497822065.jpg Music/72/5b/84/mzi.cpvzvkqh.jpg
@@ -728,10 +738,16 @@ function jsonp(url,ms=6000){return new Promise((ok,no)=>{const cb='cb'+rid(10),s
   const end=(f,v)=>{clearTimeout(t);sc.remove();window[cb]=()=>{};f(v)};const t=setTimeout(()=>end(no,Error('timeout')),ms);
   window[cb]=d=>end(ok,d);sc.onerror=()=>end(no,Error('blocked'));sc.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.append(sc)})}
 const album=v=>(v||'').replace(/ - (Single|EP)$/,'').replace(/\s*[(\[][^)\]]*\b(deluxe|remaster(ed)?|expanded|anniversary|edition|bonus)\b[^)\]]*[)\]]/gi,'').trim()||v||'';
-async function apple(q){const r=await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=25&term='+encodeURIComponent(q),4000);
-  return r.results.filter(x=>x.previewUrl).map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),p:x.previewUrl,al:album(x.collectionName),art:(x.artworkUrl100||'').replace('100x100','600x600'),s:'a',id:String(x.trackId),g:x.primaryGenreName||''}))}
+// no media=music here: with it, Apple sends iPhones to the Music app instead of answering
+async function apple(q){const r=await jsonp('https://itunes.apple.com/search?entity=song&limit=25&term='+encodeURIComponent(q),4000);
+  const l=r.results.filter(x=>x.previewUrl).map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),p:x.previewUrl,al:album(x.collectionName),art:(x.artworkUrl100||'').replace('100x100','600x600'),s:'a',id:String(x.trackId),g:x.primaryGenreName||''}));return l.map(x=>({...x,y:firstYear(l,x)||x.y}))}
 async function deezer(q){const r=await jsonp('https://api.deezer.com/search?limit=25&output=jsonp&q='+encodeURIComponent(q));
   return(r.data||[]).filter(x=>x.preview).map(x=>({t:x.title,a:x.artist.name,y:'',p:x.preview,al:album(x.album.title),art:x.album.cover_big||'',s:'d',id:String(x.id)}))}
+// the year a song first came out: the earliest one Apple lists for the same title and artist. A live version, a remix or "Taylor's Version" is a song of its own
+const bare=t=>flat(t.replace(FEAT,'').replace(/\s*(?:[([]| - )(?![^)\]]*\b(?:live|remix|acoustic|demo)\b)[^)\]]*\b(?:remaster(?:ed)?|mono|stereo|(?:album|single|original|radio|international|full length) (?:version|edit|mix))\b.*$/i,''));
+function firstYear(l,s){const T=bare(s.t),A=flat(s.a),n={};if(!T||!A)return'';
+  for(const x of l){const B=flat(x.a);if(/^(19|20)\d\d$/.test(x.y)&&B&&(A.includes(B)||B.includes(A))&&bare(x.t)===T)n[x.y]=(n[x.y]||0)+1}
+  const [a,b]=Object.keys(n).sort();return b&&n[a]===1&&n[b]>2?b:a||''} // one album alone with an earlier year is a mistake in the catalogue
 let appleDown=0;
 async function find(q){if(Date.now()>appleDown){try{const r=await apple(q);if(r.length)return r}catch{appleDown=Date.now()+60000}}return deezer(q)}
 let qT,qN=0;$('q').oninput=()=>{clearTimeout(qT);qT=setTimeout(search,600)};$('q').onkeydown=e=>{if(e.key==='Enter'){clearTimeout(qT);search();$('q').blur()}};
@@ -874,7 +890,7 @@ function nudge(on){clearTimeout(nudgeT);$('card').classList.remove('nudge');if(o
 
 /* ---------- boot ---------- */
 if(!room)landing();
-else{if(isHost){wall(400);openOld();openHost()}
+else{if(isHost){wall(400);openOld();openHost();checkYears()}
   else{wall(200);$('live').append($('card').parentNode);show('guest');if(load('joined:'+room,0)&&mine.length)save('done:'+room,1);setStep(load('done:'+room,0)?'in':load('joined:'+room,0)?'songs':'welcome');drawNews();
     try{if(sessionStorage.getItem('typed')===room){sessionStorage.removeItem('typed');if(step==='welcome')setStep('name')}}catch{}}connect()}
 addEventListener('hashchange',()=>location.reload());
