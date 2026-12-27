@@ -165,8 +165,10 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 .slot{min-height:0;container-type:size;display:grid;place-items:center;position:relative}
 #card{--card:#ff6a4d;/* waiting: orange, because it is not on a bingo card. The five other colors each mean something to guess, see KINDS */position:relative;width:min(100cqw,71cqh);height:min(152cqw,100cqh);container-type:inline-size;color:var(--ink)}
 .face{position:absolute;inset:0;border-radius:26px;overflow:hidden;background:var(--card)}
-#front{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;justify-items:center;align-items:center;gap:2cqw;padding:5cqw 7cqw 6cqw}
-#ask{grid-row:2;font-size:8.6cqw;text-align:center}
+#front{display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);justify-items:center;align-items:center;gap:2cqw;padding:5cqw 7cqw 6cqw}
+:where(#front>*){grid-column:1}#ask{grid-row:2;font-size:8.6cqw;text-align:center}
+/* a new card says only what to guess, as big as it gets. Then its two lines move up to their place, the record is put on and the music starts, see draw() */
+#ask>span{display:inline-block;white-space:nowrap}#card.intro #ask>span{display:block;width:max-content;margin:auto}#card.intro :is(.disc,#tip){visibility:hidden}#card.intro #ask{grid-row:2/5;font-size:13.4cqw;line-height:1}
 #pics{grid-area:1/1}.info{grid-area:2/1}#noA,#noB{white-space:nowrap;padding:.35em .7em;border-radius:99px;background:var(--ink);color:var(--cream);font-size:max(14px,4.2cqw);line-height:1.2}#noA{grid-row:1}#noB{grid-area:1/1;place-self:start;margin:3.4cqw}
 #act{grid-row:4;width:100%;position:relative;z-index:1;/* songs fly in from behind it */display:grid;gap:1.6cqh;text-align:center}#front .tap{font-weight:700;font-size:max(15px,4.600cqw);line-height:1.25}.tap:empty{display:none}
 .disc{grid-row:3;width:min(78cqw,100%);max-height:100%;aspect-ratio:1;display:block}.disc .label{transform-box:fill-box;transform-origin:center;animation:spin 2.400s linear infinite paused}.on .disc .label{animation-play-state:running}@keyframes spin{to{transform:rotate(1turn)}}
@@ -250,6 +252,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 /* laptop card, front: the record fills it */
 @container wide (min-aspect-ratio:4/5){
   #front{padding:3cqh 3cqw;gap:1.5cqh;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto}#ask{grid-area:1/1;justify-self:start;text-align:left;font-size:min(8cqh,6cqw)}#noA{grid-area:1/2;font-size:max(15px,min(4cqh,3.4cqw))}
+  #card.intro #ask{grid-area:2/1/3/3;justify-self:center;text-align:center;font-size:min(13.4cqw,24cqh)}
   #front :is(.disc,#scene){grid-area:2/1/3/3}#act{grid-area:3/1/4/3}#front .tap{font-size:max(16px,3.4cqh)}
   #faces{--f:min(42cqw,30cqh)}#title{font-size:min(9.5cqw,7.6cqh)}#title.long{font-size:min(7.4cqw,5.6cqh)}#artist{font-size:min(6cqw,4.6cqh)}.facts{font-size:min(4.4cqw,3.6cqh)}
   .store{margin-top:2cqh;font-size:max(14px,min(4.4cqw,3.6cqh))}#storeA img{height:max(36px,min(10cqw,6.6cqh))}
@@ -257,7 +260,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 /* laptop card, front: the record on one half, the question on the other, where the answer comes. They have a column each, so no number is too long */
 @container wide (min-aspect-ratio:23/20){
   #front{--p:3cqw;padding:var(--p);gap:1cqh 3cqw;grid-template:auto minmax(0,1fr) auto/min(100cqh - 2*var(--p),58cqw) minmax(0,1fr)}
-  #front :is(.disc,#scene){grid-area:1/1/4/2}#act{grid-area:3/2}#noA{grid-area:1/2;justify-self:start;font-size:max(16px,2.8cqw)}#ask{grid-area:2/2;font-size:min(6.4cqw,12cqh)}#card[data-lobby] #ask{font-size:min(5.4cqw,12cqh)}#front .tap{font-size:max(16px,2.4cqw)}
+  #front :is(.disc,#scene){grid-area:1/1/4/2}#act{grid-area:3/2}#noA{grid-area:1/2;justify-self:start;font-size:max(16px,2.8cqw)}#ask{grid-area:2/2;font-size:min(6.4cqw,12cqh)}#card[data-lobby] #ask{font-size:min(5.4cqw,12cqh)}#card.intro #ask{grid-area:1/1/3/3;font-size:min(12cqw,26cqh)}#front .tap{font-size:max(16px,2.4cqw)}
 }
 /* laptop card, back: the whole square cover on one half, text on the other, both in the middle, and the button along the bottom, where Reveal was.
    The name starts level with the top of the cover, and the last line ends level with its bottom unless the text is long */
@@ -533,7 +536,7 @@ function receivePhoto(o){
 let sizeWas='';function bucketSize(){const all=deck(),l=crowd().filter(e=>e.name!=='AI'),now=[room,l.length,all.length].join();if(now===sizeWas)return;sizeWas=now;track('bucket_size',{people:l.length,songs:all.length,people_with_songs:l.filter(e=>e.c).length,people_with_photo:l.filter(e=>photos[e.p]).length,most_songs_by_one:Math.max(0,...l.map(e=>e.c)),ai_songs:all.filter(s=>!s.pid&&s.by==='AI').length,same_song_twice:all.filter(s=>s.names.length>1).length})}
 // what the players' phones show: the same card, in the same state. The song itself is only sent once the host has turned the card
 let hostShows=false;
-const liveCard=()=>({q:songT,c:cur.kind,l:!!revealed,on:!audio.paused&&!audio.ended,s:Math.round((audio.currentTime||0)*10)/10,d:Math.round(audio.duration||30),z:Date.now(),
+const liveCard=()=>({q:songT,c:cur.kind,l:!!revealed,w:opening,on:!audio.paused&&!audio.ended,s:Math.round((audio.currentTime||0)*10)/10,d:Math.round(audio.duration||30),z:Date.now(),
   r:hostShows?{t:cur.t,a:cur.a,al:cur.al,y:cur.y,art:cur.art,u:storeOf(cur),names:cur.names,pids:cur.pids.slice(0,3)}:null});
 let tellT;function tell(ms=300){clearTimeout(tellT);tellT=setTimeout(()=>{if(!room)return;const n=deck().length;bucketSize();send('/n',{v:Date.now(),live:cur?liveCard():null,n,p:crowd().filter(e=>e.name!=='AI').length,at:cur?Math.max(1,n-remaining().length):0,b:load('bname:'+room,''),...(cur?{}:{who:around().slice(0,40),say:rumors()})})},ms)}
 const key=s=>(s.t.replace(/[([].*$/,'').replace(/ - .*$/,'')+'|'+s.a.split(/,|&| feat/i)[0]).toLowerCase().replace(/[^\p{L}\p{N}|]/gu,'');
@@ -594,7 +597,7 @@ for(const b of document.querySelectorAll('[data-rate]'))b.onclick=async()=>{rati
 function fit(e){if(!e.clientWidth)return;e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>12&&(e.scrollWidth>e.clientWidth||e.scrollHeight>46))e.style.fontSize=(f-=.5)+'px'}
 const fitName=()=>{fit($('bucketName'));if($('menu').open)fit($('menuT'))};addEventListener('resize',fitName);document.fonts?.ready.then(fitName);
 // one big button for the whole game, always in the same place: Reveal, Next song, Reveal, Next song. Under the card on a phone, on the card on a laptop
-function buttons(){if(!isHost)return;const r=remaining().length,guess=!!cur&&!shown,n=deck().length,go=r?'Next song'+icon('next'):'Play all again',begin=!n?'Waiting for songs':r===n?'Start the game'+icon('play'):r?'Keep playing':'Play all again',show=!cur?begin:(timeUp()?"Time's up! ":'')+'Reveal';
+function buttons(){if(!isHost)return;const r=remaining().length,guess=!!cur&&!shown,n=deck().length,go=r?'Next song'+icon('next'):'Play all again',begin=!n?'Waiting for songs':r===n?'Start the game'+icon('play'):r?'Keep playing':'Play all again',show=!cur?begin:opening?'Play now'+icon('play'):(timeUp()?"Time's up! ":'')+'Reveal';
   for(const[i,t]of[['go',begin],['next',!cur||guess?show:go],['next2',go],['show',show]])if($(i).innerHTML!==t)$(i).innerHTML=t;$('skip').hidden=!guess||!r;$('new').hidden=$('new2').hidden=!cur||guess||r>0}
 function drawHost(){
   const n=deck().length;
@@ -639,8 +642,8 @@ let bag=[],lastKind=-1;
 function pickKind(s){const fair=k=>k!==lastKind&&({album:s.al&&flat(album(s.al))!==flat(clean(s.t)),year:/^\d{4}$/.test(s.y),player:s.pids.length&&crowd().filter(e=>e.c&&e.name!=='AI').length>1}[KINDS[k][0]]??true);
   let i=bag.findIndex(fair);if(i<0){const more=KINDS.map((_,k)=>k).filter(k=>!bag.includes(k));for(let a=more.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[more[a],more[b]]=[more[b],more[a]]}bag.push(...more);i=bag.findIndex(fair)}
   return lastKind=bag.splice(i,1)[0]}
-function paintKind(k){if($('card').hasAttribute('data-lobby')){$('card').removeAttribute('data-lobby');$('ask').setAttribute('aria-live','polite');clearScene()}const q=KINDS[k]||KINDS[0];$('card').style.setProperty('--card',q[2]);$('ask').textContent=q[1]}
-function idle(t){$('card').style.removeProperty('--card');$('card').toggleAttribute('data-lobby',true);$('ask').setAttribute('aria-live','off');$('noA').hidden=true;if(t!==null)$('ask').textContent=t;ring(0);count('')}
+function paintKind(k){if($('card').hasAttribute('data-lobby')){$('card').removeAttribute('data-lobby');$('ask').setAttribute('aria-live','polite');clearScene()}const q=KINDS[k]||KINDS[0];$('card').style.setProperty('--card',q[2]);$('ask').replaceChildren(...q[1].match(/^(\S+ \S+) (.+)/).slice(1).flatMap((w,i)=>[i?' ':'',el('span',{textContent:w})]));$('card').classList.toggle('intro',opening)}
+function idle(t){opening=false;$('card').classList.remove('intro');$('card').style.removeProperty('--card');$('card').toggleAttribute('data-lobby',true);$('ask').setAttribute('aria-live','off');$('noA').hidden=true;if(t!==null)$('ask').textContent=t;ring(0);count('')}
 /* ---------- before the first song ----------
 The wait has a job: suspense. The pile grows with every song, and the card spreads rumors about what is in it, so people start blaming each other before the first song plays.
 A rumor never names a song, an artist or a person. New ones wait until songs from two more people are in, so nobody can tell from the timing whose song it is about.
@@ -735,26 +738,38 @@ function scene(who,n){const box=$('scene'),W=box.clientWidth,H=box.clientHeight;
     if(i>=had&&!still.matches&&flying<8){flying++;c.animate([{transform:'translate('+from[0]+'px,'+from[1]+'px) rotate(-60deg) scale(.4)'},{transform:to}],{duration:550,delay:(i-had)*90,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}).finished.catch(()=>{}).then(()=>flying--)}})}
 new ResizeObserver(()=>{if(room&&$('card').hasAttribute('data-lobby')&&(isHost||step==='in'))lobby()}).observe($('scene'));
 function choose(){const r=remaining();upcoming=!r.length?null:r[Math.floor(Math.random()*r.length)];if(upcoming){upcoming.ready=freshClip(upcoming)}return upcoming}
+// People want to know what to listen for before they hear anything. So every song starts in silence, with nothing but the question on the card, for OPENING ms.
+// Nobody has to press anything, and the clip loads meanwhile. A tap, or the big button, starts the music at once. It never turns the card
+const OPENING=2400;let opening=false,playNow=()=>{},musicT=0;
+function settle(){const c=$('card');if(!c.classList.contains('intro'))return;const lines=[...$('ask').children],box=e=>e.getBoundingClientRect(),was=lines.map(box);c.classList.remove('intro');if(still.matches)return;const now=lines.map(box);
+  // each line goes from its big place to its small one. In percent of the line itself, so the zoom on a TV doesn't matter.
+  // When both fit on one line, the second goes under its place first and then up beside the other, so they never cross
+  const up=now[1].top<now[0].bottom-now[1].height/2,put={transformOrigin:'0 0',transform:'none'},ease='cubic-bezier(.16,1,.3,1)';
+  lines.forEach((e,i)=>{const a=was[i],b=now[i];if(b.width)e.animate([{...put,transform:'translate('+(a.left-b.left)/b.width*100+'%,'+(a.top-b.top)/b.height*100+'%) scale('+a.width/b.width+')',easing:up?'cubic-bezier(.3,.7,.3,1)':ease},
+    ...(up?[{...put,transform:i?'translate(0,105%)':'none',offset:.5,easing:'cubic-bezier(.4,0,.2,1)'}]:[]),put],480)});
+  // the record comes when the words are out of its way
+  document.querySelector('.disc').animate([{transform:'scale(.88)',opacity:0},{opacity:1,offset:.35},{transform:'none',opacity:1}],{duration:420,delay:up?300:180,easing:ease,fill:'backwards'})}
 const audio=$('audio');let songT=0,revealed=0;
 const songInfo=s=>s?{song:s.t,artist:s.a,album:s.al,year:s.y,genre:s.g||'',song_from:'apple',song_id:s.id,decade:decadeOf(s.y),dropped_by:s.names.includes('AI')?'ai':'person',dropped_times:s.names.length}:{};
-const songNow=()=>{const n=deck().length;return{...songInfo(cur),question:KINDS[cur.kind]?.[0],song_number:Math.max(1,n-remaining().length),of:n,seconds:secs(songT),clip_second:Math.round(audio.currentTime||0),was_revealed:!!revealed,seconds_to_reveal:revealed?Math.round((revealed-songT)/100)/10:undefined}};
+const songNow=()=>{const n=deck().length;return{...songInfo(cur),question:KINDS[cur.kind]?.[0],song_number:Math.max(1,n-remaining().length),of:n,seconds:secs(songT),clip_second:Math.round(audio.currentTime||0),was_revealed:!!revealed,seconds_to_reveal:revealed?Math.round((revealed-musicT)/100)/10:undefined}};
 async function draw(){
   hideRate();nudge(false);engine();
   say('gmsg','');
   if(!upcoming||!remaining().some(s=>s.k===upcoming.k))choose();
   if(!upcoming){track('played_all_again',{songs:played.length});played=[];cur=null;choose();if(!upcoming)return drawHost()}
-  if(cur)track('song_done',songNow());songT=Date.now();revealed=0;hostShows=false;cur=upcoming;cur.tries=0;cur.kind=pickKind(cur);played.push(cur.k);save('played:'+room,played);upcoming=null;
-  audio.pause();loaded=null;clock();deal(cur);
-  const mineNow=cur;
-  await Promise.race([cur.ready,new Promise(ok=>setTimeout(ok,8000))]);
+  if(cur)track('song_done',songNow());songT=musicT=Date.now();revealed=0;hostShows=wanted=false;opening=true;cur=upcoming;cur.tries=0;cur.kind=pickKind(cur);played.push(cur.k);save('played:'+room,played);upcoming=null;
+  audio.pause();loaded=null;clock();deal(cur);drawHost();tell(0);
+  const mineNow=cur,load1=()=>{if(mineNow!==cur||loaded===cur||!cur.p)return;audio.src=cur.p;loaded=cur;if(sound)turnTo(volume(cur),0)};
+  await Promise.all([Promise.race([cur.ready.then(load1),wait(8000)]),Promise.race([new Promise(ok=>playNow=ok),wait(OPENING)])]);
   if(mineNow!==cur)return;
-  if(cur.p){audio.src=cur.p;loaded=cur;if(sound)turnTo(volume(cur),0);start()}else noClip();choose();drawHost();tell();tourPlay();nudge(true);track('song_played',{...songNow(),people:crowd().filter(e=>e.name!=='AI').length});if(!remaining().length)track('last_song',{songs:played.length});
+  opening=false;musicT=Date.now();settle();label();
+  load1();if(cur.p)start();else noClip();choose();drawHost();tell();tourPlay();nudge(true);track('song_played',{...songNow(),people:crowd().filter(e=>e.name!=='AI').length});if(!remaining().length)track('last_song',{songs:played.length});
 }
 // Only one side of the card is seen at a time: one turns edge-on, and then the other turns up from there.
 // Both halves are handed to the phone's graphics chip in one go, so nothing the page does meanwhile can make the turn stutter
 let shown=false,run=0,last=null,dealing=false,turning=null;
 const still=matchMedia('(prefers-reduced-motion:reduce)');
-const label=()=>$('flip').setAttribute('aria-label',shown?'Hide the answer: '+$('title').textContent+' by '+$('artist').textContent:'Show the answer');
+const label=()=>$('flip').setAttribute('aria-label',opening?'Play the song now':shown?'Hide the answer: '+$('title').textContent+' by '+$('artist').textContent:'Show the answer');
 function side(on){const keys=[$('show'),$('next2')].includes(document.activeElement);shown=on;for(const[i,off]of[['front',on],['back',!on]]){$(i).classList.toggle('off',off);$(i).inert=off}const t=turning;turning=null;$('card').classList.remove('turning');t?.forEach(a=>a.cancel());label();buttons();
   if(keys)$(on?'next2':'show').focus({preventScroll:true})} // who plays with the keyboard stays on the big button when the card turns
 function move(id,from,to,ms,easing){const a=$('card').animate([from,to],{duration:ms,easing,fill:'forwards'}),p=last;last=a;p?.cancel();return a.finished.then(()=>id===run,()=>false)}
@@ -823,10 +838,10 @@ audio.addEventListener('ended',()=>{clock();if(cur&&!revealed)track('clip_ended'
 for(const e of['playing','pause','ended'])audio.addEventListener(e,()=>{if(isHost&&cur)tell(60)});
 audio.addEventListener('timeupdate',clock);
 try{navigator.mediaSession.metadata=new MediaMetadata({title:'Mystery song'})}catch{}
-const toggle=()=>{if(!cur)return draw();if(loaded!==cur)return;if(audio.paused){track('clip_again',songNow());start()}else{shownPause=true;wanted=false;audio.pause()}};
+const toggle=()=>{if(!cur)return draw();if(opening)return turnCard();if(loaded!==cur)return;if(audio.paused){track('clip_again',songNow());start()}else{shownPause=true;wanted=false;audio.pause()}};
 $('play').onclick=toggle;
-// a second tap right after a new song came in would give it away, so it doesn't count
-function turnCard(){const on=!shown,first=on&&!revealed;if(dealing||first&&Date.now()-songT<600)return;flip(on);
+// a second tap right after a new song came in, or right as its music starts, would give it away, so it doesn't count
+function turnCard(){const on=!shown,first=on&&!revealed;if(dealing||first&&Date.now()-musicT<600)return;if(opening)return playNow();flip(on);
   if(first)revealed=Date.now();track(on?'card_revealed':'card_hidden',songNow());hostShows=on;if(first){clock();if(loaded===cur&&audio.paused)start()}tell(0);if(on){save('turned',1);nudge(false);tourReveal()}buttons();
   if(first&&!remaining().length&&played.length>2)askRate(document.querySelector('.game'),document.querySelector('.dock'),5000)}
 $('flip').onclick=$('show').onclick=()=>cur?turnCard():draw(); // before the first song the big card starts the game too
@@ -921,6 +936,7 @@ let liveQ=null,beatT=0,rateQ=null;
 function drawLive(){const L=info.live,on=!!info.at;$('guest').toggleAttribute('data-live',on);
   if(!on){liveQ=null;run++;last?.cancel();last=null;side(false);cur=null;clearInterval(beatT);$('card').classList.remove('on');lobby();if(step==='in')askFaces(info.who.slice(0,SEATS).map(e=>e.p));return}
   const q=L?.q||info.at,back=L?.r&&typeof L.r==='object'?L.r:null;
+  opening=!!L?.w&&!back;if(!opening&&q===liveQ)settle();
   if(q!==liveQ){const first=liveQ===null;liveQ=q;cur=null;deal(null,()=>{bopNo();$('title').textContent='';paintKind(L?.c)},first?'':'x').then(()=>{if(q===liveQ)turnLive(q)})}
   else{bopNo();turnLive(q)}
   if(back&&info.at>2&&info.at>=info.n){if(rateQ!==q){rateQ=q;askRate($('add'),null,5000)}}else{rateQ=null;hideRate()}

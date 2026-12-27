@@ -308,6 +308,7 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 |---|---|---|
 | Nobody yet | orange, "Who's first?", empty seats and two faint cards | "Waiting for songs", disabled |
 | People and songs arrive | orange, the pile with everyone around it, and a rumor | "Start the game" with a play icon, once there is a song |
+| Question first, 2.4 seconds | question color with only the count pill and the question, as big as it fits. No record, no sound | "Play now", for a host who doesn't want to wait |
 | Guessing | question color, front, countdown | "Reveal", with a small "Skip" beside it |
 | Time is up | the same, "Time's up!" | "Time's up! Reveal" |
 | Revealed | same color, back | "Next song" |
@@ -316,6 +317,15 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 **One button for the whole game.** Start the game, Reveal, Next song, Reveal: always the same button in the same place, so the host never looks for it. On a phone it is the cream button under the card. On a laptop it is an ink button along the bottom of the card itself, on both sides, also before the first song, and the bar keeps only the small Skip and pause. It gets lighter when the mouse is on the button itself, not anywhere on the card. Tapping anywhere else on the card still turns it. A second tap within 0.6 seconds of a new song doesn't count, so nobody gives the answer away by accident.
 
 Friends can join and drop songs in every state. A player's phone shows the same card without buttons.
+
+### The question first
+
+People want to know what to listen for before they hear anything. So every song, also the first one, starts with a short silence and only the question, in two lines: "Guess the / album". Then the lines move up to their usual place, the record is put on and the music starts, all on the same card. Picture: [design/question-first.png](design/question-first.png).
+
+- **2.4 seconds** from the press to the music: time to look up and read four words. If the clip is slow to load, the question stays until it is ready.
+- **It never costs a press.** A tap on the card or on "Play now" starts the music at once. It never turns the card, and neither does a second tap within 0.6 seconds after the music starts.
+- **Every phone shows it too**, and leaves it when the host's music starts.
+- **It is not a new screen or a separate card,** and there is no spinning wheel: a wheel shows all five colors while people wait for one, and is slow the tenth time.
 
 ### The fan (the picture of the game)
 
@@ -362,6 +372,7 @@ Three bars on top, 6px high: done in orange (#ff6a4d), the rest in lift. Only fo
 | Card flips | 520ms in one movement, 40% to the edge and 60% back, equally fast on both sides of the edge, perspective 1100px |
 | Face on the cover | as the flip lands, the small record is put on the cover in 520ms, from 1.45 times its size, 130ms apart if there are more. The photo on it is still spinning and slows down until it is upright, 1150ms in all. The light on the vinyl stays still |
 | New song | old card slides out left in 150ms, new one in from the right in 320ms, tilted 9 degrees on the way |
+| Question to its place | 480ms. Its two lines shrink together; if they end up on one line, the second goes under its place first and then up, so they never cross. The record follows after 180 to 300ms, from 88% of its size |
 | Record | one round in 2.4s, only while music plays |
 | Dropped song | tossed from the seat to the pile in 550ms, 90ms apart, at most 8 at once |
 | New headline before the game | 400ms, up by a third of a line |
