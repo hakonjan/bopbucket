@@ -355,7 +355,7 @@ A choice when a Bucket is created: "No points" (the default) or "Points" with a 
 - **The winners** stand on three ink steps, with their faces as records: 3rd, then 2nd, then 1st. Equal points share a step. No confetti.
 - **Then the main button is "Share your card"** for every player. The host has the same two main buttons as in a game without points: Share and "New round, new songs".
 - **The card to share** is a picture, 1080 x 1920, drawn on the phone itself: one tilted card on drawn tiles, with the face on a record, the place, the points and one line about something that really happened ("Said Toto. It was ABBA"). Its color is what that person was best at, so the color still means something. "Another line" picks another remark. It never holds real covers or another player's name. The host's version has the top three with first letters, never photos, because players were told that only people in the Bucket see those.
-- **Without points** (`design/share-without-points.png`) the card is about the person's own music taste, made only from the songs on their own phone. It is orange, because there was nothing to be best at. The pill says how many songs, the line is a remark ("Dropped ABBA twice", "Lives in the 80s"), and the facts are Oldest, Newest and Mostly (the genre). A laptop host gets the same about all songs together, with a plain record and no names or photos.
+- **Without points** (`design/end-of-game.png`) the card is about the person's own music taste, made only from the songs on their own phone. It is orange, because there was nothing to be best at. The pill says how many songs, the line is a remark ("Dropped ABBA twice", "Lives in the 80s"), and the facts are Oldest, Newest and Mostly (the genre). A laptop host gets the same about all songs together, with a plain record and no names or photos.
 - **The share button can't be hit by a double tap on Reveal.** It comes to the same place, so it waits 0.7 seconds.
 - **The share screen** shows the picture, one main button "Share" and under it "Pick Instagram to put it in your story". Then three small ones: "Another line", "Save" and "Copy link", for Instagram's link sticker. A web page can't open the story editor with a picture in it, only the phone's own share sheet can, so never promise "Share to Instagram" on a button. Only the picture is shared, without text or a link, because some phones then share the link and drop the picture.
 - **The picture leaves room for Instagram:** name, card and address stay clear of the top 14% and the bottom 20%.
@@ -383,6 +383,23 @@ Filled with lift, 16px corners, 54px high (64px and centered when it is the only
 ### Onboarding notes
 
 Six small notes in the host's first Bucket. A tap anywhere or any key goes on to the next one, and that press does nothing else: it never starts the game or turns the card. Only "Skip" ends them all.
+
+### Picking songs
+
+Everyone drops the same number of songs, chosen by the host with the Bucket ("Songs per player", a minus and a plus, 5 to start with). A player can only enter with that number, so the number is the loudest thing on the screen:
+
+- **The heading is the task:** "Pick 5 songs", then "That's all 5".
+- **One numbered place per song,** filled with its cover. With "2 of 5" on the left and "3 to go" on the right, above the search. All of it stays in view while people scroll.
+- **The button says what is missing:** "Pick 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Done, drop 5 songs".
+- **After the last one** the search makes room for the list, where songs can be taken out again. So nobody can pick too many.
+
+### Coming and going
+
+- **Exit takes the songs along,** and says so first: "Your 5 songs leave with you. You can join again any time. Your phone keeps your picks." The same goes for someone the host removes.
+- **Nobody is locked out.** "You were removed" has "Join again" as the main button, and the start screen offers "Back to Friday party". The name, photo and songs are still filled in.
+- **A song that is playing is finished,** also when the person who dropped it leaves. Taking it away would tell everyone whose it was.
+- **The number on the card never jumps back.** It counts what was played and what is still to come.
+- **After the last song** whoever leaves stays on the podium until the next round.
 
 ### Join card
 
