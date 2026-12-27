@@ -269,13 +269,13 @@ Big, soft corners on everything, and circles for the record, faces and icon butt
 The whole brand in one object. It has a front (the question) and a back (the answer), in the same color.
 
 - **Front, top to bottom:** count pill "Bop #2 of 14", the question, the record, "Tap the card to reveal".
-- **Back, top to bottom:** the album cover, with the count pill in its top left corner and the photo of whoever dropped the song as a round sticker on its lower right corner, song name, artist, a thin line, then Album, Year and Dropped by in one size, and last the Apple row. Always this order.
-- **The sticker:** a circle, 34% of the card's width on a phone and 17% on a laptop, with a rim in the card's color, hanging slightly over the edge of the cover. Two or three droppers get smaller stickers that overlap. Without a photo there is only the cover, without a cover the photo takes its place. On a phone the cover runs edge to edge; on a laptop it is a whole square beside the text.
+- **Back, top to bottom:** the album cover, with the count pill in its top left corner and a small record with the face of whoever dropped the song on its lower right corner, song name, artist, a thin line, then Album, Year and Dropped by in one size, and last the Apple row. Always this order.
+- **The face record:** the record from the front comes back small, with the photo of whoever dropped the song as its label. Ink vinyl with two thin groove rings and the soft light wedges, a thin cream rim, then the photo (78% of the record). Never a rim in the card's color: ink outside and cream inside stand out on every cover, light or dark. 42% of the card's width on a phone and 21% on a laptop, hanging slightly over the edge of the cover. Two or three droppers get smaller records that overlap by an eighth, so no face is covered. Without a photo there is only the cover, without a cover the photo takes its place. On a phone the cover runs edge to edge; on a laptop it is a whole square beside the text.
 - **Only one side is seen at a time.** It turns edge-on, and the other side turns up from there. Never show both sides of one card, except in the fan. In the code both sides are always painted, so the turn has nothing left to draw: don't go back to showing and hiding them with `display`.
 
 ### The Apple row
 
-Every song, clip and cover comes from Apple. Its rules ask for this row, so it is the last thing on every back: "Want the whole song?" (750) over "Preview provided courtesy of iTunes" (500) on the left, at least 14px (only the credit when the card is narrower than 300px), and Apple's badge on the right.
+Every song, clip and cover comes from Apple, so the last thing on every back is Apple's badge, alone and on the left, in line with the text. The owner removed the lines "Want the whole song?" and "Preview provided courtesy of iTunes" from the card on 2026-12-27: don't put them back without asking. The credit is on the Privacy page and under the lists with covers.
 
 - **The badge** is `vendor/listen-on-apple-music.svg`, Apple's own file. Never redraw, recolor, tilt, animate or add effects to it. At least 36px high, with free space of a tenth of its height around it, below or to the right of the picture and text. One per card, smaller than the song name's block and the picture.
 - **It always links to that song** in Apple's store. The link is the answer, so it never exists on the front or on a player's phone before the reveal.
@@ -292,23 +292,23 @@ A circle in ink with five thin groove rings, two soft light wedges, and a cream 
 The wait has a job: **suspense**. People should suspect each other before the first song plays. The same purple card is on the host's big screen and on the phone of every player who is in.
 
 - **The pile:** one small face-down card per song (ink, lift or line color, with a mini record), tossed from the seat of whoever dropped it. More songs make the pile wider and fuller, up to 60 cards. The count pill says "14 songs".
-- **The seats:** a circle per person around the pile, with the photo, or the first letter of the name in cream on ink. Names are under them when there is room. Someone still choosing songs is at 45% opacity and named at the bottom: "Anna is still picking songs". There are always at least five seats, and at most 16; the last one then says how many more there are.
+- **The seats:** a circle per person around the pile, with the photo, or the first letter of the name in cream on ink. Names are under them when there is room. Someone still choosing songs is at 45% opacity and named at the bottom: "Anna is picking songs". There are always at least five seats, and at most 16; the last one then says how many more there are.
 - **The headline** says "Leo is in" for 4 seconds, and otherwise shows a rumor or a question, a new one every 8 seconds: "Somebody went back to the 60s" / "Two of you dropped the same song" / "Who's hiding a guilty pleasure?" At most about 32 characters.
 - **Never spoil.** A rumor never names a song, an artist, or a person. It needs five songs from two people, and new songs only count once two more people have dropped theirs, so the timing doesn't give anyone away. Never show how many songs each person dropped.
-- **On a phone that hosts** the join card keeps the screen. One row above Play shows up to five faces and who is still picking. It opens the People page.
+- **On a phone that hosts** the join card keeps the screen. One row above "Start the game" shows up to five faces and who is still picking. It opens the People page.
 
 ### The states of a game
 
 | State | Card | Main button |
 |---|---|---|
 | Nobody yet | purple, "Who's first?", empty seats and two pale cards | "Waiting for songs", disabled |
-| People and songs arrive | purple, the pile with everyone around it, and a rumor | "Play" once there is a song |
+| People and songs arrive | purple, the pile with everyone around it, and a rumor | "Start the game" with a play icon, once there is a song |
 | Guessing | question color, front, countdown | "Reveal", with a small "Skip" beside it |
 | Time is up | the same, "Time's up!" | "Time's up! Reveal" |
 | Revealed | same color, back | "Next song" |
 | After the last song | the last card stays | "Play all again": all songs once more, in a new random order with new questions |
 
-**One button for the whole game.** Reveal, Next song, Reveal, Next song: always the same button in the same place, so the host never looks for it. On a phone it is the cream button under the card. On a laptop it is an ink button along the bottom of the card itself, on both sides, and the bar keeps only the small Skip and pause. Tapping anywhere else on the card still turns it. A second tap within 0.6 seconds of a new song doesn't count, so nobody gives the answer away by accident.
+**One button for the whole game.** Start the game, Reveal, Next song, Reveal: always the same button in the same place, so the host never looks for it. On a phone it is the cream button under the card. On a laptop it is an ink button along the bottom of the card itself, on both sides, also before the first song, and the bar keeps only the small Skip and pause. It gets lighter when the mouse is on the button itself, not anywhere on the card. Tapping anywhere else on the card still turns it. A second tap within 0.6 seconds of a new song doesn't count, so nobody gives the answer away by accident.
 
 Friends can join and drop songs in every state. A player's phone shows the same card without buttons.
 
@@ -326,6 +326,8 @@ Two cards side by side, the way they look on the start screen: a front to the le
 - **States:** pressed shrinks to 97%. Hover (only where a mouse exists) gets lighter on the room. Disabled is 45% opacity and says why in its text ("Waiting for songs"). Focus is a 3px outline with 3px of air.
 
 ### Inputs
+
+Typing never takes anyone anywhere: the player presses the button. When all six digits of the pin are in, Join turns into the main button and "Create a Bucket" into a second one.
 
 Filled with lift, 16px corners, 54px high (64px and centered when it is the only thing on the screen). A cream border when focused. The placeholder is a real example ("Friday party", "80s rock for a party"). One input per screen.
 
@@ -353,7 +355,7 @@ Three bars on top, 6px high: done in orange (#ff6a4d), the rest in lift. Only fo
 |---|---|
 | Standard easing | `cubic-bezier(.16,1,.3,1)`: fast start, soft landing |
 | Card flips | 520ms in one movement, 40% to the edge and 60% back, equally fast on both sides of the edge, perspective 1100px |
-| Face on the cover | after the flip: the photo is put on the cover in 300ms, from 1.6 times its size |
+| Face on the cover | as the flip lands, the small record is put on the cover in 520ms, from 1.45 times its size, 130ms apart if there are more. The photo on it is still spinning and slows down until it is upright, 1150ms in all. The light on the vinyl stays still |
 | New song | old card slides out left in 150ms, new one in from the right in 320ms, tilted 9 degrees on the way |
 | Record | one round in 2.4s, only while music plays |
 | Dropped song | tossed from the seat to the pile in 550ms, 90ms apart, at most 8 at once |
