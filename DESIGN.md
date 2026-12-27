@@ -16,11 +16,11 @@ colors:
   panel-line: "#b684d3"
   panel-soft: "#4a1f40"
   panel-accent: "#7a2f98"
-  card-song: "#ff9ec7"
-  card-artist: "#a970ff"
-  card-album: "#86c5ff"
+  card-song: "#ffa9d2"
+  card-artist: "#8f5cff"
+  card-album: "#76bcff"
   card-year: "#ffc83d"
-  card-player: "#7fd6a8"
+  card-player: "#74d38f"
   card-waiting: "#ff6a4d"
   danger: "#ff6a4d"
   danger-text: "#ff8f78"
@@ -182,14 +182,14 @@ Each color means one thing to guess. The card also says it in words, so nobody h
 
 | Token | Hex | Meaning | Words on the card |
 |---|---|---|---|
-| card-song | #ff9ec7 pink | Song name | Guess the song name |
-| card-artist | #a970ff purple | Artist | Guess the artist |
-| card-album | #86c5ff blue | Album | Guess the album |
+| card-song | #ffa9d2 light pink | Song name | Guess the song name |
+| card-artist | #8f5cff deep purple | Artist | Guess the artist |
+| card-album | #76bcff blue | Album | Guess the album |
 | card-year | #ffc83d yellow | Year | Guess the year |
-| card-player | #7fd6a8 green | Player | Guess who dropped it |
+| card-player | #74d38f green | Player | Guess who dropped it |
 | card-waiting | #ff6a4d orange | No question: before the first song, the scores and the winners | Who's first? / You're in, Leo / Leo is in the lead |
 
-Yellow, blue, purple, green and pink are the five colors of a printed Hitster bingo card, in our own shades. The owner plays with one, so keep these five and keep them easy to tell apart from across a room. The card before the first song is orange because orange is not on the bingo card. The purple of the artist card is stronger than the light purple of the panels: don't mix them up.
+Yellow, blue, purple, green and pink are the five colors of a printed Hitster bingo card, in our own shades. The owner plays with one, so keep these five and keep them easy to tell apart from across a room, also on a projector. A projector washes colors out and pulls purple toward pink (seen at a real game on 2026-12-27), so the purple is deep and leans to blue, the pink is light, and green and blue are clearly apart. When you change one, compare all five washed out and with less blue, and keep ink text on it at 4.5 to 1 or more. The card before the first song is orange because orange is not on the bingo card. The purple of the artist card is stronger than the light purple of the panels: don't mix them up.
 
 ### Tertiary: the light purple panel
 
@@ -271,16 +271,17 @@ Big, soft corners on everything, and circles for the record, faces and icon butt
 
 The whole brand in one object. It has a front (the question) and a back (the answer), in the same color.
 
-- **Front, top to bottom:** count pill "Bop #2 of 14", the question, the record, "Tap the card to reveal".
-- **Back, top to bottom:** the whole album cover, with the count pill at the top right of the card and a small record with the face of whoever dropped the song at the cover's lower right, song name, artist, a thin line, then Album, Year and Dropped by in one size, and last the Apple row. Always this order.
+- **Front, top to bottom:** count pill "Bop #2 of 14", the question, the record, "Tap the card to reveal". On a laptop the record is on the left, and the count pill sits right above the question on the right.
+- **The count pill** always belongs to the biggest text on the laptop card: right above the question on the front, right above the song name on the back, same column and same size. So it never floats alone and is easy to find after the turn. On a phone it is in the top right corner of the card on the back, mostly beside the cover.
+- **Back, top to bottom:** the whole album cover and a small record with the face of whoever dropped the song on its lower right corner, song name, artist, a thin line, then Album, Year and Dropped by in one size, and last the Apple row. Always this order.
 - **The face record:** the record from the front comes back small, with the photo of whoever dropped the song as its label. Ink vinyl with two thin groove rings and the soft light wedges, a thin cream rim, then the photo (78% of the record). Never a rim in the card's color: ink outside and cream inside stand out on every cover, light or dark. 42% of the card's width on a phone and 21% on a laptop, hanging slightly over the edge of the cover. Two or three droppers get smaller records that overlap by an eighth, so no face is covered. Without a photo there is only the cover, without a cover the photo takes its place. **Never crop the cover.** On a phone it is a whole square in line with the text, as tall as the text leaves room for, and the record sticks out on its right like from a sleeve; on a laptop it is a whole square beside the text.
 - **Only one side is seen at a time.** It turns edge-on, and the other side turns up from there. Never show both sides of one card, except in the fan. In the code both sides are always painted, so the turn has nothing left to draw: don't go back to showing and hiding them with `display`.
 
 ### The Apple row
 
-Every song, clip and cover comes from Apple, so the last thing on every back is a link to that song, on the right edge: "Listen on" in the size of the facts, and after it Apple's box with the icon and the name. The owner chose this on 2026-12-27 and had the lines "Want the whole song?" and "Preview provided courtesy of iTunes" removed: don't put them back without asking. The credit is on the Privacy page and under the lists with covers.
+Every song, clip and cover comes from Apple, so the last thing on every back is a link to that song, small and quiet in the bottom right corner of the card: "Listen on" (14px or more), and after it Apple's box with the icon and the name. On a laptop the corner is right above the button. It has a line of its own, apart from the facts, so it reads as a footnote and not as one more fact. The owner chose this on 2026-12-27 and had the lines "Want the whole song?" and "Preview provided courtesy of iTunes" removed: don't put them back without asking. The credit is on the Privacy page and under the lists with covers.
 
-- **The box** is `vendor/apple-music-box.svg`: Apple's badge with the words "Listen on" taken out, because the game writes them itself. Apple only offers badges with those words inside, so this version is the owner's choice and not one of Apple's. The badge as Apple made it is `vendor/listen-on-apple-music.svg`; use that one if Apple asks. Never recolor, tilt, animate or add effects to either. At least 30px high, with free space of a tenth of its height around it. One per card, smaller than the song name's block and the picture.
+- **The box** is `vendor/apple-music-box.svg`: Apple's badge with the words "Listen on" taken out, because the game writes them itself. Apple only offers badges with those words inside, so this version is the owner's choice and not one of Apple's. The badge as Apple made it is `vendor/listen-on-apple-music.svg`; use that one if Apple asks. Never recolor, tilt, animate or add effects to either. 30px high on a phone and up to 3.8% of the card's width on a laptop, never under 30px, with free space of a tenth of its height around it. One per card, smaller than the song name's block and the picture.
 - **It always links** to that song in Apple's store, or to Apple Music itself from the start card. The song's link is the answer, so it never exists on the front or on a player's phone before the reveal.
 - **Lists with covers** (search, a player's songs, the AI's songs) end with the note "Songs and covers provided courtesy of iTunes".
 - **Don't suggest that Apple sponsors, approves or works with Bop Bucket.** The Privacy page has the trademark line. Don't use Apple's logo or the music note on its own.

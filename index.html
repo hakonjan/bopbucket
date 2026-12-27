@@ -60,7 +60,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 .fan{position:relative;width:100%;height:100%;min-height:0;container-type:size}
 .gc{position:absolute;top:50%;left:50%;margin-top:-.5em;font-size:min(90cqh,66cqw);height:1em;aspect-ratio:5/7;border-radius:.055em;color:var(--ink);overflow:hidden;container-type:inline-size;text-align:left;box-shadow:0 12px 40px #12030d99}
 .gc.a{background:#ffc83d;transform:translateX(-99%) rotate(-6deg);display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;padding:.05em}.gc.a svg{width:78cqw;display:block}.gc.a p{font-size:6cqw;font-weight:700;line-height:1.2;margin:0 0 2cqw 4cqw;justify-self:start;width:42cqw}/* two lines, so the other card doesn't cover it */
-.gc.b{background:#7fd6a8;transform:translateX(-7%) rotate(4deg);display:grid;grid-template-rows:minmax(0,1fr) auto}.gc.b img{width:100%;height:100%;object-fit:cover;display:block;background:var(--lift)}
+.gc.b{background:#74d38f;transform:translateX(-7%) rotate(4deg);display:grid;grid-template-rows:minmax(0,1fr) auto}.gc.b img{width:100%;height:100%;object-fit:cover;display:block;background:var(--lift)}
 .gc .gt{font-size:10.5cqw;font-weight:900;font-stretch:108%;letter-spacing:-.025em;line-height:1.04}.gc .ga{font-size:6.4cqw;font-weight:700;line-height:1.2;margin-top:1cqw}.gc .facts{font-size:5cqw}
 /* everything you read or press sits on its own solid panel */
 /* boxes on top of the covers are as light as the yellow and green cards, so they stand out with them. The room behind stays dark */
@@ -85,7 +85,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 @media not all and (orientation:landscape) and (max-height:500px){#mix:has(#mixIntro:not([hidden])){grid-template-rows:48px minmax(0,1fr) auto minmax(0,.45fr)}}
 @media(max-height:600px){#mix:has(#mixIntro:not([hidden])){grid-template-rows:48px minmax(0,1fr) auto}}
 #mixBar{align-items:center}#mixBar .bare{min-height:44px}
-#mixList.busy{opacity:.45}#mixList .new b::after{content:'New';font-size:12px;font-weight:800;background:#7fd6a8;color:var(--ink);border-radius:6px;padding:2px 6px;margin-left:8px;vertical-align:2px}
+#mixList.busy{opacity:.45}#mixList .new b::after{content:'New';font-size:12px;font-weight:800;background:#74d38f;color:var(--ink);border-radius:6px;padding:2px 6px;margin-left:8px;vertical-align:2px}
 #mixList.hush .t,#mixList.hush .y{filter:blur(9px);user-select:none}#mixList.hush img{filter:blur(14px)}
 #mixList .y{font-weight:800;font-variant-numeric:tabular-nums}
 .composer{display:grid;gap:10px}@media(max-height:530px){.tweak{display:none!important}.composer{gap:8px}#createForm{gap:8px;padding:0}#createForm h1{font-size:24px}#createForm input,#createForm button{min-height:50px}#create{padding-block:6px}}@media(max-height:360px){#createForm p:not(.msg){display:none}}#aiForm{display:flex;gap:8px}#aiForm .icon{width:54px;height:54px;border-radius:16px;background:var(--card);color:var(--ink)}
@@ -168,8 +168,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 #front{display:grid;grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);justify-items:center;align-items:center;gap:2cqw;padding:5cqw 7cqw 6cqw}
 :where(#front>*){grid-column:1}#ask{grid-row:2;font-size:8.6cqw;text-align:center}
 /* a new card says only what to guess, as big as it gets. Then its two lines move up to their place, the record is put on and the music starts, see draw() */
-#card:not([data-lobby]) #ask>span{display:inline-block;white-space:nowrap}#card.intro #ask>span{display:block;width:max-content;margin:auto}#card.intro :is(.disc,#tip){visibility:hidden}#card.intro #ask{grid-row:2/5;font-size:13.4cqw;line-height:1}
-#pics{grid-area:1/1}.info{grid-area:2/1}#noA,#noB{white-space:nowrap;padding:.35em .7em;border-radius:99px;background:var(--ink);color:var(--cream);font-size:max(14px,4.2cqw);line-height:1.2}#noA{grid-row:1}#noB{grid-area:1/1;place-self:start end;margin:3.4cqw}
+#card:not([data-lobby]) #ask>span{display:inline-block;white-space:nowrap}#card.intro #ask>span{display:block;width:max-content;margin:auto}#card.intro :is(.disc,#tip){visibility:hidden}#card.intro .disc{position:absolute}#card.intro #ask{grid-row:3;font-size:13.4cqw;line-height:1}
+#pics{grid-area:1/1}.info{grid-area:2/1}#noA,#noB{white-space:nowrap;padding:.35em .7em;border-radius:99px;background:var(--ink);color:var(--cream);font-size:max(14px,4.2cqw);line-height:1.2}#noA{grid-row:1}/* the count stays right above the big question */:where(#card.intro) #front{grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr)}:where(#card.intro) #noA{grid-row:2}:where(#card.intro) #act{align-self:end}#noB{position:absolute;top:3.4cqw;right:3.4cqw}
 #act{grid-row:4;width:100%;position:relative;z-index:1;/* songs fly in from behind it */display:grid;gap:1.6cqh;text-align:center}#front .tap{font-weight:700;font-size:max(15px,4.600cqw);line-height:1.25}.tap:empty{display:none}
 .disc{grid-row:3;width:min(78cqw,100%);max-height:100%;aspect-ratio:1;display:block}.disc .label{transform-box:fill-box;transform-origin:center;animation:spin 2.400s linear infinite paused}.on .disc .label{animation-play-state:running}@keyframes spin{to{transform:rotate(1turn)}}
 /* before the first song: every dropped song is a face-down card on the pile, with the people around it. scene() sets sizes and places */
@@ -189,7 +189,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 /* the seconds left, in the middle of the record. The last five stand out */
 #left{font:900 46px Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em;fill:#240819;text-anchor:middle;transform-box:fill-box;transform-origin:center}
 .hurry .label circle{fill:#240819}.hurry .label path{stroke:var(--card)}.hurry #left{fill:var(--card)}
-#back{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#back{display:grid;grid-template-rows:minmax(0,1fr) auto auto}
 /* the whole square cover, never cropped, like a sleeve on the card. It is as tall as the text leaves room for, and the record sticks out on its right */
 #pics{display:flex;min-height:0;justify-self:start;height:calc(100% - 5cqw);aspect-ratio:1;margin:5cqw 0 0 6cqw;border-radius:14px;overflow:hidden;background:var(--ink)}#pics:has(img+img){aspect-ratio:auto;width:88cqw}#pics img{flex:1;width:0;height:100%;object-fit:cover;display:block}
 /* whoever dropped it: the record from the front comes back as a small one, with their photo as its label. Ink outside and cream inside, so it stands out on any cover */
@@ -201,15 +201,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 /* the buttons on the card itself are for the laptop. A phone has them under the card, by the thumb */
 #show,#ends{display:none}
 /* same order and sizes on every card: song (the answer), artist, then the facts in one size */
-.info{padding:4.5cqw 6cqw 5.5cqw;text-align:left}
+.info{padding:4.5cqw 6cqw 4cqw;text-align:left}
 #title{font-size:9.5cqw;font-weight:900;font-stretch:108%;letter-spacing:-.025em;line-height:1.04;text-wrap:balance;padding-bottom:.1em}
 #artist{font-size:max(16px,6cqw);font-weight:700;line-height:1.2;margin-top:.3cqw}
 #title.long{font-size:7.4cqw}#title,#artist{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}#title.long{-webkit-line-clamp:4}#artist{-webkit-line-clamp:1}
 .facts{margin:3.2cqw 0 0;padding-top:3cqw;border-top:2px solid #24081938;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8cqw 4cqw;font-size:max(14px,4.4cqw);line-height:1.3}
 .facts dt{font-weight:500}.facts dd{margin:0;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:lining-nums}
-/* "Listen on" and Apple's box, on the right edge, with a link to the song. Only on the back, since the link is the answer. The credit for the clips is on the Privacy page */
-.store{display:flex;justify-content:flex-end;margin-top:2.6cqw;font-size:max(14px,4.4cqw)}
-#storeA{flex:none;display:flex;align-items:center;gap:.6em;color:inherit;font-weight:500;line-height:1.2;text-decoration:none;padding:6px 0;border-radius:10px}#storeA img{display:block;height:max(36px,10cqw);width:auto}#storeA:focus-visible{outline-color:var(--ink)}
+/* "Listen on" and Apple's box: small and quiet, in the bottom right corner of the card, apart from the facts. Only on the back, since the link is the answer.
+   The credit for the clips is on the Privacy page */
+#storeA{--box:max(30px,8cqw);justify-self:end;margin:0 4.5cqw 4.5cqw;display:flex;align-items:center;gap:.55em;font-size:max(14px,calc(var(--box)*.46));font-weight:600;line-height:1;color:inherit;text-decoration:none;border-radius:8px;position:relative}#storeA[hidden]{display:none}#storeA::after{content:'';position:absolute;inset:-7px}#storeA img{display:block;height:var(--box);width:auto}#storeA:focus-visible{outline-color:var(--ink)}
 #flip{position:absolute;inset:0;width:100%;height:100%;background:none;border-radius:26px;z-index:1}#flip:active{transform:none}
 #gmsg{position:absolute;z-index:2;left:8px;right:8px;bottom:8px;text-align:center}
 .dock{display:flex;gap:10px}.dock .hot{flex:1}.dock .icon{width:60px;height:60px;border-radius:18px}.dock .icon svg{width:30px;height:30px}.dock #skip span{display:none}
@@ -255,21 +255,21 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
   #front{padding:3cqh 3cqw;gap:1.5cqh;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto}#ask{grid-area:1/1;justify-self:start;text-align:left;font-size:min(8cqh,6cqw)}#noA{grid-area:1/2;font-size:max(15px,min(4cqh,3.4cqw))}
   #card.intro #ask{grid-area:2/1/3/3;justify-self:center;text-align:center;font-size:min(13.4cqw,24cqh)}
   #front :is(.disc,#scene){grid-area:2/1/3/3}#act{grid-area:3/1/4/3}#front .tap{font-size:max(16px,3.4cqh)}
-  #faces{--f:min(42cqw,30cqh)}#title{font-size:min(9.5cqw,7.6cqh)}#title.long{font-size:min(7.4cqw,5.6cqh)}#artist{font-size:min(6cqw,4.6cqh)}.facts{font-size:min(4.4cqw,3.6cqh)}
-  .store{margin-top:2cqh;font-size:max(14px,min(4.4cqw,3.6cqh))}#storeA img{height:max(36px,min(10cqw,6.6cqh))}
+  #faces{--f:min(42cqw,30cqh)}#title{font-size:min(9.5cqw,7.6cqh)}#title.long{font-size:min(7.4cqw,5.6cqh)}#artist{font-size:min(6cqw,4.6cqh)}.facts{font-size:min(4.4cqw,3.6cqh)}#storeA{--box:max(30px,min(8cqw,4.6cqh))}
 }
-/* laptop card, front: the record on one half, the question on the other, where the answer comes. They have a column each, so no number is too long */
-@container wide (min-aspect-ratio:23/20){
-  #front{--p:3cqw;padding:var(--p);gap:1cqh 3cqw;grid-template:auto minmax(0,1fr) auto/min(100cqh - 2*var(--p),58cqw) minmax(0,1fr)}
-  #front :is(.disc,#scene){grid-area:1/1/4/2}#act{grid-area:3/2}#noA{grid-area:1/2;justify-self:start;font-size:max(16px,2.8cqw)}#ask{grid-area:2/2;font-size:min(6.4cqw,12cqh)}#card[data-lobby] #ask{font-size:min(5.4cqw,12cqh)}#card.intro #ask{grid-area:1/1/3/3;font-size:min(12cqw,26cqh)}#front .tap{font-size:max(16px,2.4cqw)}
+/* laptop card, front: the record on one half, the question on the other, where the answer comes, with the count right above it like on the back. They have a column each, so no number is too long */
+@container wide (min-aspect-ratio:1/1){
+  #front{--p:3cqw;padding:var(--p);gap:1cqh 3cqw;grid-template:minmax(0,1fr) auto auto minmax(0,1fr) auto/min(100cqh - 2*var(--p),50cqw) minmax(0,1fr)}
+  #front :is(.disc,#scene){grid-area:1/1/6/2}#act{grid-area:5/2}#noA{grid-area:2/2;justify-self:start;font-size:max(16px,2.8cqw)}#ask{grid-area:3/2;font-size:min(6.1cqw,12cqh)}#card[data-lobby] #ask{font-size:min(5.4cqw,12cqh)}#card.intro #noA{grid-area:2/1/3/3;justify-self:center}#card.intro #ask{grid-area:3/1/4/3;font-size:min(12cqw,26cqh)}#card[data-lobby] #front{grid-template-columns:min(100cqh - 2*var(--p),58cqw) minmax(0,1fr)}#front .tap{font-size:max(16px,2.4cqw)}
 }
 /* laptop card, back: the whole square cover on one half, text on the other, both in the middle, and the button along the bottom, where Reveal was.
-   The name starts level with the top of the cover, and the last line ends level with its bottom unless the text is long */
+   The count starts level with the top of the cover, in the same column and size as on the front, so it is easy to find after the turn. The facts end level with its bottom unless the text is long.
+   Under them, in the corner, is the link to the song */
 @container wide (min-aspect-ratio:1/1){
-  #back{--p:3cqw;--c:min(45cqw,100cqh - 2*var(--p) - 100px);grid-template:minmax(0,1fr) auto/var(--c) minmax(0,1fr);align-items:center;gap:1.4cqw 3.6cqw;padding:var(--p)}#ends{grid-area:2/1/3/3;margin:0}
-  #pics,#pics:has(img+img){border-radius:18px;aspect-ratio:1;width:auto;height:auto;margin:0;justify-self:stretch}#faces{--f:21cqw;align-self:center;margin:calc(var(--c) + 2cqw - var(--f)) -1.4cqw 0 0}#faces:has(.lp+.lp){--f:17.5cqw}#faces:has(.lp+.lp+.lp){--f:15cqw}#noB{place-self:center start;margin:0 1.4cqw;transform:translateY(calc(50% + 1.4cqw - var(--c)/2));font-size:max(15px,2.3cqw)}
+  #back{--p:3cqw;--c:min(45cqw,100cqh - 2*var(--p) - 100px - max(30px,3.8cqw) - 1.4cqw);grid-template:minmax(0,1fr) auto auto/var(--c) minmax(0,1fr);align-items:center;gap:1.4cqw 3.6cqw;padding:var(--p)}#ends{grid-area:3/1/4/3;margin:0}
+  #pics,#pics:has(img+img){border-radius:18px;aspect-ratio:1;width:auto;height:auto;margin:0;justify-self:stretch}#faces{--f:21cqw;align-self:center;margin:calc(var(--c) + 2cqw - var(--f)) -1.4cqw 0 0}#faces:has(.lp+.lp){--f:17.5cqw}#faces:has(.lp+.lp+.lp){--f:15cqw}#noB{position:static;align-self:flex-start;margin-bottom:1.8cqw;font-size:max(16px,2.8cqw)}
   .info{grid-area:1/2;min-height:var(--c);padding:0;display:flex;flex-direction:column}#title{font-size:6.7cqw;line-height:1;-webkit-line-clamp:4;margin-top:-.08em;padding-bottom:.16em}#title#title.long{font-size:min(5.1cqw,6.2cqh);-webkit-line-clamp:5}#title.long~#artist#artist{-webkit-line-clamp:1}#artist{font-size:3.7cqw;margin:.5cqw 0 1.6cqw;-webkit-line-clamp:2;flex:none}#title{flex:none}
-  .facts{margin-top:auto;padding-top:1.6cqw;font-size:2.5cqw;gap:.7cqw 2.4cqw}.store{margin-top:1.2cqw;font-size:max(14px,2.5cqw)}#storeA img{height:max(36px,4.6cqw)}.facts dd{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2}
+  .facts{margin-top:auto;padding-top:1.6cqw;font-size:max(14px,2.5cqw);gap:.7cqw 2.4cqw}#storeA{--box:max(30px,3.8cqw);grid-area:2/1/3/3;margin:0}.facts dd{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2}
 }
 @media(min-width:1800px) and (min-height:900px){#host{zoom:1.5;--vh:calc(100dvh/1.5);--qr:min(var(--h) - 280px,20vw)}}
 /* phone held sideways */
@@ -303,7 +303,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
           <div id="scene" aria-hidden="true"></div>
           <div id="act"><p class="tap" id="tip">Tap the card to reveal</p><button id="show">Reveal</button></div>
         </div>
-        <div class="face off" id="back" inert><div id="pics"></div><div id="faces"></div><b class="loud" id="noB"></b><div class="info" aria-live="polite"><div id="title"></div><div id="artist"></div><dl class="facts"><dt id="albumL">Album</dt><dd id="album"></dd><dt>Year</dt><dd id="year"></dd><dt>Dropped by</dt><dd id="by"></dd></dl><div class="store" id="store"><a id="storeA" target="_blank" rel="noopener noreferrer">Listen on<img src="vendor/apple-music-box.svg" alt="Apple Music"></a></div></div><div id="ends"><button id="next2">Next song</button><button id="again2" hidden>New round, new songs</button></div></div>
+        <div class="face off" id="back" inert><div id="pics"></div><div id="faces"></div><div class="info" aria-live="polite"><b class="loud" id="noB"></b><div id="title"></div><div id="artist"></div><dl class="facts"><dt id="albumL">Album</dt><dd id="album"></dd><dt>Year</dt><dd id="year"></dd><dt>Dropped by</dt><dd id="by"></dd></dl></div><a id="storeA" target="_blank" rel="noopener noreferrer">Listen on<img src="vendor/apple-music-box.svg" alt="Apple Music"></a><div id="ends"><button id="next2">Next song</button><button id="again2" hidden>New round, new songs</button></div></div>
         <button id="flip" aria-label="Show the answer"></button>
       </div><section id="board" aria-labelledby="boardT" hidden><h2 id="boardT" aria-live="polite"></h2><div id="rows"></div><div id="podium"></div><p id="boardN"></p></section><p class="msg" id="gmsg" role="status" hidden></p></div>
       <section id="guess" aria-label="Your guess" hidden></section>
@@ -715,7 +715,7 @@ function listen(){if(!sound||audio.paused||audio.ended||loaded!==cur||sound.curr
 // at most 3 dB a second, so it is not heard as a jump
 let level=0;function turnTo(db,s){const g=amp.gain,t=sound.currentTime;level=s?Math.max(level-3*s,Math.min(level+3*s,db)):db;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(10**(level/20),t+Math.max(.02,s))}
 // what to guess. Each one has its own color, on the host's screen and on the phones. They are the five colors of a Hitster bingo card in our own shades, so people can play with one: keep yellow, blue, purple, green and pink
-const KINDS=[['song','Guess the song name','#ff9ec7','Song name'],['artist','Guess the artist','#a970ff','Artist'],['album','Guess the album','#86c5ff','Album'],['year','Guess the year','#ffc83d','Year'],['player','Guess who dropped it','#7fd6a8','Player']];
+const KINDS=[['song','Guess the song name','#ffa9d2','Song name'],['artist','Guess the artist','#8f5cff','Artist'],['album','Guess the album','#76bcff','Album'],['year','Guess the year','#ffc83d','Year'],['player','Guess who dropped it','#74d38f','Player']];
 $('kinds').append(...KINDS.map(k=>{const l=el('li',{textContent:k[3]});l.style.setProperty('--k',k[2]);return l}));
 // all five come around equally often, in random order and never the same twice in a row. A song only gets a question it has a fair answer to
 let bag=[],lastKind=-1;
@@ -821,12 +821,12 @@ function choose(){const r=remaining();upcoming=!r.length?null:r[Math.floor(Math.
 // People want to know what to listen for before they hear anything. So every song starts in silence, with nothing but the question on the card, for OPENING ms.
 // Nobody has to press anything, and the clip loads meanwhile. A tap, or the big button, starts the music at once. It never turns the card
 const OPENING=2400;let opening=false,playNow=()=>{},musicT=0;
-function settle(){const c=$('card');if(!c.classList.contains('intro'))return;const lines=[...$('ask').children],box=e=>e.getBoundingClientRect(),was=lines.map(box);c.classList.remove('intro');if(still.matches)return;const now=lines.map(box);
+function settle(){const c=$('card');if(!c.classList.contains('intro'))return;const lines=[...$('ask').children,$('noA')],box=e=>e.getBoundingClientRect(),was=lines.map(box);c.classList.remove('intro');if(still.matches)return;const now=lines.map(box);
   // each line goes from its big place to its small one. In percent of the line itself, so the zoom on a TV doesn't matter.
   // When both fit on one line, the second goes under its place first and then up beside the other, so they never cross
   const up=now[1].top<now[0].bottom-now[1].height/2,put={transformOrigin:'0 0',transform:'none'},ease='cubic-bezier(.16,1,.3,1)';
   lines.forEach((e,i)=>{const a=was[i],b=now[i];if(b.width)e.animate([{...put,transform:'translate('+(a.left-b.left)/b.width*100+'%,'+(a.top-b.top)/b.height*100+'%) scale('+a.width/b.width+')',easing:up?'cubic-bezier(.3,.7,.3,1)':ease},
-    ...(up?[{...put,transform:i?'translate(0,105%)':'none',offset:.5,easing:'cubic-bezier(.4,0,.2,1)'}]:[]),put],480)});
+    ...(up?[{...put,transform:i===1?'translate(0,105%)':'none',offset:.5,easing:'cubic-bezier(.4,0,.2,1)'}]:[]),put],480)});
   // the record comes when the words are out of its way
   document.querySelector('.disc').animate([{transform:'scale(.88)',opacity:0},{opacity:1,offset:.35},{transform:'none',opacity:1}],{duration:420,delay:up?300:180,easing:ease,fill:'backwards'})}
 const audio=$('audio');let songT=0,revealed=0;
@@ -881,7 +881,7 @@ let onCard=null;function bopNo(){const n=isHost?total():info.n,t='Bop #'+(isHost
 function fill(s){if(s!==cur)return;onCard=s;bopNo();const ft=FEAT.exec(s.t)?.[1],al=(s.al||'').replace(FEAT,'');
 $('year').textContent=s.y||'?';const name=s.t.replace(FEAT,'');$('title').textContent=name;$('title').className=name.length>32||/\S{13}/.test(name)?'long':''; // the name is the answer, so a long one gets smaller instead of cut
 $('artist').textContent=s.a+(ft&&!s.a.toLowerCase().includes(ft.toLowerCase())?' feat. '+ft:'');$('by').textContent=s.names.join(' and ');$('album').textContent=al;$('album').hidden=$('albumL').hidden=!s.al;
-  const u=storeOf(s);$('store').hidden=!u;if(u)$('storeA').href=u;else $('storeA').removeAttribute('href');
+  const u=storeOf(s);$('storeA').hidden=!u;if(u)$('storeA').href=u;else $('storeA').removeAttribute('href');
   pictures(s)}
 /* ---------- sound and time ----------
 Guessing: the clip plays once, with the seconds left on the record and a tick for each of the last five, and then it is quiet.
