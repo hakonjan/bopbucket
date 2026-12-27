@@ -338,9 +338,9 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <h2>The format is open</h2><p>Guess the song, the player who dropped it, the artist, the album, the year, the decade, or something completely different.</p><p>Keep track of points in your notes, on paper, or don't keep track at all and just shout it out!</p>
   <h2>For a more strategic twist</h2><p>Give a point for your song if someone guesses it, but not if everyone does. So pick songs that aren't too easy, but also not too hard.</p></div>
   <div class="p-ideas"><dl><dt>Desert Island</dt><dd>You're going to a desert island and can only bring 10 songs. Drop them in and see if your friends really know you.</dd><dt>Guilty Pleasures</dt><dd>Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public. (Close circle only.)</dd><dt>All-time Favs</dt><dd>Drop your TOP 10 favorite songs EVER (no pressure). It can also be your 10 most played from last year, or just 10 songs you like right now.</dd><dt>Blast from the Past</dt><dd>Drop the bangers we have all somehow forgotten about.</dd><dt>Slept-on</dt><dd>Drop songs or artists that are criminally underrated but actually slap.</dd><dt>Artist Special</dt><dd>Going to a concert? Warm up by dropping your favorite songs by the artist, and see if your friends agree with you.</dd><dt>Movies and TV Shows</dt><dd>Drop an iconic movie or TV soundtrack that also hits hard beyond the screen.</dd><dt>Adult Time</dt><dd>Songs you would put on when... you know.</dd><dt>Gym PR</dt><dd>You have to set a PR (personal record) in the gym to save your life. What songs are blasting in your headphones?</dd><dt>Deep Cuts</dt><dd>Drop an OG or underrated track from a big artist, and see who's a real fan and who's just riding the hype. (Goes well with Artist Special.)</dd><dt>3AM Drive</dt><dd>The kind of music that makes you take an extra lap around the block just to finish the song.</dd><dt>Anything else</dt><dd>Do your thing, get creative with it!</dd></dl></div>
-  <div class="p-privacy"><p>No accounts, cookies or ads. Names, photos and songs are encrypted, so only people in the Bucket can read them. You can remove your photo at any time.</p>
+  <div class="p-privacy"><p>No accounts, cookies or ads. Everything in a Bucket is encrypted on its way between phones, and only people in it can see names, photos and who dropped what. You can remove your photo at any time.</p>
   <p>The encrypted copy passes through two public relays, HiveMQ and EMQX, which may keep it until the host deletes the Bucket.</p>
-  <p>The game counts how it is used, like which buttons are tapped and how many songs are played. It is anonymous and goes to PostHog in the EU. Names, photos, song titles and searches are never part of it.</p>
+  <p>The game counts how it is used, like which buttons are tapped and which songs are in a Bucket. It goes to PostHog in the EU. Names, photos, searches, pins and who dropped which song are never part of it.</p>
   <p>Song searches go to Apple and Deezer, who provide the clips and covers. AI requests go to Pollinations, and MusicBrainz is used to check years. The photo on the start screen is by Singa Karaoke on Unsplash.</p></div>
 </div></dialog>
 <audio id="audio" preload="auto" playsinline></audio>
@@ -363,7 +363,8 @@ let clients=[],online=()=>clients.some(c=>c.connected);
 let R=null; // {topic,key} of the current Bucket
 const te=new TextEncoder,td=new TextDecoder,b64=u=>{let x='';for(let i=0;i<u.length;i+=8192)x+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(x)},un64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 /* ---------- counting ----------
-Anonymous numbers on how the game is used. Never names, photos, song titles, searches, AI requests or the link (it holds the key).
+How the game is used, and which songs are in a Bucket. Never names, photos, the Bucket's name, searches, AI requests or the link (it holds the key).
+Songs are only counted by the host's device, when they are played or the Bucket is deleted. A guest's phone never says which songs it dropped, so a song can't be tied to a person.
 Nothing is stored on the phone for it: the visit id is random, lives in memory and is new on every page load. Add ?test to the address to not be counted. */
 const COUNT=window.COUNT||{key:location.hostname==='hakonjan.github.io'?'phc_snKsSkiY9zNqgjXEnZuMdrEG4PiEt2CAECwSedQ9iVE6':''/* public by design: it can only send numbers in, not read them */,url:'https://eu.i.posthog.com/batch/'},TEST=/[?&]test\b/.test(location.search),COUNTING=!!COUNT.key&&!TEST;
 const visit=rid(20),born=Date.now(),secs=t=>Math.round((Date.now()-t)/100)/10;
@@ -448,7 +449,7 @@ function receive(o){
   if(!o||typeof o.i!=='string'||o.i.length>40)return;
   if(o.pid&&blocked[o.pid])return;
   if(o.del)delete songs[o.i];
-  else songs[o.i]={i:o.i,t:str(o.t,200),a:str(o.a,200),al:str(o.al,200),y:str(o.y,4),p:okUrl(o.p),art:okUrl(o.art),s:o.s==='d'?'d':'a',id:str(o.id,20),by:str(o.by,24),pid:str(o.pid,20)};
+  else songs[o.i]={i:o.i,t:str(o.t,200),a:str(o.a,200),al:str(o.al,200),y:str(o.y,4),p:okUrl(o.p),art:okUrl(o.art),s:o.s==='d'?'d':'a',id:str(o.id,20),g:str(o.g,40),by:str(o.by,24),pid:str(o.pid,20)};
   save('songs:'+room,songs);tell();drawHost();
 }
 function receivePhoto(o){
@@ -513,7 +514,8 @@ function openHost(){show('host');$('addbox').append($('add'));
 async function freshClip(s){if(s.s==='d'){const r=await jsonp('https://api.deezer.com/track/'+encodeURIComponent(s.id)+'?output=jsonp').catch(()=>null);if(r?.preview)s.p=okUrl(r.preview)}return s}
 function choose(){const r=remaining();upcoming=!r.length?null:r[Math.floor(Math.random()*r.length)];if(upcoming){upcoming.ready=freshClip(upcoming)}return upcoming}
 const audio=$('audio');let songT=0,revealed=0;
-const songNow=()=>{const n=deck().length;return{song_number:Math.max(1,n-remaining().length),of:n,decade:decadeOf(cur?.y),dropped_by:cur?.names.includes('AI')?'ai':'person',seconds:secs(songT),clip_second:Math.round(audio.currentTime||0),was_revealed:!!revealed,seconds_to_reveal:revealed?Math.round((revealed-songT)/100)/10:undefined}};
+const songInfo=s=>s?{song:s.t,artist:s.a,album:s.al,year:s.y,genre:s.g||'',song_from:s.s==='d'?'deezer':'apple',song_id:s.id,decade:decadeOf(s.y),dropped_by:s.names.includes('AI')?'ai':'person',dropped_times:s.names.length}:{};
+const songNow=()=>{const n=deck().length;return{...songInfo(cur),song_number:Math.max(1,n-remaining().length),of:n,seconds:secs(songT),clip_second:Math.round(audio.currentTime||0),was_revealed:!!revealed,seconds_to_reveal:revealed?Math.round((revealed-songT)/100)/10:undefined}};
 async function draw(){
   nudge(false);
   say('gmsg','');
@@ -590,7 +592,7 @@ $('exit').onclick=async()=>{const n=deck().length;
 function startRoom(n){
   room=rid(16);isHost=true;save('host',room);save('bname:'+room,n);songs={};photos={};people={};blocked={};played=[];cur=upcoming=null;mine=[];picks=[];audio.pause();$('title').textContent='';side(false);ring(0);
   history.replaceState(null,'',location.pathname+(TEST?'?test':''));connect();openHost();drawMine()}
-function endRoom(){track('bucket_deleted',{songs:deck().length,people:crowd().filter(e=>e.name!=='AI').length,played:played.length});audio.pause();send('/n',{end:1});
+function endRoom(){for(const s of remaining())track('song_waiting_at_end',songInfo(s));track('bucket_deleted',{songs:deck().length,people:crowd().filter(e=>e.name!=='AI').length,played:played.length});audio.pause();send('/n',{end:1});
   for(const t of[...Object.keys(songs).map(i=>'/s/'+i),...Object.keys(photos).map(i=>'/p/'+i)])wipe(t);
   const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;clearTimeout(tellT);stopWait();say('net','');setTimeout(()=>old.forEach(c=>c.end()),8000);
   try{localStorage.removeItem('host');for(const k of['songs','photos','people','blocked','played','mine','picks','joined','bname','code'])localStorage.removeItem(k+':'+was)}catch{}
@@ -684,7 +686,7 @@ function jsonp(url,ms=6000){return new Promise((ok,no)=>{const cb='cb'+rid(10),s
   window[cb]=d=>end(ok,d);sc.onerror=()=>end(no,Error('blocked'));sc.src=url+(url.includes('?')?'&':'?')+'callback='+cb;document.head.append(sc)})}
 const album=v=>(v||'').replace(/ - (Single|EP)$/,'').replace(/\s*[(\[][^)\]]*\b(deluxe|remaster(ed)?|expanded|anniversary|edition|bonus)\b[^)\]]*[)\]]/gi,'').trim()||v||'';
 async function apple(q){const r=await jsonp('https://itunes.apple.com/search?media=music&entity=song&limit=25&term='+encodeURIComponent(q),4000);
-  return r.results.filter(x=>x.previewUrl).map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),p:x.previewUrl,al:album(x.collectionName),art:(x.artworkUrl100||'').replace('100x100','600x600'),s:'a',id:String(x.trackId)}))}
+  return r.results.filter(x=>x.previewUrl).map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),p:x.previewUrl,al:album(x.collectionName),art:(x.artworkUrl100||'').replace('100x100','600x600'),s:'a',id:String(x.trackId),g:x.primaryGenreName||''}))}
 async function deezer(q){const r=await jsonp('https://api.deezer.com/search?limit=25&output=jsonp&q='+encodeURIComponent(q));
   return(r.data||[]).filter(x=>x.preview).map(x=>({t:x.title,a:x.artist.name,y:'',p:x.preview,al:album(x.album.title),art:x.album.cover_big||'',s:'d',id:String(x.id)}))}
 let appleDown=0;
@@ -701,7 +703,7 @@ async function search(){const q=$('q').value.trim(),n=++qN,sT=Date.now();if(q.le
     found=r;drawFound();track('searched',{results:r.length,from:r[0]?r[0].s==='d'?'deezer':'apple':'',letters:q.length,seconds:secs(sT)})
   }catch{if(n===qN)track('search_failed',{seconds:secs(sT)});if(n===qN)say('amsg','Search did not answer. Wait a moment and try again.')}}
 async function pick(s){
-  const o={...s,i:rid(12)};picks.unshift(o);keep();track('song_picked',{decade:decadeOf(s.y),place_in_results:found.indexOf(s)+1,waiting:picks.length});say('amsg','');drawMine();
+  const o={...s,i:rid(12)};picks.unshift(o);keep();track('song_picked',{place_in_results:found.indexOf(s)+1,waiting:picks.length});say('amsg','');drawMine();
   if(!s.y&&s.s==='d'){const r=await jsonp('https://api.deezer.com/track/'+s.id+'?output=jsonp').catch(()=>null),y=(r?.release_date||'').slice(0,4);if(!y)return;
     const p=picks.find(x=>x.i===o.i),m=mine.find(x=>x.i===o.i);if(p){p.y=y;keep()}if(m){m.y=y;put(m)}drawMine()}}
 function unpick(s){track('song_unpicked');picks=picks.filter(m=>m!==s);keep();drawMine()}
