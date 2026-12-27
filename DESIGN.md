@@ -307,6 +307,7 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 
 | State | Card | Main button |
 |---|---|---|
+| Start is pressed | the same, dimmed behind the panel with the game's length | "Start the game" on the panel |
 | Nobody yet | orange, "Who's first?", empty seats and two faint cards | "Waiting for songs", disabled |
 | People and songs arrive | orange, the pile with everyone around it, and a rumor | "Start the game" with a play icon, once there is a song |
 | Question first, 2.4 seconds | question color with only the count pill and the question, as big as it fits. No record, no sound | "Play now", for a host who doesn't want to wait |
@@ -389,6 +390,22 @@ Everyone drops the same number of songs, chosen by the host with the Bucket ("So
 - **One numbered place per song,** filled with its cover. With "2 of 5" on the left and "3 to go" on the right, above the search. All of it stays in view while people scroll.
 - **The button says what is missing:** "Pick 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Done, drop 5 songs".
 - **After the last one** the search makes room for the list, where songs can be taken out again. So nobody can pick too many.
+
+### How long the game takes
+
+The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from two real games: 75 seconds per song, 83 with points. Under 10 minutes it is to the minute, above that to five. It always says "about".
+
+- **When choosing "Songs per player"** three lengths stand under it, for 4, 8 and 12 players. They change with every press.
+- **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a slider, "Too long? Make it shorter". While it moves, the time and the songs per player change with it: "Now 7 or 8 songs per player. 40 random songs stay out."
+- **What stays out** is random and as even as possible: always one from whoever has the most, never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who dropped what.
+- **Every player's phone** says "7 or 8 songs each" under the Bucket's name.
+
+### Joining after the start
+
+- **The new player** picks as many songs as the one who has the most, and the button says "Ask to join with 4 songs". Then they wait on "Asking the host".
+- **The host gets a quiet notice:** a small cream button at the top, "Zoe wants in", with the face. No sound, no pop-up, nothing moves, and it waits as long as it has to. On a phone it takes the place of the Bucket's name.
+- **A tap opens three answers:** "Let them in" (how much longer the game gets), "Let them in, same length" (how many random songs make room), and "Not this time".
+- **Someone who was in and left** comes back without asking. Someone the host removed or turned down can ask again.
 
 ### Coming and going
 
