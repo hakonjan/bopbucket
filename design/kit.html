@@ -60,7 +60,7 @@ h1{font-size:10cqw}.name{font-size:6.4cqw}.line{font-size:3.7cqw;font-weight:650
   <div class="info"><p class="song" data-k="song">Glitter on the Bus</p><p class="artist" data-k="artist">The Late Taxis</p><dl class="facts"><dt>Album</dt><dd data-k="album">Night Shift</dd><dt>Year</dt><dd data-k="year">1984</dd><dt>Dropped by</dt><dd data-k="by">Leo</dd></dl></div></div></template>
 <script>
 const q=new URLSearchParams(location.search),get=(k,d)=>q.get(k)||d,$=s=>document.querySelector(s);
-const KINDS={song:['Guess the song name','#ff9ec7'],artist:['Guess the artist','#a970ff'],album:['Guess the album','#86c5ff'],year:['Guess the year','#ffc83d'],player:['Guess who dropped it','#7fd6a8']};
+const KINDS={song:['Guess the song name','#ffa9d2'],artist:['Guess the artist','#8f5cff'],album:['Guess the album','#76bcff'],year:['Guess the year','#ffc83d'],player:['Guess who dropped it','#74d38f']};
 const kind=KINDS[get('kind','player')]||KINDS.player,hero=get('hero','front');document.body.dataset.size=get('size','4x5');
 $('h1').innerText=get('headline','Who|dropped this?').replaceAll('|','\n');$('.line').textContent=get('line',"The music party game to uncover your friends' real music taste");
 $('.hero').classList.toggle('fan',hero==='fan');for(const side of hero==='fan'?['front','back']:[hero==='back'?'back':'front'])$('.hero').append($('#'+side).content.cloneNode(true));
