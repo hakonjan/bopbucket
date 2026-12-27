@@ -175,7 +175,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 .info{padding:4.5cqw 6cqw 5.5cqw;text-align:left}
 #title{font-size:9.5cqw;font-weight:900;font-stretch:108%;letter-spacing:-.025em;line-height:1.04;text-wrap:balance;padding-bottom:.1em}
 #artist{font-size:max(16px,6cqw);font-weight:700;line-height:1.2;margin-top:.3cqw}
-#title.long{font-size:7.4cqw}#title,#artist{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}#artist{-webkit-line-clamp:1}
+#title.long{font-size:7.4cqw}#title,#artist{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}#title.long{-webkit-line-clamp:4}#artist{-webkit-line-clamp:1}
 .facts{margin:3.2cqw 0 0;padding-top:3cqw;border-top:2px solid #24081938;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8cqw 4cqw;font-size:max(14px,4.4cqw);line-height:1.3}
 .facts dt{font-weight:500}.facts dd{margin:0;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:lining-nums}
 /* Apple's rules for clips and covers: its own badge, unchanged, with a link to the song, next to the credit. Only on the back, since the link is the answer. */
@@ -214,7 +214,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
   /* from the first song on, the big button is on the card: Reveal on the front, Next song on the back. The bar keeps the small ones */
   .dock{justify-content:flex-end}#host[data-live] #next{display:none}.dock #skip{order:-1;width:auto;padding:0 14px;font-size:15px}.dock #skip span{display:inline}.dock #skip svg{width:20px;height:20px}
   #host[data-live] #tip{display:none}#host[data-live] #show,#host #next2{display:flex;align-items:center;justify-content:center;background:var(--ink);color:var(--cream);border-radius:16px;font-weight:800;line-height:1.15;width:100%;min-height:clamp(56px,9.5cqh,84px);font-size:clamp(19px,2.7cqw,30px)}
-  #host #next2{margin-top:clamp(12px,2cqw,24px);flex:none}#next2:focus-visible{outline-color:var(--ink)}@media(hover:hover){#host #next2:hover,#card:has(#flip:hover) #show{background:#451535}}
+  #host #next2{width:auto;margin:0 6cqw 4cqw}#next2:focus-visible{outline-color:var(--ink)}@media(hover:hover){#host #next2:hover,#card:has(#flip:hover) #show{background:#451535}}
   #host[data-view=qr][data-live] #shut{display:none}
   /* the QR card is as tall as the song card, with the code readable from the back of the room */
   #lobby{grid-template-rows:minmax(0,1fr);gap:0}.acts{display:none}.mid{display:grid}.mid>.ticket{margin:0;width:100%;height:100%;align-content:space-evenly;padding:18px 22px;gap:0}.ticket h2{font-size:26px}#qr{width:var(--qr)}.or{font-size:20px}.pin p{font-size:17px}.pin b{font-size:calc((var(--qr) + 0px)*.083)}.pin strong{font-size:min(78px,var(--qr)*.205);margin-top:2px}
@@ -233,12 +233,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
   #front{--p:3cqw;padding:var(--p);gap:1cqh 3cqw;grid-template:auto minmax(0,1fr) auto/min(100cqh - 2*var(--p),58cqw) minmax(0,1fr)}
   #front .disc{grid-area:1/1/4/2}#show{grid-area:3/2}#noA{grid-area:1/2;justify-self:start;font-size:max(16px,2.8cqw)}#ask{grid-area:2/2;font-size:min(6.4cqw,12cqh)}#front .tap{grid-area:3/2;justify-self:start;text-align:left;font-size:max(16px,2.4cqw)}
 }
-/* laptop card, back: the whole square cover on one half, text on the other. The name starts level with the top of the cover, and the last line ends level with its bottom */
+/* laptop card, back: the whole square cover on one half, text on the other, both in the middle, and the button along the bottom, where Reveal was.
+   The name starts level with the top of the cover, and the last line ends level with its bottom unless the text is long */
 @container wide (min-aspect-ratio:1/1){
-  #back{--p:3.6cqw;grid-template:auto/45cqw minmax(0,1fr);align-content:center;gap:var(--p);padding-inline:var(--p)}
-  #pics{border-radius:18px;overflow:hidden;aspect-ratio:1;align-self:start}#faces{--f:17cqw;align-self:start;margin:calc(46.6cqw - var(--f)) -1.6cqw 0 0}#faces img{border-width:.7cqw}#faces:has(img+img){--f:14.5cqw}#faces:has(img+img+img){--f:12.5cqw}.info{grid-area:1/2}#noB{margin:1.4cqw;font-size:max(15px,2.3cqw)}
-  .info{padding:0;display:flex;flex-direction:column}#title{font-size:6.7cqw;line-height:1;-webkit-line-clamp:4;margin-top:-.08em;padding-bottom:.16em}#title#title.long{font-size:5.1cqw;-webkit-line-clamp:5}#artist{font-size:3.7cqw;margin-top:.5cqw;-webkit-line-clamp:2}
-  .facts{margin-top:auto;padding-top:1.8cqw;font-size:2.5cqw;gap:.7cqw 2.4cqw}.store{margin-top:1.4cqw;font-size:max(14px,1.9cqw)}#storeA img{height:max(36px,4.6cqw)}.facts dd{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2}
+  #back{--p:3cqw;--c:min(45cqw,100cqh - 2*var(--p) - 100px);grid-template:minmax(0,1fr) auto/var(--c) minmax(0,1fr);align-items:center;gap:1.4cqw 3.6cqw;padding:var(--p)}#host #next2{grid-area:2/1/3/3;margin:0}
+  #pics{border-radius:18px;overflow:hidden;aspect-ratio:1}#faces{--f:17cqw;align-self:center;margin:calc(var(--c) + 2cqw - var(--f)) -1.4cqw 0 0}#faces img{border-width:.7cqw}#faces:has(img+img){--f:14.5cqw}#faces:has(img+img+img){--f:12.5cqw}#noB{align-self:center;margin:0 1.4cqw;transform:translateY(calc(50% + 1.4cqw - var(--c)/2));font-size:max(15px,2.3cqw)}
+  .info{grid-area:1/2;min-height:var(--c);padding:0;display:flex;flex-direction:column}#title{font-size:6.7cqw;line-height:1;-webkit-line-clamp:4;margin-top:-.08em;padding-bottom:.16em}#title#title.long{font-size:min(5.1cqw,6.2cqh);-webkit-line-clamp:5}#title.long~#artist#artist{-webkit-line-clamp:1}#artist{font-size:3.7cqw;margin:.5cqw 0 1.6cqw;-webkit-line-clamp:2;flex:none}#title{flex:none}
+  .facts{margin-top:auto;padding-top:1.6cqw;font-size:2.5cqw;gap:.7cqw 2.4cqw}.store{margin-top:1.4cqw;font-size:max(14px,1.9cqw)}#storeA img{height:max(36px,4.6cqw)}.facts dd{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.2}
 }
 @media(min-width:1800px) and (min-height:900px){#host{zoom:1.5;--vh:calc(100dvh/1.5);--qr:min(var(--h) - 280px,20vw)}}
 /* phone held sideways */
@@ -269,7 +270,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
             <circle id="prog" cx="100" cy="100" r="96.500" fill="none" stroke="#fff3df" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 100 100)"/></svg>
           <p class="tap" id="tip">Tap the card to reveal</p><span id="show" aria-hidden="true">Reveal</span>
         </div>
-        <div class="face off" id="back" inert><div id="pics"></div><div id="faces"></div><b class="loud" id="noB"></b><div class="info" aria-live="polite"><div id="title"></div><div id="artist"></div><dl class="facts"><dt id="albumL">Album</dt><dd id="album"></dd><dt>Year</dt><dd id="year"></dd><dt>Dropped by</dt><dd id="by"></dd></dl><div class="store" id="store"><p><b>Want the whole song?</b>Preview provided courtesy of iTunes</p><a id="storeA" target="_blank" rel="noopener noreferrer"><img src="vendor/listen-on-apple-music.svg" alt="Listen on Apple Music"></a></div><button id="next2">Next song</button></div></div>
+        <div class="face off" id="back" inert><div id="pics"></div><div id="faces"></div><b class="loud" id="noB"></b><div class="info" aria-live="polite"><div id="title"></div><div id="artist"></div><dl class="facts"><dt id="albumL">Album</dt><dd id="album"></dd><dt>Year</dt><dd id="year"></dd><dt>Dropped by</dt><dd id="by"></dd></dl><div class="store" id="store"><p><b>Want the whole song?</b>Preview provided courtesy of iTunes</p><a id="storeA" target="_blank" rel="noopener noreferrer"><img src="vendor/listen-on-apple-music.svg" alt="Listen on Apple Music"></a></div></div><button id="next2">Next song</button></div>
         <button id="flip" aria-label="Show the answer"></button>
       </div><p class="msg" id="gmsg" role="status" hidden></p></div>
       <div class="dock"><button class="icon" id="play" aria-label="Play"></button><button class="hot" id="next">Next song</button><button class="icon" id="skip" aria-label="Skip this song" hidden><span>Skip</span><svg class="i"><use href="#next-i"/></svg></button></div>
