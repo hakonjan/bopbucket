@@ -236,6 +236,7 @@ One question per screen, and one clear next step, always at the bottom on a phon
 
 - **Phone** (up to 859px wide): one column, at most 500px wide, 16px side margin plus the safe areas. Header 48px, then the card or content, then the main button at the bottom. Everything that isn't the next step goes in the menu.
 - **Phone header during a game:** Bucket name on the left, with "3 people, 3 songs" under it until the first song. On the right "QR" (only once a song has played), the feedback button (a speech bubble) and the menu button. On the QR card the menu button becomes an X.
+- **Player's phone, once in:** the Bucket name on the left (up to two lines), then "QR", the feedback bubble and "Exit". Below it only the card.
 - **Laptop** (from 860px wide and 501px high): two big cards, the song card and the join card, and one slim 44px bar on top with small controls. The cards are read from across the room; the bar only by the person at the laptop.
 - **TV** (from 1800 by 900): the laptop layout, 1.5 times bigger.
 - **Phone held sideways** (up to 500px high): two columns, tighter.
@@ -318,6 +319,18 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 
 Friends can join and drop songs in every state. A player's phone shows the same card without buttons.
 
+**No big screen needed.** The host may have only a phone and a speaker, so a player must never need to see the host's screen. Whatever a new feature tells the room, it also tells every player's phone, at the same moment. Besides the card, a player's phone says:
+
+| When | Words |
+|---|---|
+| Before the first song | "Waiting for host to start", or who is still picking songs |
+| Guessing | "Shout out your guess", then "Time's up!" |
+| The host pressed pause | "The host paused the song" |
+| Last song revealed | under the card: "That was the last song. What's next is up to the host." |
+| After Exit, on the start screen | "Back to Friday party" as the main button, for 12 hours or until the Bucket is deleted |
+
+Players' screens stay awake while they are in a Bucket. A phone that was locked anyway shows the current card again within about 3 seconds of unlocking.
+
 ### The question first
 
 People want to know what to listen for before they hear anything. So every song, also the first one, starts with a short silence and only the question, in two lines: "Guess the / album". Then the lines move up to their usual place, the record is put on and the music starts, all on the same card. Picture: [design/question-first.png](design/question-first.png).
@@ -348,7 +361,7 @@ Filled with lift, 16px corners, 54px high (64px and centered when it is the only
 
 ### Join card
 
-Cream. "Scan to join", QR in ink, a line with the "OR" pill, "Enter the pin at", the address, the pin. The QR and the pin are clearly either/or.
+Cream. "Scan to join", QR in ink, a line with the "OR" pill, "Enter the pin at", the address, the pin. The QR and the pin are clearly either/or. Every player who is in can open the same card from "QR" on their own phone, with a Close button, so a big group doesn't line up at the host's phone.
 
 ### Feedback
 
