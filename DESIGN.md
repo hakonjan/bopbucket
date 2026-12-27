@@ -314,7 +314,7 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 | Time is up | the same, "Time's up!" | "Time's up! Reveal" |
 | Revealed | same color, back | "Next song" |
 | Between songs, only with points | the orange score card | "Next song in 8", counting down |
-| After the last song | the last card stays | "Play all again": all songs once more, in a new random order with new questions. Beside it, quieter and just as big, "New Bucket": it warns that the old one is deleted, then asks for a name |
+| After the last song | the last card stays | "Share your card" (host who plays) or "Share the result" (laptop). Quieter: "Play all again", all songs once more in a new random order with new questions, and "New Bucket": it warns that the old one is deleted, then asks for a name |
 
 **One button for the whole game.** Start the game, Reveal, Next song, Reveal: always the same button in the same place, so the host never looks for it. On a phone it is the cream button under the card. On a laptop it is an ink button along the bottom of the card itself, on both sides, also before the first song, and the bar keeps only the small Skip and pause. It gets lighter when the mouse is on the button itself, not anywhere on the card. Tapping anywhere else on the card still turns it. A second tap within 0.6 seconds of a new song doesn't count, so nobody gives the answer away by accident.
 
@@ -327,7 +327,7 @@ Friends can join and drop songs in every state. A player's phone shows the same 
 | Before the first song | "Waiting for host to start", or who is still picking songs |
 | Guessing | "Shout out your guess", then "Time's up!" |
 | The host pressed pause | "The host paused the song" |
-| Last song revealed | under the card: "That was the last song. What's next is up to the host." |
+| Last song revealed | under the card: "That was the last song. What's next is up to the host.", with the main button "Share your card" |
 | After Exit, on the start screen | "Back to Friday party" as the main button, for 12 hours or until the Bucket is deleted |
 
 **A host on a phone plays too.** They have no second phone to join from. "Drop your songs" stands beside "Start the game", quieter and just as big, and in the menu, until they are in. It is the same three steps as for a player, with "Not now" instead of "Exit", and ends on the host's screen. The People page then says "In" or "Picking songs" and not how many songs each person dropped. On a laptop the host stays out of the game.
@@ -355,6 +355,8 @@ A choice when a Bucket is created: "No points" (the default) or "Points" with a 
 - **The winners** stand on three ink steps, with their faces as records: 3rd, then 2nd, then 1st. Equal points share a step. No confetti.
 - **Then the main button is "Share your card"** for every player. The host has "Share" as the main button, with "Start over" and "New Bucket" beside it, quieter.
 - **The card to share** is a picture, 1080 x 1920, drawn on the phone itself: one tilted card on drawn tiles, with the face on a record, the place, the points and one line about something that really happened ("Said Toto. It was ABBA"). Its color is what that person was best at, so the color still means something. "Another line" picks another remark. It never holds real covers or another player's name. The host's version has the top three with first letters, never photos, because players were told that only people in the Bucket see those.
+- **Without points** (`design/share-without-points.png`) the card is about the person's own music taste, made only from the songs on their own phone. It is orange, because there was nothing to be best at. The pill says how many songs, the line is a remark ("Dropped ABBA twice", "Lives in the 80s"), and the facts are Oldest, Newest and Mostly (the genre). A laptop host gets the same about all songs together, with a plain record and no names or photos.
+- **The share button can't be hit by a double tap on Reveal.** It comes to the same place, so it waits 0.7 seconds.
 
 ### The fan (the picture of the game)
 
@@ -387,7 +389,7 @@ Cream. "Scan to join", QR in ink, a line with the "OR" pill, "Enter the pin at",
 
 - **The way in** is on every screen, in the top right corner or among the page links, and always called "Feedback". Quiet: a text button, or the speech bubble icon button where space is short. It never floats over the game.
 - **The page** has one text field and one button. If sending fails, the text stays and the message says what to do.
-- **"How was the game?"** is a small light purple card with three equal answers and an X. It comes once per game, 5 seconds after the last reveal or when the Bucket is gone, on the host's screen and on every player's phone. It never covers a button and never stops the game.
+- **"How was the game?"** is a small light purple card with three equal answers and an X. It comes once per game, 20 seconds after the last reveal, so sharing comes first, or when the Bucket is gone, on the host's screen and on every player's phone. It never covers a button and never stops the game.
 
 ### Messages
 

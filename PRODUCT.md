@@ -33,7 +33,7 @@ The room is dim and loud. A big screen is nice but never needed: the host may ha
 
 - You are either the host or a player. The host has no name or photo and can't add songs, except by letting AI fill a new Bucket. A host who wants to play joins from their own phone. The exception is a host on a phone: they can add a name, photo and songs on that same phone and play too.
 - A player's name, photo and songs are fixed once they are in. They can always leave; their songs stay.
-- Points are a choice when a Bucket is created, marked as beta. Then everyone guesses on their own phone, the game checks and counts, and at the end there is a podium and a card to share. Without points, people keep score themselves, or don't.
+- Points are a choice when a Bucket is created, marked as beta. Then everyone guesses on their own phone, the game checks and counts, and at the end there is a podium. Without points, people keep score themselves, or don't. Both end with a card to share: the result, or the music taste of the person who shares it.
 - Theme ideas are inspiration only. Nothing enforces them.
 - Songs, clips and covers come only from Apple's search. Clips are 30 seconds. There are no full songs, but the back of each card links to the song on Apple Music. Apple is not a partner and has not approved the game: never suggest it.
 - No accounts, no installation, no cookies, no ads. The game counts how it is used, as described on its Privacy page. Don't call it anonymous or untracked.
