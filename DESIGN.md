@@ -269,8 +269,18 @@ Big, soft corners on everything, and circles for the record, faces and icon butt
 The whole brand in one object. It has a front (the question) and a back (the answer), in the same color.
 
 - **Front, top to bottom:** count pill "Bop #2 of 14", the question, the record, "Tap the card to reveal".
-- **Back, top to bottom:** picture (the photo of whoever dropped the song, or the album cover) filling the top edge to edge with the count pill in its top left corner, song name, artist, a thin line, then Album, Year and Dropped by in one size. Always this order.
+- **Back, top to bottom:** picture (the photo of whoever dropped the song, or the album cover) filling the top edge to edge with the count pill in its top left corner, song name, artist, a thin line, then Album, Year and Dropped by in one size, and last the Apple row. Always this order.
 - **Only one side exists at a time.** It turns edge-on, swaps, and turns back. Never show both sides of one card, except in the fan.
+
+### The Apple row
+
+Every song, clip and cover comes from Apple. Its rules ask for this row, so it is the last thing on every back: "Want the whole song?" (750) over "Preview provided courtesy of iTunes" (500) on the left, at least 14px (only the credit when the card is narrower than 300px), and Apple's badge on the right.
+
+- **The badge** is `vendor/listen-on-apple-music.svg`, Apple's own file. Never redraw, recolor, tilt, animate or add effects to it. At least 36px high, with free space of a tenth of its height around it, below or to the right of the picture and text. One per card, smaller than the song name's block and the picture.
+- **It always links to that song** in Apple's store. The link is the answer, so it never exists on the front or on a player's phone before the reveal.
+- **Lists with covers** (search, a player's songs, the AI's songs) end with the note "Songs and covers provided courtesy of iTunes".
+- **Don't suggest that Apple sponsors, approves or works with Bop Bucket.** The Privacy page has the trademark line. Don't use Apple's logo or the music note on its own.
+- Checked December 2026: [Apple Music guidelines](https://marketing.services.apple/apple-music-identity-guidelines), [Search API terms](https://performance-partners.apple.com/search-api).
 
 ### The record
 
@@ -337,7 +347,7 @@ Like a friend explaining the game over the music: short, plain, a bit cheeky. Se
 
 - **Length:** a heading is at most 6 words, a sentence at most about 15.
 - **Buttons** say what happens: "Create a Bucket", "Done, drop 3 songs", "Join without songs".
-- **Errors** say what to do: "No songs found. Try the artist and title together."
+- **Errors** say what to do: "No songs found. Try the artist and title together." / "Lots of searching right now. Hang on, trying again..."
 - **Jokes** go in the calm moments (themes, the first reveal), never in errors or warnings.
 - **Real lines to match:** "Steal one from Game ideas, or go completely rogue." / "Didn't know Leo had such good taste!" / "Pick songs your friends will know, or fight about." / "Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public."
 
@@ -391,7 +401,7 @@ These lines are drafts, not approved slogans. The only approved line is the tagl
 | Music with a license that covers ads | Names, photos or lookalikes of real artists |
 | Photos the owner supplies, with a yes from everyone in them | Photos of players from a game, or anything from a real Bucket |
 | Stock photos with a model release that covers ads | The singing group on the start screen, until its release has been checked with the photographer |
-| First names from the list below | Logos of Spotify, Apple, Kahoot or others, or hints that they are partners |
+| First names from the list below | Logos of Spotify, Apple, Kahoot or others, or hints that they are partners. The Apple Music badge belongs in the game, not in ads |
 
 `bopbucket-preview.png` is the picture shown when the link is shared. It contains that photo and a real song, so don't use it as an ad.
 
@@ -462,6 +472,6 @@ Answer each with yes before you deliver. If one is no, fix it first.
 3. Is all text on color, cream and panel ink, and all text on the room cream or soft?
 4. Is everything in Archivo, with headings heavy and wide?
 5. Are the words from the word table, in sentence case, with no emoji, and the tagline without a full stop?
-6. Game screen: one main button, 44px touch targets, visible focus, still usable with reduced motion, no sideways scrolling on a phone?
+6. Game screen: the Apple row on every back and never on a front, one main button, 44px touch targets, visible focus, still usable with reduced motion, no sideways scrolling on a phone?
 7. Ad: no real covers, songs, artists, players or logos, only true claims, and the text inside the safe area?
 8. Did you look at the finished picture yourself, not only at the code?

@@ -34,7 +34,7 @@ The room is dim and loud. The big screen is read from the sofa, the phone at a g
 - A player's name, photo and songs are fixed once they are in. They can always leave; their songs stay.
 - No scoring in the app. People keep points themselves, or don't.
 - Theme ideas are inspiration only. Nothing enforces them.
-- Clips are 30 seconds. There are no full songs.
+- Songs, clips and covers come only from Apple's search. Clips are 30 seconds. There are no full songs, but the back of each card links to the song on Apple Music. Apple is not a partner and has not approved the game: never suggest it.
 - No accounts, no installation, no cookies, no ads. The game counts how it is used, as described on its Privacy page. Don't call it anonymous or untracked.
 - One file, `index.html`, without a build step or framework. Fonts and two libraries are in `vendor/`. Pushing to `main` publishes it.
 
