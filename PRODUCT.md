@@ -20,10 +20,10 @@ The music party game to uncover your friends' real music taste. The songs come f
 
 ## Operating Context
 
-1. The host creates a Bucket and names it.
+1. The host creates a Bucket and names it. Disco plays on the host's device from the start screen until the first song.
 2. Friends scan the QR or enter the 6-digit pin, choose a name, a photo if they like, and their songs.
 3. The host presses play. The card's color and words say what to guess: song name, artist, album, year, or who dropped it.
-4. Everyone shouts, or guesses on their phone in a game with points. The host taps the card to reveal.
+4. Everyone shouts, or guesses on their phone in a game with points. When the time is up the card turns by itself, or the host taps it to reveal sooner.
 5. When the Bucket is empty, the host can play all again. Exit deletes the Bucket for everyone.
 6. Everyone is asked once how the game was. Feedback can be sent from any screen, any time.
 

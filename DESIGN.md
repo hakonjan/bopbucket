@@ -311,7 +311,7 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 | People and songs arrive | orange, the pile with everyone around it, and a rumor | "Start the game" with a play icon, once there is a song |
 | Question first, 2.4 seconds | question color with only the count pill and the question, as big as it fits. No record, no sound | "Play now", for a host who doesn't want to wait |
 | Guessing | question color, front, countdown | "Reveal", with a small "Skip" beside it |
-| Time is up | the same, "Time's up!" | "Time's up! Reveal" |
+| Time is up, 3 seconds (up to 6 with points) | the same, "Time's up!". Then the card turns by itself | "Time's up! Reveal", for a host who doesn't want to wait |
 | Revealed | same color, back | "Next song" |
 | Between songs, only with points | the orange score card | "Next song in 8", counting down |
 | After the last song | the last card stays | "Share your card" (host who plays) or "Share the result" (laptop). Quieter: "Play all again", all songs once more in a new random order with new questions, and "New Bucket": it warns that the old one is deleted, then asks for a name |
@@ -325,7 +325,7 @@ Friends can join and drop songs in every state. A player's phone shows the same 
 | When | Words |
 |---|---|
 | Before the first song | "Waiting for host to start", or who is still picking songs |
-| Guessing | "Shout out your guess", then "Time's up!" |
+| Guessing | "Shout out your guess", then "Time's up!" (with points "Time's up! Last guesses") |
 | The host pressed pause | "The host paused the song" |
 | Last song revealed | under the card: "That was the last song. What's next is up to the host.", with the main button "Share your card" |
 | After Exit, on the start screen | "Back to Friday party" as the main button, for 12 hours or until the Bucket is deleted |
@@ -342,6 +342,19 @@ People want to know what to listen for before they hear anything. So every song,
 - **It never costs a press.** A tap on the card or on "Play now" starts the music at once. It never turns the card, and neither does a second tap within 0.6 seconds after the music starts.
 - **Every phone shows it too**, and leaves it when the host's music starts.
 - **It is not a new screen or a separate card,** and there is no spinning wheel: a wheel shows all five colors while people wait for one, and is slow the tenth time.
+
+### Sound
+
+Everything is heard on the host's device only. Players' phones are silent. The game's own sounds are made in the code, from the same few bell notes, so they sound like one family. Nothing else beeps.
+
+| When | What is heard |
+|---|---|
+| The start screen, and waiting for the game to start | An upbeat disco song without words, in a loop, quieter than the clips. It starts with the first tap or key, because browsers allow no sound before that, and goes on without a break into the Bucket. Guests' phones stay silent: it stops for whoever types a pin. It fades out in 0.7 seconds when the first song is dealt, and the question comes in silence. The speaker button in the top corner turns it off and on, and the device remembers it. Free to use: [vendor/PARTY-MUSIC.md](vendor/PARTY-MUSIC.md) |
+| The last 5 seconds | a short tick each second, the last one higher. The clip fades out in the last 1.2 seconds, so it doesn't just stop |
+| Time is up | the bell: the chord the ticks lead to, struck twice. Only when the time really ran out, never when the host reveals early |
+| The card turns | a short swish while it turns and a soft knock as it lands, also when the host reveals early. Then the clip starts from its beginning, every time the card is turned, to either side |
+
+**The card turns by itself** 3 seconds after the bell: enough to shout one last guess. With points it waits up to 6 seconds, or until every guess is in, because a phone can be a second behind and people are still typing. Playing the clip again calls it off until that is over. A tap on the big button within a second of the turn doesn't count, because it was meant as Reveal and the button already says Next song.
 
 ### Points (beta)
 
