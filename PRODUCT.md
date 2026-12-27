@@ -31,7 +31,7 @@ The room is dim and loud. A big screen is nice but never needed: the host may ha
 
 ## Capabilities and Constraints
 
-- You are either the host or a player. The host has no name or photo and can't add songs, except by letting AI fill a new Bucket. A host who wants to play joins from their own phone.
+- You are either the host or a player. The host has no name or photo and can't add songs, except by letting AI fill a new Bucket. A host who wants to play joins from their own phone. The exception is a host on a phone: they can add a name, photo and songs on that same phone and play too.
 - A player's name, photo and songs are fixed once they are in. They can always leave; their songs stay.
 - No scoring in the app. People keep points themselves, or don't.
 - Theme ideas are inspiration only. Nothing enforces them.
