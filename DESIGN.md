@@ -187,7 +187,7 @@ Each color means one thing to guess. The card also says it in words, so nobody h
 | card-album | #86c5ff blue | Album | Guess the album |
 | card-year | #ffc83d yellow | Year | Guess the year |
 | card-player | #7fd6a8 green | Player | Guess who dropped it |
-| card-waiting | #c8a6ff purple | No question: before the first song, or on a player's phone until the host starts | Ready? / Waiting for songs / You're in, Leo |
+| card-waiting | #c8a6ff purple | No question: before the first song | Who's first? / You're in, Leo / a rumor |
 
 ### Tertiary: the light purple panel
 
@@ -285,14 +285,24 @@ Every song, clip and cover comes from Apple. Its rules ask for this row, so it i
 
 ### The record
 
-A circle in ink with five thin groove rings, two soft light wedges, and a cream label with one dark arc that makes the spinning visible. Before the first song it stands still with a small ink dot in the middle and no ring. While guessing, the seconds left stand in the label instead of the dot, and a cream ring around the record empties clockwise. In the last five seconds the label turns ink and the number takes the card's color. Copy the SVG from the kit; don't redraw it.
+A circle in ink with five thin groove rings, two soft light wedges, and a cream label with one dark arc that makes the spinning visible. Before the first song the pile stands in its place. While guessing, the seconds left stand in the label instead of the dot, and a cream ring around the record empties clockwise. In the last five seconds the label turns ink and the number takes the card's color. Copy the SVG from the kit; don't redraw it.
+
+### The pile (before the first song)
+
+The wait has a job: **suspense**. People should suspect each other before the first song plays. The same purple card is on the host's big screen and on the phone of every player who is in.
+
+- **The pile:** one small face-down card per song (ink, lift or line color, with a mini record), tossed from the seat of whoever dropped it. More songs make the pile wider and fuller, up to 60 cards. The count pill says "14 songs".
+- **The seats:** a circle per person around the pile, with the photo, or the first letter of the name in cream on ink. Names are under them when there is room. Someone still choosing songs is at 45% opacity and named at the bottom: "Anna is still picking songs". There are always at least five seats, and at most 16; the last one then says how many more there are.
+- **The headline** says "Leo is in" for 4 seconds, and otherwise shows a rumor or a question, a new one every 8 seconds: "Somebody went back to the 60s" / "Two of you dropped the same song" / "Who's hiding a guilty pleasure?" At most about 32 characters.
+- **Never spoil.** A rumor never names a song, an artist, or a person. It needs five songs from two people, and new songs only count once two more people have dropped theirs, so the timing doesn't give anyone away. Never show how many songs each person dropped.
+- **On a phone that hosts** the join card keeps the screen. One row above Play shows up to five faces and who is still picking. It opens the People page.
 
 ### The states of a game
 
 | State | Card | Main button |
 |---|---|---|
-| No songs yet | purple, "Waiting for songs" | "Waiting for songs", disabled |
-| Songs are in | purple, "Ready?", record without a number | "Play" |
+| Nobody yet | purple, "Who's first?", empty seats and two pale cards | "Waiting for songs", disabled |
+| People and songs arrive | purple, the pile with everyone around it, and a rumor | "Play" once there is a song |
 | Guessing | question color, front, countdown | "Reveal", with a small "Skip" beside it |
 | Time is up | the same, "Time's up!" | "Time's up! Reveal" |
 | Revealed | same color, back | "Next song" |
@@ -346,6 +356,8 @@ Three bars on top, 6px high: done in orange (#ff6a4d), the rest in lift. Only fo
 | Face on the cover | after the flip: the photo is put on the cover in 300ms, from 1.6 times its size |
 | New song | old card slides out left in 150ms, new one in from the right in 320ms, tilted 9 degrees on the way |
 | Record | one round in 2.4s, only while music plays |
+| Dropped song | tossed from the seat to the pile in 550ms, 90ms apart, at most 8 at once |
+| New headline before the game | 400ms, up by a third of a line |
 | Button | 120ms |
 | Onboarding note | thrown in from the side in 500ms, lands tilted 1.5 degrees |
 
