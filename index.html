@@ -1137,7 +1137,7 @@ const TOUR=[
   ['Know this one?','Keep track of points in your notes, or just shout it out! The game format is loose.'],
   [()=>who()+' dropped that?',()=>"Didn't know "+(cur?.names.length>1?'they':who()==='The AI'?'robots':who())+' had such good taste! Continue until the Bucket is empty. More friends can join with their songs at any time.']];
 const who=()=>(cur?.names||[]).map(n=>n==='AI'?'The AI':n).join(' and ')||'Who';
-function tour(n){tourN=n;tourOff=false;$('spot').classList.toggle('move',n>1);if(n===1){tourT0=Date.now();track('tour_started')}else track('tour_step',{step:n});if(n===LOBBY+1)save('tour',2);
+let tourAtT=0;function tour(n){tourN=n;tourOff=false;tourAtT=Date.now();$('spot').classList.toggle('move',n>1);if(n===1){tourT0=Date.now();track('tour_started')}else track('tour_step',{step:n});if(n===LOBBY+1)save('tour',2);
   const b=$('tour');b.className='';b.style.setProperty('--tilt',(n%2?-1.5:1.5)+'deg');tourAt();void b.offsetWidth;b.className=n%2?'a':'b';if(!b.hidden&&n<=LOBBY)b.focus({preventScroll:true})}
 function tourEnd(how){if(!tourN)return;track(how==='skip'?'tour_skipped':'tour_finished',{how,step:tourN,seconds:secs(tourT0)});tourN=0;save('tour',1);tourAt()}
 // put the note beside its button, on the side where there is room. Hidden while the host is doing something else
@@ -1154,6 +1154,13 @@ function tourAt(){const H0=$('host'),card=tourN>LOBBY,on=tourN&&!tourOff&&!H0.hi
   r.bottom+g+h+m<=H?put(cx,r.bottom+g):r.top-g-h>=m?put(cx,r.top-g-h):r.left-g-w>=m?put(r.left-g-w,cy):r.right+g+w+m<=W?put(r.right+g,cy):put(cx,H-h-m)}
 // closing a note only hides it: the next one comes when its moment does
 $('tourGo').onclick=()=>{if(tourN<LOBBY)return tour(tourN+1);if(tourN===LOBBY)save('tour',2);if(tourN===LOBBY+2)return tourEnd('read');tourOff=true;tourAt()};$('tourX').onclick=()=>tourEnd('skip');
+// while a note is up, a tap anywhere or any key is Next. That press does nothing else, so it can't start the game or turn the card by accident.
+// Only Skip keeps its own meaning, and Tab still moves between the buttons. A press right after a note came in was meant for what was there before, so it only gets swallowed
+const noteUp=()=>!$('tour').hidden&&!document.querySelector('dialog[open]'),halt=e=>{e.preventDefault();e.stopImmediatePropagation()};
+const tourTap=e=>{halt(e);if(Date.now()-tourAtT>350){tourAtT=Date.now();$('tourGo').onclick()}};
+document.addEventListener('click',e=>{if(noteUp()&&!$('tourX').contains(e.target))tourTap(e)},true);
+let heldKey='';document.addEventListener('keydown',e=>{if(!noteUp()||e.ctrlKey||e.metaKey||e.altKey||e.target===$('tourX')&&/^(Enter| )$/.test(e.key)||!(e.key.length===1||/^(Enter|Backspace|Arrow|Page)/.test(e.key)))return;heldKey=e.key;if(e.repeat)halt(e);else tourTap(e)},true);
+document.addEventListener('keyup',e=>{if(e.key===heldKey){heldKey='';halt(e)}},true); // some browsers press a button when the space bar comes up again
 addEventListener('resize',tourAt);new ResizeObserver(tourAt).observe(document.querySelector('.ticket'));addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tour').hidden&&!document.querySelector('dialog[open]'))tourEnd('skip')});
 for(const b of document.querySelectorAll('[data-page=ideas]:not(dialog)'))b.addEventListener('click',()=>{if(tourN===2)tour(3)});
 $('fb').addEventListener('click',()=>{if(tourN===3)tour(4)});
