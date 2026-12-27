@@ -20,8 +20,8 @@ The music party game to uncover your friends' real music taste. The songs come f
 
 ## Operating Context
 
-1. The host creates a Bucket and names it. Disco plays on the host's device from the start screen until the first song.
-2. Friends scan the QR or enter the 6-digit pin, choose a name, a photo if they like, and their songs.
+1. The host creates a Bucket, names it and chooses how many songs each player drops (1 to 20, 5 to start with). Disco plays on the host's device from the start screen until the first song.
+2. Friends scan the QR or enter the 6-digit pin, choose a name, a photo if they like, and as many songs as the host asked for.
 3. The host presses play. The card's color and words say what to guess: song name, artist, album, year, or who dropped it.
 4. Everyone shouts, or guesses on their phone in a game with points. When the time is up the card turns by itself, or the host taps it to reveal sooner.
 5. When the Bucket is empty, the host can play all again. Exit deletes the Bucket for everyone.
@@ -32,7 +32,8 @@ The room is dim and loud. A big screen is nice but never needed: the host may ha
 ## Capabilities and Constraints
 
 - You are either the host or a player. The host has no name or photo and can't add songs, except by letting AI fill a new Bucket. A host who wants to play joins from their own phone. The exception is a host on a phone: they can add a name, photo and songs on that same phone and play too.
-- A player's name, photo and songs are fixed once they are in. They can always leave; their songs stay.
+- A player's name, photo and songs are fixed once they are in. They can always leave, and their songs leave with them. Whoever left, or was removed by the host, can join again at once.
+- Everyone drops the same number of songs. A player can only enter with exactly that many.
 - Points are a choice when a Bucket is created, marked as beta. Then everyone guesses on their own phone, the game checks and counts, and at the end there is a podium. Without points, people keep score themselves, or don't. Both end with a card to share: the result, or the music taste of the person who shares it.
 - Theme ideas are inspiration only. Nothing enforces them.
 - Songs, clips and covers come only from Apple's search. Clips are 30 seconds. There are no full songs, but the back of each card links to the song on Apple Music. Apple is not a partner and has not approved the game: never suggest it.

@@ -394,6 +394,23 @@ Filled with lift, 16px corners, 54px high (64px and centered when it is the only
 
 Six small notes in the host's first Bucket. A tap anywhere or any key goes on to the next one, and that press does nothing else: it never starts the game or turns the card. Only "Skip" ends them all.
 
+### Picking songs
+
+Everyone drops the same number of songs, chosen by the host with the Bucket ("Songs per player", a minus and a plus, 5 to start with). A player can only enter with that number, so the number is the loudest thing on the screen:
+
+- **The heading is the task:** "Pick 5 songs", then "That's all 5".
+- **One numbered place per song,** filled with its cover. With "2 of 5" on the left and "3 to go" on the right, above the search. All of it stays in view while people scroll.
+- **The button says what is missing:** "Pick 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Done, drop 5 songs".
+- **After the last one** the search makes room for the list, where songs can be taken out again. So nobody can pick too many.
+
+### Coming and going
+
+- **Exit takes the songs along,** and says so first: "Your 5 songs leave with you. You can join again any time. Your phone keeps your picks." The same goes for someone the host removes.
+- **Nobody is locked out.** "You were removed" has "Join again" as the main button, and the start screen offers "Back to Friday party". The name, photo and songs are still filled in.
+- **A song that is playing is finished,** also when the person who dropped it leaves. Taking it away would tell everyone whose it was.
+- **The number on the card never jumps back.** It counts what was played and what is still to come.
+- **After the last song** whoever leaves stays on the podium until the next round.
+
 ### Join card
 
 Cream. "Scan to join", QR in ink, a line with the "OR" pill, "Enter the pin at", the address, the pin. The QR and the pin are clearly either/or. Every player who is in can open the same card from "QR" on their own phone, with a Close button, so a big group doesn't line up at the host's phone.
