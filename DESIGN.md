@@ -312,7 +312,7 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 | People and songs arrive | orange, the pile with everyone around it, and a rumor | "Start the game" with a play icon, once there is a song |
 | Question first, 2.4 seconds | question color with only the count pill and the question, as big as it fits. No record, no sound | "Play now", for a host who doesn't want to wait |
 | Guessing | question color, front, countdown | "Reveal", with a small "Skip" beside it |
-| Time is up | the same, "Time's up!" | "Time's up! Reveal" |
+| Time is up, 3 seconds (up to 6 with points) | the same, "Time's up!". Then the card turns by itself | "Time's up! Reveal", for a host who doesn't want to wait |
 | Revealed | same color, back | "Next song" |
 | Between songs, only with points | the orange score card | "Next song in 8", counting down |
 | After the last song | the last card stays | Two equal main buttons: "Share your card" (host who plays) or "Share the result" (laptop), and "New round, new songs". On a phone Share is where the big button always is, and the new round comes under it. On a laptop both are on the card. Exit stands in the corner of the phone, quiet and underlined, where the players have theirs, and asks first |
@@ -326,7 +326,7 @@ Friends can join and drop songs in every state. A player's phone shows the same 
 | When | Words |
 |---|---|
 | Before the first song | "Waiting for host to start", or who is still picking songs |
-| Guessing | "Shout out your guess", then "Time's up!" |
+| Guessing | "Shout out your guess", then "Time's up!" (with points "Time's up! Last guesses") |
 | The host pressed pause | "The host paused the song" |
 | Last song revealed | under the card: "That was the last song. What's next is up to the host.", with the main button "Share your card" |
 | After Exit, on the start screen | "Back to Friday party" as the main button, for 12 hours or until the Bucket is deleted |
@@ -344,6 +344,19 @@ People want to know what to listen for before they hear anything. So every song,
 - **Every phone shows it too**, and leaves it when the host's music starts.
 - **It is not a new screen or a separate card,** and there is no spinning wheel: a wheel shows all five colors while people wait for one, and is slow the tenth time.
 
+### Sound
+
+Everything is heard on the host's device only. Players' phones are silent. The game's own sounds are made in the code, from the same few bell notes, so they sound like one family. Nothing else beeps.
+
+| When | What is heard |
+|---|---|
+| The start screen, and waiting for the game to start | An upbeat disco song without words, in a loop, quieter than the clips. It starts with the first tap or key, because browsers allow no sound before that, and goes on without a break into the Bucket. Guests' phones stay silent: it stops for whoever types a pin. It fades out in 0.7 seconds when the first song is dealt, and the question comes in silence. The speaker button in the top corner turns it off and on, and the device remembers it. Free to use: [vendor/PARTY-MUSIC.md](vendor/PARTY-MUSIC.md) |
+| The last 5 seconds | a short tick each second, the last one higher. The clip fades out in the last 1.2 seconds, so it doesn't just stop |
+| Time is up | the bell: the chord the ticks lead to, struck twice. Only when the time really ran out, never when the host reveals early |
+| The card turns | a short swish while it turns and a soft knock as it lands, also when the host reveals early. Then the clip starts from its beginning, every time the card is turned, to either side |
+
+**The card turns by itself** 3 seconds after the bell: enough to shout one last guess. With points it waits up to 6 seconds, or until every guess is in, because a phone can be a second behind and people are still typing. Playing the clip again calls it off until that is over. A tap on the big button within a second of the turn doesn't count, because it was meant as Reveal and the button already says Next song.
+
 ### Points (beta)
 
 A choice when a Bucket is created: "No points" (the default) or "Points" with a small "Beta" pill. The pill stays until the owner says it is ready. A Bucket without points looks and works as if points didn't exist. Picture: [design/points.png](design/points.png).
@@ -357,7 +370,7 @@ A choice when a Bucket is created: "No points" (the default) or "Points" with a 
 - **Then the main button is "Share your card"** for every player. The host has the same two main buttons as in a game without points: Share and "New round, new songs".
 - **The card to share** is a picture, 1080 x 1920, drawn on the phone itself: one tilted card on drawn tiles, with the face on a record, the place, the points and one line about something that really happened ("Said Toto. It was ABBA"). Its color is what that person was best at, so the color still means something. "Another line" picks another remark. It never holds real covers or another player's name. The host's version has the top three with first letters, never photos, because players were told that only people in the Bucket see those.
 - **Without points** (`design/end-of-game.png`) the card is about the person's own music taste, made only from the songs on their own phone. It is orange, because there was nothing to be best at. The pill says how many songs, the line is a remark ("Dropped ABBA twice", "Lives in the 80s"), and the facts are Oldest, Newest and Mostly (the genre). A laptop host gets the same about all songs together, with a plain record and no names or photos.
-- **The share button can't be hit by a double tap on Reveal.** It comes to the same place, so it waits 0.7 seconds.
+- **The share button can't be hit by a double tap on Reveal.** It comes to the same place, so it waits a second.
 - **The share screen** shows the picture, one main button "Share" and under it "Pick Instagram to put it in your story". Then three small ones: "Another line", "Save" and "Copy link", for Instagram's link sticker. A web page can't open the story editor with a picture in it, only the phone's own share sheet can, so never promise "Share to Instagram" on a button. Only the picture is shared, without text or a link, because some phones then share the link and drop the picture.
 - **The picture leaves room for Instagram:** name, card and address stay clear of the top 14% and the bottom 20%.
 - **A new round** keeps the Bucket, its name, pin, people and choices, and takes everyone back to picking songs. The players see "New round! Pick new songs."
