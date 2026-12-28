@@ -191,7 +191,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 #here{justify-content:flex-start;gap:12px;min-height:48px;padding:0 4px;background:none;font-size:15px;font-weight:600;line-height:1.2;text-align:left}#here>div{display:flex;flex:none}#here>div:empty{display:none}#here .mug{width:36px;margin-left:-10px}#here .mug:first-child{margin-left:0}#here .mug .pic{font-size:16px;background:#dcb0f5;color:#240819}#here .mug.picking .pic{opacity:.6}
 #prog{transition:stroke-dashoffset .1s linear}
 /* the seconds left, in the middle of the record. The last five stand out */
-#left{font:900 46px Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em;fill:#240819;text-anchor:middle;transform-box:fill-box;transform-origin:center}
+#left{font:900 46px Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em;fill:#240819;text-anchor:middle}
 .hurry .label circle{fill:#240819}.hurry .label path{stroke:var(--card)}.hurry #left{fill:var(--card)}
 #back{display:grid;grid-template-rows:minmax(0,1fr) auto auto}
 /* the whole square cover, never cropped, like a sleeve on the card. It is as tall as the text leaves room for, and the record sticks out on its right */
@@ -1054,11 +1054,13 @@ function fresh(){clearTimeout(freshT);if(loaded!==cur)return;const s=cur;wanted=
 /* Nobody has to press Reveal when the time is up: the bell, a moment for the last guesses, and then the card turns by itself.
 With points the moment is longer until every guess is in, because a phone can be a second behind and people are still choosing. A year they have rolled to by then counts too.
 Reveal turns it sooner, and playing the clip again calls it off until that is over */
-const LAST=3000,LAST_PT=6000;let autoT=0;
+const LAST=1100,LAST_PT=3000;let autoT=0;
 function timeIsUp(){bell();const q=songT,t0=Date.now();clearTimeout(autoT);const look=()=>{if(!room||!cur||songT!==q||!timeUp())return;if(scored()&&!allIn()&&Date.now()-t0<LAST_PT)autoT=setTimeout(look,250);else turnCard(true)};autoT=setTimeout(look,LAST)}
 const timeUp=()=>!!cur&&loaded===cur&&!revealed&&audio.ended;
 // the number on the record: seconds left, or empty when there is nothing to count
-function count(n){const t=String(n),e=$('left');if(e.textContent===t)return;e.textContent=t;$('hub').style.opacity=t?0:1;const last=t!==''&&n<=5;$('card').classList.toggle('hurry',last);if(last&&n&&!still.matches)e.animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:350,easing:'ease-out'})}
+function count(n){const t=String(n),e=$('left');if(e.textContent===t)return;e.textContent=t;$('hub').style.opacity=t?0:1;const last=t!==''&&n<=5;$('card').classList.toggle('hurry',last);if(last&&n)pop(e)}
+// a new second lands a bit bigger. The middle is written out in numbers: iPhones got it wrong as an animation in CSS, and the number slid in from the side
+let popN=0;function pop(e){const me=++popN,t0=performance.now();if(still.matches)return;const step=()=>{if(me!==popN)return;const k=Math.min(1,(performance.now()-t0)/350),z=1+.35*(1-k)**2;e.setAttribute('transform','translate(100 100) scale('+z.toFixed(3)+') translate(-100 -100)');if(k<1)requestAnimationFrame(step)};step()}
 const secondsOf=left=>Math.min(30,Math.max(0,Math.ceil(left-.05)));
 function clock(){if(!isHost||!cur)return;listen();const on=loaded===cur,d=on&&audio.duration||30,left=on?Math.max(0,d-audio.currentTime):d;
   if(revealed){ring(0);count('');if(on&&left<FADE&&!fading&&!audio.paused){fading=true;fade(null,0,left-.1)}return}
