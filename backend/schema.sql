@@ -69,7 +69,9 @@ $$ select case when v ~ '^-?\d{1,12}(\.\d+)?$' then v::double precision end $$;
 create function private.secs(t timestamptz) returns bigint language sql immutable set search_path = '' as
 $$ select coalesce(floor(extract(epoch from t)), 0)::bigint $$;
 
--- Everything the overview needs, in one answer: games per round, visits per hour, problems per hour, what players say.
+-- Everything the overview needs, in one answer: games per round, visits per hour, problems per hour, what players say,
+-- and the Buckets that somebody wrote about although no song was played in them.
+-- Feedback sent outside a Bucket (start screen, after leaving) belongs to the last Bucket of the same visit in the 12 hours before. Then sent_after is true.
 create function public.overview() returns jsonb language sql stable set search_path = '' as $$
 with real as (
   select *, greatest(1, coalesce(private.num(props->>'round'), 1))::int as round,
@@ -100,13 +102,25 @@ with real as (
   from real where event in ('search_failed', 'clip_failed', 'clip_blocked', 'connection_lost', 'ai_failed', 'photo_failed', 'error')
     or (event = 'pin_tried' and props->>'result' <> 'ok') or (event = 'searched' and private.num(props->>'results') = 0) group by 1, 2
 ), said as (
-  select * from public.events where at > now() - interval '2 years' and event in ('feedback', 'feedback_rating') and coalesce(props->>'test', '') <> 'true' order by at desc limit 500
+  select s.at, s.event, s.props, coalesce(nullif(s.bucket, ''), v.bucket, '') as bucket, s.bucket = '' and v.bucket is not null as sent_after,
+    s.event = 'feedback_rating' and exists (select 1 from public.events w where w.event = 'feedback' and w.at between s.at and s.at + interval '1 hour'
+      and w.props->>'visit' = s.props->>'visit' and w.props->>'rating' = s.props->>'rating') as has_words
+  from (select * from public.events where at > now() - interval '2 years' and event in ('feedback', 'feedback_rating') and coalesce(props->>'test', '') <> 'true' order by at desc limit 500) s
+  left join lateral (select e.bucket from public.events e where s.bucket = '' and e.bucket <> '' and e.at between s.at - interval '12 hours' and s.at
+    and e.props->>'visit' = s.props->>'visit' order by e.at desc limit 1) v on true
+), no_songs as (
+  select e.bucket, private.secs(min(e.at)) as first, coalesce(max(private.num(props->>'people')) filter (where event = 'bucket_size'), 0) as people,
+    coalesce(max(private.num(props->>'songs')) filter (where event = 'bucket_size'), 0) as songs, private.secs(max(at) filter (where event = 'bucket_deleted')) as closed,
+    private.secs(min(at) filter (where event = 'joined')) as joined, private.secs(max(at)) as seen, coalesce(max(props->>'bucket_name') filter (where event = 'bucket_created'), '') as name
+  from public.events e where e.bucket in (select bucket from said where bucket <> '') and e.bucket not in (select bucket from rounds) group by e.bucket
 )
 select jsonb_build_array(
   coalesce((select jsonb_agg(jsonb_build_array(r.bucket, r.start, r.last_song, r.people, r.songs, r.played, r.reveal, r.round, b.created, b.joined, b.closed, b.seen, b.again, b.name, b.own) order by r.start desc) from rounds r join buckets b using (bucket)), '[]'),
   coalesce((select jsonb_agg(jsonb_build_array(h, visits, invited, created) order by h) from visits), '[]'),
   coalesce((select jsonb_agg(jsonb_build_array(h, problem, times) order by h) from problems), '[]'),
-  coalesce((select jsonb_agg(jsonb_build_array(private.secs(at), event, left(props->>'text', 1000), coalesce(props->>'rating', ''), coalesce(props->>'role', ''), coalesce(props->>'$os', ''), bucket) order by at desc) from said), '[]'))
+  coalesce((select jsonb_agg(jsonb_build_array(private.secs(at), event, left(props->>'text', 1000), coalesce(props->>'rating', ''), coalesce(props->>'role', ''), coalesce(props->>'$os', ''), bucket,
+    case when jsonb_typeof(props->'about') = 'array' then (select string_agg(a, ', ') from jsonb_array_elements_text(props->'about') a) else '' end, sent_after, has_words) order by at desc) from said), '[]'),
+  coalesce((select jsonb_agg(jsonb_build_array(bucket, first, people, songs, closed, joined, seen, name)) from no_songs), '[]'))
 $$;
 
 -- One game: how it was hosted, and every song with its time.
