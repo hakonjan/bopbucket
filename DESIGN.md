@@ -358,11 +358,21 @@ Everything is heard on the host's device only. Players' phones are silent. The g
 
 **The card turns by itself** 3 seconds after the bell: enough to shout one last guess. With points it waits up to 6 seconds, or until every guess is in, because a phone can be a second behind and people are still typing. Playing the clip again calls it off until that is over. A tap on the big button within a second of the turn doesn't count, because it was meant as Reveal and the button already says Next song.
 
+### What to guess
+
+The host chooses it with the Bucket, and a new round keeps it. Picture: [design/what-to-guess.png](design/what-to-guess.png).
+
+- **Closed it is one line,** "What to guess" with "Everything" under it, because everything is the default and most hosts should be able to skip it. The line always says what is chosen: "Everything but the album", "Only the year", "Artist, year".
+- **Open it is a list to tick,** each question with a dot in its card color. When it opens, nothing above it moves. The last tick can't be taken away: "Keep at least one thing to guess."
+- **"Years off allowed"** is 0 to 10, 2 to start with, and is there only while Year is ticked. Never call it radius, range or margin. The line under it always shows an example: "If it's 2000, 1998 to 2002 is right."
+- **The card says it too,** small and right under "Guess the year": "2 years off is fine", or "Only the exact year counts". It is there from the first moment, on the host's screen and on every phone, with and without points.
+- **A question that is not ticked never comes.** If the only ones left don't suit a song, the game asks one of them anyway.
+
 ### Points (beta)
 
 A choice when a Bucket is created: "No points" (the default) or "Points" with a small "Beta" pill. The pill stays until the owner says it is ready. A Bucket without points looks and works as if points didn't exist. Picture: [design/points.png](design/points.png).
 
-**The rules:** a right guess is 1 point, in whole numbers. Speed never counts, because messages reach some phones a second later than others. Whoever dropped the song gets 1 point if somebody gets it, but not if everybody does. Typos count as right, any album Apple lists the song on counts, and a year can be 2 off. The host is the referee and can change any point.
+**The rules:** a right guess is 1 point, in whole numbers. Speed never counts, because messages reach some phones a second later than others. Whoever dropped the song gets 1 point if somebody gets it, but not if everybody does. Typos count as right, any album Apple lists the song on counts, and a year can be as many years off as the host allows. The host is the referee and can change any point.
 
 - **Guessing** sits under the card on every player's phone: one field and "Send", or everyone's names to tap when the question is who dropped it. It can be changed until the reveal, and what someone is still typing at the reveal counts. The big button says "Reveal (4 of 6 in)". Whoever dropped the song sees the same field with "This one is yours. Send a bluff, so nobody notices", so nobody can tell by looking at their hands.
 - **The score card** comes between two songs, on every screen at once, dealt like a song card. It is orange, because it asks nothing. The best is on top, a darker bar shows how far everyone is, and rows move to their new place. Under each name stands what that person guessed: people laugh about that more than about the score. Your own row is ink. It goes on to the next song by itself after 8 seconds, so it costs no press.
