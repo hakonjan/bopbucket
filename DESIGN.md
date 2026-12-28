@@ -1,5 +1,5 @@
 ---
-name: Bop Bucket
+name: Bopify
 description: The music party game to uncover your friends' real music taste
 colors:
   room: "#2a0c20"
@@ -131,9 +131,9 @@ components:
     padding: "12px 14px"
 ---
 
-# Design System: Bop Bucket
+# Design System: Bopify
 
-This brief is written for AI agents. Use it for anything Bop Bucket shows to people: game screens, ads, social posts, posters, slides, emails.
+This brief is written for AI agents. Use it for anything Bopify shows to people: game screens, ads, social posts, posters, slides, emails.
 
 **How to use it**
 
@@ -220,7 +220,7 @@ The voice comes from width and weight, not from a second family. CSS: `font-weig
 
 ### Hierarchy
 
-- **Display** (850, width 118%, 32 to 56px, line height .98): the name "Bop Bucket" on the start screen.
+- **Display** (850, width 118%, 32 to 56px, line height .98): the name "Bopify" on the start screen.
 - **Headline** (850, width 118%, 32px): the one question or statement of a screen.
 - **Title** (850, width 118%, 20px): Bucket name, section headings.
 - **Card question** (850, width 118%, 8.6% of the card's width): "Guess the year".
@@ -286,7 +286,7 @@ Every song, clip and cover comes from Apple, so the last thing on every back is 
 - **The box** is `vendor/apple-music-box.svg`: Apple's badge with the words "Listen on" taken out, because the game writes them itself. Apple only offers badges with those words inside, so this version is the owner's choice and not one of Apple's. The badge as Apple made it is `vendor/listen-on-apple-music.svg`; use that one if Apple asks. Never recolor, tilt, animate or add effects to either. 30px high on a phone and up to 3.8% of the card's width on a laptop, never under 30px, with free space of a tenth of its height around it. One per card, smaller than the song name's block and the picture.
 - **It always links** to that song in Apple's store, or to Apple Music itself from the start card. The song's link is the answer, so it never exists on the front or on a player's phone before the reveal.
 - **Lists with covers** (search, a player's songs, the AI's songs) end with the note "Songs and covers provided courtesy of iTunes".
-- **Don't suggest that Apple sponsors, approves or works with Bop Bucket.** The Privacy page has the trademark line. Don't use Apple's logo or the music note on its own.
+- **Don't suggest that Apple sponsors, approves or works with Bopify.** The Privacy page has the trademark line. Don't use Apple's logo or the music note on its own.
 - Checked December 2026: [Apple Music guidelines](https://marketing.services.apple/apple-music-identity-guidelines), [Search API terms](https://performance-partners.apple.com/search-api).
 
 ### The record
@@ -366,7 +366,10 @@ Often on the big screen while guests watch, so it also has to tell them what the
 
 - **One line explains the game** before anything is asked: "Players drop songs into the Bucket, then guess what plays and who dropped it." Without it, "Songs per player" and "The player who dropped it" mean nothing to someone new.
 - **Under the name field** stands "The person who makes the game sees this name." The name is saved, also when the host's own name is in it, so this line has to stay.
+- **"Better too many: you can shorten the game later."** stands in the same box, because a host can take songs away at Start but never add more.
 - **How long it takes** is one small line under "Songs per player": "3 songs take 4 minutes", from two real games (79 and 78 seconds per song). No table of lengths: the owner found it hard to read.
+- **Theme** limits which songs can be dropped. It is called theme, never constraint, limit, filter or rule. One row, "Any song" from the start: Any song, Years, Artist, Your own. Only the chosen one opens its fields. Years has the decades to tap and From and to for any other years, or a single one. Artist has to be tapped in the list, so the phones know exactly who is meant. Your own is the host's words, and is only shown to the players, since nobody can check it.
+- **What a theme makes pointless goes dark** in What to guess and says why: "Always ABBA", "Always 1990s". Years off can't get so high that one guess is always right.
 - **What to guess is always open.** Each question is a strip in its card color with ink text and an ink tick. Taken out, the strip goes dark and only the edge of its box keeps the color, like a card turned over. Never a small dot of color on a purple row. No summary of what is chosen, the colors say it.
 - **The years stand in the Year strip:** minus, "2 years off", plus. 0 to 10, and 0 says "Exact year". Never call it radius, range or margin. No example under it.
 - **The card says it too,** small and right under "Guess the year": "2 years off is fine", or "Only the exact year counts". It is there from the first moment, on the host's screen and on every phone, with and without points.
@@ -429,9 +432,25 @@ Typing never takes anyone anywhere: the player presses the button. When all six 
 
 Filled with lift, 16px corners, 54px high (64px and centered when it is the only thing on the screen). A cream border when focused. The placeholder is a real example ("Friday party", "80s rock for a party"). One input per screen.
 
-### Onboarding notes
+### Onboarding
 
-Six small notes in the host's first Bucket. A tap anywhere or any key goes on to the next one, and that press does nothing else: it never starts the game or turns the card. Only "Skip" ends them all.
+The bar: somebody who has never heard of the game opens the site in a room full of people, and nobody has to ask anything. Picture: [design/onboarding.png](design/onboarding.png). Each thing is told once, at the moment it is needed, and only if the screen doesn't already say it.
+
+**The host** gets short light purple notes in their first Bucket, each beside the real thing:
+
+| When | Note |
+|---|---|
+| Making the Bucket, "1 of 4" to "4 of 4" | You're the host / How long will it take? / What do people guess? / Keep score? After the last one the cursor is in the name field |
+| The QR is there | Get everyone in |
+| The first player is in | Start when everyone's in |
+| The first song plays | Shout it out! (with points: Tap your answers!) |
+| The first card is turned | Leo dropped that? |
+
+- A tap anywhere or any key goes on, and that press does nothing else: it never starts the game or turns the card. "Skip" ends them all.
+- A note that isn't read yet comes back after a reload. One that is read never comes again on that device.
+- A host who has done all this gets one more note, about points, in their first Bucket with points.
+
+**A guest** gets the whole game in three steps on the invite, before anything is asked: "Pick 5 songs. Keep them secret." / "Hear them all" / "Guess". Someone who typed the pin sees it too, unless this phone has a name from an earlier game. Once they are in, one note says what happens next, that the page has to stay open, and how long they have. It disappears by itself when the game starts. Nothing covers a guest's phone while a song plays.
 
 ### Picking songs
 
@@ -439,8 +458,9 @@ Everyone drops the same number of songs, chosen by the host with the Bucket ("So
 
 - **The heading is the task:** "Pick 5 songs". It stays the same the whole time. Only in a game with points one line stands under it: "Pick ones you know. You guess them too."
 - **One numbered place per song,** filled with its cover. With "2 of 5" on the left and "3 to go" on the right, above the search. All of it stays in view while people scroll. A cover is a button with a small x: a tap takes the song out again.
+- **The places are a ranking.** Number 1 is the song the player wants most, and the last one is the first to go when the host shortens the game. New songs go last. A cover is dragged to another place, the others step aside, and nothing else on the screen moves. One line says why: "Drag your favorites first. The last may be cut." Arrow keys do the same, and so does the arrow on each row under "Your songs".
 - **The button says what is missing:** "Pick 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Done, drop 5 songs".
-- **An empty ring with a plus** is a song that isn't chosen, **a cream circle with a check** is one that is. The same circle everywhere, also under "Your songs", which shows while nothing is searched. Never an x on a row.
+- **An empty ring with a plus** is a song that isn't chosen, **a cream circle with a check** is one that is. Never an x on a row. "Your songs", which shows while nothing is searched, is the ranking with titles, so its rows have a number and an arrow up instead.
 - **After the last one nothing moves.** The search and its results stay, and only the button lights up. The other rings fade, and a tap on one shakes the covers and says "Take one out first" beside the count. So people can add one, take one out, and add another from the same search.
 - **Short answers go beside the count,** never between the search and the results, where they would push the songs away from under the finger.
 
@@ -449,15 +469,17 @@ Everyone drops the same number of songs, chosen by the host with the Bucket ("So
 Picture: [design/game-length.png](design/game-length.png). The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from two real games: 75 seconds per song, 83 with points. Under 10 minutes it is to the minute, above that to five. It always says "about".
 
 - **When choosing "Songs per player"** one line says "3 songs take 4 minutes". The real length comes at Start, when it is known how many are playing.
-- **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a field, "Too long? Set the minutes", with a minus and a plus that go 5 minutes at a time (1 in a short game). While the host types, the time and the songs per player change with it: "Now 7 or 8 songs per player. 40 random songs stay out."
-- **What stays out** is random and as even as possible: always one from whoever has the most, never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who dropped what.
+- **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a field, "Too long? Set the minutes", with a minus and a plus that go 5 minutes at a time (1 in a short game). While the host types, the time and the songs per player change with it: "Now 7 or 8 songs per player. The 40 lowest ranked songs stay out."
+- **What stays out** is as even as possible: always one from whoever has the most, and of theirs the one they ranked lowest. Never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who dropped what.
 - **Every player's phone** says "7 or 8 songs each" under the Bucket's name.
+
+**With a theme** the heading says it: "Pick 5 songs from the 90s", "Pick 5 songs by ABBA". The host's own words stand under it: "Theme: Guilty pleasures." With years, songs from other years stay in the results, dimmed and last, with their year in sight, so nobody thinks the search is broken. A tap on one looks its year up once more, because remasters can have the wrong one, and then either picks it or says "Only the 90s" beside the count. With an artist, all their songs are there before anyone types.
 
 ### Joining after the start
 
 - **The new player** picks as many songs as the one who has the most, and the button says "Ask to join with 4 songs". Then they wait on "Asking the host".
 - **The host gets a quiet notice:** a small cream button at the top, "Zoe wants in", with the face. No sound, no pop-up, nothing moves, and it waits as long as it has to. On a phone it takes the place of the Bucket's name.
-- **A tap opens three answers:** "Let them in" (how much longer the game gets), "Let them in, same length" (how many random songs make room), and "Not this time".
+- **A tap opens three answers:** "Let them in" (how much longer the game gets), "Let them in, same length" (how many of the lowest ranked songs make room), and "Not this time".
 - **Someone who was in and left** comes back without asking. Someone the host removed or turned down can ask again.
 
 ### Coming and going
@@ -524,7 +546,7 @@ Like a friend explaining the game over the music: short, plain, a bit cheeky. Se
 
 | Write | Not |
 |---|---|
-| Bop Bucket | BopBucket, bop bucket, BOP BUCKET |
+| Bopify | BOPIFY, bopify, BopIfy, Bop Bucket (the old name) |
 | Bucket (capital B) | room, lobby, playlist, game session |
 | drop a song into the Bucket | add, upload, submit |
 | pin | code, game code |
@@ -547,7 +569,7 @@ An ad is one loud card in a dim room, plus one line. Same colors, font, card and
 3. **Background:** room color with the wall of drawn tiles under 75% room color.
 4. **Hero:** one card front, or the fan. In 4:5 and 1:1 it takes about half of the height. In 9:16 it is as big as the safe area allows, so keep the headline to two lines.
 5. **Headline:** display type in cream, at most 7 words, font size 8 to 10% of the picture's width (6% in the wide format).
-6. **Below or beside it:** the name "Bop Bucket" and one short line, font size at least 3% of the picture's width (2.5% in the wide format). Nothing else. What is printed on the card may be smaller, because the card is a picture; if a message depends on it (who dropped it, a funny song), use a single back instead of the fan. No fake button drawn into the picture: the ad platform adds a real one.
+6. **Below or beside it:** the name "Bopify" and one short line, font size at least 3% of the picture's width (2.5% in the wide format). Nothing else. What is printed on the card may be smaller, because the card is a picture; if a message depends on it (who dropped it, a funny song), use a single back instead of the fan. No fake button drawn into the picture: the ad platform adds a real one.
 
 ### Angles that fit the game
 
@@ -572,7 +594,7 @@ These lines are drafts, not approved slogans. The only approved line is the tagl
 | Stock photos with a model release that covers ads | The singing group on the start screen, until its release has been checked with the photographer |
 | First names from the list below | Logos of Spotify, Apple, Kahoot or others, or hints that they are partners. The Apple Music badge belongs in the game, not in ads |
 
-`bopbucket-share.jpg` is the picture shown when the link is shared (`bopbucket-preview.png` is the same picture in full quality, and older shares still point to it). It contains that photo and a real song, so don't use it as an ad. Apps remember pictures by their address: if the picture changes, give the file a new name and update `og:image` in `index.html`.
+`bopify-share.jpg` is the picture shown when the link is shared. Older shares still point to `bopbucket-share.jpg` and `bopbucket-preview.png`, so those two addresses stay, with the same picture as now. It contains that photo and a real song, so don't use it as an ad. Apps remember pictures by their address: if the picture changes, give the file a new name and update `og:image` in `index.html`.
 
 **Made-up content to use:**
 
@@ -607,7 +629,7 @@ Checked December 2026 in guides that quote Meta's own. Check again before a camp
 ### Other graphics
 
 - **Icon:** `icon.svg`, a round purple record without a square. Never tilt, recolor or outline it.
-- **There is no separate logo.** The name is written "Bop Bucket" in display type, on one line or as two lines, "Bop" over "Bucket".
+- **There is no separate logo.** The name is written "Bopify" in display type, on one line. Never make it look like Spotify's: no green name, no sound waves in a circle, no line that plays on both names.
 - **Slides, posters, emails:** room background or a cream page, one card color per page with its meaning kept, Archivo.
 
 ## Do's and Don'ts
@@ -628,7 +650,7 @@ Checked December 2026 in guides that quote Meta's own. Check again before a camp
 - **Don't** put cream or white text on a card color.
 - **Don't** put two main buttons on a screen, or a new screen where a sentence would do. The one exception, chosen by the owner, is the end of a game on the host's screen: Share and a new round.
 - **Don't** add themes to choose from, or a tutorial before the start screen. They were considered and left out on purpose.
-- **Don't** give guests an onboarding. They join in the middle of a party.
+- **Don't** stop a guest with more than the invite and the one note. They join in the middle of a party.
 - **Don't** use emoji, mascots, confetti, music notes, headphones, microphones or disco balls as decoration. The record is the only music symbol.
 - **Don't** redesign the look unless the owner asks for exactly that.
 
