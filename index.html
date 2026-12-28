@@ -944,7 +944,7 @@ async function draw(go){
   const mineNow=cur,load1=()=>{if(mineNow!==cur||loaded===cur||!cur.p)return;audio.src=cur.p;loaded=cur;if(sound)turnTo(volume(cur),0)};
   await Promise.all([Promise.race([cur.ready.then(load1),wait(8000)]),Promise.race([new Promise(ok=>playNow=ok),wait(OPENING)])]);
   if(mineNow!==cur)return;
-  opening=false;musicT=Date.now();settle();label();
+  opening=false;musicT=Date.now();settle();label();makeWay();
   load1();if(cur.p)start();else noClip();choose();drawHost();tell();tourPlay();nudge(true);track('song_played',{...songNow(),people:crowd().filter(e=>e.name!=='AI').length});if(!remaining().length)track('last_song',{songs:played.length});
 }
 // Only one side of the card is seen at a time: one turns edge-on, and then the other turns up from there.
@@ -986,18 +986,29 @@ $('artist').textContent=s.a+(ft&&!s.a.toLowerCase().includes(ft.toLowerCase())?'
   const u=storeOf(s);$('storeA').hidden=!u;if(u)$('storeA').href=u;else $('storeA').removeAttribute('href');
   pictures(s)}
 /* ---------- the music before the game ----------
-A disco song loops on the start screen, and goes on without a break on the host's device while people join and pick songs. It fades out when the first song is dealt, and is back whenever the Bucket waits again.
+A disco song loops on the start screen, and goes on without a break on the host's device while people join and pick songs. It fades out while the first question is read, and is back whenever the Bucket waits again.
 Only one device should play it, not every phone in the room. So on the start screen it stops for whoever types a pin, doesn't start by itself for who was just in someone's Bucket, and a phone waits for a tap. Whoever scans the QR never hears it.
 It is quieter than the clips, so a speaker that is set for it is not too loud for the game. Where it comes from, and that it is free to use: vendor/PARTY-MUSIC.md.
 The file has a bit of the loop's end before its start, and of its start after its end, so it goes around without a gap however a browser pads it */
-const TUNE={src:'vendor/party-music.mp3',from:.25,long:2934655/44100,loud:.8};let tune=null,ours=false; // ours: this device looks like the host's
+const TUNE={src:'vendor/party-music.mp3',from:.25,long:2934655/44100,loud:.8};let tune=null,ebb=null,tape=null,spot=0,ours=false; // ours: this device looks like the host's. spot: how far into the loop the song was when it last faded out
 const tuneTime=()=>!cur&&(room?isHost&&!(document.hidden&&onPhone()):ours&&!document.hidden),tuneOn=()=>!!load('music',1)&&tuneTime()&&sound?.state==='running';
 function band(){const go=!!load('music',1)&&tuneTime();if(go&&!sound){engine();if(sound)sound.onstatechange=()=>band()}
   const on=tuneOn(),t='Turn the music '+(on?'off':'on');for(const b of document.querySelectorAll('.tune'))if(b.title!==t){b.innerHTML=icon(on?'sound':'mute');b.title=t;b.setAttribute('aria-label',t)}
-  if(!go)return hush();if(!on||tune)return;const me=tune={};
-  fetch(TUNE.src).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(x=>sound.decodeAudioData(x)).then(x=>{if(tune!==me)return;const n=me.n=sound.createBufferSource(),g=me.g=sound.createGain(),t=sound.currentTime;
-    n.buffer=x;n.loop=true;n.loopStart=TUNE.from;n.loopEnd=TUNE.from+TUNE.long;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(TUNE.loud,t+.6);n.connect(g).connect(limit);n.start(0,TUNE.from)}).catch(()=>{if(tune===me)setTimeout(()=>{if(tune===me)tune=null},15000)})}
-function hush(){const m=tune;tune=null;if(!m?.n)return;const t=sound.currentTime,g=m.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.7);m.n.stop(t+.75)}
+  if(!go)return hush(cur?2:document.hidden?.3:.7);
+  // the phone took the sound away, for a call or because it was locked: be silent when it comes back, and come up from there
+  if(!on){if(tune?.n&&!tune.cut){tune.cut=true;loudTo(tune,0,0)}return}
+  if(tune){if(tune.cut){tune.cut=false;loudTo(tune,TUNE.loud,1.2)}return}
+  const me=tune={};
+  (tape?Promise.resolve(tape):fetch(TUNE.src).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(x=>sound.decodeAudioData(x))).then(x=>{if(tune!==me)return;tape=x;const n=me.n=sound.createBufferSource(),g=me.g=sound.createGain();
+    me.t=Math.max(sound.currentTime,ebb?.end||0);me.from=spot;n.buffer=x;n.loop=true;n.loopStart=TUNE.from;n.loopEnd=TUNE.from+TUNE.long;
+    g.gain.setValueAtTime(0,sound.currentTime);g.gain.setValueAtTime(0,me.t);g.gain.linearRampToValueAtTime(TUNE.loud,me.t+(spot?1.2:.6));n.connect(g).connect(limit);n.start(me.t,TUNE.from+spot)}).catch(()=>{if(tune===me)setTimeout(()=>{if(tune===me)tune=null},15000)})}
+function loudTo(m,to,s){const t=sound.currentTime,g=m.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(s?g.value:to,t);if(s)g.linearRampToValueAtTime(to,t+s)}
+// it never just stops: it fades out, and next time it goes on from the same place in the song
+function hush(s){const m=tune;tune=null;if(cur)tape=null;if(!m?.n)return;const end=sound.currentTime+s;loudTo(m,0,s);m.n.stop(end+.05);spot=Math.max(0,m.from+end-m.t)%TUNE.long;m.end=end+.05;ebb=m}
+// the host doesn't wait for the silence: the song makes way for the clip at once
+function makeWay(){if(!ebb||ebb.end<=sound.currentTime)return;loudTo(ebb,0,.25);ebb.n.stop(ebb.end=sound.currentTime+.3)}
+// back from another app: some iPhones say that the sound is on while it stands still, until it is turned off and on
+function rouse(){if(document.hidden||!sound||!(isHost||tuneTime()))return;const t=sound.currentTime;sound.resume().catch(()=>{});setTimeout(()=>{if(!document.hidden&&sound.currentTime===t)sound.suspend().then(()=>sound.resume()).catch(()=>{})},700)}
 for(const b of document.querySelectorAll('.tune'))b.onclick=()=>{const on=!tuneOn();save('music',on?1:0);track(on?'music_on':'music_off');if(on){ours=true;engine()}band()};
 // a browser keeps the sound off until the first tap or key on the page, so that is when the music starts
 const TOUCH=matchMedia('(pointer:coarse)').matches;
@@ -1005,7 +1016,7 @@ function firstTap(e){const at=q=>e.target.closest?.(q);if(at('.tune'))return;
   if(!room){if(at('#codeForm')||at('#resume')&&!load('host',null))ours=false;else if(at('#begin,#resume')||!lastIn()&&!(TOUCH&&at('.links,dialog')))ours=true}
   if(load('music',1)&&tuneTime()&&sound&&sound.state!=='running')sound.resume();band()}
 for(const e of['click','touchend','keydown'])document.addEventListener(e,firstTap,true);$('code').addEventListener('focus',()=>{ours=false;band()});
-document.addEventListener('visibilitychange',()=>band());
+document.addEventListener('visibilitychange',()=>{rouse();band()});
 /* ---------- sound and time ----------
 Guessing: the clip plays once, with the seconds left on the record and a tick for each of the last five. It fades out in the last one, a bell says that the time is up, and the card turns by itself.
 After the first reveal: the same clip starts over and goes around until the next song, fading out and in where it starts over.
