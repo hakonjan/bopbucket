@@ -26,3 +26,4 @@ This covers every change people can see: screens, texts, animations, ads, graphi
 
 - This repository is public. Keep private notes, keys and names of players out of it.
 - `main` is the live site. Test with `?test` in the address.
+- The database is Supabase, project `bopify`. Its tables, access rules and functions are in `backend/schema.sql`: change both together. The key in the pages is public by design. Never put the secret key here.

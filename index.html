@@ -539,10 +539,10 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div id="fbDone" role="status" hidden><h2 tabindex="-1" id="fbDoneT">Got it, thank you!</h2><p>That's how the next party gets better.</p><button class="hot" id="fbClose">Done</button><button class="bare" id="fbMore">Send something else</button></div></div>
   <div class="p-privacy"><p>No accounts, cookies or ads. Everything in a Bucket is encrypted on its way between phones, and only people in it can see names, photos and who dropped what. They are deleted with the Bucket. If you press Exit, or the host removes you, your photo and songs go before that.</p>
   <p>The encrypted copy passes through two public relays, HiveMQ and EMQX, which may keep it until the host deletes the Bucket.</p>
-  <p>The game counts how it is used, like when a game starts and ends, which buttons are tapped, which songs are in a Bucket and how many people guessed right. It goes to PostHog in the EU. What you call your Bucket and the years or artist you pick as its theme are saved too, exactly as you typed it, so leave your name out if you don't want it there. It stays saved after the Bucket is deleted. Players' names, photos, searches, pins, what you guessed and who dropped which song are never part of it.</p>
+  <p>The game counts how it is used, like when a game starts and ends, which buttons are tapped, which songs are in a Bucket and how many people guessed right. It goes to PostHog and to the game's own database at Supabase, both in the EU. What you call your Bucket and the years or artist you pick as its theme are saved too, exactly as you typed it, so leave your name out if you don't want it there. It stays saved after the Bucket is deleted. Players' names, photos, searches, pins, what you guessed and who dropped which song are never part of it.</p>
   <p>In a game with points, everyone in the Bucket sees the guesses and the scores.</p>
   <p>At the end of a game you can share a picture with your own name, photo and result, or a line about the songs you dropped. It also shows the cover of one of your songs. It is made on your phone and goes nowhere until you share it. The host can share one with the names and points of the top three, or with numbers about all the songs, without photos.</p>
-  <p>Feedback is only sent when you press Send, or tap a face under "How was the game?". It goes to PostHog too, together with the kind of phone or computer you use and a number for the game you were in. The person who makes the game reads it, with help from AI. Please leave out names and anything private.</p>
+  <p>Feedback is only sent when you press Send, or tap a face under "How was the game?". It goes to the same two places, together with the kind of phone or computer you use and a number for the game you were in. The person who makes the game reads it, with help from AI. Please leave out names and anything private.</p>
   <p>The songs, clips and covers come from Apple, and song searches go there. The clips are 30-second previews, streamed from Apple and never saved by the game. Each one comes with a link to the song on Apple Music. They are only for private, non-commercial use. Previews provided courtesy of iTunes.</p>
   <p>The music before the game is clips from Apple too, mixed on your device while they play.</p>
   <p>AI requests go to Pollinations. Apple and MusicBrainz are used to check years. The photo on the start screen is by Singa Karaoke on Unsplash.</p>
@@ -571,7 +571,7 @@ const te=new TextEncoder,td=new TextDecoder,b64=u=>{let x='';for(let i=0;i<u.len
 How the game is used, which songs are in a Bucket and what the host called it, word for word. Never names of players, photos, searches, AI requests or the link (it holds the key).
 Songs are only counted by the host's device, when they are played or the Bucket is deleted. A guest's phone never says which songs it dropped, so a song can't be tied to a person.
 Nothing is stored on the phone for it: the visit id is random, lives in memory and is new on every page load. Add ?test to the address to not be counted. */
-const COUNT=window.COUNT||{key:location.hostname==='hakonjan.github.io'?'phc_snKsSkiY9zNqgjXEnZuMdrEG4PiEt2CAECwSedQ9iVE6':''/* public by design: it can only send numbers in, not read them */,url:'https://eu.i.posthog.com/batch/'},TEST=/[?&]test\b/.test(location.search),COUNTING=!!COUNT.key&&!TEST;
+const COUNT=window.COUNT||{key:location.hostname==='hakonjan.github.io'?'phc_snKsSkiY9zNqgjXEnZuMdrEG4PiEt2CAECwSedQ9iVE6':''/* public by design: it can only send numbers in, not read them */,url:'https://eu.i.posthog.com/batch/',db:{url:'https://lzhgqbssjtissjnkwteq.supabase.co/rest/v1/rpc/log_events',key:'sb_publishable_eIMUpQOoh6NR80C7MY5Ceg__-4-7baY'}},TEST=/[?&]test\b/.test(location.search),COUNTING=!!COUNT.key&&!TEST;
 const visit=rid(20),born=Date.now(),secs=t=>Math.round((Date.now()-t)/100)/10;
 const newId=()=>{const h=Date.now().toString(16).padStart(12,'0'),x=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join('');return h.slice(0,8)+'-'+h.slice(8)+'-7'+x.slice(0,3)+'-a'+x.slice(3,6)+'-'+x.slice(6,18)},session=newId();
 const UA=navigator.userAgent,about=()=>{const w=innerWidth,h=innerHeight,touch=matchMedia('(pointer:coarse)').matches,small=Math.min(screen.width,screen.height);return{
@@ -579,14 +579,18 @@ const UA=navigator.userAgent,about=()=>{const w=innerWidth,h=innerHeight,touch=m
   $os:/iPhone|iPad/.test(UA)||/Mac/.test(UA)&&touch?'iOS':/Android/.test(UA)?'Android':/Windows/.test(UA)?'Windows':/Mac/.test(UA)?'Mac OS X':/CrOS/.test(UA)?'Chrome OS':/Linux/.test(UA)?'Linux':'Other',
   $browser:/FBAN|FBAV|Instagram|Snapchat|TikTok/.test(UA)?'Inside another app':/SamsungBrowser/.test(UA)?'Samsung Internet':/Edg/.test(UA)?'Microsoft Edge':/OPR/.test(UA)?'Opera':/Firefox|FxiOS/.test(UA)?'Firefox':/Chrome|CriOS/.test(UA)?'Chrome':/Safari/.test(UA)?'Safari':'Other',
   language:(navigator.language||'').slice(0,5),timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||''}};
-let waiting=[],sendT,where='',whereT=born;const numbers=new Map;
+const copied=new WeakSet;let waiting=[],sendT,where='',whereT=born;const numbers=new Map;
 // a Bucket is counted under a one-way number, so its key cannot be found from it
 const numberOf=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('songbucket count '+b))).subarray(0,8),x=>x.toString(16).padStart(2,'0')).join('');
 const eventOf=(event,b,more)=>({event,uuid:newId(),timestamp:new Date().toISOString(),properties:{distinct_id:visit,$session_id:session,$process_person_profile:false,$geoip_disable:true,$ip:'0.0.0.0',$current_url:location.origin+location.pathname,screen_name:where,role:!b?'none':isHost?'host':'guest',bucket:numbers.get(b)||'',round:b?rd+1:undefined,seconds_in:secs(born),...about(),...more}});
 function track(event,more={}){if(!COUNTING)return;try{const b=room,e=eventOf(event,b,more);
   waiting.push(e);if(b&&!numbers.has(b))numberOf(b).then(n=>{numbers.set(b,n);e.properties.bucket=n}).catch(()=>{});
   if(waiting.length>=40)flush();else if(!sendT)sendT=setTimeout(flush,4000)}catch{}}
-function flush(){clearTimeout(sendT);sendT=0;while(waiting.length){const l=waiting.splice(0,40),body=JSON.stringify({api_key:COUNT.key,batch:l});
+// the same events go to the game's own database, which only lets them in and never out (see backend/)
+function keepCopy(l,last){const db=COUNT.db;if(!db)return;const drop=/^(distinct_id|\$process_person_profile|\$geoip_disable|\$ip)$/,body=JSON.stringify({batch:l.map(e=>({id:e.uuid,at:e.timestamp,event:e.event,bucket:e.properties.bucket||'',props:{visit:e.properties.distinct_id,...Object.fromEntries(Object.entries(e.properties).filter(([k])=>!drop.test(k)&&k!=='bucket'))}}))});
+  return fetch(db.url,{method:'POST',headers:{apikey:db.key,'Content-Type':'application/json'},body,keepalive:body.length<30000,credentials:'omit',referrerPolicy:'no-referrer'}).then(a=>{if(a.status>=500)throw 0}).catch(()=>{if(!last)setTimeout(()=>keepCopy(l,true),20000)})}
+function flush(){clearTimeout(sendT);sendT=0;while(waiting.length){const l=waiting.splice(0,40),body=JSON.stringify({api_key:COUNT.key,batch:l}),fresh=l.filter(e=>!copied.has(e));
+  if(fresh.length){fresh.forEach(e=>copied.add(e));keepCopy(fresh)}
   fetch(COUNT.url,{method:'POST',body,keepalive:body.length<60000,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{if(waiting.length<400){waiting.unshift(...l);sendT||=setTimeout(flush,20000)}})}}
 function seen(name){if(name===where)return;const from=where,t=secs(whereT);where=name;whereT=Date.now();track('screen',{from,seconds_on_last:from?t:0})}
 const decadeOf=y=>/^\d{4}$/.test(y||'')?y.slice(0,3)+'0s':'unknown';
@@ -810,7 +814,7 @@ let rating='',ratedGame=null,fbEvent=null,rateT=0,rateAt=0,rateE=null,rateOff=fa
 const NOT_SENT="That didn't send. Check your connection, or pause your ad blocker, and try again. Your text is still here.";
 const WRONG=['Too slow','Too long','Confusing','Too hard','The songs','Something broke'],ASK={'loved it':['What was best?',['The songs','The guessing','Who dropped what','Easy to start']],ok:['What could be better?',WRONG],'not for me':['What went wrong?',WRONG]};
 async function post(e){if(!COUNT.key)throw Error('no key');const c=new AbortController,t=setTimeout(()=>c.abort(),12000);
-  try{if(!(await fetch(COUNT.url,{method:'POST',body:JSON.stringify({api_key:COUNT.key,batch:[e]}),credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal})).ok)throw Error('refused')}finally{clearTimeout(t)}}
+  try{if(!(await fetch(COUNT.url,{method:'POST',body:JSON.stringify({api_key:COUNT.key,batch:[e]}),credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal})).ok)throw Error('refused');keepCopy([e])}finally{clearTimeout(t)}}
 // the game it is about: the one that is open, or the one that just ended
 const gameNow=()=>room&&step!=='gone'?{room,role:isHost?'host':'guest'}:ratedGame;
 async function fbMake(event,more){const g=gameNow(),e=eventOf(event,g?.room,{...more,test:TEST});if(g){e.properties.role=g.role;e.properties.bucket=await numberOf(g.room).catch(()=>'')}return e}
