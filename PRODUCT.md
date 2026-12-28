@@ -12,7 +12,7 @@ Friends aged about 18 to 35, together in one room, in a party mood. One of them 
 
 ## Product Purpose
 
-Bop Bucket is a free music party game in the browser. Everyone drops songs from their phone into a shared Bucket. The host's device plays 30-second clips in random order, everyone guesses out loud, and the host taps the card to reveal the song and who dropped it. It works when people laugh about each other's taste and want another round.
+Bopify is a free music party game in the browser. Everyone drops songs from their phone into a shared Bucket. The host's device plays 30-second clips in random order, everyone guesses out loud, and the host taps the card to reveal the song and who dropped it. It works when people laugh about each other's taste and want another round.
 
 ## Positioning
 
@@ -25,6 +25,7 @@ The music party game to uncover your friends' real music taste. The songs come f
 3. The host presses play. The card's color and words say what to guess: song name, artist, album, decade, year, or who dropped it.
 4. Everyone shouts, or in a game with points taps one of four answers on their phone (the year is picked on a roll). When the time is up the card turns by itself, or the host taps it to reveal sooner.
 5. When the Bucket is empty, the host can play all again. Exit deletes the Bucket for everyone.
+   In the first game on a device, short notes show the host each step, and every new guest sees the game in three steps before joining. Nobody has to explain anything out loud.
 6. Everyone is asked once how the game was. Feedback can be sent from any screen, any time.
 
 The room is dim and loud. A big screen is nice but never needed: the host may have only a phone and a speaker, and then every player follows the whole game on their own phone. A big screen is read from the sofa, a phone at a glance.
@@ -33,19 +34,19 @@ The room is dim and loud. A big screen is nice but never needed: the host may ha
 
 - You are either the host or a player. The host has no name or photo and can't add songs, except by letting AI fill a new Bucket. A host who wants to play joins from their own phone. The exception is a host on a phone: they can add a name, photo and songs on that same phone and play too.
 - A player's name, photo and songs are fixed once they are in. They can always leave, and their songs leave with them. Whoever left, or was removed by the host, can join again at once.
-- Everyone drops the same number of songs. A player can only enter with exactly that many. The host sees how long that takes, and can shorten the game when starting it: random songs stay out, as evenly as possible.
+- Everyone drops the same number of songs. A player can only enter with exactly that many. The host sees how long that takes, and can shorten the game when starting it: as evenly as possible, and the songs each player ranked lowest stay out.
 - Friends can still come after the start. They ask to join, and the host lets them in with a longer game, with the same length, or not at all.
-- Points are a choice when a Bucket is created, marked as beta. Then everyone guesses on their own phone, the game checks and counts, and at the end the three best are revealed one by one, each with a song they dropped. Without points, people keep score themselves, or don't. Both end with a card to share: the result, or the music taste of the person who shares it.
-- Theme ideas are inspiration only. Nothing enforces them.
+- Points are a choice when a Bucket is created, marked as beta. Then everyone guesses on their own phone and gets a point for every right answer, also on their own songs. The game checks and counts, and at the end the three best are revealed one by one, each with a song they dropped. Without points, people keep score themselves, or don't. Both end with a card to share: the result, or the music taste of the person who shares it.
+- The host can give a Bucket a theme: songs from certain years, songs by one artist, or a theme in their own words. Phones only let players pick songs from those years or by that artist. Nothing enforces the host's own words or the ideas under Game ideas.
 - Songs, clips and covers come only from Apple's search. Clips are 30 seconds. There are no full songs, but the back of each card links to the song on Apple Music. Apple is not a partner and has not approved the game: never suggest it.
 - No accounts, no installation, no cookies, no ads. The game counts how it is used, as described on its Privacy page. Don't call it anonymous or untracked.
 - One file, `index.html`, without a build step or framework. Fonts and two libraries are in `vendor/`. Pushing to `main` publishes it.
 
 ## Brand Commitments
 
-- Name: Bop Bucket. Tagline: "The music party game to uncover your friends' real music taste", with no dot at the end.
+- Name: Bopify (Bop Bucket until 28 December 2026). The shared pile of songs is still called the Bucket. Tagline: "The music party game to uncover your friends' real music taste", with no dot at the end.
 - Words: "Bucket", "drop", "pin". Voice: short, casual, playful. See DESIGN.md.
-- Address: https://hakonjan.github.io/bopbucket/ (add `?test` when testing, so the visit isn't counted).
+- Address: https://hakonjan.github.io/bopify/ (add `?test` when testing, so the visit isn't counted). The old address, /bopbucket/, forwards there from the repository hakonjan/hakonjan.github.io. Never create a repository called bopbucket again: that would break it.
 
 ## Evidence on Hand
 
