@@ -426,17 +426,19 @@ Six small notes in the host's first Bucket. A tap anywhere or any key goes on to
 
 Everyone drops the same number of songs, chosen by the host with the Bucket ("Songs per player", a minus and a plus, 5 to start with). A player can only enter with that number, so the number is the loudest thing on the screen:
 
-- **The heading is the task:** "Pick 5 songs", then "That's all 5".
-- **One numbered place per song,** filled with its cover. With "2 of 5" on the left and "3 to go" on the right, above the search. All of it stays in view while people scroll.
+- **The heading is the task:** "Pick 5 songs". It stays the same the whole time.
+- **One numbered place per song,** filled with its cover. With "2 of 5" on the left and "3 to go" on the right, above the search. All of it stays in view while people scroll. A cover is a button with a small x: a tap takes the song out again.
 - **The button says what is missing:** "Pick 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Done, drop 5 songs".
-- **After the last one** the search makes room for the list, where songs can be taken out again. So nobody can pick too many.
+- **An empty ring with a plus** is a song that isn't chosen, **a cream circle with a check** is one that is. The same circle everywhere, also under "Your songs", which shows while nothing is searched. Never an x on a row.
+- **After the last one nothing moves.** The search and its results stay, and only the button lights up. The other rings fade, and a tap on one shakes the covers and says "Take one out first" beside the count. So people can add one, take one out, and add another from the same search.
+- **Short answers go beside the count,** never between the search and the results, where they would push the songs away from under the finger.
 
 ### How long the game takes
 
 Picture: [design/game-length.png](design/game-length.png). The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from two real games: 75 seconds per song, 83 with points. Under 10 minutes it is to the minute, above that to five. It always says "about".
 
 - **When choosing "Songs per player"** one line says "3 songs take 4 minutes". The real length comes at Start, when it is known how many are playing.
-- **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a slider, "Too long? Make it shorter". While it moves, the time and the songs per player change with it: "Now 7 or 8 songs per player. 40 random songs stay out."
+- **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a field, "Too long? Set the minutes", with a minus and a plus that go 5 minutes at a time (1 in a short game). While the host types, the time and the songs per player change with it: "Now 7 or 8 songs per player. 40 random songs stay out."
 - **What stays out** is random and as even as possible: always one from whoever has the most, never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who dropped what.
 - **Every player's phone** says "7 or 8 songs each" under the Bucket's name.
 
