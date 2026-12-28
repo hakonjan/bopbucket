@@ -21,6 +21,7 @@ colors:
   card-album: "#76bcff"
   card-year: "#ffc83d"
   card-player: "#74d38f"
+  card-decade: "#c8f744"
   card-waiting: "#ff6a4d"
   danger: "#ff6a4d"
   danger-text: "#ff8f78"
@@ -187,9 +188,10 @@ Each color means one thing to guess. The card also says it in words, so nobody h
 | card-album | #76bcff blue | Album | Guess the album |
 | card-year | #ffc83d yellow | Year | Guess the year |
 | card-player | #74d38f green | Player | Guess who dropped it |
+| card-decade | #c8f744 lime | Decade | Guess the decade |
 | card-waiting | #ff6a4d orange | No question: before the first song, the scores and the winners | Who's first? / You're in, Leo / Leo is in the lead |
 
-Yellow, blue, purple, green and pink are the five colors of a printed Hitster bingo card, in our own shades. The owner plays with one, so keep these five and keep them easy to tell apart from across a room, also on a projector. A projector washes colors out and pulls purple toward pink (seen at a real game on 2026-12-27), so the purple is deep and leans to blue, the pink is light, and green and blue are clearly apart. When you change one, compare all five washed out and with less blue, and keep ink text on it at 4.5 to 1 or more. The card before the first song is orange because orange is not on the bingo card. The purple of the artist card is stronger than the light purple of the panels: don't mix them up.
+Yellow, blue, purple, green and pink are the five colors of a printed Hitster bingo card, in our own shades. The owner plays with one, so keep these five and keep them easy to tell apart from across a room, also on a projector. A projector washes colors out and pulls purple toward pink (seen at a real game on 2026-12-27), so the purple is deep and leans to blue, the pink is light, and green and blue are clearly apart. Lime is ours, chosen because it stays as far from the others as they are from each other, also washed out. When you change one, compare all six washed out and with less blue, and keep ink text on it at 4.5 to 1 or more. The card before the first song is orange because orange is not on the bingo card. The purple of the artist card is stronger than the light purple of the panels: don't mix them up.
 
 ### Tertiary: the light purple panel
 
@@ -208,7 +210,7 @@ Yellow, blue, purple, green and pink are the five colors of a printed Hitster bi
 
 **The Ink On Color Rule.** Text on a card color, on cream or on a panel is always ink. Cream or white text on a card color fails contrast.
 
-**The One Loud Thing Rule.** One card color per view. Two exceptions: the fan on the start screen (yellow front, green back), and the list that explains the five colors. In ads, both cards of the fan have the same color.
+**The One Loud Thing Rule.** One card color per view. Two exceptions: the fan on the start screen (yellow front, green back), and the two lists of all the colors: in How it works, and What to guess on the create screen. In ads, both cards of the fan have the same color.
 
 ## Typography
 
@@ -343,7 +345,7 @@ People want to know what to listen for before they hear anything. So every song,
 - **2.4 seconds** from the press to the music: time to look up and read four words. If the clip is slow to load, the question stays until it is ready.
 - **It never costs a press.** A tap on the card or on "Play now" starts the music at once. It never turns the card, and neither does a second tap within 0.6 seconds after the music starts.
 - **Every phone shows it too**, and leaves it when the host's music starts.
-- **It is not a new screen or a separate card,** and there is no spinning wheel: a wheel shows all five colors while people wait for one, and is slow the tenth time.
+- **It is not a new screen or a separate card,** and there is no spinning wheel: a wheel shows all the colors while people wait for one, and is slow the tenth time.
 
 ### Sound
 
@@ -351,22 +353,28 @@ Everything is heard on the host's device only. Players' phones are silent. The g
 
 | When | What is heard |
 |---|---|
-| The start screen, and waiting for the game to start | An upbeat disco song without words, in a loop, quieter than the clips. It starts with the first tap or key, because browsers allow no sound before that, and goes on without a break into the Bucket. Guests' phones stay silent: it stops for whoever types a pin. It never just stops or jumps: it fades out over the first 2 seconds of the first question, sooner if the host starts the clip sooner. When it has to be silent for a while (turned off, another app, a locked phone, a call), it fades out, and later fades in again from the same place in the song. The speaker button in the top corner turns it off and on, and the device remembers it. Free to use: [vendor/PARTY-MUSIC.md](vendor/PARTY-MUSIC.md) |
+| The start screen, and waiting for the game to start | A DJ set: about half a minute each of party songs with the same beat and keys that fit, mixed into each other on the beat, and going around without a gap. Quieter than the clips. It opens with a different song each time. It starts with the first tap or key, because browsers allow no sound before that, and goes on without a break into the Bucket. Guests' phones stay silent: it stops for whoever types a pin. It never just stops or jumps: it fades out over the first 2 seconds of the first question, sooner if the host starts the clip sooner. When it has to be silent for a while (turned off, another app, a locked phone, a call), it fades out, and later fades in again from the same place in the set. The speaker button in the top corner turns it off and on, and the device remembers it. Free to use: [vendor/PARTY-MUSIC.md](vendor/PARTY-MUSIC.md) |
 | The last 5 seconds | a short tick each second, the last one higher. The clip fades out in the last 1.2 seconds, so it doesn't just stop |
 | Time is up | the bell: the chord the ticks lead to, struck twice. Only when the time really ran out, never when the host reveals early |
 | The card turns | a short swish while it turns and a soft knock as it lands, also when the host reveals early. Then the clip starts from its beginning, every time the card is turned, to either side |
 
 **The card turns by itself** about a second after the bell, so the bell leads straight into the turn. With points it waits up to 3 seconds, or until every guess is in, because a phone can be a second behind and people are still choosing. Playing the clip again calls it off until that is over. A tap on the big button within a second of the turn doesn't count, because it was meant as Reveal and the button already says Next song.
 
-### What to guess
+### Creating a Bucket
 
-The host chooses it with the Bucket, and a new round keeps it. Picture: [design/what-to-guess.png](design/what-to-guess.png).
+Often on the big screen while guests watch, so it also has to tell them what the game is. Picture: [design/what-to-guess.png](design/what-to-guess.png).
 
-- **Closed it is one line,** "What to guess" with "Everything" under it, because everything is the default and most hosts should be able to skip it. The line always says what is chosen: "Everything but the album", "Only the year", "Artist, year".
-- **Open it is a list to tick,** each question with a dot in its card color. When it opens, nothing above it moves. The last tick can't be taken away: "Keep at least one thing to guess."
-- **"Years off allowed"** is 0 to 10, 2 to start with, and is there only while Year is ticked. Never call it radius, range or margin. The line under it always shows an example: "If it's 2000, 1998 to 2002 is right."
+- **One line explains the game** before anything is asked: "Players drop songs into the Bucket, then guess what plays and who dropped it." Without it, "Songs per player" and "The player who dropped it" mean nothing to someone new.
+- **How long it takes** is one small line under "Songs per player": "3 songs take 4 minutes", from two real games (79 and 78 seconds per song). No table of lengths: the owner found it hard to read.
+- **What to guess is always open.** Each question is a strip in its card color with ink text and an ink tick. Taken out, the strip goes dark and only the edge of its box keeps the color, like a card turned over. Never a small dot of color on a purple row. No summary of what is chosen, the colors say it.
+- **The years stand in the Year strip:** minus, "2 years off", plus. 0 to 10, and 0 says "Exact year". Never call it radius, range or margin. No example under it.
 - **The card says it too,** small and right under "Guess the year": "2 years off is fine", or "Only the exact year counts". It is there from the first moment, on the host's screen and on every phone, with and without points.
-- **A question that is not ticked never comes.** If the only ones left don't suit a song, the game asks one of them anyway.
+- **A question that is not ticked never comes.** If the only ones left don't suit a song, the game asks one of them anyway. A new round keeps the choice. The last tick can't be taken away.
+- **On a laptop** the name and the numbers stand on the left and the strips on the right, equally high. On a phone held sideways too. Everything is left-aligned.
+
+### Guess the decade
+
+Lime, and the only question without a color on the bingo card. With points, all eight decades from the 1950s on are there to tap, so the choice gives nothing away. Songs from before 1950 get another question.
 
 ### Points (beta)
 
@@ -375,19 +383,28 @@ A choice when a Bucket is created: "No points" (the default) or "Points" with a 
 **The rules:** a right guess is 1 point, in whole numbers. Speed never counts, because messages reach some phones a second later than others. Whoever dropped the song gets 1 point if somebody gets it, but not if everybody does. Any album Apple lists the song on counts, and a year can be as many years off as the host allows. The host is the referee and can change any point.
 
 - **Guessing** sits under the card on every player's phone, the same four answers in the same order for everybody, from the moment the question is there. Pictures: [design/four-answers.png](design/four-answers.png).
-  - **Four answers** in two rows of two, at least 68px high. One tap sends, another tap changes it until the reveal. The chosen one is cream with ink text. They are never in the five card colors, because those mean what to guess. The laptop's card doesn't show them.
+  - **Four answers** in two rows of two, at least 68px high. One tap sends, another tap changes it until the reveal. The chosen one is cream with ink text. They are never in the card colors, because those mean what to guess. The laptop's card doesn't show them.
   - **The year is a roll,** never typed. It always starts at 2000, so it gives no hint. The button beside it says what it sends: "Send 1987". A year that was rolled to but not sent counts at the reveal.
   - **Who dropped it** has faces beside the names. Nobody sees their own name: another one takes its place.
   - The big button says "Reveal (4 of 6 in)". Whoever dropped the song sees the same answers with "This one is yours. Send a bluff, so nobody notices", so nobody can tell by looking at their hands.
 - **The wrong answers** have to fit the song as well as the right one, look the same (no "(Remastered)" on one of them), and never be right too. Song: others by the same artist, well-known ones first, then the same album and time. Album: others by the same artist that don't have the song on them, never a "Best of". Artist: the same kind of voice, language, genre and time. Who dropped it: the people whose own songs are most like this one. A song without three good wrong answers gets another question.
 - **The score card** comes between two songs, on every screen at once, dealt like a song card. It is orange, because it asks nothing. The best is on top, a darker bar shows how far everyone is, and rows move to their new place. Under each name stands what that person guessed: people laugh about that more than about the score. Your own row is ink. It goes on to the next song by itself after 8 seconds, so it costs no press.
-- **After the last song** the score card shows only the guesses, and the button is "See who won". Never show the scores there: they would spoil the winner.
-- **The winners** stand on three ink steps, with their faces as records: 3rd, then 2nd, then 1st. Equal points share a step. No confetti.
+- **After the last song** there is no score card. The button says "See the results" and goes straight to the winners.
+- **The winners get a show,** about 25 seconds, on every screen at once. Pictures: [design/winners.png](design/winners.png). Nothing of what is coming may be seen before its moment, also not at the edge of the card.
+  - **The card goes dark** (ink), and the places come one at a time: 3rd, 2nd, 1st. Each number lands big in orange. Then a song that person dropped starts, and its cover is dealt. For a moment everyone can guess whose it is. Then their face slides out from behind the cover, on the record that was in it, with name and points.
+  - **First place takes longest:** the music sinks, a drum roll grows, and with the crash small cards in the game's colors fly up behind the winner. Once, and only for first place.
+  - **Then the light comes back:** the orange card, with all three on ink steps, and the winner's song goes on.
+  - Only songs that were played in this game are used. Equal points share a place, a cover and a step. Someone without a song gets their record alone, in the middle.
+  - Every cover has the song, the artist and "Listen on Apple Music" under it.
+  - The host can skip with the skip button. There are no other buttons, and players don't see their own place, before the show is over. The sounds come only from the host's device.
+  - With `prefers-reduced-motion` the same moments come in the same order, but nothing flies, slides or spins.
 - **Then the main button is "Share your card"** for every player. The host has the same two main buttons as in a game without points: Share and "New round, new songs".
-- **The card to share** is a picture, 1080 x 1920, drawn on the phone itself: one tilted card on drawn tiles, with the face on a record, the place, the points and one line about something that really happened ("Said Toto. It was ABBA"). Its color is what that person was best at, so the color still means something. "Another line" picks another remark. It never holds real covers or another player's name. The host's version has the top three with first letters, never photos, because players were told that only people in the Bucket see those.
-- **Without points** (`design/end-of-game.png`) the card is about the person's own music taste, made only from the songs on their own phone. It is orange, because there was nothing to be best at. The pill says how many songs, the line is a remark ("Dropped ABBA twice", "Lives in the 80s"), and the facts are Oldest, Newest and Mostly (the genre). A laptop host gets the same about all songs together, with a plain record and no names or photos.
+- **The card to share** is a picture, 1080 x 1920, drawn on the phone itself: one tilted card on drawn tiles. On it are the cover of a song this person dropped, their face on a record beside it, the place, their name, one line about something that really happened ("Said Toto. It was ABBA"), the points, and at the bottom the song with "Listen on Apple Music". A cover never stands there without that. Its color is what that person was best at, so the color still means something. It never holds another player's name. If the cover can't be loaded, the face gets its place.
+- **"New card"** deals another one: another song and cover, another line, another background, tilted the other way. The old card goes out to the left and the new one comes in from the right, so nobody misses it. A line about one of the person's own songs comes with that song's cover.
+- **The host's version** has the top three with first letters, never photos or covers, because players were told that only people in the Bucket see who dropped what.
+- **Without points** (`design/end-of-game.png`) the card is about the person's own music taste, made only from the songs on their own phone. It is orange, because there was nothing to be best at. The pill says how many songs, the line is a remark ("Dropped ABBA twice", "Lives in the 80s"), and the facts are Oldest, Newest and Mostly (the genre). A laptop host gets the same about all songs together, with one of the covers and no names or photos.
 - **The share button can't be hit by a double tap on Reveal.** It comes to the same place, so it waits a second.
-- **The share screen** shows the picture, one main button "Share" and under it "Pick Instagram to put it in your story". Then three small ones: "Another line", "Save" and "Copy link", for Instagram's link sticker. A web page can't open the story editor with a picture in it, only the phone's own share sheet can, so never promise "Share to Instagram" on a button. Only the picture is shared, without text or a link, because some phones then share the link and drop the picture.
+- **The share screen** shows the picture, one main button "Share" and under it "Pick Instagram to put it in your story". Then three small ones: "New card", "Save" and "Copy link", for Instagram's link sticker. A web page can't open the story editor with a picture in it, only the phone's own share sheet can, so never promise "Share to Instagram" on a button. Only the picture is shared, without text or a link, because some phones then share the link and drop the picture.
 - **The picture leaves room for Instagram:** name, card and address stay clear of the top 14% and the bottom 20%.
 - **A new round** keeps the Bucket, its name, pin, people and choices, and takes everyone back to picking songs. The players see "New round! Pick new songs."
 
@@ -427,7 +444,7 @@ Everyone drops the same number of songs, chosen by the host with the Bucket ("So
 
 Picture: [design/game-length.png](design/game-length.png). The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from two real games: 75 seconds per song, 83 with points. Under 10 minutes it is to the minute, above that to five. It always says "about".
 
-- **When choosing "Songs per player"** three lengths stand under it, for 4, 8 and 12 players. They change with every press.
+- **When choosing "Songs per player"** one line says "3 songs take 4 minutes". The real length comes at Start, when it is known how many are playing.
 - **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a slider, "Too long? Make it shorter". While it moves, the time and the songs per player change with it: "Now 7 or 8 songs per player. 40 random songs stay out."
 - **What stays out** is random and as even as possible: always one from whoever has the most, never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who dropped what.
 - **Every player's phone** says "7 or 8 songs each" under the Bucket's name.
@@ -477,6 +494,8 @@ Three bars on top, 6px high: done in orange (#ff6a4d), the rest in lift. Only fo
 | Record | one round in 2.4s, only while music plays |
 | Dropped song | tossed from the seat to the pile in 550ms, 90ms apart, at most 8 at once |
 | New headline before the game | 400ms, up by a third of a line |
+| The winners | number 300ms, cover 560ms, face 680ms (800ms for the winner) with the photo spinning to a stop in 1700ms, steps 700ms and 140ms apart, flying cards up to 3.8s |
+| New card to share | old one out in 170ms, new one in within 380ms |
 | Button | 120ms |
 | Onboarding note | thrown in from the side in 500ms, lands tilted 1.5 degrees |
 
@@ -486,6 +505,7 @@ Motion copies real cards and records. Nothing bounces, pulses or fades in on scr
 
 Like a friend explaining the game over the music: short, plain, a bit cheeky. Second person. Contractions.
 
+- **Every text needs a reason.** Before you add a line, say what someone would get wrong without it. If the answer is nothing, or the screen already shows it, leave it out. The owner's rule.
 - **Length:** a heading is at most 6 words, a sentence at most about 15.
 - **Buttons** say what happens: "Create a Bucket", "Done, drop 3 songs", "Join without songs".
 - **Errors** say what to do: "No songs found. Try the artist and title together." / "Lots of searching right now. Hang on, trying again..."
