@@ -550,6 +550,19 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <p>Apple, Apple Music and iTunes are trademarks of Apple Inc., registered in the U.S. and other countries. Apple has not sponsored or approved Bopify.</p></div>
 </div></dialog>
 <audio id="audio" preload="auto" playsinline></audio>
+<script>
+/* The admin's test page (admin/test/) shows this page in several frames at once, one for the host and one for each player.
+Frames share one browser, so here each one gets what a device of its own would have: its own storage, screen, back button, and sound only for the host. Nothing happens outside that page */
+{let f=null;try{f=frameElement}catch{}const d=f?.dataset;if(d?.seat){
+  const own=k=>{const b=sessionStorage,at='seat:'+d.seat+':'+k+':';return{getItem:i=>b.getItem(at+i),setItem:(i,v)=>b.setItem(at+i,v),removeItem:i=>b.removeItem(at+i)}},put=(k,value)=>Object.defineProperty(window,k,{value,configurable:true});
+  const l=own('l'),s=own('s');put('localStorage',l);put('sessionStorage',s);
+  const phone=d.device==='phone',real=matchMedia.bind(window);put('screen',phone?{width:390,height:844}:{width:1440,height:900});
+  window.matchMedia=q=>/^\(pointer:(coarse|fine)\)$/.test(q)?real(q.includes('coarse')===phone?'all':'not all'):real(q);
+  const was=[],swap=history.replaceState.bind(history);history.pushState=(st,t)=>{was.push(history.state);swap(st,t)};
+  history.back=()=>setTimeout(()=>{const state=was.pop()??null;swap(state,'');dispatchEvent(new PopStateEvent('popstate',{state}))});
+  if(d.seat!=='host')window.AudioContext=window.webkitAudioContext=undefined;
+}}
+</script>
 <script src="vendor/mqtt.min.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script>{
