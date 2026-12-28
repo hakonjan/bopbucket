@@ -750,7 +750,7 @@ const fitName=()=>{fit($('bucketName'));fit($('gName'));if($('menu').open)fit($(
 // one big button for the whole game, always in the same place: Reveal, Next song, Reveal, Next song. Under the card on a phone, on the card on a laptop
 const AGAIN='New round, new songs';
 function buttons(){if(!isHost)return;const r=remaining().length,guess=!!cur&&!shown,n=deck().length,go=r?'Next song'+icon('next'):scored()?'See the guesses':shareText(),begin=!n?'Waiting for songs':!played.length?'Start the game'+icon('play'):r?'Keep playing':AGAIN,show=!cur?begin:opening?'Play now'+icon('play'):scored()&&round&&!round.closed?revealText():(timeUp()?"Time's up! ":'')+'Reveal';
-  for(const[i,t]of[['go',begin],['next',stage==='board'?onText():stage?shareText():!cur||guess?show:go],['next2',go],['show',show]])if($(i).innerHTML!==t)$(i).innerHTML=t;$('skip').hidden=!guess||!r||!!stage;$('again2').hidden=!cur||guess||r>0||scored();afterButtons()}
+  for(const[i,t]of[['go',begin],['next',stage==='board'?onText():stage?shareText():!cur||guess?show:go],['next2',go],['show',show]])if($(i).innerHTML!==t)$(i).innerHTML=t;const noSkip=!guess||!r||!!stage;if($('skip').hidden!==noSkip){$('skip').hidden=noSkip;fitName()}$('again2').hidden=!cur||guess||r>0||scored();afterButtons()}
 function drawHost(){
   sweepAsks();drawAsks();if($('lenD').open)drawLen();
   const n=deck().length;
