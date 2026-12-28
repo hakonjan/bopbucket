@@ -20,7 +20,8 @@ This covers every change people can see: screens, texts, animations, ads, graphi
    Don't commit the skills to this repository.
 3. `DESIGN.md` wins over both skills. Don't run ui-ux-pro-max with `--design-system` or `--persist`: it would suggest another look.
 4. Look at the result as a picture (screens at 390 x 844 and 1440 x 900, graphics at their final size), then go through "Final check" in `DESIGN.md`.
-5. If you change the look on purpose, update `DESIGN.md` and the pictures in `design/` in the same pull request.
+5. If you change what the game can do, who it is for, or any name, claim or wording, check `BRAND.md` in the same pull request. It is the text of the brand book that consultants get from the admin, so write it for people. The comment on top says how it works.
+6. If you change the look on purpose, update `DESIGN.md` and the pictures in `design/` in the same pull request.
 
 ## Good to know
 

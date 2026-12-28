@@ -133,7 +133,7 @@ form .seg button{flex:1;padding:0 6px}.pickrow{display:grid;gap:6px}
 #toast{position:fixed;z-index:9;left:16px;right:16px;bottom:16px;margin:auto;max-width:420px;background:var(--cream);color:var(--ink);border-radius:16px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650;min-height:56px}
 #toast button{background:var(--room)}
 @media(max-width:760px){
- header>:is(.hot,.btn){flex:1}
+ header{column-gap:8px}header>.disc{margin-right:8px}header>:is(.hot,.btn){flex:1 0 auto;padding:0 8px;font-size:15px;white-space:nowrap}
  #side{display:flex}#side button{flex:1}.board.off,.board>h2{display:none}.board,.board+.board{margin-top:14px}.board>div{grid-template-columns:minmax(0,1fr)}.col{min-height:0}.doing{order:-1}
  #figs{grid-template-columns:repeat(2,minmax(0,1fr))}#figs div:nth-child(3){border-left:0}#figs div:nth-child(n+3){border-top:2px solid var(--line)}
  .two{grid-template-columns:minmax(0,1fr)}.head .seg{width:100%}.head .seg button{flex:1;padding:0 4px;font-size:15px}
@@ -151,7 +151,7 @@ body.out>header,body.out>main{display:none}
  <label>Email<input id="n-mail" type="email" autocomplete="username" readonly></label>
  <label>New password<input id="n-pass" type="password" autocomplete="new-password" minlength="8" required></label>
  <button class="hot" type="submit">Save and open the admin</button><p class="msg" id="n-msg" role="status" hidden></p></form>
-<header><span class="disc" aria-hidden="true"></span><div><h1>Bopify admin</h1><p class="soft"><span id="glance">Loading tasks</span> <a href="#feedback">What players say</a> <a href="#numbers">See the numbers</a></p></div><a class="btn" href="test/">Test the game</a><button class="hot" id="add">Add task</button></header>
+<header><span class="disc" aria-hidden="true"></span><div><h1>Bopify admin</h1><p class="soft"><span id="glance">Loading tasks</span> <a href="#feedback">What players say</a> <a href="#numbers">See the numbers</a></p></div><a class="btn" href="test/">Test the game</a><a class="btn" id="brand" href="#brand">Brand book</a><button class="hot" id="add">Add task</button></header>
 <main>
 <p class="msg" id="dbmsg" role="status" hidden></p>
 <section id="inbox" aria-labelledby="inT" hidden><h2 id="inT"></h2><p>Say who hosted, then save. Saved games move to the list of games.</p><ul id="inL"></ul></section>
@@ -419,20 +419,30 @@ function glance(){
   const mine=inCol('doing','me').length,its=inCol('doing','claude').length,w=data&&sums(Date.now()-7*DAY,Date.now()+DAY);
   if(loaded||w)$('glance').textContent=[loaded?`In progress: ${mine} of yours, ${its} of Claude's.`:'',w?`${many(w.games,'game')} and ${many(w.players,'player')} in the last 7 days.`:''].filter(Boolean).join(' ');
 }
-let busy=false;
-async function fetchNumbers(){
-  if(busy)return;busy=true;$('refresh').textContent='Refreshing';
+let busy=null;const fetchNumbers=()=>busy??=getNumbers().finally(()=>busy=null);
+async function getNumbers(){
+  $('refresh').textContent='Refreshing';
   try{data=await rest('rpc/overview',{method:'POST',body:{}});storedAt=Date.now();$('nummsg').hidden=true;numbers()}
   catch(e){$('nummsg').hidden=false;$('nummsg').textContent='The numbers could not be loaded just now.'+(data?' These are from '+ago(storedAt)+'.':'')}
-  busy=false;$('refresh').textContent='Refresh'}
+  $('refresh').textContent='Refresh'}
 $('refresh').onclick=()=>fetchNumbers();
 
 /* ---- start ---- */
-function signedOut(){keepMe(null);document.body.classList.add('out');if($('dlg').open)$('dlg').close();if($('gdlg').open)$('gdlg').close();tasks=[];loaded=false;data=null;games=[];marks={};notes={};marksIn=false;$('login').hidden=false}
+// #brand opens the brand book (brand.js), made fresh each time
+let book=null;const setting={};
+async function brandBook(){if(location.hash!=='#brand'||!me){book?.close();return}
+  try{book=await import('./brand.js')}catch{toast('The brand book could not be loaded. Try again.');history.replaceState(null,'',location.pathname);return}
+  if(location.hash!=='#brand'||!me)return;
+  book.open({settings:async()=>{await readSettings();return setting},ready:async()=>{if(!marksIn)await readMarks();if(!data)await fetchNumbers()},
+    numbers:()=>{if(!data||!marksIn)return null;const l=data[3].filter(f=>f[1]==='feedback_rating'&&!(gameOf(f[6])&&isTest(gameOf(f[6])))),n=k=>l.filter(f=>f[3]===k).length;return{...sums(-1,Date.now()+DAY),ratings:{loved:n('loved it'),ok:n('ok'),no:n('not for me')}}},
+    back:()=>{book.close();history.replaceState(null,'',location.pathname);$('brand').focus()}})}
+addEventListener('hashchange',brandBook);
+async function readSettings(){for(const x of await rest('settings?select=*'))setting[x.key]=x.value}
+function signedOut(){keepMe(null);book?.close();document.body.classList.add('out');if($('dlg').open)$('dlg').close();if($('gdlg').open)$('gdlg').close();tasks=[];loaded=false;data=null;games=[];marks={};notes={};marksIn=false;$('login').hidden=false}
 async function readAll(){try{await Promise.all([readTasks(),readMarks()]);$('dbmsg').hidden=true}catch(e){if(me){$('dbmsg').hidden=false;$('dbmsg').textContent='The tasks could not be loaded. This page keeps trying.'}}}
 async function start(){$('login').hidden=true;document.body.classList.remove('out');board();numbers();fromLink();
-  try{const s=Object.fromEntries((await rest('settings?select=*')).map(x=>[x.key,x.value]));PROJECT=s.project||'';OWNER=s.owner||''}catch{}
-  if(!me)return;await readAll();fetchNumbers()}
+  try{await readSettings();PROJECT=setting.project||'';OWNER=setting.owner||''}catch{}
+  if(!me)return;brandBook();await readAll();fetchNumbers()}
 $('login').onsubmit=async e=>{e.preventDefault();const b=$('login').querySelector('button');b.disabled=true;$('l-msg').hidden=true;
   try{await auth('password',{email:$('l-mail').value.trim(),password:$('l-pass').value});$('l-pass').value='';start()}
   catch(x){$('l-msg').hidden=false;$('l-msg').textContent=x?.code==='login'?'Wrong email or password.':'Could not reach the server. Try again.'}b.disabled=false};
