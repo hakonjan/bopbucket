@@ -472,6 +472,8 @@ Picture: [design/game-length.png](design/game-length.png). The host doesn't care
 
 Cream. "Scan to join", QR in ink, a line with the "OR" pill, "Enter the pin at", the address, the pin. The QR and the pin are clearly either/or. Every player who is in can open the same card from "QR" on their own phone, with a Close button, so a big group doesn't line up at the host's phone.
 
+"Copy invite" is for people who are not in the room. One press copies the link and the pin together, as a short message ready to paste. The button says "Copied" for a moment. There is only this one, never separate buttons for the link and the pin. On a laptop it fills the row under the pin, on a phone it stands beside the pin so the QR stays big, and on players' phones beside Close. In a very low laptop window only its icon shows.
+
 ### Feedback
 
 - **The way in** is on every screen, in the top right corner or among the page links, and always called "Feedback". Quiet: a text button, or the speech bubble icon button where space is short. It never floats over the game.
