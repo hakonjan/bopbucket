@@ -1,5 +1,5 @@
 ---
-name: Bop Bucket
+name: Bopify
 description: The music party game to uncover your friends' real music taste
 colors:
   room: "#2a0c20"
@@ -131,9 +131,9 @@ components:
     padding: "12px 14px"
 ---
 
-# Design System: Bop Bucket
+# Design System: Bopify
 
-This brief is written for AI agents. Use it for anything Bop Bucket shows to people: game screens, ads, social posts, posters, slides, emails.
+This brief is written for AI agents. Use it for anything Bopify shows to people: game screens, ads, social posts, posters, slides, emails.
 
 **How to use it**
 
@@ -220,7 +220,7 @@ The voice comes from width and weight, not from a second family. CSS: `font-weig
 
 ### Hierarchy
 
-- **Display** (850, width 118%, 32 to 56px, line height .98): the name "Bop Bucket" on the start screen.
+- **Display** (850, width 118%, 32 to 56px, line height .98): the name "Bopify" on the start screen.
 - **Headline** (850, width 118%, 32px): the one question or statement of a screen.
 - **Title** (850, width 118%, 20px): Bucket name, section headings.
 - **Card question** (850, width 118%, 8.6% of the card's width): "Guess the year".
@@ -286,7 +286,7 @@ Every song, clip and cover comes from Apple, so the last thing on every back is 
 - **The box** is `vendor/apple-music-box.svg`: Apple's badge with the words "Listen on" taken out, because the game writes them itself. Apple only offers badges with those words inside, so this version is the owner's choice and not one of Apple's. The badge as Apple made it is `vendor/listen-on-apple-music.svg`; use that one if Apple asks. Never recolor, tilt, animate or add effects to either. 30px high on a phone and up to 3.8% of the card's width on a laptop, never under 30px, with free space of a tenth of its height around it. One per card, smaller than the song name's block and the picture.
 - **It always links** to that song in Apple's store, or to Apple Music itself from the start card. The song's link is the answer, so it never exists on the front or on a player's phone before the reveal.
 - **Lists with covers** (search, a player's songs, the AI's songs) end with the note "Songs and covers provided courtesy of iTunes".
-- **Don't suggest that Apple sponsors, approves or works with Bop Bucket.** The Privacy page has the trademark line. Don't use Apple's logo or the music note on its own.
+- **Don't suggest that Apple sponsors, approves or works with Bopify.** The Privacy page has the trademark line. Don't use Apple's logo or the music note on its own.
 - Checked December 2026: [Apple Music guidelines](https://marketing.services.apple/apple-music-identity-guidelines), [Search API terms](https://performance-partners.apple.com/search-api).
 
 ### The record
@@ -528,7 +528,7 @@ Like a friend explaining the game over the music: short, plain, a bit cheeky. Se
 
 | Write | Not |
 |---|---|
-| Bop Bucket | BopBucket, bop bucket, BOP BUCKET |
+| Bopify | BOPIFY, bopify, BopIfy, Bop Bucket (the old name) |
 | Bucket (capital B) | room, lobby, playlist, game session |
 | drop a song into the Bucket | add, upload, submit |
 | pin | code, game code |
@@ -551,7 +551,7 @@ An ad is one loud card in a dim room, plus one line. Same colors, font, card and
 3. **Background:** room color with the wall of drawn tiles under 75% room color.
 4. **Hero:** one card front, or the fan. In 4:5 and 1:1 it takes about half of the height. In 9:16 it is as big as the safe area allows, so keep the headline to two lines.
 5. **Headline:** display type in cream, at most 7 words, font size 8 to 10% of the picture's width (6% in the wide format).
-6. **Below or beside it:** the name "Bop Bucket" and one short line, font size at least 3% of the picture's width (2.5% in the wide format). Nothing else. What is printed on the card may be smaller, because the card is a picture; if a message depends on it (who dropped it, a funny song), use a single back instead of the fan. No fake button drawn into the picture: the ad platform adds a real one.
+6. **Below or beside it:** the name "Bopify" and one short line, font size at least 3% of the picture's width (2.5% in the wide format). Nothing else. What is printed on the card may be smaller, because the card is a picture; if a message depends on it (who dropped it, a funny song), use a single back instead of the fan. No fake button drawn into the picture: the ad platform adds a real one.
 
 ### Angles that fit the game
 
@@ -576,7 +576,7 @@ These lines are drafts, not approved slogans. The only approved line is the tagl
 | Stock photos with a model release that covers ads | The singing group on the start screen, until its release has been checked with the photographer |
 | First names from the list below | Logos of Spotify, Apple, Kahoot or others, or hints that they are partners. The Apple Music badge belongs in the game, not in ads |
 
-`bopbucket-share.jpg` is the picture shown when the link is shared (`bopbucket-preview.png` is the same picture in full quality, and older shares still point to it). It contains that photo and a real song, so don't use it as an ad. Apps remember pictures by their address: if the picture changes, give the file a new name and update `og:image` in `index.html`.
+`bopify-share.jpg` is the picture shown when the link is shared. Older shares still point to `bopbucket-share.jpg` and `bopbucket-preview.png`, so those two addresses stay, with the same picture as now. It contains that photo and a real song, so don't use it as an ad. Apps remember pictures by their address: if the picture changes, give the file a new name and update `og:image` in `index.html`.
 
 **Made-up content to use:**
 
@@ -611,7 +611,7 @@ Checked December 2026 in guides that quote Meta's own. Check again before a camp
 ### Other graphics
 
 - **Icon:** `icon.svg`, a round purple record without a square. Never tilt, recolor or outline it.
-- **There is no separate logo.** The name is written "Bop Bucket" in display type, on one line or as two lines, "Bop" over "Bucket".
+- **There is no separate logo.** The name is written "Bopify" in display type, on one line. Never make it look like Spotify's: no green name, no sound waves in a circle, no line that plays on both names.
 - **Slides, posters, emails:** room background or a cream page, one card color per page with its meaning kept, Archivo.
 
 ## Do's and Don'ts
