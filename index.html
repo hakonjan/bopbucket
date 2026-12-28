@@ -865,7 +865,7 @@ With ?test it is sent too, marked as a test. What people write is never put on a
 let rating='',ratedGame=null,fbEvent=null,rateT=0,rateAt=0,rateE=null,rateOff=false,cardSeen=false;
 const NOT_SENT="That didn't send. Check your connection, or pause your ad blocker, and try again. Your text is still here.";
 // every answer names one thing we can change. What to write about it depends on what was tapped last
-const WRONG=[["Unclear what to do",'Where did you get stuck?'],['Too much waiting','When did you wait?'],['Too many songs','How many would be right?'],['Unknown songs','What would you rather hear?'],['Hard to guess','What was too hard?'],['Sound or connection','What happened?']],ASK={ok:['What could be better?',WRONG],'not for me':['What went wrong?',WRONG]};
+const WRONG=[['Unclear what to do','Where did you get stuck?'],['Too much waiting','When did you wait?'],['Too many songs','How many would be right?'],['Unknown songs','What would you rather hear?'],['Hard to guess','What was too hard?'],['Sound or connection','What happened?']],ASK={ok:['What could be better?',WRONG],'not for me':['What went wrong?',WRONG]};
 // someone who loved it picks the one question that was the most fun, out of those that came up in their game. With only one question there is nothing to pick
 // A phone remembers them for the visit, so a refresh or leaving doesn't lose them
 const cameUp=()=>{try{const[r,l]=JSON.parse(sessionStorage.getItem('came'));return r===room?l:[]}catch{return[]}},
