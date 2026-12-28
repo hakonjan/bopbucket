@@ -11,7 +11,7 @@
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(vendor/archivo-latin-full-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(vendor/archivo-latin-ext-full-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
 /* A dim room at a party: dark plum ground, cream controls, and one loud card in a new color for every song */
-:root{color-scheme:dark;--room:#2a0c20;--lift:#46193a;--line:#6b3459;--cream:#fff3df;--soft:#dfbfd2;--ink:#240819;--card:#ff6a4d;--gap:12px;--ease:cubic-bezier(.16,1,.3,1)}
+:root{color-scheme:dark;--room:#2a0c20;--lift:#46193a;--line:#6b3459;--cream:#fff3df;--soft:#dfbfd2;--ink:#240819;--card:#ff6a4d;--gap:12px;--am:42px;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{background:var(--room);-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--cream);font:500 17px/1.4 Archivo,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;overflow-x:clip}
@@ -64,7 +64,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 .panel,#sure,.box,#tour,#rate{--room:#dcb0f5;--cream:#240819;--ink:#fff3df;--soft:#4a1f40;--lift:#efdcfa;--line:#b684d3;--card:#7a2f98;color:#240819;color-scheme:light;background:var(--room)}
 /* iPhone: Safari colours the strip behind its search bar like whatever is fixed to the bottom edge, so the box continues to the end of the screen */
 .edge{position:fixed;z-index:1;inset:auto 0 0;height:10px;background:#dcb0f5}@media(min-width:561px){.edge{display:none}}
-.panel{position:relative;width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:22px 20px calc(16px + env(safe-area-inset-bottom));display:grid;gap:14px}
+.panel{position:relative;width:100%;max-width:560px;border-radius:28px 28px 0 0;padding:22px 20px calc(var(--am) + 2px + env(safe-area-inset-bottom));display:grid;gap:14px}
 #land h1{font-size:clamp(32px,min(11vw,7dvh),56px);line-height:.98}#land>.tune{position:absolute;z-index:3;top:calc(10px + env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right))}@media(orientation:landscape) and (max-height:500px){#land>.tune{right:auto;left:max(16px,env(safe-area-inset-left))}}
 #land .panel p{margin-top:8px;font-size:19px;font-weight:650;line-height:1.3}#land .end{display:grid;gap:6px}
 /* small phones: tighter, so the two cards stay big enough to see. */
@@ -76,11 +76,11 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 #codeForm{display:grid;gap:8px;margin-top:10px;width:100%}#codeForm label{font-weight:700}#codeForm div{display:grid;grid-template-columns:1fr auto;gap:8px}#code{text-align:center;font-size:22px;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums;min-height:58px}#code::placeholder{font-size:17px;font-weight:600;letter-spacing:0}#land #codeGo{min-width:96px;min-height:58px}
 #land[data-pin] #codeGo{background:#240819;color:#fff3df}#land[data-pin] .end>.hot{background:var(--lift);color:#240819}@media(hover:hover){#land[data-pin] #codeGo:hover{background:#451535}#land[data-pin] .end>.hot:hover{background:#fff}}
 @media(min-width:860px) and (min-height:501px){#code{text-align:left}}@media(max-height:500px){#codeForm{margin-top:0;gap:4px}#codeForm label{display:none}#code,#land #codeGo{min-height:48px}}
-#create{min-height:100vh;min-height:100dvh;max-width:500px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-rows:auto 1fr}
+#create{min-height:100vh;min-height:100dvh;max-width:500px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(var(--am) + 4px + env(safe-area-inset-bottom));display:grid;grid-template-rows:auto 1fr}
 /* one column on a phone. From 860px on, the name and the numbers stand beside the list, so everything is in view */
 #createForm{display:grid;align-content:start;gap:16px;padding-top:12px}#createForm h1{font-size:32px}#createForm .top,#createForm .go{display:grid;gap:12px}#createForm .top p:not(.msg){color:var(--soft);text-wrap:pretty}#createForm .name{display:grid;gap:8px;align-content:start}#createForm input{font-size:20px;min-height:60px;padding-inline:18px}#createForm .go button{width:100%}
-@media(min-width:860px) and (min-height:501px){#create#create{max-width:980px}#createForm{align-content:safe center;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 24px;padding-bottom:4dvh}#createForm h1{font-size:44px}#createForm .top{gap:10px}#createForm .top p{font-size:19px}#createForm>:is(.top,.asks){grid-column:1/-1}#createForm>.each{align-self:end}#createForm>.theme{align-self:start}#createForm>#ptsPick{align-self:start;margin-top:calc(1.3em + 8px)}#createForm>.go{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:24px}#asksK.qs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#asksK .q.wide{grid-column:auto}#create #createForm .q button.on-off{font-size:19px}}@media(min-width:860px) and (min-height:760px){#create #createForm .q button.on-off{min-height:80px}}/* a TV is read from the sofa */@media(min-width:1800px) and (min-height:900px){#create#create{zoom:1.35;min-height:calc(100dvh/1.35)}}
-#mix{height:100vh;height:100dvh;max-width:640px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-rows:48px minmax(0,1fr) auto;gap:12px}
+@media(min-width:860px) and (min-height:501px){#create#create{max-width:980px}#createForm{align-content:safe center;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 24px;padding-bottom:4dvh}#createForm h1{font-size:44px}#createForm .top{gap:10px}#createForm .top p{font-size:19px}#createForm>:is(.top,.asks){grid-column:1/-1}#createForm>.each{align-self:end}#createForm>.theme{align-self:start}#createForm>#ptsPick{align-self:start;margin-top:calc(1.3em + 8px)}#createForm>.go{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:24px}#asksK.qs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#asksK .q.wide{grid-column:auto}#create #createForm .q button.on-off{font-size:19px}}@media(min-width:860px) and (min-height:760px){#create #createForm .q button.on-off{min-height:80px}}/* a narrow window has no room for three across, so Year and the player get half a row each */@media(min-width:860px) and (max-width:979px) and (min-height:501px){#create #asksK.qs{grid-template-columns:repeat(4,minmax(0,1fr))}#create #asksK .q.wide{grid-column:span 2}}@media(max-width:340px){#create #createForm .q button.on-off{padding-inline:10px 4px;gap:8px}}/* a TV is read from the sofa */@media(min-width:1800px) and (min-height:900px){#create#create{zoom:1.35;min-height:calc(100dvh/1.35)}}
+#mix{height:100vh;height:100dvh;max-width:640px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(var(--am) + 4px + env(safe-area-inset-bottom));display:grid;grid-template-rows:48px minmax(0,1fr) auto;gap:12px}
 .tracks{min-height:0;overflow-y:auto;display:grid;align-content:start;gap:10px}#mixIntro{display:grid;gap:14px;align-content:end}.tracks:has(#mixIntro:not([hidden])){align-content:safe end;gap:0}
 @media not all and (orientation:landscape) and (max-height:500px){#mix:has(#mixIntro:not([hidden])){grid-template-rows:48px minmax(0,1fr) auto minmax(0,.45fr)}}
 @media(max-height:600px){#mix:has(#mixIntro:not([hidden])){grid-template-rows:48px minmax(0,1fr) auto}}
@@ -136,7 +136,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 </main>
 <style>
 /* ---- main screen: header, stage, controls. Rows can't overlap: only the middle one flexes, and it scrolls if it must ---- */
-#host{height:100vh;height:100dvh;max-width:500px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;grid-template-rows:48px minmax(0,1fr);gap:var(--gap)}
+#host{height:100vh;height:100dvh;max-width:500px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(var(--am) + 4px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;grid-template-rows:48px minmax(0,1fr);gap:var(--gap)}
 .head{display:flex;align-items:center;gap:10px}.head .loud{flex:1;font-size:20px;white-space:nowrap}.head button{min-height:48px}.head .loud{overflow:hidden;text-overflow:ellipsis;line-height:1.3}
 .head .who{flex:1}.head .who b{display:block}/* while a song plays on a phone, the name gets both lines */[data-live][data-view=record] .head .who b{white-space:normal;font-size:17px;line-height:1.15;overflow-wrap:anywhere}[data-live][data-view=record] #tally{display:none}
 #tally{display:block;font-size:14px;line-height:1.25;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -164,7 +164,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 #tour div{display:flex;align-items:center;gap:6px;margin-top:6px}#tour i{font-style:normal;font-size:14px;font-weight:650;margin-right:auto;font-variant-numeric:tabular-nums;color:var(--soft)}#tour button{min-height:46px;font-size:16px;padding:0 18px}#tour .bare{padding:0 10px}
 /* on a TV or a big full screen the notes are read from the sofa, like the rest */@media(min-width:1800px) and (min-height:900px){#tour{width:460px;padding:24px 24px 20px;gap:8px}#tour h2{font-size:29px}#tour p{font-size:22px}#tour i{font-size:18px}#tour button{min-height:58px;font-size:20px;padding:0 24px}#tour[data-card] h2{padding-right:120px;min-height:50px}}
 /* on a phone the QR card makes room, so the note never covers the pin it talks about */
-@media(max-width:859px) and (orientation:portrait){#host[data-tour1] .mid{padding-bottom:112px}#host[data-tour1] #qr{width:clamp(90px,min(74vw,100dvh - 520px),340px)}#host[data-tour1] #here{display:none}}
+@media(max-width:859px) and (orientation:portrait){#host[data-tour1] .mid{padding-bottom:112px}#host[data-tour1] #qr{width:clamp(90px,min(74vw,100dvh - 520px),340px)}#host[data-tour1]{padding-bottom:calc(14px + env(safe-area-inset-bottom))}#host[data-tour1] #here{display:none}}
 @media(prefers-reduced-motion:reduce){#spot.move{transition:none}#tour#tour,#card.nudge :is(#tip,#show),#card.nudge #front{animation:none}}
 /* how was the game: a sheet from the bottom on a phone, a small card in the corner on the host's laptop, since the whole room looks at that screen */
 #rate{padding:20px 18px calc(18px + env(safe-area-inset-bottom));margin:auto auto var(--kb,0px);width:100%;max-width:520px;max-height:calc(100dvh - 24px - var(--kb,0px));border-radius:26px 26px 0 0;animation:sheet .42s var(--ease)}@keyframes sheet{from{transform:translateY(100%)}}
@@ -233,7 +233,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 .mid{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}.mid>.ticket{margin-block:auto}
 .ticket{flex:none;align-self:center;background:var(--cream);color:var(--ink);border-radius:26px;padding:16px;display:grid;gap:12px;justify-items:center;text-align:center}
 /* the pin and the address stay on one line when the QR gets small */@media(max-width:859px),(max-height:500px){.ticket{min-width:min(300px,100%)}.pin strong{white-space:nowrap}}
-#qr{width:clamp(120px,min(74vw,100dvh - 448px),340px);aspect-ratio:1}#qr svg{display:block;width:100%;height:100%}#qr rect{fill:none}#qr path{fill:var(--ink)}
+#qr{width:clamp(120px,min(74vw,100dvh - 480px),340px);aspect-ratio:1}#qr svg{display:block;width:100%;height:100%}#qr rect{fill:none}#qr path{fill:var(--ink)}
 .or{width:100%;display:flex;align-items:center;gap:12px;font-weight:900;font-stretch:112%;font-size:18px;line-height:1}.or::before,.or::after{content:'';flex:1;height:3px;border-radius:2px;background:var(--ink)}
 .or span{background:var(--ink);color:var(--cream);border-radius:99px;padding:.35em .8em .4em}
 .pin{line-height:1.25;width:0;min-width:100%}.pin p{font-size:16px;font-weight:650}.pin b{display:block;font-weight:800;font-stretch:72%;font-size:min(23px,6vw);white-space:nowrap}.pin strong{display:block;font-size:40px;font-weight:900;font-stretch:112%;letter-spacing:.01em;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
@@ -241,7 +241,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 /* the pin and the invite share a row, so the QR stays big on a phone */.send{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px}.pin .send strong{margin-top:0;font-size:30px}.pair{display:flex;gap:8px;width:100%}.pair button{flex:1;padding:0 8px;font-size:16px}.ticket .copy{width:auto;flex:none;min-width:0;min-height:44px;padding:0 12px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.copy svg{display:none}.ticket .pair .copy{flex:1.7;min-height:48px;font-size:16px}
 .acts{display:grid;gap:10px}/* a host on a phone plays too: their own songs, right beside Start */.two{display:flex;gap:10px}.two>*{flex:1}#mine{min-height:60px;font-weight:800}#mine:not([hidden]),#mine:not([hidden])+#go{font-size:16px;padding:0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;font-size:15px;padding:0 14px;border-radius:22px}
-@media(max-height:600px) and (orientation:portrait){.ticket{padding:12px 16px;gap:6px}.ticket h2{font-size:18px}#qr{width:clamp(112px,100dvh - 401px,320px)}.or{font-size:15px}.pin strong{font-size:34px;margin-top:0}#lobby{gap:8px}.mid{gap:8px}.acts{gap:8px}.acts button{min-height:48px}}
+@media(max-height:600px) and (orientation:portrait){.ticket{padding:12px 16px;gap:6px}.ticket h2{font-size:18px}#qr{width:clamp(112px,100dvh - 433px,320px)}.or{font-size:15px}.pin strong{font-size:34px;margin-top:0}#lobby{gap:8px}.mid{gap:8px}.acts{gap:8px}.acts button{min-height:48px}}
 @media(max-height:480px) and (orientation:portrait){#land .panel p{display:none}#land #codeMsg:not([hidden]){display:block;margin:0}}
 /* laptop and TV: people look from across the room, so the two cards get the whole screen and the controls share one slim bar */
 @media(min-width:860px) and (min-height:501px){
@@ -305,7 +305,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 </style>
 <main id="host" data-view="qr" hidden>
   <header class="head">
-    <div class="who"><b class="loud" id="bucketName"></b><span id="tally" aria-live="polite"></span></div><button id="askB" hidden></button>
+    <div class="who"><b class="loud" id="bucketName"></b><span id="tally" aria-live="polite"></span></div><a class="am bar-am" href="https://music.apple.com/" target="_blank" rel="noopener noreferrer"><span>Listen on</span><img src="vendor/apple-music-box.svg" alt="Apple Music"></a><button id="askB" hidden></button>
     <button id="toQr" aria-label="Show QR"><svg class="i"><use href="#qr-i"/></svg>QR</button>
     <button class="icon tune" type="button"></button>
     <button class="icon" id="fb" data-page="feedback" aria-label="Feedback"><svg class="i"><use href="#talk-i"/></svg><span>Feedback</span></button>
@@ -348,11 +348,27 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 #guest{flex-direction:column}#gHead{display:flex;align-items:center;gap:12px;flex:none;margin:-6px 0 2px;position:relative;z-index:3}#gFb{margin-left:auto}#gFb svg,#gQr{display:none}
 /* once in, every phone has the QR too, so a big group doesn't have to line up at the host's phone. The bubble makes room for it */
 #guest:has(#add[data-step=in]) #gHead{gap:8px}#guest:has(#add[data-step=in]) #gQr:not([hidden]){display:flex;min-height:48px}#guest:has(#add[data-step=in]) #gFb{width:48px;height:48px;padding:0;margin:0;border-radius:50%;background:var(--lift);color:var(--cream);flex:none}#guest:has(#add[data-step=in]) #gFb svg{display:block}#guest:has(#add[data-step=in]) #gFb span{display:none}@media(hover:hover){#guest:has(#add[data-step=in]) #gFb:hover{background:#582349}}
+/* "Listen on Apple Music" has one fixed place on every screen: the bottom right corner. Phones keep a strip of --am free for it, so it never lies on anything. A host's laptop has it in the bar, and the cards keep their size.
+   It opens Apple Music itself, never the song: that link is the answer. While a screen shows a song's own link, this one steps aside */
+.am{display:flex;align-items:center;gap:8px;width:fit-content;color:inherit;font-size:14px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;border-radius:8px;position:relative;pointer-events:auto;transition:opacity .2s}.am::after{content:'';position:absolute;inset:-4px -10px -8px}.am img{display:block;height:30px;width:auto}
+#am{position:fixed;inset:auto 0 0;z-index:3;display:flex;justify-content:flex-end;padding:6px max(16px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) 0;pointer-events:none}body:not([data-on]) #am{display:none}
+[data-on=create] #am{background:linear-gradient(transparent,#2a0c20 14px)}
+.bar-am{display:none}
+body:has(#board[hidden]):has(#back:not(.off) #storeA:not([hidden])) :is(#am .am,.bar-am),body:has(#board:not([hidden]) :is(#acts,#nowOn):not([hidden]) .lst) :is(#am .am,.bar-am){opacity:0;visibility:hidden}
+#menu .sheet>.am{display:flex;position:sticky;bottom:0;justify-self:stretch;width:auto;justify-content:flex-end;margin-inline:-16px;padding:14px 16px calc(6px + env(safe-area-inset-bottom));border-radius:0;background:linear-gradient(transparent,var(--room) 12px)}#menu .am::after{content:none}
+@media(max-width:859px) and (orientation:portrait){[data-on=land] #am{color:var(--ink)}}
+@media(orientation:landscape) and (max-height:500px){/* sideways there is no height to spare: during the game the box alone stands beside the pause button, and while joining it is beside the column */#host{padding-bottom:14px}#host .acts{margin-bottom:32px}#host .dock{gap:6px}#host .dock .icon{width:46px;min-width:0;padding:0}body:has(#host[data-live]:not([hidden])) #am{padding-bottom:calc(23px + env(safe-area-inset-bottom))}body:has(#host[data-live]:not([hidden])) #am span{display:none}@media(min-width:740px){#add:not([data-step=in],[data-step=welcome]) .foot{padding-bottom:14px}[data-on=guest]:has(#add:not([data-step=in],[data-step=welcome])) #am span{display:none}}#guest #add[data-step=in]{padding-bottom:16px}#add[data-step=in]>:not(#live){position:relative}}
+@media(min-width:860px) and (min-height:501px){
+  [data-on=host] #am,#menu .sheet>.am{display:none}#host .bar-am{display:flex;flex:none;color:var(--soft);margin-right:14px}.bar-am::after{inset:-7px -8px}@media(max-width:1399px){.bar-am span{display:none}}
+  .sheet{grid-template-rows:auto 1fr}#land .panel{padding-bottom:36px}[data-on=land] .am{background:#2a0c20cc;padding:7px 7px 7px 12px;border-radius:14px}#am{padding:0 20px 18px}
+  @media(min-width:1040px){#mix,#add .foot{padding-bottom:14px}}@media(min-width:1400px){#create#create{padding-bottom:16px}[data-on=create] #am{background:none}}
+}
+@media(min-width:1800px) and (min-height:900px){#am{zoom:1.35}}
 #invite{padding:0;background:none;width:fit-content;max-width:calc(100% - 32px);border-radius:26px}#invite .ticket{min-width:min(300px,100%)}#invite #qr2{width:clamp(110px,min(70vw,100dvh - 400px),340px);aspect-ratio:1}#qr2 svg{display:block;width:100%;height:100%}#qr2 rect{fill:none}#qr2 path{fill:var(--ink)}#invite h2{margin:0}#invite .pin b{font-size:min(23px,6vw)}#invite .pin strong{font-size:min(40px,10.6vw)}#invite .ticket p{color:inherit}#invite button:focus-visible{outline-color:var(--ink);outline-offset:-5px}
 @media(orientation:landscape) and (max-height:500px){#invite .ticket{grid-template-columns:auto 230px;gap:8px 24px;align-items:center}#invite .ticket{grid-template-rows:repeat(4,auto);align-content:center}#invite h2{grid-area:1/2}#invite #qr2{grid-area:1/1/5/2;width:min(100dvh - 72px,300px)}#invite .or{grid-area:2/2;width:100%;height:auto;flex-direction:row}#invite .or::before,#invite .or::after{width:auto;height:3px}#invite .pin{grid-area:3/2}#invite .pair{grid-area:4/2}#invite .pin strong{font-size:34px}}
 @media(max-width:359px){#guest:has(#add[data-step=in]) #gQr{font-size:0;gap:0;width:48px;padding:0;border-radius:50%}}#leave{margin-right:-8px}#guest:has(#add[data-step=gone]) #gHead{display:none}@media(max-height:500px){#gHead{margin-bottom:-8px}#guest:has(#add[data-step=in]) #gHead{margin-bottom:0}}
 /* once in: the same card as on the host's screen, moving together with it. Name, photo and songs are fixed from here on */
-#guest:has(#add[data-step=in]){height:100vh;height:100dvh}#guest #add[data-step=in]{min-height:0;gap:8px;padding:6px 0 calc(16px + env(safe-area-inset-bottom))}#add[data-step=in] #live{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+#guest:has(#add[data-step=in]){height:100vh;height:100dvh}#guest #add[data-step=in]{min-height:0;gap:8px;padding:6px 0 calc(var(--am) + 4px + env(safe-area-inset-bottom))}#add[data-step=in] #live{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
 #guest:not(:has(#add[data-step=in])) :is(#gWho,#guess){display:none}#gWho{flex:1;min-width:0;text-align:left}#gName{display:block;font-size:18px;line-height:1.15;overflow-wrap:anywhere}#guest[data-live] #gTally:not([data-cut]){display:none}#endNote{text-align:center;padding:6px 0;font-weight:650}#gTally{display:block;font-size:14px;line-height:1.25;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #photoOk:not([hidden])~.pair button{background:var(--lift);color:var(--cream)}#guest #flip{display:none}#guest .find{top:env(safe-area-inset-top);background:none}#guest.stuck .find{background:#2a0c20;box-shadow:0 -70px 0 #2a0c20}#guest .disc{width:min(78cqw,100%);height:auto}
 /* phone held sideways: the card gets the height and the whole width, like on a laptop, and what belongs under it stands beside it */
@@ -368,7 +384,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 .ask{flex:1;align-content:center;gap:16px;text-align:center;justify-items:center}.ask h1{font-size:32px}.ask p{max-width:34ch}.ask input{text-align:center;font-size:22px;min-height:64px}
 .big{width:clamp(76px,26dvh,230px)}
 @media(max-height:500px){.ask{gap:8px}.ask h1{font-size:24px}.foot{grid-auto-flow:column;grid-auto-columns:1fr}.foot button{min-height:52px;font-size:16px}.foot .pair{gap:8px}}
-.foot{position:sticky;bottom:0;gap:8px;margin-top:auto;padding:12px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#2a0c20e6 20px);margin-inline:-16px;padding-inline:16px!important;z-index:2}.foot button{width:100%}.foot.s-songs{padding-top:24px;background:linear-gradient(transparent,#2a0c20 22px)}#final{text-align:center;max-width:none;justify-self:center}
+.foot{position:sticky;bottom:0;gap:8px;margin-top:auto;padding:12px 0 calc(var(--am) + 4px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#2a0c20e6 20px);margin-inline:-16px;padding-inline:16px!important;z-index:2}.foot button{width:100%}.foot.s-songs{padding-top:24px;background:linear-gradient(transparent,#2a0c20 22px)}#final{text-align:center;max-width:none;justify-self:center}
 #tip{text-align:center}
 .s-songs,.s-in{gap:14px}.quiet{background:var(--lift);color:var(--cream)}@media(hover:hover){.quiet:hover{background:#582349}}p{text-wrap:balance}.s-welcome .fan{width:100%;height:clamp(0px,100dvh - 570px,250px)}@media(max-height:680px){.s-welcome .fan{display:none}}
 /* what happens, in three steps. The first time it also shows after typing the pin */
@@ -401,7 +417,7 @@ li .icon.yes{background:var(--cream);color:var(--ink)}
 dialog{border:0;border-radius:26px;background:var(--lift);color:var(--cream);max-width:460px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);padding:22px;overflow-y:auto}dialog::backdrop{background:#12030dcc}
 dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus{outline:0}dialog ol{margin:0;padding-left:22px;display:grid;gap:6px}dialog ol li{display:list-item;border:0;padding:0}.site{font-weight:700;overflow-wrap:anywhere}dialog p+p{margin-top:8px}.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.kinds li{border:0;padding:7px 14px;border-radius:99px;font-weight:800;color:#240819;background:var(--k)}dialog p{color:var(--soft)}dialog>button{width:100%;margin-top:12px}dialog .hot{margin-top:22px;background:var(--cream)}dialog .stop{background:#ff6a4d;color:#240819;font-weight:800;min-height:60px;margin-top:22px}@media(hover:hover){dialog .stop:hover{background:#ff8168}}
 #menu{padding:0;background:var(--room);border-radius:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}#menu[open]{animation:pop .16s ease-out}@keyframes pop{from{opacity:0}}
-.sheet{min-height:100%;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right),50vw - 234px) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left),50vw - 234px);display:grid;grid-template-rows:auto 1fr;gap:12px}
+.sheet{min-height:100%;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right),50vw - 234px) 0 max(16px,env(safe-area-inset-left),50vw - 234px);display:grid;grid-template-rows:auto 1fr auto;gap:12px}
 #menu .head{position:sticky;top:0;background:inherit}#menu .head h2{margin:0}/* with a back arrow, the title sits in the middle, clear of both buttons */#menuBack:not([hidden])+h2{text-align:center}.sheet>.head{margin-bottom:6px}#menu .head{background:var(--room);min-height:48px}
 .sheet>:not(.head){display:none}[data-page=list] .p-list,[data-page=people] .p-people,[data-page=info] .p-info,[data-page=how] .p-how,[data-page=ideas] .p-ideas,[data-page=privacy] .p-privacy,[data-page=feedback] .p-feedback{display:block}#menu[data-page=list] .p-info{display:none}
 #menu .p-how h2{margin:26px 0 8px}.p-ideas dl{margin:0}.p-how p,.p-privacy p{text-wrap:pretty}.p-ideas dt{font-weight:850;font-stretch:108%;font-size:18px}.p-ideas dd{margin:2px 0 18px;text-wrap:pretty}.links{display:flex;justify-content:center;gap:2px 20px;flex-wrap:wrap}.links .bare.bare.bare{width:auto;padding:0;font-size:16px}@media(max-width:430px){#land .links{gap:2px 10px;justify-content:space-between}#land .links .bare.bare.bare{font-size:15px}}
@@ -519,6 +535,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="foot s-ask"><button id="askBack">Change my songs</button></div>
   <div class="foot s-gone"><button class="hot" id="again" hidden>Join again</button><button class="hot" id="goneShare" hidden>Share your card</button><button class="hot" id="own">Back to start screen</button><button class="bare" data-page="feedback">Feedback</button></div>
 </div></main>
+<div id="am"><a class="am" href="https://music.apple.com/" target="_blank" rel="noopener noreferrer"><span>Listen on</span><img src="vendor/apple-music-box.svg" alt="Apple Music"></a></div>
 <dialog id="sure" aria-labelledby="sureT" aria-describedby="sureP"><h2 id="sureT"></h2><p id="sureP"></p><button class="stop" id="sureY"></button><button id="sureN" autofocus></button></dialog>
 <dialog id="lenD" class="box" aria-labelledby="lenT" aria-describedby="lenN"><h2 class="long" id="lenT" aria-live="polite"></h2><p id="lenN"></p><div id="lenCut"><label for="lenM">Too long? Set the minutes</label><div class="mins"><button type="button" class="icon" id="lenLess" aria-label="Shorter"><svg class="i"><use href="#minus-i"/></svg></button><span><input id="lenM" inputmode="numeric" autocomplete="off" maxlength="4" enterkeyhint="done" aria-describedby="lenE">min</span><button type="button" class="icon" id="lenMore" aria-label="Longer"><svg class="i"><use href="#plus-i"/></svg></button></div><p class="even" id="lenE" role="status"></p></div><p id="lenW"></p><button class="hot" id="lenGo" autofocus>Start the game<svg class="i"><use href="#play-i"/></svg></button><button id="lenNo">Not yet</button></dialog>
 <dialog id="askD" class="box" aria-labelledby="askT"><div class="top"><div id="askF"></div><div><h2 id="askT"></h2><p id="askP"></p></div></div><button class="hot" id="askYes"></button><button id="askTrim">Let them in, same length<span id="askS"></span></button><button id="askNo">Not this time</button></dialog>
@@ -551,8 +568,21 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <p>The music before the game is clips from Apple too, mixed on your device while they play.</p>
   <p>AI requests go to Pollinations. Apple and MusicBrainz are used to check years. The photo on the start screen is by Singa Karaoke on Unsplash.</p>
   <p>Apple, Apple Music and iTunes are trademarks of Apple Inc., registered in the U.S. and other countries. Apple has not sponsored or approved Bopify.</p></div>
-</div></dialog>
+<a class="am" href="https://music.apple.com/" target="_blank" rel="noopener noreferrer"><span>Listen on</span><img src="vendor/apple-music-box.svg" alt="Apple Music"></a></div></dialog>
 <audio id="audio" preload="auto" playsinline></audio>
+<script>
+/* The admin's test page (admin/test/) shows this page in several frames at once, one for the host and one for each player.
+Frames share one browser, so here each one gets what a device of its own would have: its own storage, screen, back button, and sound only for the host. Nothing happens outside that page */
+{let f=null;try{f=frameElement}catch{}const d=f?.dataset;if(d?.seat){
+  const own=k=>{const b=sessionStorage,at='seat:'+d.seat+':'+k+':';return{getItem:i=>b.getItem(at+i),setItem:(i,v)=>b.setItem(at+i,v),removeItem:i=>b.removeItem(at+i)}},put=(k,value)=>Object.defineProperty(window,k,{value,configurable:true});
+  const l=own('l'),s=own('s');put('localStorage',l);put('sessionStorage',s);
+  const phone=d.device==='phone',real=matchMedia.bind(window);put('screen',phone?{width:390,height:844}:{width:1440,height:900});
+  window.matchMedia=q=>/^\(pointer:(coarse|fine)\)$/.test(q)?real(q.includes('coarse')===phone?'all':'not all'):real(q);
+  const was=[],swap=history.replaceState.bind(history);history.pushState=(st,t)=>{was.push(history.state);swap(st,t)};
+  history.back=()=>setTimeout(()=>{const state=was.pop()??null;swap(state,'');dispatchEvent(new PopStateEvent('popstate',{state}))});
+  if(d.seat!=='host')window.AudioContext=window.webkitAudioContext=undefined;
+}}
+</script>
 <script src="vendor/mqtt.min.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script>{

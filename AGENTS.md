@@ -26,4 +26,5 @@ This covers every change people can see: screens, texts, animations, ads, graphi
 
 - This repository is public. Keep private notes, keys and names of players out of it.
 - `main` is the live site. Test with `?test` in the address.
+- `admin/test/` shows the host and several players side by side, in frames. The first script in `index.html` gives each frame a storage, screen and back button of its own. If the game starts using something else that a browser shares between frames, add it there. Its "Fill in" button writes `name`, `photo`, `joined:`, `stay:` and `picks:` the way the game stores them, so change both together.
 - The database is Supabase, project `bopify`. Its tables, access rules and functions are in `backend/schema.sql`: change both together. The key in the pages is public by design. Never put the secret key here.

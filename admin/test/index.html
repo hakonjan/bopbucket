@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Test Bopify</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#240819">
+<link rel="icon" href="../../icon.svg"><link rel="apple-touch-icon" href="../../icon.png">
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../../vendor/archivo-latin-full-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../../vendor/archivo-latin-ext-full-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+/* The table is darker than the room, so the game's own screens are what stands out */
+:root{color-scheme:dark;--room:#2a0c20;--lift:#46193a;--line:#6b3459;--cream:#fff3df;--soft:#dfbfd2;--ink:#240819}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden;color:var(--cream);font:500 16px/1.3 Archivo,system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+h1,h2{margin:0;font-weight:850;font-stretch:118%;letter-spacing:-.02em;line-height:1.08;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1{font-size:22px}h2{font-size:18px;flex:1;padding-block:2px}
+button,a{font:600 15px/1.2 Archivo,system-ui,sans-serif;color:var(--cream);background:var(--lift);border:0;border-radius:12px;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap;flex:none;cursor:pointer;touch-action:manipulation}
+.icon{width:44px;padding:0}
+svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){:is(button,a):enabled:hover,a:hover{background:#582349}}
+button:disabled{background:none;box-shadow:inset 0 0 0 2px var(--lift);color:var(--soft);cursor:default}
+[aria-pressed=true],[aria-pressed=true]:enabled:hover{background:var(--cream);color:var(--ink);font-weight:800}
+:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px 6px}h1{flex:1}
+#tabs{display:none;flex:1;gap:6px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:-3px}
+#stage{display:flex;gap:16px;padding:0 16px 12px;overflow-x:auto;justify-content:safe center;scrollbar-color:var(--line) transparent}
+.new span{display:none}.one .new span{display:inline}
+.seat{flex:none;display:grid;grid-template-rows:52px auto;align-content:start}
+.bar{display:flex;align-items:center;gap:6px}
+.seg{display:flex;background:var(--room);border-radius:12px}.seg button{background:none;color:var(--soft)}.seg button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.view{overflow:hidden;border-radius:16px;background:var(--room);position:relative}
+iframe{border:0;display:block;transform-origin:0 0;position:absolute;top:0;left:0;background:var(--room)}
+body:not(.one) .seat:first-child{position:sticky;left:0;z-index:1;background:var(--ink);box-shadow:0 0 0 16px var(--ink)}body:not(.one) .seat:not(:first-child) :is(.bar,h2){gap:4px;font-size:17px}body:not(.one) .seat:not(:first-child) button:not(.icon){padding:0 9px}
+/* on a phone there is room for one at a time. The others stay awake behind it */
+.one header{padding:8px 10px 0;gap:6px}.one h1,.one #add span,.one #back span{display:none}.one #tabs{display:flex}.one :is(#add,#back){width:44px;padding:0}
+.one #stage{display:block;position:relative;overflow:hidden;padding:0}.one .seat{position:absolute;inset:0;justify-items:center}.one .seat:not(.now){visibility:hidden}.one .bar{width:100%;padding:0 10px}
+.one h2{visibility:hidden}.one .new{width:auto;padding:0 12px}.one .new svg{display:none}
+#note{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:420px;background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:600}
+</style></head><body>
+<header><a href="../" id="back" aria-label="Back to the admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Admin</span></a><h1>Test the game</h1><div id="tabs" role="group" aria-label="Whose screen to show"></div><button id="add" aria-label="Add player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add player</span></button></header>
+<main id="stage"></main>
+<p id="note" role="status" hidden></p>
+<script>
+{
+/* The whole game on one screen: every frame is the real page, and thinks it is a device of its own (see the first script in index.html).
+What the frames store is under seat:<id>: in this tab's storage, so it never touches a real Bucket on this device and is gone when the tab closes.
+?test keeps these games out of the numbers */
+try{if(!JSON.parse(localStorage.bopifyAdmin||'null'))location.replace('../')}catch{location.replace('../')} // only so that nobody lands here by accident. There is nothing secret on this page
+const $=i=>document.getElementById(i),el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>',AGAIN='M4 12a8 8 0 1 0 2.500-5.800M4 4v4.500h4.500',CROSS='M6 6l12 12M18 6L6 18';
+const GAME=new URL('../../?test',location.href).href,MOST=8,NAMES=['Anna','Leo','Sam','Mia','Jón','Katrín','Max','Eva'];
+const S=sessionStorage,get=(k,d=null)=>{try{return JSON.parse(S.getItem(k))??d}catch{return d}},set=(k,v)=>S.setItem(k,JSON.stringify(v));
+const kept=(id,k,d)=>get('seat:'+id+':l:'+k,d),keep=(id,k,v)=>set('seat:'+id+':l:'+k,v);
+const forget=id=>{for(const k of Object.keys(S))if(k.startsWith('seat:'+id+':'))S.removeItem(k)};
+const small=()=>innerWidth<760||innerHeight<480;
+let all=get('seats')||{device:small()?'phone':'laptop',players:[1,2],last:2},now='host';const seats=new Map,save=()=>set('seats',all);
+const bucket=()=>kept('host','host',''),inside=id=>{const r=bucket();return!!r&&at(id)===r&&!!(kept(id,'done:'+r,0)||kept(id,'asked:'+r,0))};
+const at=id=>{try{return seats.get(id).frame.contentWindow.location.hash.slice(1)}catch{return''}};
+let noteT;const note=t=>{clearTimeout(noteT);$('note').textContent=t;$('note').hidden=!t;if(t)noteT=setTimeout(()=>note(''),5000)};
+
+/* ---- the frames ---- */
+function open(id,hash=''){const s=seats.get(id),f=el('iframe',{src:GAME+(hash&&'#'+hash),allow:'autoplay; fullscreen; camera; clipboard-write; web-share; screen-wake-lock'});
+  f.dataset.seat=id;f.dataset.device=id==='host'?all.device:'phone';s.frame?.remove();s.frame=f;s.view.append(f);name(id);fit()}
+function goTo(id,r){const w=seats.get(id).frame.contentWindow;if(at(id)===r)w.location.reload();else w.location.hash=r} // the game loads again by itself when the part after # changes
+function seat(id){const host=id==='host',b=(text,props,run)=>{const x=el('button',{type:'button',...props});if(text)x.textContent=text;x.onclick=run;return x},s={h:el('h2'),view:el('div',{className:'view'})};
+  s.tab=b('',{},()=>{now=id;fit()});s.bar=el('div',{className:'bar'},s.h);
+  if(host){s.kinds=['laptop','phone'].map(d=>b(d==='phone'?'Phone':'Laptop',{},()=>{if(all.device===d)return;all.device=d;save();open('host')}));
+    const g=el('div',{className:'seg'},...s.kinds);g.setAttribute('role','group');g.setAttribute('aria-label','What the host plays on');s.over=b('Start over',{},startOver);s.bar.append(g,s.over)}
+  else{s.scan=b('Scan',{title:"Scan the host's QR"},()=>goTo(id,bucket()));s.fill=b('Fill in',{title:'Name, photo and songs'},()=>fill(id));s.again=b('',{className:'icon new',innerHTML:svg(AGAIN)+'<span>New phone</span>',title:'New phone'},()=>fresh(id));s.shut=b('',{className:'icon',innerHTML:svg(CROSS),title:'Remove'},()=>shut(id));s.bar.append(s.scan,s.fill,s.again,s.shut)}
+  s.box=el('section',{className:'seat'},s.bar,s.view);seats.set(id,s);$('stage').append(s.box);$('tabs').append(s.tab);open(id,host?'':get('seat:'+id+':at',''))}
+function name(id){const s=seats.get(id),t=id==='host'?'Host':kept(id,'name','')||'Player '+id;if(s.h.textContent===t)return;s.h.textContent=s.tab.textContent=t;s.frame.title=t;s.box.setAttribute('aria-label',t);
+  s.again?.setAttribute('aria-label','Give '+t+' a new phone');s.shut?.setAttribute('aria-label','Remove '+t)}
+// what the buttons can do depends on what happens inside the frames
+function look(){const r=bucket();for(const[id,s]of seats){name(id);if(id==='host')continue;const h=at(id);if(h!==s.was){s.was=h;h?set('seat:'+id+':at',h):S.removeItem('seat:'+id+':at')}
+  s.scan.hidden=!!r&&h===r;s.fill.hidden=inside(id);s.scan.disabled=!r;s.fill.disabled=!r||!!s.busy}}
+
+/* ---- sizes: a phone is 390 wide and as high as Safari leaves it, a laptop is a small window. Shown smaller when there is no room ---- */
+function fit(){const one=small(),W=$('stage').clientWidth-(one?0:32),players=all.players.length,phones=players+(all.device==='phone'?1:0);document.body.classList.toggle('one',one);
+  const H=innerHeight-$('stage').getBoundingClientRect().top-52-12,lying=one&&innerWidth>innerHeight,P=lying?[750,342]:[390,700],L=[1280,720];
+  const full=Math.min(1,H/P[1]),room=all.device==='phone'?W:W*.52,ph=one?Math.min(1,W/P[0],H/P[1]):Math.max(Math.min(.76,full),Math.min(full,(room-16*phones)/phones/P[0]));
+  for(const[id,s]of seats){const lap=id==='host'&&all.device==='laptop',[w,h]=lap?L:P,z=!lap?ph:Math.min(1,H/h,one?W/w:Math.max(.5,(W-players*(P[0]*ph+16))/w));
+    Object.assign(s.frame.style,{width:w+'px',height:h+'px',transform:'scale('+z+')'});Object.assign(s.view.style,{width:Math.floor(w*z)+'px',height:Math.floor(h*z)+'px'});s.box.style.width=one?'':Math.floor(w*z)+'px';
+    s.box.classList.toggle('now',id===now);s.tab.setAttribute('aria-pressed',id===now);s.kinds?.forEach((k,i)=>k.setAttribute('aria-pressed',(i?'phone':'laptop')===all.device))}
+  $('add').disabled=players>=MOST}
+
+/* ---- shortcuts ---- */
+let songs=null,dealt=0;
+// one question to Apple gives enough songs for everybody
+async function someSongs(w,n){if(!songs){const a=await w.jsonp('https://itunes.apple.com/lookup?id=372976,32940,3296287,20044,512633,1419227,262836961,1031397873,5468295,159260351,111051,63346553,471744,295015&entity=song&limit=8',12000),seen=new Set;
+    songs=w.asSongs(a.results.filter(x=>x.wrapperType==='track')).filter(s=>{const k=s.a+s.t.replace(/ [([].*/,'');return!seen.has(k)&&seen.add(k)}).map(s=>[Math.random(),s]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);if(!songs.length){songs=null;throw 0}}
+  return Array.from({length:n},()=>songs[dealt++%songs.length])}
+const face=i=>{const c=el('canvas',{width:480,height:480}),x=c.getContext('2d'),[a,b]=[['#dcb0f5','#7a2f98'],['#fff3df','#6b3459'],['#6b3459','#fff3df'],['#7a2f98','#efdcfa']][i%4];x.fillStyle=a;x.fillRect(0,0,480,480);x.fillStyle=b;x.beginPath();x.arc(240,190,88,0,7);x.fill();x.beginPath();x.arc(240,480,170,0,7);x.fill();return c.toDataURL('image/jpeg',.8)};
+// everything up to the last button: name, photo and songs are there, and dropping them is still a press in the game
+async function fill(id){const r=bucket(),s=seats.get(id);if(!r||s.busy)return;s.busy=true;look();
+  try{const n=kept(id,'each:'+r,0)||kept('host','each:'+r,5),l=await someSongs(s.frame.contentWindow,n);if(bucket()!==r||inside(id)||!seats.has(id))return;
+    if(!kept(id,'name',''))keep(id,'name',NAMES[(id-1)%NAMES.length]);if(!kept(id,'photo',''))keep(id,'photo',face(id-1));
+    if(!kept(id,'joined:'+r,0)){keep(id,'joined:'+r,1);keep(id,'stay:'+r,Math.max(Date.now(),kept(id,'stay:'+r,0)+1))}
+    keep(id,'picks:'+r,l.map(x=>({...x,i:Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('')})));goTo(id,r)}
+  catch{note('Apple did not answer. Try again in a minute.')}finally{s.busy=false;look()}}
+// a phone that has never seen the game. The old one leaves the Bucket first, the way the game does it for a phone that lost its line
+function wipe(id){const r=at(id),pid=kept(id,'pid',''),bye=r&&kept(id,'joined:'+r,0)?{r,j:kept(id,'stay:'+r,0),s:kept(id,'mine:'+r,[]).map(s=>s.i)}:null;seats.get(id).frame.src='about:blank';
+  return new Promise(ok=>setTimeout(()=>{forget(id);if(bye){keep(id,'pid',pid);keep(id,'bye',bye)}ok()},150))} // the page has to be gone, or it would write again what was just wiped
+async function fresh(id){await wipe(id);open(id)}
+async function shut(id){const s=seats.get(id);all.players=all.players.filter(p=>p!==id);save();s.box.hidden=s.tab.hidden=true;await wipe(id);open(id);seats.delete(id);s.tab.remove();if(now===id)now='host';fit();
+  setTimeout(()=>{s.box.remove();setTimeout(()=>forget(id),200)},9000)} // long enough to say goodbye
+async function startOver(){const b=seats.get('host').over;b.disabled=true;
+  try{if(bucket()){const w=seats.get('host').frame.contentWindow;if(!w.location.hash&&w.document.body.dataset.on==='land')w.document.getElementById('resume').click();w.endRoom();await new Promise(ok=>setTimeout(ok,1500))}}catch{}
+  for(const id of seats.keys())seats.get(id).frame.src='about:blank';await new Promise(ok=>setTimeout(ok,150));for(const id of seats.keys())forget(id);for(const id of seats.keys())open(id);now='host';fit();look();b.disabled=false}
+$('add').onclick=()=>{const id=++all.last;all.players.push(id);save();now=id;seat(id);look();seats.get(id).box.scrollIntoView({inline:'end',block:'nearest'})};
+
+seat('host');for(const id of all.players)seat(id);save();look();setInterval(look,500);addEventListener('resize',fit);
+}
+</script></body></html>
