@@ -411,7 +411,9 @@ li .icon.yes{background:var(--cream);color:var(--ink)}
 /* a song that isn't chosen has an empty ring, a chosen one is filled with cream. The ring fades when all places are taken */
 #add li>.icon:not(.yes){background:none;box-shadow:inset 0 0 0 2px var(--soft)}#add li>.icon[aria-disabled=true]{opacity:.35}
 .bar{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.finding .rest,#add:not(.finding):not(:has(#picklist li)) .credit,#mixList:empty+.credit{display:none!important}.rest{gap:12px}
+/* six songs to start from. One line per title, so the list stays as high when the songs in it change */
+#sug .bar{align-items:center}#sug .bare{width:auto;padding:0;font-size:15px}#sug :is(b,.t span){-webkit-line-clamp:1;overflow-wrap:anywhere}#sug li.new{animation:sug .36s var(--ease) backwards;animation-delay:calc(var(--n)*30ms)}@keyframes sug{from{opacity:0;transform:translateX(18px)}}
+.finding #sug{display:none!important}.finding .rest,#add:not(.finding):not(:has(#picklist li)):not(:has(#sug:not([hidden]))) .credit,#mixList:empty+.credit{display:none!important}.rest{gap:12px}
 dialog{border:0;border-radius:26px;background:var(--lift);color:var(--cream);max-width:460px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);padding:22px;overflow-y:auto}dialog::backdrop{background:#12030dcc}
 dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus{outline:0}dialog ol{margin:0;padding-left:22px;display:grid;gap:6px}dialog ol li{display:list-item;border:0;padding:0}.site{font-weight:700;overflow-wrap:anywhere}dialog p+p{margin-top:8px}.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.kinds li{border:0;padding:7px 14px;border-radius:99px;font-weight:800;color:#240819;background:var(--k)}dialog p{color:var(--soft)}dialog>button{width:100%;margin-top:12px}dialog .hot{margin-top:22px;background:var(--cream)}dialog .stop{background:#ff6a4d;color:#240819;font-weight:800;min-height:60px;margin-top:22px}@media(hover:hover){dialog .stop:hover{background:#ff8168}}
 #menu{padding:0;background:var(--room);border-radius:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}#menu[open]{animation:pop .16s ease-out}@keyframes pop{from{opacity:0}}
@@ -521,6 +523,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="find s-songs"><div id="quota" hidden><p role="status"><b id="quotaN"></b><span id="quotaT"></span></p><ul id="slots" aria-label="Your songs, the one you want most first"></ul><p id="rankT">Drag your favorites first. The last may be cut.</p></div><input id="q" type="search" placeholder="Search song or artist" autocomplete="off" aria-label="Search song or artist" enterkeyhint="search"></div>
   <p class="msg s-songs" id="amsg" role="status" hidden></p>
   <ul id="results" class="s-songs"></ul>
+  <div class="s-songs" id="sug" hidden><div class="bar"><h2>Suggestions</h2><button class="bare" id="sugMore">Show others</button></div><ul id="sugL"></ul></div>
   <p class="note s-songs credit">Songs and covers provided courtesy of iTunes</p>
   <div class="rest s-songs"><div><h2 id="pickhead">Ready to drop</h2><ul id="picklist"></ul></div></div>
   <div class="s-songs" id="gLinks"><div class="links"><button class="bare" data-page="how">How it works</button><button class="bare" data-page="ideas">Game ideas</button><button class="bare" data-page="privacy">Privacy</button></div></div>
@@ -806,7 +809,10 @@ let sizeWas='';function bucketSize(){const all=deck(),l=crowd().filter(e=>e.name
 let hostShows=false;
 const liveCard=()=>({q:songT,c:cur.kind,l:!!revealed,w:opening,on:!audio.paused&&!audio.ended,s:Math.round((audio.currentTime||0)*10)/10,d:Math.round(audio.duration||30),z:Date.now(),
   r:hostShows?{t:cur.t,a:cur.a,al:cur.al,y:cur.y,art:cur.art,u:storeOf(cur),names:cur.names,pids:cur.pids.slice(0,3)}:null});
-let tellT;function tell(ms=300){clearTimeout(tellT);tellT=setTimeout(()=>{if(!room)return;const n=cur?total():deck().length;bucketSize();send('/n',{v:Date.now(),off:yearOff(),th:themeNow(),...(rd?{rd}:{}),live:cur?liveCard():null,n,...(needN()?{set:needN(),...(started()?{go:1}:{})}:{}),...(Object.keys(bench).length&&started()?{cut:range(shares())}:{}),p:crowd().filter(e=>e.name!=='AI').length,at:cur?Math.max(1,played.length):0,b:load('bname:'+room,''),pin:pinOf(),...(pts?{pt:ptOf()}:{}),...(cur?{}:{who:around().slice(0,40),say:rumors()})})},ms)}
+// everyone who is choosing songs has a number of their own, so no two phones suggest the same songs
+const seatOf=p=>{const l=load('seats:'+room,{});if(!(p in l)){l[p]=Object.keys(l).length;save('seats:'+room,l)}return l[p]};
+const seatsNow=()=>Object.fromEntries(Object.keys(people).filter(p=>!doneIn[p]&&p!==pid).slice(0,40).map(p=>[p,seatOf(p)]));
+let tellT;function tell(ms=300){clearTimeout(tellT);tellT=setTimeout(()=>{if(!room)return;const n=cur?total():deck().length;bucketSize();send('/n',{v:Date.now(),off:yearOff(),th:themeNow(),sg:seatsNow(),...(rd?{rd}:{}),live:cur?liveCard():null,n,...(needN()?{set:needN(),...(started()?{go:1}:{})}:{}),...(Object.keys(bench).length&&started()?{cut:range(shares())}:{}),p:crowd().filter(e=>e.name!=='AI').length,at:cur?Math.max(1,played.length):0,b:load('bname:'+room,''),pin:pinOf(),...(pts?{pt:ptOf()}:{}),...(cur?{}:{who:around().slice(0,40),say:rumors()})})},ms)}
 const key=s=>(s.t.replace(/[([].*$/,'').replace(/ - .*$/,'')+'|'+s.a.split(/,|&| feat/i)[0]).toLowerCase().replace(/[^\p{L}\p{N}|]/gu,'');
 function deck(){const m=new Map(),on=inPlay();for(const s of Object.values(songs)){const k=key(s),h=m.get(k);if(!on.has(k))continue;if(h){if(!h.names.includes(s.by))h.names.push(s.by);if(s.pid&&!h.pids.includes(s.pid))h.pids.push(s.pid);h.r=h.r&&s.r?Math.min(h.r,s.r):h.r||s.r||0}else m.set(k,rightYear({...s,r:s.r||0,k,names:[s.by],pids:s.pid?[s.pid]:[]}))}return[...m.values()]}
 const remaining=()=>deck().filter(s=>!played.includes(s.k)&&s.k!==cur?.k);
@@ -1394,7 +1400,7 @@ function startRoom(n){
 function endRoom(){hideRate();const g=played.length>2&&load('rated','')!==room&&{room,role:'host'};for(const s of remaining())track('song_waiting_at_end',songInfo(s));track('bucket_deleted',{songs:deck().length,people:crowd().filter(e=>e.name!=='AI').length,played:played.length});audio.pause();send('/n',{end:1});
   for(const t of[...Object.keys(songs).map(i=>'/s/'+i),...Object.values(asks).flatMap(a=>Object.keys(a.s).map(i=>'/s/'+i)),...Object.keys({...people,...photos,...blocked}).flatMap(i=>['/p/'+i,'/k/'+i]),...(pts?Object.keys(people).map(i=>'/g/'+i):[])])wipe(t);setStage('');pts=false;rounds=[];round=null;drawPts();
   const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;ours=true;band();clearTimeout(tellT);stopWait();say('net','');setTimeout(()=>old.forEach(c=>c.end()),8000);
-  try{localStorage.removeItem('host');for(const k of['songs','photos','people','ready','blocked','played','turns','years','mine','picks','joined','done','bname','code','points','rounds','albums','know','guess','stay','stays','each','kinds','off','theme','rd','bench','asks','letIn','wereIn','asked'])localStorage.removeItem(k+':'+was)}catch{}
+  try{localStorage.removeItem('host');for(const k of['songs','seats','photos','people','ready','blocked','played','turns','years','mine','picks','joined','done','bname','code','points','rounds','albums','know','guess','stay','stays','each','kinds','off','theme','rd','bench','asks','letIn','wereIn','asked'])localStorage.removeItem(k+':'+was)}catch{}
   landing();if(g){ratedGame=g;askRate(600)}}
 // party covers behind the start screen, 1970s to 2020s, mixed with Icelandic ones. Shown from Apple's own servers, like the covers in the game
 const COVERS=`Music125/v4/69/4d/b4/694db440-1fdd-0112-16a0-ae501501cb32/14UMGIM07610.rgb.jpg Music112/v4/0c/f3/fe/0cf3fea7-5d28-d10f-93a8-f2188866b68d/5690738001322_Cover.jpg Music115/v4/ee/49/ac/ee49accc-78bd-bcdb-1aff-c40c1ac3ccc4/074643959520.jpg Music221/v4/88/85/6e/88856e99-7323-7737-3634-435da9fcefa0/13UABIM59225.rgb.jpg Music122/v4/92/5d/89/925d89ee-fd6f-46e6-32eb-ef61ef8d80bf/5690738058586_Cover.jpg Music115/v4/ab/f6/3d/abf63d25-a582-a1ef-dcc1-65dcda1ecbcb/mzi.klximtlq.jpg Music211/v4/73/27/6d/73276d48-69bd-d691-15df-b2d606cb5784/5056167123125.jpg Music123/v4/6f/ab/10/6fab1076-6c3c-7346-5003-fe902066e2d5/07UMGIM07720.rgb.jpg Music122/v4/6a/6a/83/6a6a8324-100a-1513-09d6-289bb5bc7933/5690738631123_Cover.jpg Music211/v4/00/17/f2/0017f24f-e580-b77a-71a8-1bc7b75881bf/603497822065.jpg Music/72/5b/84/mzi.cpvzvkqh.jpg
@@ -1448,7 +1454,7 @@ function news(o){if(o.end)return gone('The host deleted this Bucket','All songs 
   if(+o.v<newsV)return;newsV=+o.v||0; // two relays bring the same news, sometimes in the wrong order
   roundOf(o);if(o.at==1){endCard=null;cardSeen=false}
   const each=Math.min(MOST,Math.max(0,Math.floor(+o.set)||0));if(each)save('each:'+room,each);const th=cleanTheme(o.th);save('theme:'+room,th);
-  info={set:each,th,off:o.off,go:!!o.go,cut:str(o.cut,20),n:+o.n||0,p:+o.p||0,at:+o.at||0,b:str(o.b,28),pin:/^\d{6}$/.test(o.pin)?o.pin:'',live:o.live&&typeof o.live==='object'?o.live:null,
+  const sg=o.sg?.[pid];info={set:each,th,sg:Number.isInteger(sg)&&sg>=0?sg:info.sg,off:o.off,go:!!o.go,cut:str(o.cut,20),n:+o.n||0,p:+o.p||0,at:+o.at||0,b:str(o.b,28),pin:/^\d{6}$/.test(o.pin)?o.pin:'',live:o.live&&typeof o.live==='object'?o.live:null,
     who:(Array.isArray(o.who)?o.who:[]).slice(0,40).map(e=>({p:str(e?.p,20),n:str(e?.n,24),in:!!e?.in})),say:(Array.isArray(o.say)?o.say:[]).slice(0,20).map(t=>str(t,60)),pt:cleanPt(o.pt)};drawNews()}
 function drawNews(){
   $('inviteT').textContent=info.b?'Join '+info.b:'Join the Bucket';
@@ -1560,20 +1566,61 @@ async function pickLate(s){const th=themeNow();if(full())return hint('Take one o
   try{const y=firstYear(await apple(s.a+' '+clean(s.t.replace(FEAT,''))),s);if(y)s.y=y;s.sure=1}catch{return hint('Try again in a moment',true)}
   if(!found.includes(s))return;if(fitsTheme(s,th)){pick(s);drawFound()}else{hint(onlyText(th),true);drawFound()}}
 const mark=(b,s)=>{const has=picks.some(same(s)),is=has?'check':'plus';if(b.dataset.is!==is){b.dataset.is=is;b.innerHTML=icon(is);b.classList.toggle('yes',has)}b.setAttribute('aria-disabled',String(!has&&(full()||!fitsTheme(s))));b.setAttribute('aria-label',(has?'Take out ':'Choose ')+s.t)};
-const markAll=()=>[...$('results').children].forEach((li,k)=>found[k]&&mark(li.lastChild,found[k]));
-function drawFound(){$('add').classList.toggle('finding',!!found.length);$('results').replaceChildren(...found.map(s=>{const b=el('button',{className:'icon'});mark(b,s);
+const markAll=()=>{for(const[l,q]of[['results',found],['sugL',ideas]])[...$(l).children].forEach((li,k)=>q[k]&&mark(li.lastChild,q[k]))};
+function drawFound(){$('add').classList.toggle('finding',!!found.length);$('results').replaceChildren(...found.map(songRow));if(!found.length)suggest()}
+function songRow(s){const b=el('button',{className:'icon'});mark(b,s);
   b.onclick=()=>{const m=picks.find(same(s));if(m)unpick(m);else if(fitsTheme(s))pick(s);else pickLate(s)};
-  return el('li',{className:fitsTheme(s)?'':'no'},el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'}),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),b)}))}
+  return el('li',{className:fitsTheme(s)?'':'no'},el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'}),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),b)}
 async function search(){const q=$('q').value.trim(),n=++qN,sT=Date.now(),th=themeNow();if(q.length<2&&!th?.a){found=[];drawFound();return}
   for(let i=1;;i++){try{const r=th?.a?await searchBy(q,th):byFit(await apple(q),th);if(n!==qN)return;say('amsg',!r.length?th?.a?'No song by '+th.a+' found. Try another title.':'No songs found. Try the artist and title together.':th?.y&&!fitsTheme(r[0],th)?'None of these are from '+spanText(th.y)+'.':'');
       found=r;drawFound();if(q)track('searched',{results:r.length,from:r[0]?'apple':'',letters:q.length,seconds:secs(sT),tries:i});return}
     catch{if(n!==qN)return;if(i===5){track('search_failed',{seconds:secs(sT)});return say('amsg','Search did not answer. Wait a minute and try again.')}
       // many phones searching at once: Apple says no for a moment, so ask again without anyone having to press anything
       say('amsg','Lots of searching right now. Hang on, trying again...');await wait(3000*i+Math.random()*2000);if(n!==qN)return}}}
+/* ---- suggestions ----
+Six songs under the search while nothing is searched. Before the first pick they are party songs, different ones on every phone: the host gives each player a number (sg),
+all phones deal the same list in the same order, and each takes the cards of its number. After that they come from the songs picked so far, all of them in turn, and never from an earlier game.
+vendor/songs.json has only Apple's numbers and the years: w the party songs, is the Icelandic ones, a the best known songs of each artist, best first. What is shown is asked from Apple, once per song */
+const IDEAS=6;let ideas=[],book=null,ideaFor='',ideaN=0,ideaRun=0,ideaT=0,ideasSeen=new Set;const card={},cardOut=new Set;
+const songBook=()=>book||=fetch('vendor/songs.json').then(r=>r.ok?r.json():Promise.reject()).then(o=>{const two=y=>y>30?1900+y:2000+y,list=t=>(t?t.split(' '):[]).map(x=>{const[i,y]=x.split(':');return{i,y:two(+y)}});
+  return{w:list(o.w),is:list(o.is),a:Object.entries(o.a).map(([n,t])=>({n,s:list(t),...allArtists().get(flat(n))}))}}).catch(()=>{book=null;return null});
+// the same shuffle on every phone
+function dealt(l,seed){let h=2166136261;for(const c of seed)h=Math.imul(h^c.charCodeAt(0),16777619);const rnd=()=>{h=Math.imul(h^h>>>15,2246822519)+0x9e3779b9|0;return((h^h>>>13)>>>0)/4294967296};l=[...l];for(let i=l.length-1;i>0;i--){const k=Math.floor(rnd()*(i+1));[l[i],l[k]]=[l[k],l[i]]}return l}
+const seatNow=()=>isHost?seatOf(pid):info.sg??-1;
+const inIceland=()=>/^is\b/i.test(navigator.language||'')||Intl.DateTimeFormat().resolvedOptions().timeZone==='Atlantic/Reykjavik';
+function starters(B){const y=themeNow()?.y,fits=x=>!y||x.y>=y[0]&&x.y<=y[1],seed=room+':'+rd,byAge=l=>dealt(l,seed).sort((a,b)=>Math.floor(a.y/10)-Math.floor(b.y/10));let w=byAge(B.w.filter(fits));
+  if(y){const has=new Set(w.map(x=>x.i)),more=k=>dealt(B.a.filter(a=>a.c==='en').map(a=>a.s[k]).filter(x=>x&&fits(x)&&!has.has(x.i)),seed+k);for(let k=0;k<8&&w.length<IDEAS*40;k++)w.push(...more(k))}
+  const n=Math.max(1,Math.floor(w.length/IDEAS)),at=(seatNow()+ideaN*17)%n,out=w.filter((_,i)=>i%n===at).slice(0,IDEAS),is=dealt(B.is.filter(fits),seed);
+  if(inIceland()&&is.length)out.splice(out.length<IDEAS?out.length:IDEAS-1,1,is[(seatNow()+ideaN*17)%is.length]);return dealt(out,seed+at)}
+// how well an artist fits a song: language first, then the kind of music, the time and the voice
+const nearTo=(T,x)=>-(x.c===T.c?0:/^(en|uk)$/.test(x.c)&&/^(en|uk)$/.test(T.c)?.7:6)-(x.g===T.g?0:KIN[T.g]?.includes(x.g)?1.5:4)-Math.min(4,Math.abs(x.y-T.y)/6)-(x.v===T.v||x.v==='x'||T.v==='x'||T.v==='?'?0:1);
+function alikeSongs(B,n){const from=[...picks].reverse().map(s=>{const T=artistOf(s);return{s,T:{...T,y:(T.y+(+s.y||T.y))/2},own:0}}),used={},out=[],has=new Set(picks.map(s=>s.id));
+  const l=from.map(({T})=>best(B.a,x=>nearTo(T,x)+(flat(x.n)===flat(T.n)?2:0)+Math.random()*2.5,60)),fits=x=>fitsTheme({y:x.y});
+  for(let k=0;out.length<n&&k<n*4;k++){const q=k%from.length,s=from[q].s;for(const a of l[q]){if(used[a.n])continue;
+      const c=best(a.s.map((x,i)=>({...x,r:i})).filter(x=>!has.has(x.i)&&!ideasSeen.has(x.i)&&fits(x)),x=>-x.r*.45-Math.min(3,Math.abs(x.y-(+s.y||x.y))/6)+Math.random()*1.5,1)[0];if(!c)continue;
+      used[a.n]=1;has.add(c.i);out.push(c);break}}
+  return out}
+// what Apple says about these songs, in one question. The years in the book are the first ones, Apple's can be those of a remaster
+async function cards(l){const need=l.filter(x=>!card[x.i]&&!cardOut.has(x.i));if(need.length){sent.push(Date.now());const r=await jsonp('https://itunes.apple.com/lookup?id='+need.map(x=>x.i).join(),9000);
+    for(const s of asSongs(r.results)){const x=need.find(x=>x.i===s.id);if(x)card[s.id]={...s,y:String(x.y)}}for(const x of need)if(!card[x.i])cardOut.add(x.i)}return l.map(x=>card[x.i]).filter(Boolean)}
+const hasIt=s=>picks.some(m=>key(m)===key(s));
+// called whenever something may have changed. It only does something when there are other songs to show
+function suggest(others){const th=themeNow(),here=step==='songs'&&!!room&&!found.length&&!$('q').value.trim();
+  if(step!=='songs'||th?.a){ideaRun++;ideaFor='';ideas=[];$('sugL').replaceChildren();$('sug').hidden=true;return}
+  if(!here||!isHost&&(!newsV||info.sg==null))return;if(full()&&ideas.length)return;
+  const now=[room,rd,JSON.stringify(th),picks.map(s=>s.id).sort()].join('|');if(others)ideaN++;else if(now===ideaFor)return;else if(!ideaFor.startsWith([room,rd,''].join('|'))){ideaN=0;ideasSeen=new Set}ideaFor=now;
+  const run=++ideaRun,t0=Date.now(),wasPick=!!ideas.length&&!others;(async()=>{for(let i=0;i<3;i++){const B=await songBook();if(run!==ideaRun)return;
+      try{if(!B)throw 0;const l=picks.length?alikeSongs(B,IDEAS+4):starters(B),got=(await cards(l)).filter(s=>!hasIt(s)&&fitsTheme(s)).slice(0,IDEAS);if(run!==ideaRun)return;
+        if(wasPick)await wait(Math.max(0,650-(Date.now()-t0)));if(run!==ideaRun||step!=='songs')return;if(got.length)return drawSug(got)}catch{}
+      await wait(4000*(i+1));if(run!==ideaRun)return}ideaFor=''})()}
+function drawSug(l){const box=$('sugL'),at=[...box.querySelectorAll('button')].indexOf(document.activeElement);ideas=l;for(const s of l)ideasSeen.add(s.id);
+  box.replaceChildren(...l.map((s,i)=>{const li=songRow(s);li.classList.add('new');li.style.setProperty('--n',i);return li}));box.style.pointerEvents='none';clearTimeout(ideaT);ideaT=setTimeout(()=>box.style.pointerEvents='',350); // a finger on its way to the old song doesn't get the new one
+  $('sug').hidden=false;if(at>=0)box.querySelectorAll('button')[Math.min(at,l.length-1)].focus({preventScroll:true})}
+$('sugMore').onclick=()=>{track('other_suggestions',{picked:picks.length});suggest(true)};
 // a short answer beside the count, so nothing under it moves
 let hintT;function hint(t,shake){clearTimeout(hintT);$('quotaT').textContent=t;if(shake){$('slots').classList.remove('full');void $('slots').offsetWidth;$('slots').classList.add('full')}hintT=setTimeout(drawMine,2500)}
 function pick(s){const need=needN();if(full())return hint('Take one out first',true);if(picks.some(m=>key(m)===key(s)))return need?hint('You have that one'):say('amsg','You already have that one, in another version.');
-  const o={...s,i:rid(12)};picks.push(o);keep();track('song_picked',{place_in_results:found.indexOf(s)+1,waiting:picks.length});say('amsg','');drawMine();if(full())$('q').blur()} // the search and its results stay, so a song can still be swapped. Only the keyboard goes, because it covers the button
+  const o={...s,i:rid(12)};picks.push(o);keep();track('song_picked',{from:ideas.includes(s)?'suggestion':'search',place_in_results:(ideas.includes(s)?ideas:found).indexOf(s)+1,waiting:picks.length});say('amsg','');drawMine();if(full())$('q').blur()} // the search and its results stay, so a song can still be swapped. Only the keyboard goes, because it covers the button
 function unpick(s){track('song_unpicked');picks=picks.filter(m=>m!==s);keep();drawMine()}
 function dropPicks(){const l=picks.map((o,i)=>({...o,r:i+1,by:load('name','')||'Someone',pid,rd,j:stayNow(),...(isAsking()?{k:1}:{})}));if(l.length)track('songs_dropped',{songs:l.length,total:mine.length+l.length});picks=[];keep();mine=[...l,...mine];save('mine:'+room,mine);for(const o of[...l].reverse())put(o);drawMine()}
 // covers that are already there are kept, so nothing blinks when one is added or taken out. While one is dragged nothing is drawn at all
@@ -1601,7 +1648,7 @@ function drawMine(){const p=picks.length;
   const n=needN(),left=n-p,ok=n?!left:p>0;$('quota').hidden=!n;clearTimeout(hintT);markAll();
   if(n){$('quotaN').textContent=p+' of '+n;$('quotaT').textContent=left>0?left+' to go':left?'Take out '+-left:'Ready to drop';
 $('slots').style.setProperty('--per',Math.max(5,n<8?n:Math.min(7,Math.ceil(n/2))));drawSlots(Math.max(n,p));$('rankT').hidden=n<2;$('rankT').style.visibility=p<2?'hidden':''}
-  const go=!isHost&&info.go;$('final').textContent=go?'The game has started, so the host is asked first.':"You can't change your songs, name or photo after this.";
+  suggest();const go=!isHost&&info.go;$('final').textContent=go?'The game has started, so the host is asked first.':"You can't change your songs, name or photo after this.";
   $('songsOk').textContent=ok?go?'Ask to join with '+plural(p):'Done, drop '+plural(p):!n?'Join without songs':left<0?'Take out '+plural(-left):p?'Pick '+left+' more':'Pick '+plural(n);
   $('songsOk').classList.toggle('quiet',!ok);$('final').style.visibility=n&&!ok?'hidden':'';$('songsT').textContent=n?'Pick '+themed(n):p?'Your songs':'Add your songs';const own=themeNow()?.t,sc=isHost?pts:info.pt;$('songsP').hidden=!sc&&!own;$('songsP').textContent=(own?'Theme: '+own+'. ':'')+(!sc?'':n===1?'Pick one you know. You guess it too.':'Pick ones you know. You guess them too.');$('pickhead').hidden=!p;$('pickhead').textContent=n?'Your songs':'Ready to drop';
   // with a number for everyone this list is the order in words. The arrow does what dragging does. Songs come out at the top
