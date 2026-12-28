@@ -150,7 +150,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 /* the two notes during a song are lower, with the button up beside the title, so the QR stays free */
 #tour[data-card]{padding-bottom:18px}#tour[data-card] div{position:absolute;top:12px;right:12px;margin:0}#tour[data-card] h2{padding-right:92px;min-height:40px;display:grid;align-items:center}
 /* while a song plays on a phone, the card makes room for the note above the buttons */
-@media(orientation:landscape) and (max-height:500px){#tour[data-card]{padding:14px 16px 16px}#tour[data-card] h2{padding:0;min-height:0;font-size:19px;overflow-wrap:anywhere}#tour[data-card] p{font-size:15px}#tour[data-card] div{position:static;margin-top:4px}#tour[data-card] #tourGo{flex:1}}
+@media(orientation:landscape) and (max-height:500px){#tour[data-card]{padding:14px 16px 16px}#tour[data-card] h2{padding:0;min-height:0;font-size:19px;overflow-wrap:anywhere}#tour[data-card] p{font-size:15px}#tour[data-card] div{position:static;margin-top:4px}#tour[data-card] #tourGo{flex:1}#tour[data-slim]{padding:14px 16px 16px}#tour[data-slim] p{font-size:15px}}
 @media(max-width:859px) and (orientation:portrait){#host[data-note] .dock{margin-top:var(--noteH)}#host[data-note] #guess{min-height:0!important}}/* on a short phone the note takes the place of the guess, so the card stays readable */@media(max-height:740px) and (orientation:portrait){#host[data-note] #guess{display:none}#tour[data-card]{padding:12px 16px 14px;gap:4px}#tour[data-card] h2{font-size:19px;line-height:1.1}#tour[data-card] p{font-size:15px;line-height:1.3}}
 /* nobody turned the first card yet: it moves a little and the hint lights up, so it looks like something to tap */
 #card.nudge #tip{background:var(--ink);color:var(--cream);padding:.55em 1em;border-radius:99px}#card.nudge :is(#tip,#show){animation:tipB 1.6s var(--ease) infinite}#card.nudge #front{animation:peek 3.2s ease-in-out infinite}
@@ -1986,16 +1986,18 @@ function tourAt(){const H0=$('host'),wait=tourN===WAIT,card=tourN>=GUESS,lobbyUp
   const b=$('tour'),say=v=>typeof v==='string'?v:v(),making=tourN<INVITE;
   $('tourT').textContent=say(t);$('tourP').textContent=say(p);$('tourN').textContent=making?tourN+' of '+MAKING:'';$('tourGo').textContent=tourN<MAKING?'Next':'Got it';$('tourX').hidden=tourN>=MAKING;
   // sideways the note stays beside the card, so it never covers the question or the answer
-  b.style.maxWidth=card&&innerWidth>innerHeight&&!document.querySelector('.ticket').offsetWidth?Math.max(190,innerWidth-$('card').getBoundingClientRect().right-30)+'px':'';
+  const slim=tourN===INVITE&&innerWidth>innerHeight&&innerHeight<=500;b.toggleAttribute('data-slim',slim);
+  b.style.maxWidth=slim?Math.max(190,innerWidth-at().getBoundingClientRect().right-30)+'px':card&&innerWidth>innerHeight&&!document.querySelector('.ticket').offsetWidth?Math.max(190,innerWidth-$('card').getBoundingClientRect().right-30)+'px':'';
   const w=b.offsetWidth,h=b.offsetHeight,W=innerWidth,H=innerHeight,g=16,m=14,fit=(v,max)=>Math.max(m,Math.min(v,max-m)),put=(x,y)=>{b.style.left=fit(x,W-w)+'px';b.style.top=fit(y,H-h)+'px'};
   if(wait){const c=$('card').getBoundingClientRect();return W>H?put(c.right-w-g,c.bottom-h-g):put(W/2-w/2,c.bottom-h-10)}
+  if(slim)put(W-w-m,m);
   if(!at&&!card){const o=$('spot').style;o.left=o.top='-99px';o.width=o.height=0;return put(W/2-w/2,H/2-h/2)}
   if(card){H0.style.setProperty('--noteH',h+8+'px');const q=document.querySelector('.ticket').getBoundingClientRect(),d=document.querySelector('.dock').getBoundingClientRect(),c=$('card').getBoundingClientRect();
     // laptop: over the pin, so the song card stays free and the QR can still be scanned. Phone: between the card and the buttons, or beside the card when held sideways
     return q.width?put(q.left+q.width/2-w/2,q.bottom-h+4):W>H?put(c.right+g,m):put(W/2-w/2,d.top-h-10)}
   const r=at().getBoundingClientRect(),S=$('spot').style,pad=tourN===INVITE?0:4,cx=r.left+r.width/2-w/2,cy=r.top+r.height/2-h/2;
   S.left=r.left-pad+'px';S.top=r.top-pad+'px';S.width=r.width+2*pad+'px';S.height=r.height+2*pad+'px';S.setProperty('--r',(parseFloat(getComputedStyle(at()).borderRadius)||16)+pad+'px');
-  r.bottom+g+h+m<=H?put(cx,r.bottom+g):r.top-g-h>=m?put(cx,r.top-g-h):r.left-g-w>=m?put(r.left-g-w,cy):r.right+g+w+m<=W?put(r.right+g,cy):put(cx,H-h-m)}
+  if(!slim)r.bottom+g+h+m<=H?put(cx,r.bottom+g):r.top-g-h>=m?put(cx,r.top-g-h):r.left-g-w>=m?put(r.left-g-w,cy):r.right+g+w+m<=W?put(r.right+g,cy):put(cx,H-h-m)}
 $('tourGo').onclick=()=>{if(tourSolo||tourN===TURN)return tourEnd('read');if(tourN<MAKING)return tour(tourN+1);if(tourN===GUESS){tourOff=true;return tourAt()}tourNext()};$('tourX').onclick=()=>tourEnd('skip');
 // while a note is up, a tap anywhere or any key is Next. That press does nothing else, so it can't start the game or turn the card by accident.
 // Only Skip keeps its own meaning, and Tab still moves between the buttons. A press right after a note came in was meant for what was there before, so it only gets swallowed
