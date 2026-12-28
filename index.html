@@ -234,15 +234,17 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
   .cols{grid-template-columns:minmax(0,1fr) calc(var(--qr) + 44px);gap:20px;width:100%;max-width:calc(var(--h)*1.7 + var(--qr) + 64px);margin:auto;height:100%}
   .pane{grid-area:auto;grid-template-rows:minmax(0,1fr)}.game,.side{display:grid!important}.side{position:relative;z-index:1}
   /* the bar: Bucket name and song count big, the host's own buttons small, Next song last */
-  #host>.head{padding-right:236px;gap:8px}#host :is(#toQr,#go,#menuB){display:none}#host .head .who{display:flex!important;align-items:baseline;gap:14px;flex:0 1 auto}#host #tally{display:none}#host .head .who b.loud{white-space:nowrap;line-height:1.3;font-size:clamp(22px,2.5vw,32px)}
-  #host .head button{min-height:44px;font-size:15px;padding:0 14px;border-radius:12px}#host .head>button:not(#shut){display:flex;background:none;color:var(--soft)}#host .head>button:is(#toQr,#menuB){display:none}#host #exit{margin-left:auto}#host #fb{width:auto;order:1}#fb span{display:inline}#fb svg{display:none}#host :is(#who,#full){order:2}
+  /* only the pause button stands to the right of it, so that is all the room it leaves */#host>.head{padding-right:58px;gap:8px}#host :is(#toQr,#go,#menuB){display:none}#host .head .who{display:flex!important;align-items:baseline;gap:14px;flex:0 1 auto}#host #tally{display:none}#host .head .who b.loud{white-space:nowrap;line-height:1.3;font-size:clamp(22px,2.5vw,32px)}
+  #host .head button{min-height:44px;font-size:15px;padding:0 14px;border-radius:12px}#host .head>button:not(#shut){display:flex;background:none;color:var(--soft)}#host .head>button:is(#toQr,#menuB),#host[data-live] .head>.tune:not(#shut){display:none}#host #exit{margin-left:auto}#host #fb{width:auto;order:1}#fb span{display:inline}#fb svg{display:none}#host :is(#who,#full){order:2}
   /* the help pages are in the bar itself; only a narrow window falls back to one Help button */
   #host .head>button{white-space:nowrap;flex:none;padding-inline:11px}#host>.head{gap:2px}#host .head .who{margin-right:16px}
   @media(min-width:1240px){#host #help{display:none!important}}@media(max-width:1239px){#host .head>.pg{display:none!important}}
  
-  .dock{position:absolute;top:16px;right:20px;gap:8px;width:220px}.dock .hot,.dock .icon{min-height:44px;height:44px;font-size:16px;border-radius:12px}.dock .icon{width:48px}.dock .icon svg{width:24px;height:24px}
+  .dock{position:absolute;top:16px;right:20px;gap:8px}.dock .hot,.dock .icon{min-height:44px;height:44px;font-size:16px;border-radius:12px}.dock .icon{width:48px}.dock .icon svg{width:24px;height:24px}
   /* the big button is on the card: Start the game and Reveal on the front, Next song on the back. The bar keeps the small ones */
-  .dock{justify-content:flex-end}#host #next{display:none}#host:not([data-live])>.head{padding-right:0}.dock #skip{order:-1;width:auto;padding:0 14px;font-size:15px}.dock #skip span{display:inline}.dock #skip svg{width:20px;height:20px}
+  .dock{justify-content:flex-end}#host #next{display:none}#host:not([data-live])>.head{padding-right:0}
+  /* Skip comes and goes with every song. It stands before the links, where there is free room, so nothing else in the bar moves. placeSkip() puts it there */
+  #host .head #skip:not([hidden]){width:auto;margin:0 8px 0 auto;padding:0 14px;background:var(--lift);color:var(--cream)}#host #skip:not([hidden])~#exit{margin-left:0}#skip svg{width:20px;height:20px}
   #host[data-live] #tip{display:none}#ends{display:flex;gap:1.4cqw;margin:0 6cqw 4cqw}#host :is(#show,#next2,#again2){display:flex;flex:1;align-items:center;justify-content:center;background:var(--ink);color:var(--cream);border-radius:16px;font-weight:800;line-height:1.15;width:100%;min-height:clamp(56px,9.5cqh,84px);font-size:clamp(19px,2.7cqw,30px)}
   :is(#show,#next2,#again2):focus-visible{outline-color:var(--ink)}@media(hover:hover){#host :is(#show,#next2,#again2):not(:disabled):hover{background:#451535}}
   #host[data-view=qr][data-live] #shut{display:none}
@@ -754,7 +756,7 @@ const fitName=()=>{fit($('bucketName'));fit($('gName'));if($('menu').open)fit($(
 // one big button for the whole game, always in the same place: Reveal, Next song, Reveal, Next song. Under the card on a phone, on the card on a laptop
 const AGAIN='New round, new songs';
 function buttons(){if(!isHost)return;const r=remaining().length,guess=!!cur&&!shown,n=deck().length,go=r?'Next song'+icon('next'):scored()?'See the guesses':shareText(),begin=!n?'Waiting for songs':!played.length?'Start the game'+icon('play'):r?'Keep playing':AGAIN,show=!cur?begin:opening?'Play now'+icon('play'):scored()&&round&&!round.closed?revealText():(timeUp()?"Time's up! ":'')+'Reveal';
-  for(const[i,t]of[['go',begin],['next',stage==='board'?onText():stage?shareText():!cur||guess?show:go],['next2',go],['show',show]])if($(i).innerHTML!==t)$(i).innerHTML=t;$('skip').hidden=!guess||!r||!!stage;$('again2').hidden=!cur||guess||r>0||scored();afterButtons()}
+  for(const[i,t]of[['go',begin],['next',stage==='board'?onText():stage?shareText():!cur||guess?show:go],['next2',go],['show',show]])if($(i).innerHTML!==t)$(i).innerHTML=t;const noSkip=!guess||!r||!!stage;if($('skip').hidden!==noSkip){$('skip').hidden=noSkip;fitName()}$('again2').hidden=!cur||guess||r>0||scored();afterButtons()}
 function drawHost(){
   sweepAsks();drawAsks();if($('lenD').open)drawLen();
   const n=deck().length;
@@ -1380,7 +1382,8 @@ function afterButtons(){const a=$('after'),wide=wideScreen.matches,end=stage==='
   if(a.hidden===on)stay(()=>a.hidden=!on)}
 // something came in under the card: the card slides to its new place instead of jumping there
 function stay(change){const c=$('card'),was=c.getBoundingClientRect().top;change();const d=was-c.getBoundingClientRect().top;if(!stage&&Math.abs(d)>2&&!still.matches)c.animate([{transform:'translateY('+d+'px)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'})}
-wideScreen.addEventListener('change',()=>buttons());
+function placeSkip(){wideScreen.matches?$('exit').before($('skip')):document.querySelector('.dock').append($('skip'))}placeSkip();
+wideScreen.addEventListener('change',()=>{placeSkip();buttons()});
 $('onB').onclick=()=>onward();$('againB').onclick=()=>Date.now()-stageAt>600&&(remaining().length?onward():nextGame());
 // the host is the referee: a tap on a name gives or takes the point of this song. Then the next song waits for a press
 function fix(e){if(!round?.closed)return;round.fix[e.p]=!gains(round)[e.p];clearInterval(stageT);left5=0;keepRounds();track('point_fixed',{question:round.k,given:round.fix[e.p]});drawBoard();buttons();tell(0)}
