@@ -237,7 +237,7 @@ One question per screen, and one clear next step, always at the bottom on a phon
 - **Phone** (up to 859px wide): one column, at most 500px wide, 16px side margin plus the safe areas. Header 48px, then the card or content, then the main button at the bottom. Everything that isn't the next step goes in the menu.
 - **Phone header during a game:** Bucket name on the left, with "3 people, 3 songs" under it until the first song. On the right "QR" (only once a song has played), the feedback button (a speech bubble) and the menu button. On the QR card the menu button becomes an X.
 - **Player's phone, once in:** the Bucket name on the left (up to two lines), then "QR", the feedback bubble and "Exit". Below it only the card.
-- **Laptop** (from 860px wide and 501px high): two big cards, the song card and the join card, and one slim 44px bar on top with small controls. The cards are read from across the room; the bar only by the person at the laptop.
+- **Laptop** (from 860px wide and 501px high): two big cards, the song card and the join card, and one slim 44px bar on top with small controls: the name on the left, the links and full screen on the right, and pause in the corner. No empty gap between them. Skip only shows while people guess, to the left of the links, so nothing in the bar moves when it comes and goes. The cards are read from across the room; the bar only by the person at the laptop.
 - **TV** (from 1800 by 900): the laptop layout, 1.5 times bigger.
 - **Phone held sideways** (up to 500px high): two columns, tighter. During the game the card fills the left side, laid out like the wide card on a laptop, and the guess and the buttons stand beside it.
 - **Gaps:** 12px between blocks, 8 to 10px between controls that belong together, 14 to 20px inside boxes.
@@ -272,9 +272,9 @@ Big, soft corners on everything, and circles for the record, faces and icon butt
 The whole brand in one object. It has a front (the question) and a back (the answer), in the same color.
 
 - **Front, top to bottom:** count pill "Bop #2 of 14", the question, the record, "Tap the card to reveal". On a laptop the record is on the left, and the count pill sits right above the question on the right.
-- **The count pill** always belongs to the biggest text on the laptop card: right above the question on the front, right above the song name on the back, same column and same size. So it never floats alone and is easy to find after the turn. On a phone it is in the top left corner of the cover on the back.
-- **Back, top to bottom:** the album cover (on a phone with the count pill in its corner) and a small record with the face of whoever dropped the song on its lower right corner, song name, artist, a thin line, then Album, Year and Dropped by in one size, and last the Apple row. Always this order.
-- **The face record:** the record from the front comes back small, with the photo of whoever dropped the song as its label. Ink vinyl with two thin groove rings and the soft light wedges, a thin cream rim, then the photo (78% of the record). Never a rim in the card's color: ink outside and cream inside stand out on every cover, light or dark. 42% of the card's width on a phone and 21% on a laptop, hanging slightly over the edge of the cover. Two or three droppers get smaller records that overlap by an eighth, so no face is covered. Without a photo there is only the cover, without a cover the photo takes its place. On a phone the cover runs edge to edge; on a laptop it is a whole square beside the text.
+- **The count pill** always belongs to the biggest text on the laptop card: right above the question on the front, right above the song name on the back, same column and same size. So it never floats alone and is easy to find after the turn. On a phone it is in the top right corner of the card on the back, mostly beside the cover.
+- **Back, top to bottom:** the whole album cover and a small record with the face of whoever dropped the song on its lower right corner, song name, artist, a thin line, then Album, Year and Dropped by in one size, and last the Apple row. Always this order.
+- **The face record:** the record from the front comes back small, with the photo of whoever dropped the song as its label. Ink vinyl with two thin groove rings and the soft light wedges, a thin cream rim, then the photo (78% of the record). Never a rim in the card's color: ink outside and cream inside stand out on every cover, light or dark. 42% of the card's width on a phone and 21% on a laptop, hanging slightly over the edge of the cover. Two or three droppers get smaller records that overlap by an eighth, so no face is covered. Without a photo there is only the cover, without a cover the photo takes its place. **Never crop the cover.** On a phone it is a whole square in line with the text, as tall as the text leaves room for, and the record sticks out on its right like from a sleeve; on a laptop it is a whole square beside the text.
 - **Only one side is seen at a time.** It turns edge-on, and the other side turns up from there. Never show both sides of one card, except in the fan. In the code both sides are always painted, so the turn has nothing left to draw: don't go back to showing and hiding them with `display`.
 
 ### The Apple row
@@ -308,6 +308,7 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 
 | State | Card | Main button |
 |---|---|---|
+| Start is pressed | the same, dimmed behind the panel with the game's length | "Start the game" on the panel |
 | Nobody yet | orange, "Who's first?", empty seats and two faint cards | "Waiting for songs", disabled |
 | People and songs arrive | orange, the pile with everyone around it, and a rumor | "Start the game" with a play icon, once there is a song |
 | Question first, 2.4 seconds | question color with only the count pill and the question, as big as it fits. No record, no sound | "Play now", for a host who doesn't want to wait |
@@ -406,6 +407,22 @@ Everyone drops the same number of songs, chosen by the host with the Bucket ("So
 - **One numbered place per song,** filled with its cover. With "2 of 5" on the left and "3 to go" on the right, above the search. All of it stays in view while people scroll.
 - **The button says what is missing:** "Pick 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Done, drop 5 songs".
 - **After the last one** the search makes room for the list, where songs can be taken out again. So nobody can pick too many.
+
+### How long the game takes
+
+Picture: [design/game-length.png](design/game-length.png). The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from two real games: 75 seconds per song, 83 with points. Under 10 minutes it is to the minute, above that to five. It always says "about".
+
+- **When choosing "Songs per player"** three lengths stand under it, for 4, 8 and 12 players. They change with every press.
+- **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a slider, "Too long? Make it shorter". While it moves, the time and the songs per player change with it: "Now 7 or 8 songs per player. 40 random songs stay out."
+- **What stays out** is random and as even as possible: always one from whoever has the most, never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who dropped what.
+- **Every player's phone** says "7 or 8 songs each" under the Bucket's name.
+
+### Joining after the start
+
+- **The new player** picks as many songs as the one who has the most, and the button says "Ask to join with 4 songs". Then they wait on "Asking the host".
+- **The host gets a quiet notice:** a small cream button at the top, "Zoe wants in", with the face. No sound, no pop-up, nothing moves, and it waits as long as it has to. On a phone it takes the place of the Bucket's name.
+- **A tap opens three answers:** "Let them in" (how much longer the game gets), "Let them in, same length" (how many random songs make room), and "Not this time".
+- **Someone who was in and left** comes back without asking. Someone the host removed or turned down can ask again.
 
 ### Coming and going
 
