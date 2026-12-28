@@ -365,7 +365,9 @@ Everything is heard on the host's device only. Players' phones are silent. The g
 Often on the big screen while guests watch, so it also has to tell them what the game is. Picture: [design/what-to-guess.png](design/what-to-guess.png).
 
 - **One line explains the game** before anything is asked: "Players drop songs into the Bucket, then guess what plays and who dropped it." Without it, "Songs per player" and "The player who dropped it" mean nothing to someone new.
-- **Under the name field** stands "The person who makes the game sees this name." The name is saved, also when the host's own name is in it, so this line has to stay.
+- **The order is the order people think in:** "Create a Bucket" and the line about the game above everything, across the whole width. Then "What to guess", the most colorful part and so what everyone reads first. Then the name, songs per player, theme, points, and the buttons.
+- **No line under the name field.** The Privacy page says that the name is saved. The owner took that line out, don't put it back.
+- **Points or not** says who counts: "Shout it out, or keep track yourselves" against "Guess on your phone, and the game counts".
 - **"Better too many: you can shorten the game later."** stands in the same box, because a host can take songs away at Start but never add more.
 - **How long it takes** is one small line under "Songs per player": "3 songs take 4 minutes", from two real games (79 and 78 seconds per song). No table of lengths: the owner found it hard to read.
 - **Theme** limits which songs can be dropped. It is called theme, never constraint, limit, filter or rule. One row, "Any song" from the start: Any song, Years, Artist, Your own. Only the chosen one opens its fields. Years has the decades to tap and From and to for any other years, or a single one. Artist has to be tapped in the list, so the phones know exactly who is meant. Your own is the host's words, and is only shown to the players, since nobody can check it.
@@ -375,7 +377,8 @@ Often on the big screen while guests watch, so it also has to tell them what the
 - **The card says it too,** small and right under "Guess the year": "2 years off is fine", or "Only the exact year counts". It is there from the first moment, on the host's screen and on every phone, with and without points.
 - **Fair between players:** each player's songs all get different questions, as far as there are enough of them, and overall every question comes about equally often. The same one doesn't come twice in a row, unless a player would otherwise get it twice.
 - **A question that is not ticked never comes.** If the only ones left don't suit a song, the game asks one of them anyway. A new round keeps the choice. The last tick can't be taken away.
-- **On a laptop** the name and the numbers stand on the left and the strips on the right, equally high. On a phone held sideways too. Everything is left-aligned.
+- **On a laptop** the six strips are three across and two rows, with the settings below them in two columns. On a phone held sideways the first four strips share a row, and Year and the player share the next. On an upright phone everything is below each other. Everything is left-aligned.
+- **The cursor starts in the name field** only with a mouse. On a phone the keyboard would cover What to guess.
 
 ### Guess the decade
 
@@ -440,7 +443,7 @@ The bar: somebody who has never heard of the game opens the site in a room full 
 
 | When | Note |
 |---|---|
-| Making the Bucket, "1 of 4" to "4 of 4" | You're the host / How long will it take? / What do people guess? / Keep score? After the last one the cursor is in the name field |
+| Making the Bucket, "1 of 3" to "3 of 3" | You're the host / What do people guess? / How long will it take? |
 | The QR is there | Get everyone in |
 | The first player is in | Start when everyone's in |
 | The first song plays | Shout it out! (with points: Tap your answers!) |
