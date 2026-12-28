@@ -492,7 +492,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <p>At the end of a game you can share a picture with your own name, photo and result, or a line about the songs you dropped. It is made on your phone and goes nowhere until you share it. The host can share one with the names and points of the top three, or with numbers about all the songs, without photos.</p>
   <p>Feedback is only sent when you press Send, or tap an answer to "How was the game?". It goes to PostHog too, together with the kind of phone or computer you use and a number for the game you were in. The person who makes the game reads it, with help from AI. Please leave out names and anything private.</p>
   <p>The songs, clips and covers come from Apple, and song searches go there. The clips are 30-second previews, streamed from Apple and never saved by the game. Each one comes with a link to the song on Apple Music. They are only for private, non-commercial use. Previews provided courtesy of iTunes.</p>
-  <p>The music before the game is "Funky Disco Beats to Boogie/Woogie to" by Fupi, free for everyone to use (CC0).</p>
+  <p>The music before the game was made for Bop Bucket with the AI model ACE-Step.</p>
   <p>AI requests go to Pollinations. Apple and MusicBrainz are used to check years. The photo on the start screen is by Singa Karaoke on Unsplash.</p>
   <p>Apple, Apple Music and iTunes are trademarks of Apple Inc., registered in the U.S. and other countries. Apple has not sponsored or approved Bop Bucket.</p></div>
 </div></dialog>
@@ -994,27 +994,39 @@ $('artist').textContent=s.a+(ft&&!s.a.toLowerCase().includes(ft.toLowerCase())?'
   const u=storeOf(s);$('storeA').hidden=!u;if(u)$('storeA').href=u;else $('storeA').removeAttribute('href');
   pictures(s)}
 /* ---------- the music before the game ----------
-A disco song loops on the start screen, and goes on without a break on the host's device while people join and pick songs. It fades out while the first question is read, and is back whenever the Bucket waits again.
+A DJ set plays on the start screen, and goes on without a break on the host's device while people join and pick songs. It fades out while the first question is read, and is back whenever the Bucket waits again.
 Only one device should play it, not every phone in the room. So on the start screen it stops for whoever types a pin, doesn't start by itself for who was just in someone's Bucket, and a phone waits for a tap. Whoever scans the QR never hears it.
 It is quieter than the clips, so a speaker that is set for it is not too loud for the game. Where it comes from, and that it is free to use: vendor/PARTY-MUSIC.md.
-The file has a bit of the loop's end before its start, and of its start after its end, so it goes around without a gap however a browser pads it */
-const TUNE={src:'vendor/party-music.mp3',from:.25,long:2934655/44100,loud:.8};let tune=null,ebb=null,tape=null,spot=0,ours=false; // ours: this device looks like the host's. spot: how far into the loop the song was when it last faded out
+The set is mixed in advance and cut into parts of the same length, one for each song. The next part is fetched while one plays, so it starts soon and a phone never holds more than three. Each part has a bit of the one before it and of the one after it, so they join without a gap however a browser pads them. bar: where a song has the floor to itself */
+const TUNE={src:n=>'vendor/set-'+(n+1)+'.mp3',parts:3,from:.25,long:1224594/44100,bar:240/121,loud:.8},SET=TUNE.parts*TUNE.long;let tune=null,ebb=null,ours=false,spot=Math.floor(Math.random()*TUNE.parts)*TUNE.long+TUNE.bar;const tapes=new Map(); // ours: this device looks like the host's. spot: how far into the set it was when it last faded out, and first a song by chance
 const tuneTime=()=>!cur&&(room?isHost&&!(document.hidden&&onPhone()):ours&&!document.hidden),tuneOn=()=>!!load('music',1)&&tuneTime()&&sound?.state==='running';
 function band(){const go=!!load('music',1)&&tuneTime();if(go&&!sound){engine();if(sound)sound.onstatechange=()=>band()}
   const on=tuneOn(),t='Turn the music '+(on?'off':'on');for(const b of document.querySelectorAll('.tune'))if(b.title!==t){b.innerHTML=icon(on?'sound':'mute');b.title=t;b.setAttribute('aria-label',t)}
   if(!go)return hush(cur?2:document.hidden?.3:.7);
   // the phone took the sound away, for a call or because it was locked: be silent when it comes back, and come up from there
-  if(!on){if(tune?.n&&!tune.cut){tune.cut=true;loudTo(tune,0,0)}return}
+  if(!on){if(tune?.on&&!tune.cut){tune.cut=true;loudTo(tune,0,0)}return}
   if(tune){if(tune.cut){tune.cut=false;loudTo(tune,TUNE.loud,1.2)}return}
-  const me=tune={};
-  (tape?Promise.resolve(tape):fetch(TUNE.src).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(x=>sound.decodeAudioData(x))).then(x=>{if(tune!==me)return;tape=x;const n=me.n=sound.createBufferSource(),g=me.g=sound.createGain();
-    me.t=Math.max(sound.currentTime,ebb?.end||0);me.from=spot;n.buffer=x;n.loop=true;n.loopStart=TUNE.from;n.loopEnd=TUNE.from+TUNE.long;
-    g.gain.setValueAtTime(0,sound.currentTime);g.gain.setValueAtTime(0,me.t);g.gain.linearRampToValueAtTime(TUNE.loud,me.t+(spot?1.2:.6));n.connect(g).connect(limit);n.start(me.t,TUNE.from+spot)}).catch(()=>{if(tune===me)setTimeout(()=>{if(tune===me)tune=null},15000)})}
+  const me=tune={},n=Math.floor(spot/TUNE.long);
+  tapeOf(n).then(x=>{if(tune!==me)return;const g=me.g=sound.createGain(),into=spot-n*TUNE.long;me.on=[];me.t=Math.max(sound.currentTime,ebb?.end||0);me.from=spot;
+    g.gain.setValueAtTime(0,sound.currentTime);g.gain.setValueAtTime(0,me.t);g.gain.linearRampToValueAtTime(TUNE.loud,me.t+1.2);g.connect(limit);
+    partOn(me,x,me.t,into);follow(me,n,me.t+TUNE.long-into)}).catch(()=>{if(tune===me)setTimeout(()=>{if(tune===me)tune=null},15000)})}
+function tapeOf(n){if(!tapes.has(n)){const f=fetch(TUNE.src(n)).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(x=>sound.decodeAudioData(x));tapes.set(n,f);f.catch(()=>tapes.delete(n))}return tapes.get(n)}
+// neighbors hold the same music where they meet, so 10 ms from one to the other is not heard
+function partOn(m,x,t,into=0){const n=sound.createBufferSource(),g=sound.createGain(),end=t+TUNE.long-into;n.buffer=x;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.01);g.gain.setValueAtTime(1,end);g.gain.linearRampToValueAtTime(0,end+.01);
+  n.connect(g).connect(m.g);n.start(t,TUNE.from+into);n.stop(end+.02);m.on.push(n);n.onended=()=>{m.on=m.on.filter(q=>q!==n);g.disconnect()};return n}
+// always one part ahead. If the next one can't be fetched, this one goes around once more, on the beat, because the music never just stops
+function follow(m,n,t){const next=(n+1)%TUNE.parts,here=tapes.get(n);tapeOf(next).then(x=>[next,x],()=>here.then(x=>[n,x])).then(([k,x])=>{if(tune!==m)return;
+  const late=sound.currentTime+.05-t;if(late>0){t+=late;m.t+=late}
+  if(k===n)m.from-=TUNE.long;
+  partOn(m,x,t);for(const q of tapes.keys())if(q!==k&&q!==n)tapes.delete(q);
+  // when this one starts, the one before it has just ended: time to fetch the one after
+  const last=m.on[m.on.length-2],go=()=>{if(tune===m)follow(m,k,t+TUNE.long)};if(last){const was=last.onended;last.onended=()=>{was();go()}}else go()})}
 function loudTo(m,to,s){const t=sound.currentTime,g=m.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(s?g.value:to,t);if(s)g.linearRampToValueAtTime(to,t+s)}
 // it never just stops: it fades out, and next time it goes on from the same place in the song
-function hush(s){const m=tune;tune=null;if(cur)tape=null;if(!m?.n)return;const end=sound.currentTime+s;loudTo(m,0,s);m.n.stop(end+.05);spot=Math.max(0,m.from+end-m.t)%TUNE.long;m.end=end+.05;ebb=m}
+function hush(s){const m=tune;tune=null;if(cur)tapes.clear();if(!m?.on)return;const end=sound.currentTime+s;loudTo(m,0,s);quit(m,end+.05);spot=((m.from+Math.max(0,end-m.t))%SET+SET)%SET;m.end=end+.05;ebb=m}
 // the host doesn't wait for the silence: the song makes way for the clip at once
-function makeWay(){if(!ebb||ebb.end<=sound.currentTime)return;loudTo(ebb,0,.25);ebb.n.stop(ebb.end=sound.currentTime+.3)}
+function makeWay(){if(!ebb||ebb.end<=sound.currentTime)return;loudTo(ebb,0,.25);quit(ebb,ebb.end=sound.currentTime+.3)}
+function quit(m,t){for(const n of m.on)n.stop(t)}
 // back from another app: some iPhones say that the sound is on while it stands still, until it is turned off and on
 function rouse(){if(document.hidden||!sound||!(isHost||tuneTime()))return;const t=sound.currentTime;sound.resume().catch(()=>{});setTimeout(()=>{if(!document.hidden&&sound.currentTime===t)sound.suspend().then(()=>sound.resume()).catch(()=>{})},700)}
 for(const b of document.querySelectorAll('.tune'))b.onclick=()=>{const on=!tuneOn();save('music',on?1:0);track(on?'music_on':'music_off');if(on){ours=true;engine()}band()};
