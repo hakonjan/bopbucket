@@ -76,7 +76,11 @@ header>.disc{width:52px}header>div{flex:1 1 260px}header p{margin-top:4px}
 #feedback{padding-top:clamp(40px,6vw,72px)}
 #says{margin-top:12px;max-width:820px}#says li{padding:14px 0;border-top:2px solid var(--lift)}
 #says p{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600;font-size:17px}#says p+p{font-weight:500;margin-top:4px}
-#says button{margin-top:6px}
+#says button,#gsaid button{margin-top:6px}
+#says .from{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+#says .from .go{flex:none;stroke:var(--cream)}#says .from:focus-visible{outline:3px solid var(--cream);outline-offset:3px;border-radius:8px}
+@media(hover:hover){#says .from:hover{text-decoration-thickness:3px}}
+#gsaid li{padding:10px 0;border-top:2px solid var(--lift)}#gsaid ul{margin-top:10px}#gsaid p{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}#gsaid p.soft{font-weight:500}
 
 /* numbers */
 #numbers{padding-block:clamp(40px,6vw,72px) 56px}
@@ -186,7 +190,7 @@ body.out>header,body.out>main{display:none}
  <form id="gform"><label>Name<input id="g-name" maxlength="60" autocomplete="off" placeholder="No name saved"></label>
  <div class="seg" id="g-host" role="group" aria-label="Who hosted this game"></div>
  <div class="row"><button class="hot" type="submit">Save</button><button type="button" id="g-close">Close</button></div></form>
- <h3>Times</h3><dl id="gtimes"></dl><div id="gsaid"></div><h3>Songs</h3><p class="soft" id="gsmsg" role="status"></p><ol id="gsongs"></ol></dialog>
+ <div id="gsaid"></div><h3>Times</h3><dl id="gtimes"></dl><h3>Songs</h3><p class="soft" id="gsmsg" role="status"></p><ol id="gsongs"></ol></dialog>
 <div id="toast" role="status" hidden><span></span><button>Undo</button></div>
 <script>
 {
@@ -307,11 +311,17 @@ let range='week',data=null,games=[],storedAt=0,marks={},notes={};try{range=RANGE
 const RATE={'loved it':'Loved it',ok:'It was OK','not for me':'Not for me'};let allSays=false,allGames=false,kind='all'; // the list starts without tests on every visit
 const KINDS=[['all','Real games'],['me','By me'],['friends','By others'],['test','Tests']],NONE={all:'No games here in this period.',me:'No games hosted by you in this period.',friends:'No games hosted by others in this period.',test:'No tests in this period.'};
 // what they tapped comes first, then their own words
-const tapped=f=>(f[7]||'').replaceAll('"',''),said1=f=>[tapped(f)&&tapped(f)+'.',f[2]].filter(Boolean).join(' ');
-function says(){const l=(data?.[3]||[]).filter(f=>marks[f[6]]!=='test'),w=l.filter(f=>f[1]==='feedback'&&said1(f)),r=l.filter(f=>f[1]==='feedback_rating'),n=k=>r.filter(f=>f[3]===k).length;
+const tapped=f=>(f[7]||'').replaceAll('"',''),said1=f=>[tapped(f)&&tapped(f)+'.',f[2]].filter(Boolean).join(' ')||(f[1]==='feedback_rating'&&!f[9]?RATE[f[3]]||f[3]:'');
+const who=f=>[f[4]==='host'?'Host':f[4]==='guest'?'Player':'Visitor',f[5],said1(f)===RATE[f[3]]?'':RATE[f[3]],dayOf(f[0])+' '+clock(f[0])].filter(Boolean).join(', ');
+// Every message knows its game. Buckets without a played song are not in the list of games, but open the same way from here
+let noSongs=new Map;const gameOf=id=>id?games.find(g=>g.id===id)||noSongs.get(id):null;
+const when=(f,g)=>f[8]?'sent after leaving':!g.rounds.length||f[0]<g.start?'before the first song':g.over&&f[0]>=g.last?'at the end':'during the game';
+const arrow='<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+function says(){const l=data?.[3]||[],w=l.filter(said1),r=l.filter(f=>f[1]==='feedback_rating'&&!(gameOf(f[6])&&isTest(gameOf(f[6])))),n=k=>r.filter(f=>f[3]===k).length;
   $('fsum').textContent=r.length?`${n('loved it')} loved it, ${n('ok')} said OK, ${n('not for me')} said not for me.`:'';
   const cut=allSays?w:w.slice(0,8);
-  $('says').replaceChildren(...(w.length?cut.map(f=>el('li',{},el('p',{textContent:said1(f)}),el('p',{className:'soft',textContent:[f[4]==='host'?'Host':f[4]==='guest'?'Player':'Visitor',f[5],RATE[f[3]],ago(f[0]*1000)].filter(Boolean).join(', ')}))):[el('li',{className:'soft',textContent:data?'No messages yet. They show up here when someone presses Send in the game.':'Loading'})]));
+  $('says').replaceChildren(...(w.length?cut.map((f,i)=>{const g=gameOf(f[6]),b=g&&el('button',{type:'button',className:'from',id:'s-'+f[0]+'-'+i},el('span',{textContent:`${titleOf(g)}, ${when(f,g)}${isTest(g)?' (test)':''}`}));
+    if(b){b.insertAdjacentHTML('beforeend',arrow);b.onclick=()=>showGame(g)}return el('li',{},el('p',{textContent:said1(f)}),el('p',{className:'soft',textContent:who(f)+(g?'':'. Not sent from a game.')}),b)}):[el('li',{className:'soft',textContent:data?'No messages yet. They show up here when someone presses Send in the game.':'Loading'})]));
   if(w.length>8){const b=el('button',{type:'button',textContent:allSays?'Show fewer':'Show all '+w.length});b.onclick=()=>{allSays=!allSays;says()};$('says').append(el('li',{},b))}}
 // The database gives one row per round. A game is a Bucket with all its rounds. Rows saved before 28 December 2026 are shorter: what they lack stays empty
 function shape(){const by=new Map;
@@ -322,14 +332,15 @@ function shape(){const by=new Map;
   for(const g of games){const R=g.rounds.sort((a,b)=>a.round-b.round),end=R[R.length-1],sum=k=>R.reduce((n,x)=>n+x[k],0),now=Date.now()/1000;
     g.start=R[0].start;g.last=end.last;g.people=Math.max(...R.map(x=>x.people));g.songs=sum('songs');g.played=sum('played');
     const sign=Math.max(g.last,...g.again.map(x=>x[1]));g.over=!!g.closed||now-sign>3600||sign===g.last&&end.played>=end.songs}
-  games.sort((a,b)=>b.start-a.start)}
+  games.sort((a,b)=>b.start-a.start);
+  noSongs=new Map((data[4]||[]).map(([id,first,people,songs,closed,joined,seen,name])=>[id,{id,created:first,start:first,last:first,joined,closed,seen,again:[],name,own:0,rounds:[],people:Number(people),songs:Number(songs),played:0,reveal:0,over:!!closed||Date.now()/1000-seen>3600}]))}
 // The owner's own mark wins. Without one, a finished game with fewer than 2 players or 3 songs is a test. While it is being played it is not counted yet
 const small=g=>g.people<2||g.played<3,kindOf=g=>marks[g.id]||(g.over&&small(g)?'test':''),isTest=g=>kindOf(g)==='test',counts=g=>marks[g.id]?marks[g.id]!=='test':!small(g);
 const HOSTS=[['me','I hosted'],['friends','Someone else'],['test','Just a test']],HOSTED={me:'You hosted',friends:'Someone else hosted',test:'Test'};
 const clock=t=>new Date(t*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),dayOf=t=>new Date(t*1000).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const long=(a,b)=>{const m=Math.max(1,Math.round((b-a)/60));return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
 const titled=g=>notes[g.id]?.name||g.name||'',titleOf=g=>titled(g)||'Game without a name';
-const factsOf=g=>[dayOf(g.start)+', '+clock(g.start),many(g.people,'player'),`${g.played} of ${many(g.songs,'song')}`,g.rounds.length>1?g.rounds.length+' rounds':'',long(g.start,g.last)].filter(Boolean).join(', ');
+const factsOf=g=>[dayOf(g.start)+', '+clock(g.start),many(g.people,'player'),`${g.played} of ${many(g.songs,'song')}`,g.rounds.length>1?g.rounds.length+' rounds':'',g.rounds.length?long(g.start,g.last):''].filter(Boolean).join(', ');
 const hosts=(box,on,set)=>box.replaceChildren(...HOSTS.map(([v,n])=>{const b=el('button',{type:'button',textContent:n});b.setAttribute('aria-pressed',v===on);b.onclick=()=>{set(v);[...box.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};return b}));
 async function keep(g,hosted,name){const old=notes[g.id],v={...old};if(hosted)v.hosted=hosted;name=name.trim();if(name&&name!==g.name)v.name=name;else delete v.name;
   if(!await save(()=>markOf(g.id,v),readMarks))return false;
@@ -355,12 +366,12 @@ function showGame(g){
   if(g.created)row('Bucket created',clock(g.created));if(g.joined)row('First player in',clock(g.joined));
   for(const r of g.rounds){const next=g.again.find(x=>Number(x[0])===r.round+1);if(g.rounds.length>1)row('Round '+r.round,`${r.played} of ${many(r.songs,'song')}`,'rnd');
     row('Game started',clock(r.start));row('Last song',clock(r.last));row('Start to last song',long(r.start,r.last),'main');if(r.reveal)row('Usual time until the reveal',r.reveal+' s');if(next)row('New round chosen',clock(next[1]))}
-  if(g.closed){row('Exit',clock(g.closed));row('Last song to exit',long(g.last,g.closed))}else if(g.created){row('Exit','Not pressed');if(g.seen)row('Host\'s screen last active',(dayOf(g.seen)===dayOf(g.last)?'':dayOf(g.seen)+', ')+clock(g.seen))}
+  if(g.closed){row('Exit',clock(g.closed));if(g.rounds.length)row('Last song to exit',long(g.last,g.closed))}else if(g.created){row('Exit','Not pressed');if(g.seen)row('Host\'s screen last active',(dayOf(g.seen)===dayOf(g.last)?'':dayOf(g.seen)+', ')+clock(g.seen))}
   $('gtimes').replaceChildren(...rows);
-  const said=(data[3]||[]).filter(f=>f[6]===g.id),R=said.filter(f=>f[1]==='feedback_rating');
-  $('gsaid').replaceChildren(...(said.length?[el('h3',{textContent:'What players said'}),...(R.length?[el('p',{className:'soft',textContent:R.map(f=>RATE[f[3]]||f[3]).join(', ')})]:[]),...said.filter(f=>f[1]==='feedback'&&said1(f)).map(f=>el('p',{textContent:said1(f)}))]:[]));
+  const said=(data[3]||[]).filter(f=>f[6]===g.id&&said1(f));
+  $('gsaid').replaceChildren(...(said.length?[el('h3',{textContent:'What players said'}),el('ul',{},...said.map(f=>el('li',{},el('p',{textContent:said1(f)}),el('p',{className:'soft',textContent:who(f)+', '+when(f,g)}))))]:[]));
   $('gsongs').replaceChildren();if(!$('gdlg').open)$('gdlg').showModal();$('gdlg').scrollTop=0;songs(g)}
-async function songs(g){if(!/^[0-9a-f]{16}$/.test(g.id))return;$('gsmsg').textContent=songsOf[g.id]?'':'Loading the songs';
+async function songs(g){if(!g.rounds.length){$('gsmsg').textContent='No song was played in this Bucket.';return}if(!/^[0-9a-f]{16}$/.test(g.id))return;$('gsmsg').textContent=songsOf[g.id]?'':'Loading the songs';
   try{if(!songsOf[g.id]||!g.over)songsOf[g.id]=await rest('rpc/game_songs',{method:'POST',body:{game:g.id}})}
   catch(e){if(shownGame===g)$('gsmsg').textContent='The songs could not be loaded. Close this and open the game again.';return}
   if(shownGame!==g)return;const [how,list]=songsOf[g.id],old=notes[g.id]?.songs||[],h=how[0]||[];
@@ -395,7 +406,7 @@ function numbers(){
   $('gsum').textContent=!real.length?'No games in this period yet.':`${fr} of ${many(real.length,'game')} hosted by someone else.${wait?` ${wait} waiting for you at the top.`:''}`;
   const focus=document.activeElement?.id;
   $('games').replaceChildren(...(allGames?shown:shown.slice(0,20)).map(g=>{const b=el('button',{type:'button',className:'open',id:'g-'+g.id},el('span',{},el('b',{textContent:titleOf(g)}),el('small',{textContent:factsOf(g)})),el('em',{textContent:!g.over?'Playing now':isTest(g)&&!marks[g.id]?'Auto test':HOSTED[kindOf(g)]}));
-    b.insertAdjacentHTML('beforeend','<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>');b.onclick=()=>showGame(g);return el('li',{},b)}));
+    b.insertAdjacentHTML('beforeend',arrow);b.onclick=()=>showGame(g);return el('li',{},b)}));
   if(!shown.length)$('games').append(el('li',{className:'soft none',textContent:NONE[kind]}));
   if(shown.length>20){const b=el('button',{type:'button',textContent:allGames?'Show fewer':'Show all '+shown.length});b.onclick=()=>{allGames=!allGames;numbers()};$('games').append(el('li',{},b))}
   if(focus?.startsWith('g-')&&!$('gdlg').open)$(focus)?.focus({preventScroll:true});
