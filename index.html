@@ -864,11 +864,18 @@ Only sent when someone presses Send, or answers "How was the game?". It goes to 
 With ?test it is sent too, marked as a test. What people write is never put on a page as code, only as text */
 let rating='',ratedGame=null,fbEvent=null,rateT=0,rateAt=0,rateE=null,rateOff=false,cardSeen=false;
 const NOT_SENT="That didn't send. Check your connection, or pause your ad blocker, and try again. Your text is still here.";
-const WRONG=['Too slow','Too long','Confusing','Too hard','The songs','Something broke'],ASK={'loved it':['What was best?',['The songs','The guessing','Who dropped what','Easy to start']],ok:['What could be better?',WRONG],'not for me':['What went wrong?',WRONG]};
+// every answer names one thing we can change. What to write about it depends on what was tapped last
+const WRONG=[['Unclear what to do','Where did you get stuck?'],['Too much waiting','When did you wait?'],['Too many songs','How many would be right?'],['Unknown songs','What would you rather hear?'],['Hard to guess','What was too hard?'],['Sound or connection','What happened?']],ASK={ok:['What could be better?',WRONG],'not for me':['What went wrong?',WRONG]};
+// someone who loved it picks the one question that was the most fun, out of those that came up in their game. With only one question there is nothing to pick
+// A phone remembers them for the visit, so a refresh or leaving doesn't lose them
+const cameUp=()=>{try{const[r,l]=JSON.parse(sessionStorage.getItem('came'));return r===room?l:[]}catch{return[]}},
+  came=k=>{const l=cameUp();if(KINDS[k]&&!l.includes(k))try{sessionStorage.setItem('came',JSON.stringify([room,[...l,k]]))}catch{}},
+  askedIn=()=>isHost?[...new Set(Object.values(turns).map(t=>t[0]))]:cameUp(),
+  whyOf=()=>{if(ASK[rating])return ASK[rating];const l=ratedGame?.ask||[];return l.length>1?['Most fun to guess?',l.sort((a,b)=>a-b).map(k=>[KINDS[k][0]==='player'?'Who dropped it':KINDS[k][3],'What made it fun?']),'Most fun: ']:['What was the most fun?',[]]};
 async function post(e){if(!COUNT.key)throw Error('no key');const c=new AbortController,t=setTimeout(()=>c.abort(),12000);
   try{if(!(await fetch(COUNT.url,{method:'POST',body:JSON.stringify({api_key:COUNT.key,batch:[e]}),credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal})).ok)throw Error('refused');keepCopy([e])}finally{clearTimeout(t)}}
 // the game it is about: the one that is open, or the one that just ended
-const gameNow=()=>room&&step!=='gone'?{room,role:isHost?'host':'guest'}:ratedGame;
+const gameNow=()=>room&&step!=='gone'?{room,role:isHost?'host':'guest',ask:askedIn()}:ratedGame;
 async function fbMake(event,more){const g=gameNow(),e=eventOf(event,g?.room,{...more,test:TEST});if(g){e.properties.role=g.role;e.properties.bucket=await numberOf(g.room).catch(()=>'')}return e}
 function fbOpen(){$('fbForm').hidden=false;$('fbDone').hidden=true;say('fbMsg','')}
 $('fbText').oninput=()=>{fbEvent=null;say('fbMsg','')};
@@ -897,10 +904,12 @@ $('rateX').onclick=$('rateC').onclick=()=>$('rate').close();
 $('rate').onclick=e=>{if(e.target===$('rate')&&!$('rate').classList.contains('corner')&&Date.now()-rateAt>600){const b=$('rate').getBoundingClientRect();if(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right)$('rate').close()}};
 // it can come up under a thumb that was on its way to another button, so the first moment doesn't count
 for(const b of document.querySelectorAll('[data-rate]'))b.onclick=async()=>{if(Date.now()-rateAt<600)return;rating=b.dataset.rate;save('rated',ratedGame?.room||'');say('rateM','');
-  $('rateP').replaceChildren(...ASK[rating][1].map(t=>{const c=el('button',{type:'button',textContent:t});c.setAttribute('aria-pressed','false');c.onclick=()=>{c.setAttribute('aria-pressed',String(c.getAttribute('aria-pressed')!=='true'));rateE=null;say('rateM','')};return c}));
-  rateStep('F',ASK[rating][0]);$('rateT').focus({preventScroll:true});try{await post(await fbMake('feedback_rating',{rating}))}catch{}};
+  const[title,chips,one='']=whyOf(),own=chips.length?'Or in your own words':'In your own words';$('rateText').placeholder=own;$('rateP').hidden=!chips.length;
+  $('rateP').replaceChildren(...chips.map(([t,more])=>{const c=el('button',{type:'button',textContent:t,value:one+t});c.setAttribute('aria-pressed','false');
+    c.onclick=()=>{const on=c.getAttribute('aria-pressed')!=='true';if(one&&on)for(const o of $('rateP').children)o.setAttribute('aria-pressed','false');c.setAttribute('aria-pressed',String(on));$('rateText').placeholder=on?more:own;rateE=null;say('rateM','')};return c}));
+  rateStep('F',title);$('rateT').focus({preventScroll:true});try{await post(await fbMake('feedback_rating',{rating}))}catch{}};
 $('rateText').oninput=()=>{rateE=null;say('rateM','')};
-$('rateF').onsubmit=async e=>{e.preventDefault();const b=$('rateGo'),text=$('rateText').value.trim(),about=[...$('rateP').querySelectorAll('[aria-pressed=true]')].map(c=>c.textContent),mineNow=rateAt;if(b.disabled)return;if(!text&&!about.length)return (say('rateM','Tap an answer or write a few words first.'),b.scrollIntoView({block:'nearest'}));
+$('rateF').onsubmit=async e=>{e.preventDefault();const b=$('rateGo'),text=$('rateText').value.trim(),about=[...$('rateP').querySelectorAll('[aria-pressed=true]')].map(c=>c.value),mineNow=rateAt;if(b.disabled)return;if(!text&&!about.length)return (say('rateM',$('rateP').hidden?'Write a few words first.':'Tap an answer or write a few words first.'),b.scrollIntoView({block:'nearest'}));
   b.disabled=$('rateText').readOnly=true;b.textContent='Sending';say('rateM','');
   try{rateE||=await fbMake('feedback',{text,about,rating});await post(rateE);if(!$('rate').open||rateAt!==mineNow)return;
     const card=!cardSeen&&(isHost?!!room&&mySelf()&&overNow():endCard);rateE=null;$('rateText').value='';$('rateS').hidden=!card;$('rateC').className=card?'':'hot';rateStep('D','Got it, thank you!');$('rateT').focus({preventScroll:true})}
@@ -1433,7 +1442,7 @@ $('exit').onclick=async()=>{const n=deck().length;
 function startRoom(n){
   step='';room=rid(16);isHost=true;rd=0;save('host',room);save('bname:'+room,n);if(wantPts){save('points:'+room,1);save('mode:'+room,wantMode)}save('each:'+room,wantEach);if(asksNow().length<KINDS.length)save('kinds:'+room,asksNow());save('off:'+room,offNow());if(wantTheme())save('theme:'+room,wantTheme());loadPts();songs={};photos={};people={};doneIn={};blocked={};stays={};late={};bench={};asks={};letIn={};wereIn={};years={};played=[];turns={};cur=upcoming=null;mine=[];picks=[];audio.pause();$('title').textContent='';side(false);idle('');
   history.replaceState(null,'',location.pathname+(TEST?'?test':''));connect();openHost()}
-function endRoom(){hideRate();const g=played.length>2&&load('rated','')!==room&&{room,role:'host'};for(const s of remaining())track('song_waiting_at_end',songInfo(s));track('bucket_deleted',{songs:deck().length,people:crowd().filter(e=>e.name!=='AI').length,played:played.length});audio.pause();send('/n',{end:1});
+function endRoom(){hideRate();const g=played.length>2&&load('rated','')!==room&&{room,role:'host',ask:askedIn()};for(const s of remaining())track('song_waiting_at_end',songInfo(s));track('bucket_deleted',{songs:deck().length,people:crowd().filter(e=>e.name!=='AI').length,played:played.length});audio.pause();send('/n',{end:1});
   for(const t of[...Object.keys(songs).map(i=>'/s/'+i),...Object.values(asks).flatMap(a=>Object.keys(a.s).map(i=>'/s/'+i)),...Object.keys({...people,...photos,...blocked}).flatMap(i=>['/p/'+i,'/k/'+i]),...(pts?Object.keys(people).map(i=>'/g/'+i):[])])wipe(t);setStage('');pts=false;rounds=[];round=null;drawPts();
   const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;ours=true;band();clearTimeout(tellT);stopWait();say('net','');setTimeout(()=>old.forEach(c=>c.end()),8000);
   try{localStorage.removeItem('host');for(const k of['songs','seats','mode','photos','people','ready','blocked','played','turns','years','mine','picks','joined','done','bname','code','points','rounds','albums','know','guess','stay','stays','each','kinds','off','theme','rd','bench','asks','letIn','wereIn','asked'])localStorage.removeItem(k+':'+was)}catch{}
@@ -1481,7 +1490,7 @@ function setStep(st){if(step==='gone')return;if(st!=='gone')st=load('done:'+room
 // phone back button steps back through the screens instead of leaving
 function goStep(st){history.pushState({st},'');setStep(st)}
 addEventListener('popstate',e=>{if(!room)return e.state?.st==='mix'&&$('bname').value?mixing():/create|mix/.test(e.state?.st)?creating():landing();if(isHost){if(step)e.state?.st?setStep(e.state.st):backToHost();return}if(room&&step&&step!=='gone')setStep(e.state?.st||(load('done:'+room,0)?'in':'welcome'))});
-function gone(t,p,out){$('again').textContent='Join again';if(!endCard&&!out&&mine.length&&info.at>2&&!/removed/.test(t))endCard=tasteCard();track('thrown_out',{why:out?/removed/.test(t)?'removed by host':'not let in':'Bucket deleted'});setStep('gone');if(!out)save('in',null);$('invite').close();if($('sure').open)$('sure').close();$('again').hidden=!out;awake();$('goneT').textContent=t;$('goneP').textContent=p;$('goneShare').hidden=!endCard;$('own').className=endCard||out?'':'hot';hideRate();if(info.at>2&&!/removed/.test(t)){ratedGame={room,role:'guest'};askRate(600)}for(const k of['joined','done','asked'])save(k+':'+room,0);if(out)return;mine=[];picks=[];keep();save('mine:'+room,mine)}
+function gone(t,p,out){$('again').textContent='Join again';if(!endCard&&!out&&mine.length&&info.at>2&&!/removed/.test(t))endCard=tasteCard();track('thrown_out',{why:out?/removed/.test(t)?'removed by host':'not let in':'Bucket deleted'});setStep('gone');if(!out)save('in',null);$('invite').close();if($('sure').open)$('sure').close();$('again').hidden=!out;awake();$('goneT').textContent=t;$('goneP').textContent=p;$('goneShare').hidden=!endCard;$('own').className=endCard||out?'':'hot';hideRate();if(info.at>2&&!/removed/.test(t)){ratedGame={room,role:'guest',ask:askedIn()};askRate(600)}for(const k of['joined','done','asked'])save(k+':'+room,0);if(out)return;mine=[];picks=[];keep();save('mine:'+room,mine)}
 function kicked(){for(const s of mine)wipe('/s/'+s.i);wipe('/p/'+pid);backToPicks();endCard=null;gone('You were removed','The host took you and your songs out of this Bucket. You can join again. Your phone kept your picks.',true)}
 // two phones never have quite the same time. The quickest news so far says how much of the delay is only that
 let newsV=0,lag=Infinity,lagN=0;
@@ -1506,7 +1515,7 @@ function drawLive(){const L=info.live,on=!!info.at;$('guest').toggleAttribute('d
   if(!on){endBits();rateQ=null;hideRate();liveQ=null;run++;last?.cancel();last=null;side(false);cur=null;clearInterval(beatT);$('card').classList.remove('on');lobby();if(step==='in')askFaces(info.who.slice(0,SEATS).map(e=>e.p));return}
   const q=L?.q||info.at,back=L?.r&&typeof L.r==='object'?L.r:null;
   opening=!!L?.w&&!back;if(!opening&&q===liveQ)settle();
-  if(q!==liveQ){const first=liveQ===null;liveQ=q;cur=null;deal(null,()=>{bopNo();$('title').textContent='';paintKind(L?.c)},first?'':'x').then(()=>{if(q===liveQ)turnLive(q)})}
+  if(q!==liveQ){const first=liveQ===null;liveQ=q;came(L?.c);cur=null;deal(null,()=>{bopNo();$('title').textContent='';paintKind(L?.c)},first?'':'x').then(()=>{if(q===liveQ)turnLive(q)})}
   else{bopNo();turnLive(q)}
   endBits();
   if(info.pt?stage==='end':back&&info.at>2&&info.at>=info.n){if(rateQ!==q){rateQ=q;askRate(info.pt?8000:12000)}}else{rateQ=null;hideRate()}
@@ -1561,7 +1570,7 @@ $('again').onclick=()=>{skipInvite(room);location.reload()};
 $('own').onclick=()=>{location.href=location.pathname+(TEST?'?test':'')};
 $('leave').onclick=async()=>{if(isHost)return backToHost();const n=mine.length,b=$('leave');if(b.disabled)return;
   if(step==='in'&&!await sure('Exit '+(info.b||'this Bucket')+'?',(n?(n===1?'Your song leaves':'Your '+n+' songs leave')+' with you. ':'')+'You can join again any time.'+(n?' Your phone keeps your picks.':''),'Exit','Stay'))return;
-  const ask=step==='in'&&info.at>2;track('guest_left',{step,songs:n});flush();if(load('joined:'+room,0)){b.disabled=true;b.textContent='Leaving';await goodbye()}if(ask)try{sessionStorage.setItem('left',room)}catch{}location.href=location.pathname+(TEST?'?test':'')};
+  const ask=step==='in'&&info.at>2;track('guest_left',{step,songs:n});flush();if(load('joined:'+room,0)){b.disabled=true;b.textContent='Leaving';await goodbye()}if(ask)try{sessionStorage.setItem('left',JSON.stringify([room,askedIn()]))}catch{}location.href=location.pathname+(TEST?'?test':'')};
 $('take').onclick=()=>$('cam').click();$('upload').onclick=()=>$('file').click();
 if(matchMedia('(pointer:fine)').matches){$('take').hidden=true;$('photoBtns').style.gridTemplateColumns='1fr';$('upload').className='hot'}else $('take').className='hot';
 document.querySelector('.s-welcome').prepend(document.querySelector('.fan').cloneNode(true));
@@ -2320,7 +2329,7 @@ function nudge(on){clearTimeout(nudgeT);$('card').classList.remove('nudge');if(o
 
 /* ---------- boot ---------- */
 lateBye().catch(()=>{});
-if(!room){landing();try{const r=sessionStorage.getItem('left');if(r){sessionStorage.removeItem('left');ratedGame={room:r,role:'guest'};askRate(600)}}catch{}}
+if(!room){landing();try{const l=sessionStorage.getItem('left');if(l){sessionStorage.removeItem('left');const[r,ask]=JSON.parse(l);ratedGame={room:r,role:'guest',ask};askRate(600)}}catch{}}
 else{if(isHost){wall(400);openOld();openHost();checkYears()}
   else{wall(200);rd=load('rd:'+room,0);$('live').append($('card').parentNode);$('live').after($('guess'));show('guest');if(load('joined:'+room,0)&&mine.length&&!isAsking())save('done:'+room,1);setStep(load('done:'+room,0)?'in':load('joined:'+room,0)?'songs':'welcome');drawNews();
     try{if(sessionStorage.getItem('typed')===room){sessionStorage.removeItem('typed');if(step==='welcome'&&load('name',''))setStep('name')}}catch{}}connect()}
