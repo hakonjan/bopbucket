@@ -517,7 +517,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <p>At the end of a game you can share a picture with your own name, photo and result, or a line about the songs you dropped. It also shows the cover of one of your songs. It is made on your phone and goes nowhere until you share it. The host can share one with the names and points of the top three, or with numbers about all the songs, without photos.</p>
   <p>Feedback is only sent when you press Send, or tap an answer to "How was the game?". It goes to PostHog too, together with the kind of phone or computer you use and a number for the game you were in. The person who makes the game reads it, with help from AI. Please leave out names and anything private.</p>
   <p>The songs, clips and covers come from Apple, and song searches go there. The clips are 30-second previews, streamed from Apple and never saved by the game. Each one comes with a link to the song on Apple Music. They are only for private, non-commercial use. Previews provided courtesy of iTunes.</p>
-  <p>The music before the game was made for Bop Bucket with the AI model ACE-Step.</p>
+  <p>The music before the game is clips from Apple too, mixed on your device while they play.</p>
   <p>AI requests go to Pollinations. Apple and MusicBrainz are used to check years. The photo on the start screen is by Singa Karaoke on Unsplash.</p>
   <p>Apple, Apple Music and iTunes are trademarks of Apple Inc., registered in the U.S. and other countries. Apple has not sponsored or approved Bop Bucket.</p></div>
 </div></dialog>
@@ -1030,39 +1030,79 @@ $('artist').textContent=s.a+(ft&&!s.a.toLowerCase().includes(ft.toLowerCase())?'
   const u=storeOf(s);$('storeA').hidden=!u;if(u)$('storeA').href=u;else $('storeA').removeAttribute('href');
   pictures(s)}
 /* ---------- the music before the game ----------
-A DJ set plays on the start screen, and goes on without a break on the host's device while people join and pick songs. It fades out while the first question is read, and is back whenever the Bucket waits again.
+A DJ set of party songs plays on the start screen, and goes on without a break on the host's device while people join and pick songs. It fades out while the first question is read, and is back whenever the Bucket waits again.
 Only one device should play it, not every phone in the room. So on the start screen it stops for whoever types a pin, doesn't start by itself for who was just in someone's Bucket, and a phone waits for a tap. Whoever scans the QR never hears it.
-It is quieter than the clips, so a speaker that is set for it is not too loud for the game. Where it comes from, and that it is free to use: vendor/PARTY-MUSIC.md.
-The set is mixed in advance and cut into parts of the same length, one for each song. The next part is fetched while one plays, so it starts soon and a phone never holds more than three. Each part has a bit of the one before it and of the one after it, so they join without a gap however a browser pads them. bar: where a song has the floor to itself */
-const TUNE={src:n=>'vendor/set-'+(n+1)+'.mp3',parts:3,from:.25,long:1224594/44100,bar:240/121,loud:.8},SET=TUNE.parts*TUNE.long;let tune=null,ebb=null,ours=false,spot=Math.floor(Math.random()*TUNE.parts)*TUNE.long+TUNE.bar;const tapes=new Map(); // ours: this device looks like the host's. spot: how far into the set it was when it last faded out, and first a song by chance
+It is quieter than the clips in the game, so a speaker that is set for it is not too loud for the game.
+The songs are Apple's clips, streamed like the ones in the game, and mixed while they play, on two decks. All of them are brought to the same tempo, like a DJ does with the pitch slider, and neighbors have keys that fit.
+The next song starts without a sound a bar or more before it is heard, and is nudged until it is on the beat. Then it comes in without its bass for a bar, the bass changes hands on the first beat of the next one, and the old song leaves through a rising filter.
+In the order they are played, each song: where its clip is, its tempo, the second of the first beat of the bar it comes in on, and how many decibels it is turned up or down */
+const SET=[
+['221/v4/58/bd/6f/58bd6f05-45d7-76d7-bae3-6d453e00b5cc/mzaf_1937910784700207272.plus.aac.p.m4a',126.28,3.251,-1.4], // Only Girl
+['211/v4/f6/5b/0d/f65b0d9e-ad88-c617-94a8-de4cf6579dff/mzaf_4611312496171288825.plus.aac.p.m4a',122.7,3.036,-2.5], // Don't Stop the Music
+['221/v4/68/1e/60/681e601f-e1f2-4ebb-37de-adf00bdf57b6/mzaf_8266263075137964740.plus.aac.p.m4a',123.88,2.582,-3.1], // Wake Me Up
+['221/v4/5d/93/d8/5d93d83f-ad1e-da4d-1d79-9937bdff24ec/mzaf_14396932211949300852.plus.aac.p.m4a',122.88,3.973,0.0], // One More Time
+['221/v4/24/3d/34/243d3413-a0fc-b229-f54a-1715ebd3a9ca/mzaf_11578996572221800393.plus.aac.p.m4a',123.97,3.110,-3.6], // Don't Start Now
+['211/v4/33/81/fc/3381fc37-e216-04f3-2e61-a5ab7b9c79c3/mzaf_11986095118390090442.plus.aac.p.m4a',124.0,2.189,-5.2], // One Kiss
+['221/v4/73/e2/71/73e271ad-fcb7-9916-e908-2fb603ac5fd6/mzaf_10512374362151303524.plus.aac.p.m4a',124.36,2.769,5.1], // Rhythm Is a Dancer
+['221/v4/65/45/c3/6545c319-f578-6e0a-ab1d-f7ea3089f297/mzaf_15842461037347473100.plus.aac.p.m4a',124.94,2.902,-2.9], // Hung Up
+['221/v4/ed/8a/5e/ed8a5ecf-117a-ac20-c3e7-74b79ba23c77/mzaf_15567236028816246619.plus.aac.p.m4a',125.06,3.335,-4.5], // California Gurls
+['221/v4/cd/24/04/cd2404d8-ec33-2d0b-6426-9f4037ddfe1c/mzaf_1717233101104902284.plus.aac.p.m4a',124.58,2.828,0.4], // Pump Up the Jam
+['211/v4/45/dd/8f/45dd8ffc-0164-1f70-c53d-bf91a1d80b1a/mzaf_3092057092144618662.plus.aac.p.m4a',126.09,3.256,-5.0], // Titanium
+['211/v4/ab/27/3b/ab273b22-1eb1-dd49-5332-5ef70c35683b/mzaf_4912325324633099647.plus.aac.p.m4a',123.9,3.664,-3.1], // Firework
+['211/v4/c7/f4/59/c7f459c0-5f6a-35f3-89c8-b4ffb70c4931/mzaf_15085827387962012283.plus.aac.p.m4a',124.95,2.166,6.0], // Ring My Bell
+['221/v4/8e/ff/fe/8efffea0-f491-c027-b0a2-63cc1700b736/mzaf_14978721916157508111.plus.aac.p.m4a',126.36,4.039,2.3], // Call on Me
+['211/v4/39/a0/2a/39a02a04-7e77-c309-9128-02e61098a7b7/mzaf_7220909039799435982.plus.aac.p.m4a',126.04,4.005,-2.9], // Lady
+['221/v4/70/81/2c/70812ca0-0fab-f545-53ab-3dac6953431f/mzaf_16382616307619959787.plus.aac.p.m4a',125.96,3.846,-3.8], // Last Friday Night
+],TEMPO=124.5,BAR=240/TEMPO,STAY=11,SETLOUD=.8; // STAY: bars from one song to the next. Two more are for the mix
+let tune=null,ours=false,decks=[],bus=null,setN=Math.floor(Math.random()*SET.length),mixT=0,restT=0,mixAt=0; // ours: this device looks like the host's
 const tuneTime=()=>!cur&&(room?isHost&&!(document.hidden&&onPhone()):ours&&!document.hidden),tuneOn=()=>!!load('music',1)&&tuneTime()&&sound?.state==='running';
 function band(){const go=!!load('music',1)&&tuneTime();if(go&&!sound){engine();if(sound)sound.onstatechange=()=>band()}
   const on=tuneOn(),t='Turn the music '+(on?'off':'on');for(const b of document.querySelectorAll('.tune'))if(b.title!==t){b.innerHTML=icon(on?'sound':'mute');b.title=t;b.setAttribute('aria-label',t)}
   if(!go)return hush(cur?2:document.hidden?.3:.7);
   // the phone took the sound away, for a call or because it was locked: be silent when it comes back, and come up from there
-  if(!on){if(tune?.on&&!tune.cut){tune.cut=true;loudTo(tune,0,0)}return}
-  if(tune){if(tune.cut){tune.cut=false;loudTo(tune,TUNE.loud,1.2)}return}
-  const me=tune={},n=Math.floor(spot/TUNE.long);
-  tapeOf(n).then(x=>{if(tune!==me)return;const g=me.g=sound.createGain(),into=spot-n*TUNE.long;me.on=[];me.t=Math.max(sound.currentTime,ebb?.end||0);me.from=spot;
-    g.gain.setValueAtTime(0,sound.currentTime);g.gain.setValueAtTime(0,me.t);g.gain.linearRampToValueAtTime(TUNE.loud,me.t+1.2);g.connect(limit);
-    partOn(me,x,me.t,into);follow(me,n,me.t+TUNE.long-into)}).catch(()=>{if(tune===me)setTimeout(()=>{if(tune===me)tune=null},15000)})}
-function tapeOf(n){if(!tapes.has(n)){const f=fetch(TUNE.src(n)).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(x=>sound.decodeAudioData(x));tapes.set(n,f);f.catch(()=>tapes.delete(n))}return tapes.get(n)}
-// neighbors hold the same music where they meet, so 10 ms from one to the other is not heard
-function partOn(m,x,t,into=0){const n=sound.createBufferSource(),g=sound.createGain(),end=t+TUNE.long-into;n.buffer=x;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.01);g.gain.setValueAtTime(1,end);g.gain.linearRampToValueAtTime(0,end+.01);
-  n.connect(g).connect(m.g);n.start(t,TUNE.from+into);n.stop(end+.02);m.on.push(n);n.onended=()=>{m.on=m.on.filter(q=>q!==n);g.disconnect()};return n}
-// always one part ahead. If the next one can't be fetched, this one goes around once more, on the beat, because the music never just stops
-function follow(m,n,t){const next=(n+1)%TUNE.parts,here=tapes.get(n);tapeOf(next).then(x=>[next,x],()=>here.then(x=>[n,x])).then(([k,x])=>{if(tune!==m)return;
-  const late=sound.currentTime+.05-t;if(late>0){t+=late;m.t+=late}
-  if(k===n)m.from-=TUNE.long;
-  partOn(m,x,t);for(const q of tapes.keys())if(q!==k&&q!==n)tapes.delete(q);
-  // when this one starts, the one before it has just ended: time to fetch the one after
-  const last=m.on[m.on.length-2],go=()=>{if(tune===m)follow(m,k,t+TUNE.long)};if(last){const was=last.onended;last.onended=()=>{was();go()}}else go()})}
-function loudTo(m,to,s){const t=sound.currentTime,g=m.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(s?g.value:to,t);if(s)g.linearRampToValueAtTime(to,t+s)}
-// it never just stops: it fades out, and next time it goes on from the same place in the song
-function hush(s){const m=tune;tune=null;if(cur)tapes.clear();if(!m?.on)return;const end=sound.currentTime+s;loudTo(m,0,s);quit(m,end+.05);spot=((m.from+Math.max(0,end-m.t))%SET+SET)%SET;m.end=end+.05;ebb=m}
+  if(!on){if(tune&&!tune.cut){tune.cut=true;loudTo(0,0)}return}
+  if(tune){if(tune.cut){tune.cut=false;loudTo(SETLOUD,1.2)}return}
+  clearTimeout(restT);tune={};loudTo(SETLOUD,1.2);clearInterval(mixT);mixT=setInterval(blend,100);blend()}
+function loudTo(to,s){if(!bus)return;const t=sound.currentTime,g=bus.gain;g.cancelScheduledValues(t);g.setValueAtTime(s?g.value:to,t);if(s)g.linearRampToValueAtTime(to,t+s)}
+// it never just stops: it fades out, and next time it goes on from the same place. When a game starts the decks are cleared, and the next song opens the next wait
+function hush(s){if(!tune)return cur&&clearDecks();tune=null;loudTo(0,s);restT=setTimeout(()=>{clearInterval(mixT);for(const d of decks)d.a.pause();if(cur)clearDecks()},s*1000+60)}
+function clearDecks(){if(!tune&&decks[0]?.s&&bus.gain.value<.001){for(const d of decks){d.a.pause();d.a.removeAttribute('src');d.a.load();d.s=null}}}
 // the host doesn't wait for the silence: the song makes way for the clip at once
-function makeWay(){if(!ebb||ebb.end<=sound.currentTime)return;loudTo(ebb,0,.25);quit(ebb,ebb.end=sound.currentTime+.3)}
-function quit(m,t){for(const n of m.on)n.stop(t)}
+function makeWay(){if(!tune&&bus?.gain.value>0)loudTo(0,.25)}
+function deckOn(c){const a=new Audio,f=c.createBiquadFilter(),g=c.createGain();a.crossOrigin='anonymous';a.preload='auto';a.preservesPitch=a.webkitPreservesPitch=false;f.type='highpass';f.Q.value=.5;g.gain.value=0;c.createMediaElementSource(a).connect(f).connect(g).connect(bus);a.load();return{a,f,g,s:null}}
+// a song on a deck. If its clip can't be had, the one after it takes its place
+function lay(d){const[u,bpm,cue,db]=SET[setN++%SET.length];d.s={bar:240/bpm,cue,db:10**(db/20)};d.on=d.met=d.out=false;d.slip=0;d.g.gain.cancelScheduledValues(0);d.g.gain.value=0;d.f.frequency.cancelScheduledValues(0);d.f.frequency.value=10;
+  d.a.onerror=()=>{if(d.s&&!d.on)setTimeout(()=>d.s&&!d.on&&tune&&lay(d),2000)};d.a.src='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview'+u;d.a.playbackRate=d.a.defaultPlaybackRate=TEMPO/bpm}
+// how many bars a deck is past the beat its song came in on
+const barOf=d=>(d.a.currentTime-d.s.cue)/d.s.bar,cueTo=(d,bars)=>d.a.currentTime=Math.max(0,d.s.cue+bars*d.s.bar),spin=d=>{d.on=true;d.a.play().catch(()=>{d.on=false})};
+function openUp(d,s){const t=sound.currentTime,g=d.g.gain;d.f.frequency.cancelScheduledValues(t);d.f.frequency.setValueAtTime(10,t);g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(d.s.db,t+s)}
+function blend(){if(!tune||!bus||sound.state!=='running')return;let[A,B]=decks;const now=performance.now(),gap=Math.min(2,(now-mixAt)/1000);mixAt=now;
+  if(!A.s)lay(A);
+  if(!A.on){if(A.a.readyState<3)return;cueTo(A,0);openUp(A,.05);spin(A);return}
+  if(A.a.paused&&!A.a.ended){ // back after a silence. In the middle of a mix the new song takes over
+    if(B.met){[A,B]=decks=[B,A];openUp(A,.05);B.s=null}else if(B.on){B.a.pause();B.on=false}
+    return spin(A)}
+  if(!B.s){if(!B.a.paused&&!B.a.ended)return;lay(B)}
+  const p=barOf(A),left=A.a.duration-A.a.currentTime,ready=B.a.readyState>=3;
+  if(B.met){if(p<STAY+2.05&&!A.a.ended)return;A.a.pause();A.s=null;A.on=false;decks=[B,A];return}
+  const want=p-STAY; // where the new song should be, in bars. Below zero it is not heard yet
+  if(!B.on){if(ready&&want<-.6&&B.s.cue+want*B.s.bar>.02){cueTo(B,want+.03);spin(B)}
+    else if(left<1.6||A.a.ended){ // the next song came too late to be mixed in: this one fades out while the next one fades in, as soon as it can
+      const t=sound.currentTime,g=A.g.gain;if(!A.out){A.out=true;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+1.4)}
+      if(ready){A.s=null;A.on=A.out=false;decks=[B,A];cueTo(B,0);openUp(B,.6);spin(B);setTimeout(()=>{if(!A.on)A.a.pause()},1500)}}
+    return}
+  if(B.a.paused||B.a.seeking)return;
+  const off=(barOf(B)-want)*BAR,base=TEMPO/(240/B.s.bar),nudge=Math.sign(off)*.05;
+  if(Math.abs(off)>.12){if(want<-.6)cueTo(B,want-(B.slip=(B.slip||0)+off/BAR));else{B.a.pause();B.on=false}return}
+  B.a.playbackRate=base*(1-Math.max(-.05,Math.min(.05,off/Math.max(.3,gap*1.3))));
+  if(want<-.15-Math.min(1,gap)*.55)return;
+  // on the beat. The rest is written ahead on the clock of the sound, so a busy phone can't make it late
+  B.met=true;B.a.playbackRate=base*(1-nudge);setTimeout(()=>{B.a.playbackRate=base},Math.abs(off/nudge)*1000||0);
+  const t=sound.currentTime-want*BAR,g=B.g.gain,h=A.g.gain,x=A.f.frequency,y=B.f.frequency,d=B.s.db;
+  y.setValueAtTime(260,sound.currentTime);y.setValueAtTime(260,t+BAR-.03);y.exponentialRampToValueAtTime(10,t+BAR);
+  g.setValueAtTime(0,t-.02);g.linearRampToValueAtTime(d*.35,t+.01);g.linearRampToValueAtTime(d*.9,t+BAR);g.linearRampToValueAtTime(d,t+BAR*1.5);
+  x.setValueAtTime(10,t+BAR-.03);x.exponentialRampToValueAtTime(260,t+BAR);x.exponentialRampToValueAtTime(3200,t+BAR*2);
+  h.setValueAtTime(A.s.db,t+BAR*.5);h.linearRampToValueAtTime(A.s.db*.75,t+BAR);h.linearRampToValueAtTime(0,t+BAR*2)}
 // back from another app: some iPhones say that the sound is on while it stands still, until it is turned off and on
 function rouse(){if(document.hidden||!sound||!(isHost||tuneTime()))return;const t=sound.currentTime;sound.resume().catch(()=>{});setTimeout(()=>{if(!document.hidden&&sound.currentTime===t)sound.suspend().then(()=>sound.resume()).catch(()=>{})},700)}
 for(const b of document.querySelectorAll('.tune'))b.onclick=()=>{const on=!tuneOn();save('music',on?1:0);track(on?'music_on':'music_off');if(on){ours=true;engine()}band()};
@@ -1070,7 +1110,9 @@ for(const b of document.querySelectorAll('.tune'))b.onclick=()=>{const on=!tuneO
 const TOUCH=matchMedia('(pointer:coarse)').matches;
 function firstTap(e){const at=q=>e.target.closest?.(q);if(at('.tune'))return;
   if(!room){if(at('#codeForm')||at('#resume')&&!load('host',null))ours=false;else if(at('#begin,#resume')||!lastIn()&&!(TOUCH&&at('.links,dialog')))ours=true}
-  if(load('music',1)&&tuneTime()&&sound&&sound.state!=='running')sound.resume();band()}
+  if(load('music',1)&&tuneTime()&&sound&&sound.state!=='running')sound.resume();band();
+  // each deck has to be loaded inside a tap once, or an iPhone won't let it start by itself later. Only a scroll also ends in touchend, so that doesn't settle it
+  for(const d of decks)if(!d.free&&!d.on){d.a.load();d.free=e.type!=='touchend'}}
 for(const e of['click','touchend','keydown'])document.addEventListener(e,firstTap,true);$('code').addEventListener('focus',()=>{ours=false;band()});
 document.addEventListener('visibilitychange',()=>{rouse();band()});
 /* ---------- sound and time ----------
@@ -1084,6 +1126,7 @@ function engine(){if(sound)return sound.resume();const AC=window.AudioContext||w
     fader=c.createGain();amp=c.createGain();const from=c.createMediaElementSource(audio);from.connect(fader).connect(amp).connect(limit);
     const hi=c.createBiquadFilter(),lo=c.createBiquadFilter(),two=c.createChannelSplitter(2);hi.type='highshelf';hi.frequency.value=1682;hi.gain.value=4;lo.type='highpass';lo.frequency.value=38;lo.Q.value=-6;from.connect(hi).connect(lo).connect(two);
     ears=[0,1].map(n=>{const e=c.createAnalyser(),off=c.createGain();e.fftSize=16384;off.gain.value=0;two.connect(e,n);e.connect(off).connect(c.destination);return e});sound=c;c.resume()}catch{}
+  if(sound){bus=sound.createGain();bus.gain.value=0;bus.connect(limit);decks=[deckOn(sound),deckOn(sound)]}
   audio.load()} // inside the tap, so Safari lets the first clip start after its link has been fetched
 function fade(from,to,s){if(!sound)return;const g=fader.gain,t=sound.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(from??g.value,t);g.linearRampToValueAtTime(to,t+Math.max(.02,s))}
 // one note of the game's own sounds: struck like a bell, and then it fades. notes are [how high, how loud]. They skip the volume of the clip
