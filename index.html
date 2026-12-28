@@ -42,7 +42,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 <symbol id="qr-i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2M20 14v2h-2M14 20h2M20 20h-1"/></symbol><symbol id="more-i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 <symbol id="exit-i" viewBox="0 0 24 24"><path d="M14 4H5v16h9M10 12h10M16.500 8.500L20 12l-3.500 3.500"/></symbol><symbol id="up-i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="go-i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="back-i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="plus-i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="minus-i" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="check-i" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7"/></symbol><symbol id="x-i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="sound-i" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="mute-i" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/></symbol><symbol id="spark-i" viewBox="0 0 24 24"><path d="M12 3l2.200 6.300L20.500 12l-6.300 2.500L12 21l-2.200-6.500L3.500 12l6.300-2.700z"/></symbol><symbol id="people-i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-4 2.900-6.200 6.500-6.200s6.500 2.200 6.500 6.200M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.300c2.200.8 3.500 2.800 3.500 5.700"/></symbol><symbol id="help-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800M12 16.700v.1"/></symbol><symbol id="lock-i" viewBox="0 0 24 24"><path d="M5.500 11h13v9h-13zM8.500 11V7.500a3.500 3.500 0 0 1 7 0V11"/></symbol><symbol id="link-i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></symbol>
-<symbol id="talk-i" viewBox="0 0 24 24"><path d="M4 5h16v11h-8.500L7 20v-4H4zM8 10.500h8"/></symbol><symbol id="cam-i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.300"/></symbol><symbol id="next-i" viewBox="0 0 24 24"><path d="M5 5v14l10-7z" fill="currentColor"/><path d="M19 5v14"/></symbol>
+<symbol id="glad-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.500v.5M15 9.500v.5M8 14c1.800 3 6.200 3 8 0"/></symbol><symbol id="ok-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.500v.5M15 9.500v.5M8.500 15h7"/></symbol><symbol id="sad-i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9.500v.5M15 9.500v.5M8 16.500c1.800-3 6.200-3 8 0"/></symbol><symbol id="talk-i" viewBox="0 0 24 24"><path d="M4 5h16v11h-8.500L7 20v-4H4zM8 10.500h8"/></symbol><symbol id="cam-i" viewBox="0 0 24 24"><path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.300"/></symbol><symbol id="next-i" viewBox="0 0 24 24"><path d="M5 5v14l10-7z" fill="currentColor"/><path d="M19 5v14"/></symbol>
 </defs></svg>
 <div id="wall" aria-hidden="true"><div class="row"></div><div class="row"></div><div class="row"></div></div>
 <p class="msg" id="net" role="status" hidden></p>
@@ -165,13 +165,13 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 /* on a phone the QR card makes room, so the note never covers the pin it talks about */
 @media(max-width:859px) and (orientation:portrait){#host[data-tour1] .mid{padding-bottom:112px}#host[data-tour1] #qr{width:clamp(90px,min(74vw,100dvh - 520px),340px)}#host[data-tour1] #here{display:none}}
 @media(prefers-reduced-motion:reduce){#spot.move{transition:none}#tour#tour,#card.nudge :is(#tip,#show),#card.nudge #front{animation:none}}
-/* how was it? Asked once per game: after the last song, or when the Bucket is gone. A small light purple card like the notes, never in the way of a button */
-#rate{position:relative;z-index:4;padding:14px 16px 16px;border-radius:22px;display:grid;gap:12px;box-shadow:0 12px 34px #12030d80;transform:rotate(-1.5deg);animation:dealA .5s var(--ease)}
-#rate h2{font-size:21px;line-height:1.15;padding-right:44px;min-height:32px;display:grid;align-items:center}#rate .icon{position:absolute;top:8px;right:8px;width:44px;height:44px;background:none}
-#rate div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#rate div button{min-height:50px;padding:0 4px;font-size:16px}@media(hover:hover){#rate button:hover{background:#fff}}
-#add>#rate{display:grid;margin-inline:6px}#land>#rate{position:absolute;top:calc(68px + env(safe-area-inset-top));left:0;right:0;margin:auto;width:min(360px,100vw - 36px);text-align:left}
-@media(min-width:860px) and (min-height:501px){#host #rate{position:fixed;width:340px;bottom:36px;right:calc(20px + (var(--qr) + 44px - 340px)/2)}#land>#rate{left:6vw;right:auto;top:32px}}
-@media(orientation:landscape) and (max-height:500px){#host #rate{display:none}#land>#rate{right:50%}}
+/* how was the game: a sheet from the bottom on a phone, a small card in the corner on the host's laptop, since the whole room looks at that screen */
+#rate{padding:20px 18px calc(18px + env(safe-area-inset-bottom));margin:auto auto var(--kb,0px);width:100%;max-width:520px;max-height:calc(100dvh - 24px - var(--kb,0px));border-radius:26px 26px 0 0;animation:sheet .42s var(--ease)}@keyframes sheet{from{transform:translateY(100%)}}
+#rate h2{margin:0 0 16px;padding-right:44px;min-height:32px;display:grid;align-items:center;font-size:24px;line-height:1.15}#rate>.icon{position:absolute;top:14px;right:12px;width:44px;height:44px;margin:0;background:none}
+#rateA{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#rateA button{display:grid;justify-items:center;align-content:center;gap:8px;min-height:104px;padding:0 4px;font-size:16px;border-radius:20px}#rateA svg{width:40px;height:40px;stroke-width:1.6}
+#rateF{display:grid;gap:12px}#rateP{display:flex;flex-wrap:wrap;gap:8px}#rateP button{min-height:46px;padding:0 16px;border-radius:99px;font-size:16px}#rateP [aria-pressed=true]{background:var(--cream);color:var(--ink)}#rateF .hot,#rateF p{margin:0}#rateD{display:grid;gap:8px}#rateD .hot{margin:0}
+@media(hover:hover){#rate :is(#rateA button,#rateP button:not([aria-pressed=true]),.icon,#rateC:not(.hot)):hover{background:#fff}#rate :is(.hot,[aria-pressed=true]):hover{background:#451535}}
+@media(min-width:860px) and (min-height:501px){#rate{margin:auto;max-width:420px;border-radius:26px;padding:22px;animation-name:pop}#rate.corner{position:fixed;inset:auto auto var(--b) var(--l);z-index:5;margin:0;width:var(--w);max-width:none;box-shadow:0 12px 34px #12030d80;animation-name:dealA}}
 /* the card. It swings outside its place while it turns, and that must never make the page scroll or push the rest aside */
 #host,#guest{overflow:clip}.slot{contain:layout}#card{will-change:transform}
 /* both sides are always laid out and painted, each as its own layer, so a turn has nothing left to draw. The one that is away is invisible */
@@ -357,10 +357,8 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 /* phone held sideways: the card gets the height and the whole width, like on a laptop, and what belongs under it stands beside it */
 @media(orientation:landscape) and (max-height:500px){
   #host #card,#guest #card{width:100%;height:100%;container:wide/size}#card :is(.disc,#scene),#guest .disc{width:100%;height:100%}#card.intro #ask#ask{font-size:min(12cqw,19cqh)}#title#title.long{font-size:min(4.6cqw,5.8cqh)}#title.long~#artist{font-size:15px;margin-bottom:.8cqw}#noB{margin-bottom:1cqw}#back .facts{line-height:1.2;gap:.4cqw 2.4cqw}#host #back,#guest #back{--c:min(45cqw,100cqh - 2*var(--p) - 30px - 1.4cqw)}
-  #guest:has(#add[data-step=in]){max-width:900px}#guest #add[data-step=in]{display:grid;grid-template:1fr auto auto auto 1fr/minmax(0,1fr) auto;gap:8px 16px}#add[data-step=in] #live{grid-area:1/1/6/2}#add[data-step=in]>:not(#live){grid-column:2;width:260px}#add[data-step=in]>#guess{grid-row:2}#add[data-step=in]>#endNote{grid-row:2}#add[data-step=in]>#endShare{grid-row:3}#add[data-step=in]>#rate{grid-row:4;margin:0;padding:10px 12px 12px;gap:6px}
+  #guest:has(#add[data-step=in]){max-width:900px}#guest #add[data-step=in]{display:grid;grid-template:1fr auto auto auto 1fr/minmax(0,1fr) auto;gap:8px 16px}#add[data-step=in] #live{grid-area:1/1/6/2}#add[data-step=in]>:not(#live){grid-column:2;width:260px}#add[data-step=in]>#guess{grid-row:2}#add[data-step=in]>#endNote{grid-row:2}#add[data-step=in]>#endShare{grid-row:3}
 }
-/* no room for the question about the game on a very small phone: the card would shrink to nothing */
-@media(max-height:600px) and (orientation:portrait){#add[data-step=in]>#rate{display:none}}
 #add{flex:1;display:flex;flex-direction:column;gap:16px;min-height:100%}
 #add>*{display:none}
 #add[data-step=welcome] .s-welcome,#add[data-step=name] .s-name,#add[data-step=photo] .s-photo,#add[data-step=gone] .s-gone,#add[data-step=ask] .s-ask{display:grid}
@@ -490,7 +488,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   #podium{--w:26cqw;--f:min(16cqw,17cqh);--hs:.74}.step.first .discs:not(:has(.lp+.lp)){--f:min(19cqw,21cqh)}.step .top b{font-size:clamp(20px,3cqw,34px)}.step .top span{font-size:clamp(16px,2cqw,24px)}.block{font-size:min(8cqw,10cqh)}#boardN{font-size:clamp(16px,1.9cqw,22px)}#board.won{padding-bottom:20px;grid-template-rows:auto minmax(0,1fr) auto}#podium[style*='--k: 1']{--w:46cqw}#podium[style*='--k: 2']{--w:34cqw}}
 @media(orientation:landscape) and (max-height:500px){#board{width:100%;height:100%;padding:12px;gap:8px}#host .game>#guess{grid-area:1/2;align-self:end;margin-bottom:138px}#host #guess .names{max-height:calc(100dvh - 276px)}#host #guess .names+.note{display:none}#host .game>:is(#after,.dock){grid-area:1/2;align-self:end}#after>button{font-size:15px;padding-inline:6px}#host .game:has(>#after:not([hidden])) .dock{margin-bottom:66px}#podium{--f:min(16cqw,22cqh);--hs:.68}.step.first .discs:not(:has(.lp+.lp)){--f:min(18cqw,25cqh)}#shareD{max-width:560px}#shareD[open]{grid-template-columns:auto 1fr;align-content:center}#shareI{grid-row:1/5;height:calc(100dvh - 64px)}#shareX{top:14px;right:14px}#shareD>#shareGo.hot{margin-top:62px}}
 </style>
-<section id="rate" aria-labelledby="rateT" hidden><h2 id="rateT">How was the game?</h2><button class="icon" id="rateX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button><div><button data-rate="loved it">Loved it</button><button data-rate="ok">It was OK</button><button data-rate="not for me">Not for me</button></div></section>
+
 <div id="spot" hidden></div><section id="tour" role="dialog" aria-labelledby="tourT" aria-describedby="tourP" tabindex="-1" hidden><h2 id="tourT"></h2><p id="tourP"></p><div><i id="tourN"></i><button class="bare" id="tourX">Skip</button><button class="hot" id="tourGo"></button></div></section>
 <main id="guest" hidden><header id="gHead"><div class="who" id="gWho"><b class="loud" id="gName"></b><span id="gTally"></span></div><button id="gQr" aria-label="Show QR"><svg class="i"><use href="#qr-i"/></svg>QR</button><button class="bare" id="gFb" data-page="feedback" aria-label="Feedback"><svg class="i"><use href="#talk-i"/></svg><span>Feedback</span></button><button class="bare" id="leave">Exit</button></header><div id="add" data-step="welcome">
   <ol class="steps" aria-hidden="true"><li></li><li></li><li></li></ol>
@@ -520,6 +518,10 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 <dialog id="sure" aria-labelledby="sureT" aria-describedby="sureP"><h2 id="sureT"></h2><p id="sureP"></p><button class="stop" id="sureY"></button><button id="sureN" autofocus></button></dialog>
 <dialog id="lenD" class="box" aria-labelledby="lenT" aria-describedby="lenN"><h2 class="long" id="lenT" aria-live="polite"></h2><p id="lenN"></p><div id="lenCut"><label for="lenM">Too long? Set the minutes</label><div class="mins"><button type="button" class="icon" id="lenLess" aria-label="Shorter"><svg class="i"><use href="#minus-i"/></svg></button><span><input id="lenM" inputmode="numeric" autocomplete="off" maxlength="4" enterkeyhint="done" aria-describedby="lenE">min</span><button type="button" class="icon" id="lenMore" aria-label="Longer"><svg class="i"><use href="#plus-i"/></svg></button></div><p class="even" id="lenE" role="status"></p></div><p id="lenW"></p><button class="hot" id="lenGo" autofocus>Start the game<svg class="i"><use href="#play-i"/></svg></button><button id="lenNo">Not yet</button></dialog>
 <dialog id="askD" class="box" aria-labelledby="askT"><div class="top"><div id="askF"></div><div><h2 id="askT"></h2><p id="askP"></p></div></div><button class="hot" id="askYes"></button><button id="askTrim">Let them in, same length<span id="askS"></span></button><button id="askNo">Not this time</button></dialog>
+<dialog id="rate" aria-labelledby="rateT"><h2 tabindex="-1" id="rateT"></h2><button class="icon" id="rateX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button>
+  <div id="rateA"><button data-rate="loved it"><svg class="i"><use href="#glad-i"/></svg>Loved it</button><button data-rate="ok"><svg class="i"><use href="#ok-i"/></svg>It was OK</button><button data-rate="not for me"><svg class="i"><use href="#sad-i"/></svg>Not for me</button></div>
+  <form id="rateF"><div id="rateP" role="group" aria-labelledby="rateT"></div><textarea id="rateText" rows="2" maxlength="1000" aria-label="In your own words" placeholder="Or in your own words"></textarea><p class="note">It goes to the person who makes the game. Leave out names and anything private.</p><p class="msg" id="rateM" role="status" hidden></p><button class="hot" id="rateGo">Send</button></form>
+  <div id="rateD"><button class="hot" id="rateS">Share your card</button><button id="rateC">Done</button></div></dialog>
 <dialog id="shareD" aria-label="Your card to share"><button class="icon" id="shareX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button><img id="shareI" alt=""><button class="hot" id="shareGo"></button><p class="note" id="shareN"></p><p class="msg" id="shareM" role="status" hidden></p><div class="pair"><button id="shareL">New card</button><button id="shareS">Save</button><button id="shareC">Copy link</button></div></dialog>
 <dialog id="invite" aria-labelledby="inviteH"><div class="ticket"><h2 id="inviteH">Scan to join</h2><div id="qr2"></div><div class="or"><span>OR</span></div><div class="pin"><p>Enter the pin at</p><b id="site2"></b><strong id="pin2" aria-label="Pin to join"></strong></div><div class="pair"><button class="copy" type="button"><svg class="i"><use href="#link-i"/></svg><span aria-live="polite">Copy invite</span></button><button id="inviteX">Close</button></div></div></dialog>
 <dialog id="menu" aria-labelledby="menuT"><div class="sheet">
@@ -533,14 +535,14 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <h2>Good to know</h2><ul class="rules"><li>You don't need a big screen. Everyone sees the card on their own phone.</li><li>The host can play too: on the same phone, or from their own phone when a laptop is the host.</li><li>Everyone picks the same number of songs. The host chooses how many.</li><li>Too long? The host can shorten the game at the start. Then the songs people ranked lowest stay out.</li><li>Whoever comes late can ask to join, and the host lets them in.</li><li>Whoever leaves takes their songs along, and can always come back.</li></ul>
   <h2>The format is open</h2><p>You can also ignore the color and guess something completely different.</p><p>Without points in the game, keep track in your notes, on paper, or don't keep track at all and just shout it out!</p></div>
   <div class="p-ideas"><dl><dt>Desert Island</dt><dd>You're going to a desert island and can only bring 10 songs. Drop them in and see if your friends really know you.</dd><dt>Guilty Pleasures</dt><dd>Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public. (Close circle only.)</dd><dt>All-time Favs</dt><dd>Drop your TOP 10 favorite songs EVER (no pressure). It can also be your 10 most played from last year, or just 10 songs you like right now.</dd><dt>Blast from the Past</dt><dd>Drop the bangers we have all somehow forgotten about.</dd><dt>Slept-on</dt><dd>Drop songs or artists that are criminally underrated but actually slap.</dd><dt>Artist Special</dt><dd>Going to a concert? Warm up by dropping your favorite songs by the artist, and see if your friends agree with you.</dd><dt>Movies and TV Shows</dt><dd>Drop an iconic movie or TV soundtrack that also hits hard beyond the screen.</dd><dt>Adult Time</dt><dd>Songs you would put on when... you know.</dd><dt>Gym PR</dt><dd>You have to set a PR (personal record) in the gym to save your life. What songs are blasting in your headphones?</dd><dt>Deep Cuts</dt><dd>Drop an OG or underrated track from a big artist, and see who's a real fan and who's just riding the hype. (Goes well with Artist Special.)</dd><dt>3AM Drive</dt><dd>The kind of music that makes you take an extra lap around the block just to finish the song.</dd><dt>Anything else</dt><dd>Do your thing, get creative with it!</dd></dl></div>
-  <div class="p-feedback"><form id="fbForm"><label class="f"><span id="fbQ"></span><textarea id="fbText" rows="5" maxlength="1000" placeholder="The pin was hard to read from the sofa" enterkeyhint="enter"></textarea></label><p class="note">It goes to the person who makes the game. Leave out names and anything private.</p><p class="msg" id="fbMsg" role="status" hidden></p><button class="hot" id="fbGo">Send feedback</button></form>
+  <div class="p-feedback"><form id="fbForm"><label class="f"><span>What should we fix, add or keep?</span><textarea id="fbText" rows="5" maxlength="1000" placeholder="The pin was hard to read from the sofa" enterkeyhint="enter"></textarea></label><p class="note">It goes to the person who makes the game. Leave out names and anything private.</p><p class="msg" id="fbMsg" role="status" hidden></p><button class="hot" id="fbGo">Send feedback</button></form>
   <div id="fbDone" role="status" hidden><h2 tabindex="-1" id="fbDoneT">Got it, thank you!</h2><p>That's how the next party gets better.</p><button class="hot" id="fbClose">Done</button><button class="bare" id="fbMore">Send something else</button></div></div>
   <div class="p-privacy"><p>No accounts, cookies or ads. Everything in a Bucket is encrypted on its way between phones, and only people in it can see names, photos and who dropped what. They are deleted with the Bucket. If you press Exit, or the host removes you, your photo and songs go before that.</p>
   <p>The encrypted copy passes through two public relays, HiveMQ and EMQX, which may keep it until the host deletes the Bucket.</p>
   <p>The game counts how it is used, like when a game starts and ends, which buttons are tapped, which songs are in a Bucket and how many people guessed right. It goes to PostHog in the EU. What you call your Bucket and the years or artist you pick as its theme are saved too, exactly as you typed it, so leave your name out if you don't want it there. It stays saved after the Bucket is deleted. Players' names, photos, searches, pins, what you guessed and who dropped which song are never part of it.</p>
   <p>In a game with points, everyone in the Bucket sees the guesses and the scores.</p>
   <p>At the end of a game you can share a picture with your own name, photo and result, or a line about the songs you dropped. It also shows the cover of one of your songs. It is made on your phone and goes nowhere until you share it. The host can share one with the names and points of the top three, or with numbers about all the songs, without photos.</p>
-  <p>Feedback is only sent when you press Send, or tap an answer to "How was the game?". It goes to PostHog too, together with the kind of phone or computer you use and a number for the game you were in. The person who makes the game reads it, with help from AI. Please leave out names and anything private.</p>
+  <p>Feedback is only sent when you press Send, or tap a face under "How was the game?". It goes to PostHog too, together with the kind of phone or computer you use and a number for the game you were in. The person who makes the game reads it, with help from AI. Please leave out names and anything private.</p>
   <p>The songs, clips and covers come from Apple, and song searches go there. The clips are 30-second previews, streamed from Apple and never saved by the game. Each one comes with a link to the song on Apple Music. They are only for private, non-commercial use. Previews provided courtesy of iTunes.</p>
   <p>The music before the game was made for Bopify with the AI model ACE-Step.</p>
   <p>AI requests go to Pollinations. Apple and MusicBrainz are used to check years. The photo on the start screen is by Singa Karaoke on Unsplash.</p>
@@ -804,29 +806,53 @@ $('mExit').onclick=()=>$('exit').click();
 /* ---------- feedback ----------
 Only sent when someone presses Send, or answers "How was the game?". It goes to the same place as the counting, but on its own, so the person gets to know if it did not arrive.
 With ?test it is sent too, marked as a test. What people write is never put on a page as code, only as text */
-let rating='',ratedGame=null,fbEvent=null,rateT=0;
-const ASK={'':'What should we fix, add or keep?','loved it':'Glad you did! What should we keep, or add?',ok:'What would make it better?','not for me':'Fair enough. What went wrong?'};
+let rating='',ratedGame=null,fbEvent=null,rateT=0,rateAt=0,rateE=null,rateOff=false,cardSeen=false;
+const NOT_SENT="That didn't send. Check your connection, or pause your ad blocker, and try again. Your text is still here.";
+const WRONG=['Too slow','Too long','Confusing','Too hard','The songs','Something broke'],ASK={'loved it':['What was best?',['The songs','The guessing','Who dropped what','Easy to start']],ok:['What could be better?',WRONG],'not for me':['What went wrong?',WRONG]};
 async function post(e){if(!COUNT.key)throw Error('no key');const c=new AbortController,t=setTimeout(()=>c.abort(),12000);
   try{if(!(await fetch(COUNT.url,{method:'POST',body:JSON.stringify({api_key:COUNT.key,batch:[e]}),credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal})).ok)throw Error('refused')}finally{clearTimeout(t)}}
 // the game it is about: the one that is open, or the one that just ended
 const gameNow=()=>room&&step!=='gone'?{room,role:isHost?'host':'guest'}:ratedGame;
-async function fbMake(event,more){const g=gameNow(),e=eventOf(event,g?.room,{...more,rating,test:TEST});if(g){e.properties.role=g.role;e.properties.bucket=await numberOf(g.room).catch(()=>'')}return e}
-function fbOpen(){$('fbQ').textContent=ASK[rating];$('fbForm').hidden=false;$('fbDone').hidden=true;say('fbMsg','')}
+async function fbMake(event,more){const g=gameNow(),e=eventOf(event,g?.room,{...more,test:TEST});if(g){e.properties.role=g.role;e.properties.bucket=await numberOf(g.room).catch(()=>'')}return e}
+function fbOpen(){$('fbForm').hidden=false;$('fbDone').hidden=true;say('fbMsg','')}
 $('fbText').oninput=()=>{fbEvent=null;say('fbMsg','')};
 $('fbForm').onsubmit=async e=>{e.preventDefault();const b=$('fbGo'),text=$('fbText').value.trim();if(b.disabled)return;if(!text){say('fbMsg','Write a few words first.');$('fbText').focus();return}
   b.disabled=$('fbText').readOnly=true;b.textContent='Sending';say('fbMsg','');
   try{fbEvent||=await fbMake('feedback',{text});await post(fbEvent); // a second try sends the same event, so it is only counted once
-    fbEvent=null;rating='';$('fbText').value='';$('fbForm').hidden=true;$('fbDone').hidden=false;$('fbDoneT').focus({preventScroll:true})}
-  catch{say('fbMsg',"That didn't send. Check your connection, or pause your ad blocker, and try again. Your text is still here.")}
+    fbEvent=null;$('fbText').value='';$('fbForm').hidden=true;$('fbDone').hidden=false;$('fbDoneT').focus({preventScroll:true})}
+  catch{say('fbMsg',NOT_SENT)}
   finally{b.disabled=$('fbText').readOnly=false;b.textContent='Send feedback'}};
 $('fbClose').onclick=()=>$('menu').close();$('fbMore').onclick=()=>{fbOpen();$('fbText').focus()};
-// asked once per game, and only after a real one: at least three songs. A game that was answered or closed is not asked about again
-function askRate(box,before,ms=0){clearTimeout(rateT);const g=gameNow();if(!g||load('rated','')===g.room)return;
-  const ask=()=>{if(showing)return rateT=setTimeout(ask,4000);ratedGame=g;box.insertBefore($('rate'),before);$('rate').hidden=false;track('rating_asked')};rateT=setTimeout(ask,ms)}
-function hideRate(){clearTimeout(rateT);$('rate').hidden=true}
-function rated(){save('rated',ratedGame?.room||'');hideRate()}
-$('rateX').onclick=()=>{track('rating_closed');rated()};
-for(const b of document.querySelectorAll('[data-rate]'))b.onclick=async()=>{rating=b.dataset.rate;rated();panel('feedback');try{await post(await fbMake('feedback_rating',{}))}catch{}};
+// asked once per game, and only after a real one: at least three songs. A game that was answered or closed is not asked about again.
+// It waits for the winners, for an open card to share, and for someone who is looking at another app
+function askRate(ms){clearTimeout(rateT);const g=gameNow();if(!g||load('rated','')===g.room)return;let left=ms;
+  const wait=()=>{left=showing?ms:document.hidden||document.querySelector('dialog[open]')?Math.max(left,2500):left-500;if(left>0)return rateT=setTimeout(wait,500);
+    ratedGame=g;rating='';rateStep('A','How was the game?');const d=$('rate'),was=document.activeElement,corner=isHost&&!!room&&wideScreen.matches;d.classList.toggle('corner',corner);rateAt=Date.now();
+    d.style.zoom='';if(corner){onTicket();d.show();was?.focus({preventScroll:true})}else{d.showModal();$('rateT').focus({preventScroll:true})}track('rating_asked')};rateT=setTimeout(wait,500)}
+// on a laptop it lies on the lower part of the card with the QR code, just as wide
+function onTicket(){const d=$('rate'),t=document.querySelector('.ticket').getBoundingClientRect(),z=+getComputedStyle($('host')).zoom||1;d.style.zoom=z;for(const[k,v]of[['l',t.left],['b',innerHeight-t.bottom],['w',t.width]])d.style.setProperty('--'+k,Math.round(v/z)+'px')}
+addEventListener('resize',()=>{if($('rate').open&&$('rate').classList.contains('corner'))onTicket()});
+// one step at a time: A the three faces, F what was good or bad, D thanks
+function rateStep(k,title){for(const x of'AFD')$('rate'+x).hidden=x!==k;$('rateT').textContent=title}
+// a new round or a closed Bucket doesn't take the question away from someone who is answering it. On the host's laptop it does, unless they have written something: the QR code is under it
+function hideRate(){clearTimeout(rateT);if(!$('rate').open||rating&&(!isHost||$('rateText').value))return;rateOff=true;$('rate').close()}
+$('rate').onclose=()=>{if(!rateOff&&$('rateD').hidden)track('rating_closed',{step:rating?2:1});if(!rateOff)save('rated',ratedGame?.room||'');rateOff=false;rating='';rateE=null;$('rateText').value=''};
+$('rateX').onclick=$('rateC').onclick=()=>$('rate').close();
+$('rate').onclick=e=>{if(e.target===$('rate')&&!$('rate').classList.contains('corner')&&Date.now()-rateAt>600){const b=$('rate').getBoundingClientRect();if(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right)$('rate').close()}};
+// it can come up under a thumb that was on its way to another button, so the first moment doesn't count
+for(const b of document.querySelectorAll('[data-rate]'))b.onclick=async()=>{if(Date.now()-rateAt<600)return;rating=b.dataset.rate;save('rated',ratedGame?.room||'');say('rateM','');
+  $('rateP').replaceChildren(...ASK[rating][1].map(t=>{const c=el('button',{type:'button',textContent:t});c.setAttribute('aria-pressed','false');c.onclick=()=>{c.setAttribute('aria-pressed',String(c.getAttribute('aria-pressed')!=='true'));rateE=null;say('rateM','')};return c}));
+  rateStep('F',ASK[rating][0]);$('rateT').focus({preventScroll:true});try{await post(await fbMake('feedback_rating',{rating}))}catch{}};
+$('rateText').oninput=()=>{rateE=null;say('rateM','')};
+$('rateF').onsubmit=async e=>{e.preventDefault();const b=$('rateGo'),text=$('rateText').value.trim(),about=[...$('rateP').querySelectorAll('[aria-pressed=true]')].map(c=>c.textContent),mineNow=rateAt;if(b.disabled)return;if(!text&&!about.length)return (say('rateM','Tap an answer or write a few words first.'),b.scrollIntoView({block:'nearest'}));
+  b.disabled=$('rateText').readOnly=true;b.textContent='Sending';say('rateM','');
+  try{rateE||=await fbMake('feedback',{text,about,rating});await post(rateE);if(!$('rate').open||rateAt!==mineNow)return;
+    const card=!cardSeen&&(isHost?!!room&&mySelf()&&overNow():endCard);rateE=null;$('rateText').value='';$('rateS').hidden=!card;$('rateC').className=card?'':'hot';rateStep('D','Got it, thank you!');$('rateT').focus({preventScroll:true})}
+  catch{say('rateM',NOT_SENT);b.scrollIntoView({block:'nearest'})}
+  finally{b.disabled=$('rateText').readOnly=false;b.textContent='Send'}};
+$('rateS').onclick=()=>{$('rate').close();isHost?shareMine():openShare(endCard)};
+// the sheet stays above the keyboard on phones that lay the keyboard over the page
+if(window.visualViewport){const lift=()=>$('rate').style.setProperty('--kb',Math.max(0,Math.round(innerHeight-visualViewport.height-visualViewport.offsetTop))+'px');for(const e of['resize','scroll'])visualViewport.addEventListener(e,lift)}
 // the whole name must be readable: shrink the text until it fits the space it has
 function fit(e){if(!e.clientWidth)return;e.style.fontSize='';let f=parseFloat(getComputedStyle(e).fontSize);while(f>12&&(e.scrollWidth>e.clientWidth||e.scrollHeight>46))e.style.fontSize=(f-=.5)+'px'}
 const fitName=()=>{fit($('bucketName'));fit($('gName'));if($('menu').open)fit($('menuT'))};addEventListener('resize',fitName);document.fonts?.ready.then(fitName);
@@ -1174,7 +1200,7 @@ $('play').onclick=toggle;
 // a second tap right after a new song came in, or right as its music starts, would give it away, so it doesn't count
 function turnCard(auto){auto=auto===true;const on=!shown,first=on&&!revealed;if(dealing||first&&Date.now()-musicT<600||!on&&justTurned())return;if(opening)return playNow();clearTimeout(autoT);flip(on);swish();
   if(first){revealed=Date.now();closeRound();drawPts()}track(on?'card_revealed':'card_hidden',{...songNow(),...(first?{by_itself:auto}:{})});hostShows=on;if(first)clock();fresh();tell(0);if(on){save('turned',1);nudge(false);tourReveal()}buttons();
-  if(first&&!scored()&&!remaining().length&&played.length>2)askRate(document.querySelector('.game'),document.querySelector('.dock'),20000)}
+  if(first&&!scored()&&!remaining().length&&played.length>2)askRate(12000)}
 $('flip').onclick=$('show').onclick=()=>cur?turnCard():draw(); // before the first song the big card starts the game too
 // after the last song the big button is Share. A second tap on Reveal must not open it
 const overNow=()=>!!cur&&!stage&&shown&&!scored()&&!remaining().length;
@@ -1184,7 +1210,7 @@ $('next').onclick=()=>stage==='end'?Date.now()-stageAt>600&&shareMine():stage?on
 let rd=0;const ofRound=o=>(+o.rd||0)===rd;
 function nextGame(){hideRate();nudge(false);flushLeft();track('new_round',{round:rd+2,songs:played.length,people:around().length});
   for(const i of[...Object.keys(songs),...Object.values(asks).flatMap(a=>Object.keys(a.s))])wipe('/s/'+i);freshSongs();if(pts)for(const p in people)wipe('/g/'+p);const playing=plays();
-  save('rd:'+room,++rd);songs={};played=[];turns={};doneIn={};mine=[];picks=[];rounds=[];round=null;cur=upcoming=null;revealed=0;endCard=null;audio.pause();
+  cardSeen=false;save('rd:'+room,++rd);songs={};played=[];turns={};doneIn={};mine=[];picks=[];rounds=[];round=null;cur=upcoming=null;revealed=0;endCard=null;audio.pause();
   for(const[k,v]of[['songs',songs],['played',played],['turns',turns],['ready',doneIn],['mine',mine],['picks',picks],['done',0]])save(k+':'+room,v);keepRounds();
   setStage('');run++;last?.cancel();last=null;dealing=false;side(false);$('title').textContent='';clock();idle('');openHost();tell(0);if(playing){newStay();sendMe();playToo()}}
 // a player's side of it. Who is still picking songs keeps them, and so does who was waiting for the host's yes: nobody has to ask in a new round
@@ -1291,7 +1317,7 @@ function endRoom(){hideRate();const g=played.length>2&&load('rated','')!==room&&
   for(const t of[...Object.keys(songs).map(i=>'/s/'+i),...Object.values(asks).flatMap(a=>Object.keys(a.s).map(i=>'/s/'+i)),...Object.keys({...people,...photos,...blocked}).flatMap(i=>['/p/'+i,'/k/'+i]),...(pts?Object.keys(people).map(i=>'/g/'+i):[])])wipe(t);setStage('');pts=false;rounds=[];round=null;drawPts();
   const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;ours=true;band();clearTimeout(tellT);stopWait();say('net','');setTimeout(()=>old.forEach(c=>c.end()),8000);
   try{localStorage.removeItem('host');for(const k of['songs','photos','people','ready','blocked','played','turns','years','mine','picks','joined','done','bname','code','points','rounds','albums','know','guess','stay','stays','each','kinds','off','theme','rd','bench','asks','letIn','wereIn','asked'])localStorage.removeItem(k+':'+was)}catch{}
-  landing();if(g){ratedGame=g;askRate($('land'),null,600)}}
+  landing();if(g){ratedGame=g;askRate(600)}}
 // party covers behind the start screen, 1970s to 2020s, mixed with Icelandic ones. Shown from Apple's own servers, like the covers in the game
 const COVERS=`Music125/v4/69/4d/b4/694db440-1fdd-0112-16a0-ae501501cb32/14UMGIM07610.rgb.jpg Music112/v4/0c/f3/fe/0cf3fea7-5d28-d10f-93a8-f2188866b68d/5690738001322_Cover.jpg Music115/v4/ee/49/ac/ee49accc-78bd-bcdb-1aff-c40c1ac3ccc4/074643959520.jpg Music221/v4/88/85/6e/88856e99-7323-7737-3634-435da9fcefa0/13UABIM59225.rgb.jpg Music122/v4/92/5d/89/925d89ee-fd6f-46e6-32eb-ef61ef8d80bf/5690738058586_Cover.jpg Music115/v4/ab/f6/3d/abf63d25-a582-a1ef-dcc1-65dcda1ecbcb/mzi.klximtlq.jpg Music211/v4/73/27/6d/73276d48-69bd-d691-15df-b2d606cb5784/5056167123125.jpg Music123/v4/6f/ab/10/6fab1076-6c3c-7346-5003-fe902066e2d5/07UMGIM07720.rgb.jpg Music122/v4/6a/6a/83/6a6a8324-100a-1513-09d6-289bb5bc7933/5690738631123_Cover.jpg Music211/v4/00/17/f2/0017f24f-e580-b77a-71a8-1bc7b75881bf/603497822065.jpg Music/72/5b/84/mzi.cpvzvkqh.jpg
 Music211/v4/10/07/f5/1007f5f4-71b2-6ba1-65e0-52e75b450980/602567826309_Cover.jpg Music116/v4/58/30/6e/58306e6c-deba-df87-423b-07c0a5fca918/075596146869.jpg Features115/v4/ac/53/e6/ac53e697-0950-c70c-30eb-da54d8fad9f3/dj.zlkkztnc.jpg Music125/v4/e3/47/a0/e347a0cc-87ce-5d05-d560-176c7d48f66e/075679904119.jpg Music/v4/e1/72/17/e172179e-52b4-41ec-9e53-63ad934614d1/5053760001867_Cover.jpg Music115/v4/8a/8c/13/8a8c13e0-06af-1710-7b7d-ebec65fb8361/074643893022.jpg Music/03/c5/d4/mzi.ldvrmhxt.jpg Music122/v4/89/43/4e/89434eea-4db5-d26f-60f1-8b9dff8054a8/5690713205622_Cover.jpg Music115/v4/e8/43/5f/e8435ffa-b6b9-b171-40ab-4ff3959ab661/886443919266.jpg Music124/v4/3a/1a/38/3a1a38cc-48d1-efb2-9657-31f6844f44f7/724353767051.jpg Music/7d/c0/2e/mzi.pgtvrozl.jpg Music115/v4/86/b5/25/86b525b1-bff1-4bf6-6112-531251b3d672/dj.hthdmusj.jpg
@@ -1335,14 +1361,14 @@ function setStep(st){if(step==='gone')return;if(st!=='gone')st=load('done:'+room
 // phone back button steps back through the screens instead of leaving
 function goStep(st){history.pushState({st},'');setStep(st)}
 addEventListener('popstate',e=>{if(!room)return e.state?.st==='mix'&&$('bname').value?mixing():/create|mix/.test(e.state?.st)?creating():landing();if(isHost){if(step)e.state?.st?setStep(e.state.st):backToHost();return}if(room&&step&&step!=='gone')setStep(e.state?.st||(load('done:'+room,0)?'in':'welcome'))});
-function gone(t,p,out){$('again').textContent='Join again';if(!endCard&&!out&&mine.length&&info.at>2&&!/removed/.test(t))endCard=tasteCard();track('thrown_out',{why:out?/removed/.test(t)?'removed by host':'not let in':'Bucket deleted'});setStep('gone');if(!out)save('in',null);$('invite').close();if($('sure').open)$('sure').close();$('again').hidden=!out;awake();$('goneT').textContent=t;$('goneP').textContent=p;$('goneShare').hidden=!endCard;$('own').className=endCard||out?'':'hot';hideRate();if(info.at>2&&!/removed/.test(t)){ratedGame={room,role:'guest'};askRate($('add'),document.querySelector('.foot.s-gone'),600)}for(const k of['joined','done','asked'])save(k+':'+room,0);if(out)return;mine=[];picks=[];keep();save('mine:'+room,mine)}
+function gone(t,p,out){$('again').textContent='Join again';if(!endCard&&!out&&mine.length&&info.at>2&&!/removed/.test(t))endCard=tasteCard();track('thrown_out',{why:out?/removed/.test(t)?'removed by host':'not let in':'Bucket deleted'});setStep('gone');if(!out)save('in',null);$('invite').close();if($('sure').open)$('sure').close();$('again').hidden=!out;awake();$('goneT').textContent=t;$('goneP').textContent=p;$('goneShare').hidden=!endCard;$('own').className=endCard||out?'':'hot';hideRate();if(info.at>2&&!/removed/.test(t)){ratedGame={room,role:'guest'};askRate(600)}for(const k of['joined','done','asked'])save(k+':'+room,0);if(out)return;mine=[];picks=[];keep();save('mine:'+room,mine)}
 function kicked(){for(const s of mine)wipe('/s/'+s.i);wipe('/p/'+pid);backToPicks();endCard=null;gone('You were removed','The host took you and your songs out of this Bucket. You can join again. Your phone kept your picks.',true)}
 let newsV=0;
 // the search box gets a solid backing, up behind the clock, only once songs slide under it
 addEventListener('scroll',()=>$('guest').classList.toggle('stuck',document.querySelector('.find').getBoundingClientRect().top<70&&scrollY>40),{passive:true});
 function news(o){if(o.end)return gone('The host deleted this Bucket','All songs and photos in it are gone. Thanks for playing! You can create your own Bucket now.');
   if(+o.v<newsV)return;newsV=+o.v||0; // two relays bring the same news, sometimes in the wrong order
-  roundOf(o);if(o.at==1)endCard=null;
+  roundOf(o);if(o.at==1){endCard=null;cardSeen=false}
   const each=Math.min(MOST,Math.max(0,Math.floor(+o.set)||0));if(each)save('each:'+room,each);const th=cleanTheme(o.th);save('theme:'+room,th);
   info={set:each,th,off:o.off,go:!!o.go,cut:str(o.cut,20),n:+o.n||0,p:+o.p||0,at:+o.at||0,b:str(o.b,28),pin:/^\d{6}$/.test(o.pin)?o.pin:'',live:o.live&&typeof o.live==='object'?o.live:null,
     who:(Array.isArray(o.who)?o.who:[]).slice(0,40).map(e=>({p:str(e?.p,20),n:str(e?.n,24),in:!!e?.in})),say:(Array.isArray(o.say)?o.say:[]).slice(0,20).map(t=>str(t,60)),pt:cleanPt(o.pt)};drawNews()}
@@ -1355,13 +1381,13 @@ function drawNews(){
 // the player's card follows the host's: same color, same number, spinning while the song plays, and turned when the host turns it
 let liveQ=null,beatT=0,rateQ=null;
 function drawLive(){const L=info.live,on=!!info.at;$('guest').toggleAttribute('data-live',on);
-  if(!on){endBits();liveQ=null;run++;last?.cancel();last=null;side(false);cur=null;clearInterval(beatT);$('card').classList.remove('on');lobby();if(step==='in')askFaces(info.who.slice(0,SEATS).map(e=>e.p));return}
+  if(!on){endBits();rateQ=null;hideRate();liveQ=null;run++;last?.cancel();last=null;side(false);cur=null;clearInterval(beatT);$('card').classList.remove('on');lobby();if(step==='in')askFaces(info.who.slice(0,SEATS).map(e=>e.p));return}
   const q=L?.q||info.at,back=L?.r&&typeof L.r==='object'?L.r:null;
   opening=!!L?.w&&!back;if(!opening&&q===liveQ)settle();
   if(q!==liveQ){const first=liveQ===null;liveQ=q;cur=null;deal(null,()=>{bopNo();$('title').textContent='';paintKind(L?.c)},first?'':'x').then(()=>{if(q===liveQ)turnLive(q)})}
   else{bopNo();turnLive(q)}
   endBits();
-  if(info.pt?stage==='end':back&&info.at>2&&info.at>=info.n){if(rateQ!==q){rateQ=q;askRate($('add'),null,20000)}}else{rateQ=null;hideRate()}
+  if(info.pt?stage==='end':back&&info.at>2&&info.at>=info.n){if(rateQ!==q){rateQ=q;askRate(info.pt?8000:12000)}}else{rateQ=null;hideRate()}
   spinLive(L);if(!back)return;fetchFaces(back)}
 function turnLive(q){const r=info.live?.r;if(dealing||q!==liveQ)return;if(!r){if(shown)flip(false);return}if(shown&&cur)return;
   const s=cur={t:str(r.t,200),a:str(r.a,200),al:str(r.al,200),y:str(r.y,4),art:okUrl(r.art),u:okStore(r.u),names:(Array.isArray(r.names)?r.names:[]).slice(0,9).map(x=>str(x,24)),pids:(Array.isArray(r.pids)?r.pids:[]).slice(0,3).map(x=>str(x,20))};
@@ -1412,7 +1438,7 @@ $('again').onclick=()=>{skipInvite(room);location.reload()};
 $('own').onclick=()=>{location.href=location.pathname+(TEST?'?test':'')};
 $('leave').onclick=async()=>{if(isHost)return backToHost();const n=mine.length,b=$('leave');if(b.disabled)return;
   if(step==='in'&&!await sure('Exit '+(info.b||'this Bucket')+'?',(n?(n===1?'Your song leaves':'Your '+n+' songs leave')+' with you. ':'')+'You can join again any time.'+(n?' Your phone keeps your picks.':''),'Exit','Stay'))return;
-  track('guest_left',{step,songs:n});flush();if(load('joined:'+room,0)){b.disabled=true;b.textContent='Leaving';await goodbye()}location.href=location.pathname+(TEST?'?test':'')};
+  const ask=step==='in'&&info.at>2;track('guest_left',{step,songs:n});flush();if(load('joined:'+room,0)){b.disabled=true;b.textContent='Leaving';await goodbye()}if(ask)try{sessionStorage.setItem('left',room)}catch{}location.href=location.pathname+(TEST?'?test':'')};
 $('take').onclick=()=>$('cam').click();$('upload').onclick=()=>$('file').click();
 if(matchMedia('(pointer:fine)').matches){$('take').hidden=true;$('photoBtns').style.gridTemplateColumns='1fr';$('upload').className='hot'}else $('take').className='hot';
 document.querySelector('.s-welcome').prepend(document.querySelector('.fan').cloneNode(true));
@@ -1723,7 +1749,7 @@ function resultOf(e,l){const p=e.p,mine=rounds.filter(r=>r.here.includes(p)).map
 function setStage(v){if(v===stage)return;stage=v;stageAt=Date.now();clearInterval(stageT);if(!v){stopShow();showS=null;drawBoard();return}
   if(v==='board')left5=remaining().length?8:0;if(left5&&v==='board'){stageT=setInterval(()=>{if(document.hidden)return;if(--left5<1){clearInterval(stageT);onward()}else buttons()},1000)}
   shownAll=0;if(v==='end'){pod=podSongs();track('podium',{people:standings().length,songs:rounds.length})}
-  const keys=[$('next'),$('next2')].includes(document.activeElement);drawBoard();drawHost();tell(0);if(v==='end'&&!showing&&played.length>2)askRate(document.querySelector('.game'),$('guess'),20000);if(keys)$(showing?'skip':!wideScreen.matches?'next':v==='end'?'shareB':'onB').focus({preventScroll:true})}
+  const keys=[$('next'),$('next2')].includes(document.activeElement);drawBoard();drawHost();tell(0);if(v==='end'&&!showing&&played.length>2)askRate(8000);if(keys)$(showing?'skip':!wideScreen.matches?'next':v==='end'?'shareB':'onB').focus({preventScroll:true})}
 const wideScreen=matchMedia('(min-width:860px) and (min-height:501px)');
 const onText=()=>remaining().length?'Next song'+(left5?' in '+left5:''):'See the results',shareText=()=>mySelf()?'Share your card':'Share the result';
 // when the game is over there are two big buttons: Share and a new round. On a laptop both are on the card. On a phone Share is where the big button always is, and the new round comes under it
@@ -1851,7 +1877,7 @@ function toss(box){const L=el('div',{className:'air'});L.setAttribute('aria-hidd
 function endShow(){if(!showing)return;const own=isHost&&pod.find(x=>x.n===1)?.s;stopShow();stageAt=Date.now();
   if(own){if(loaded!==own){loaded=showS=own;audio.src=own.p;if(sound)turnTo(volume(own),0);fading=false;wanted=true;if(sound)fade(0,1,.3);audio.play().catch(()=>{})}else if(sound&&!audio.paused)fade(null,1,.2)}else if(isHost&&loaded){wanted=false;audio.pause()}
   const pt=nowPt();if(!pt)return;shownAll=1;drawBoard();
-  if(isHost){tell(0);buttons();if(showK&&(document.activeElement===document.body||document.activeElement===$('skip')))$(wideScreen.matches?'shareB':'next').focus({preventScroll:true});if(played.length>2)askRate(document.querySelector('.game'),$('guess'),20000)}drawPts()}
+  if(isHost){tell(0);buttons();if(showK&&(document.activeElement===document.body||document.activeElement===$('skip')))$(wideScreen.matches?'shareB':'next').focus({preventScroll:true});if(played.length>2)askRate(8000)}drawPts()}
 function podium(l,first){const by=n=>l.filter(e=>e.s>0&&placeOf(e,l)===n),order=[2,1,3].filter(n=>by(n).length),k=JSON.stringify([l.map(e=>[e.p,e.s,!!photos[e.p]]),stageAt]),move=$('podium').dataset.at!==String(stageAt)&&!still.matches;
   if($('podium').dataset.k===k&&$('podium').firstChild)return;$('podium').dataset.k=k;$('podium').dataset.at=stageAt;$('boardT').textContent=listOf(first)+(first.length>1?' win':' wins');
   const s=(isHost?pod.map(x=>({n:x.n,...x.s,u:storeOf(x.s)})):nowPt()?.pod||[]).find(x=>x.n===1);$('nowOn').hidden=!s;if(s)$('nowOn').replaceChildren(...credit(s).childNodes);
@@ -1923,7 +1949,7 @@ const factsOf=(c,k)=>c.facts||[['Points',String(c.e.s)],['Guessed right',c.r+' o
 const handheld=()=>matchMedia('(pointer:coarse)').matches;
 const canShare=f=>{try{return!!navigator.canShare?.({files:[f]})}catch{return false}};
 // the picture is ready before anyone presses Share: an iPhone only opens its share sheet straight from a tap
-async function openShare(c){shareC=c;shareAt=0;shareF=null;const own=c.e||c.face;shareS4=c.name||c.e?shuffle((own?mine:Object.values(songs).filter(s=>!bench[s.i])).filter(s=>okUrl(s.art))):[];say('shareM','');$('shareL').hidden=!(c.say?.length>1||shareS4.length>1);if(!$('shareD').open)$('shareD').showModal();track('card_opened',{of:c.e||c.face?'player':'game',points:!c.name});await makeShare()}
+async function openShare(c){shareC=c;shareAt=0;shareF=null;const own=c.e||c.face;shareS4=c.name||c.e?shuffle((own?mine:Object.values(songs).filter(s=>!bench[s.i])).filter(s=>okUrl(s.art))):[];say('shareM','');$('shareL').hidden=!(c.say?.length>1||shareS4.length>1);if(!$('shareD').open)$('shareD').showModal();cardSeen=true;track('card_opened',{of:c.e||c.face?'player':'game',points:!c.name});await makeShare()}
 async function makeShare(){const id=++shareN,c=shareC,b=$('shareGo');b.disabled=true;b.textContent='Making your card';$('shareS').disabled=true;let blob=null;const line=c.say?.[shareAt%c.say.length]||'',about=shareS4.find(s=>line.includes(s.t.replace(FEAT,'').slice(0,30))),s=about||shareS4[shareAt%(shareS4.length||1)];
   try{blob=await paintCard(c,line,s,shareAt%2)}catch{}if(id!==shareN)return;
   if(!blob){b.textContent='Share';return say('shareM','The picture could not be made. Close this and try again.')}
@@ -2076,7 +2102,7 @@ function nudge(on){clearTimeout(nudgeT);$('card').classList.remove('nudge');if(o
 
 /* ---------- boot ---------- */
 lateBye().catch(()=>{});
-if(!room)landing();
+if(!room){landing();try{const r=sessionStorage.getItem('left');if(r){sessionStorage.removeItem('left');ratedGame={room:r,role:'guest'};askRate(600)}}catch{}}
 else{if(isHost){wall(400);openOld();openHost();checkYears()}
   else{wall(200);rd=load('rd:'+room,0);$('live').append($('card').parentNode);$('live').after($('guess'));show('guest');if(load('joined:'+room,0)&&mine.length&&!isAsking())save('done:'+room,1);setStep(load('done:'+room,0)?'in':load('joined:'+room,0)?'songs':'welcome');drawNews();
     try{if(sessionStorage.getItem('typed')===room){sessionStorage.removeItem('typed');if(step==='welcome'&&load('name',''))setStep('name')}}catch{}}connect()}
