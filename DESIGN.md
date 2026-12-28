@@ -237,7 +237,7 @@ One question per screen, and one clear next step, always at the bottom on a phon
 - **Phone** (up to 859px wide): one column, at most 500px wide, 16px side margin plus the safe areas. Header 48px, then the card or content, then the main button at the bottom. Everything that isn't the next step goes in the menu.
 - **Phone header during a game:** Bucket name on the left, with "3 people, 3 songs" under it until the first song. On the right "QR" (only once a song has played), the feedback button (a speech bubble) and the menu button. On the QR card the menu button becomes an X.
 - **Player's phone, once in:** the Bucket name on the left (up to two lines), then "QR", the feedback bubble and "Exit". Below it only the card.
-- **Laptop** (from 860px wide and 501px high): two big cards, the song card and the join card, and one slim 44px bar on top with small controls. The cards are read from across the room; the bar only by the person at the laptop.
+- **Laptop** (from 860px wide and 501px high): two big cards, the song card and the join card, and one slim 44px bar on top with small controls: the name on the left, the links and full screen on the right, and pause in the corner. No empty gap between them. Skip only shows while people guess, to the left of the links, so nothing in the bar moves when it comes and goes. The cards are read from across the room; the bar only by the person at the laptop.
 - **TV** (from 1800 by 900): the laptop layout, 1.5 times bigger.
 - **Phone held sideways** (up to 500px high): two columns, tighter.
 - **Gaps:** 12px between blocks, 8 to 10px between controls that belong together, 14 to 20px inside boxes.
