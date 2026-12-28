@@ -478,7 +478,9 @@ Cream. "Scan to join", QR in ink, a line with the "OR" pill, "Enter the pin at",
 
 - **The way in** is on every screen, in the top right corner or among the page links, and always called "Feedback". Quiet: a text button, or the speech bubble icon button where space is short. It never floats over the game.
 - **The page** has one text field and one button. If sending fails, the text stays and the message says what to do.
-- **"How was the game?"** is a small light purple card with three equal answers and an X. It comes once per game, 20 seconds after the last reveal, so sharing comes first, or when the Bucket is gone, on the host's screen and on every player's phone. It never covers a button and never stops the game.
+- **"How was the game?"** comes up by itself once per game, after at least three songs: 8 seconds after the winners, 12 seconds after the last reveal in a game without points, or on the start screen for someone who left without an answer. It waits while a card to share is open. On phones it is a light purple sheet from the bottom. On the host's laptop it lies on the join card, just as wide, so it never covers the winners or a button.
+- **Three steps, one at a time.** Three equal faces (drawn lines, never emoji), saved with the first tap. Then one question that fits the answer, with things to tap and a field for own words. Then thanks, with "Share your card" if they haven't seen it. The X closes it at any step, and a closed question isn't asked again.
+- **It never takes words away.** A new round or a closed Bucket leaves the sheet open for someone who is answering.
 
 ### Messages
 
