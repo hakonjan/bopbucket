@@ -79,7 +79,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 #create{min-height:100vh;min-height:100dvh;max-width:500px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-rows:auto 1fr}
 /* one column on a phone. From 860px on, the name and the numbers stand beside the list, so everything is in view */
 #createForm{display:grid;align-content:start;gap:16px;padding-top:12px}#createForm h1{font-size:32px}#createForm .top,#createForm .go{display:grid;gap:12px}#createForm .top p:not(.msg){color:var(--soft);text-wrap:pretty}#createForm #bnameN{font-size:14px;line-height:1.3;margin:-4px 0 0 2px}#createForm input{font-size:20px;min-height:60px;padding-inline:18px}#createForm .go button{width:100%}
-@media(min-width:860px) and (min-height:501px){#create#create{max-width:980px}#createForm{align-content:safe center;grid-template:auto auto auto auto/minmax(0,1fr) minmax(0,1fr);gap:20px 40px;padding-bottom:6dvh}#createForm h1{font-size:40px}#createForm .top{gap:16px}#createForm .top p:not(.msg){font-size:19px}#createForm>.asks{grid-area:1/2/5/3;grid-template-rows:auto 1fr}#createForm>.go{grid-area:4/1}#asksK.qs{grid-template-columns:1fr;gap:10px}#createForm .q button.on-off{min-height:58px;height:100%;font-size:19px}}/* a TV is read from the sofa */@media(min-width:1800px) and (min-height:900px){#create#create{zoom:1.35;min-height:calc(100dvh/1.35)}}
+@media(min-width:860px) and (min-height:501px){#create#create{max-width:980px}#createForm{align-content:safe center;grid-template:auto auto auto auto auto/minmax(0,1fr) minmax(0,1fr);gap:18px 40px;padding-bottom:6dvh}#createForm h1{font-size:40px}#createForm .top{gap:16px}#createForm .top p:not(.msg){font-size:19px}#createForm>.asks{grid-area:1/2/6/3;grid-template-rows:auto 1fr}#createForm>.go{grid-area:5/1}#asksK.qs{grid-template-columns:1fr;gap:10px}#createForm .q button.on-off{min-height:58px;height:100%;font-size:19px}}/* a TV is read from the sofa */@media(min-width:1800px) and (min-height:900px){#create#create{zoom:1.35;min-height:calc(100dvh/1.35)}}
 #mix{height:100vh;height:100dvh;max-width:640px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));display:grid;grid-template-rows:48px minmax(0,1fr) auto;gap:12px}
 .tracks{min-height:0;overflow-y:auto;display:grid;align-content:start;gap:10px}#mixIntro{display:grid;gap:14px;align-content:end}.tracks:has(#mixIntro:not([hidden])){align-content:safe end;gap:0}
 @media not all and (orientation:landscape) and (max-height:500px){#mix:has(#mixIntro:not([hidden])){grid-template-rows:48px minmax(0,1fr) auto minmax(0,.45fr)}}
@@ -89,7 +89,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 #mixList.hush .t,#mixList.hush .y{filter:blur(9px);user-select:none}#mixList.hush img{filter:blur(14px)}
 #mixList .y{font-weight:800;font-variant-numeric:tabular-nums}
 .composer{display:grid;gap:10px}@media(max-height:530px){.tweak{display:none!important}.composer{gap:8px}#createForm h1{font-size:24px}#createForm input{min-height:50px}#create{padding-block:6px}}
-/* sideways the name and the numbers stand beside the list too */@media(orientation:landscape) and (max-height:500px){#create#create{max-width:760px}#createForm{grid-template:auto auto auto auto 1fr/minmax(0,1fr) minmax(0,1fr);gap:10px 14px;padding-top:0}#createForm .each{padding-left:14px}#createForm>.asks{grid-area:1/2/6/3;align-content:start}#createForm>.go{grid-area:4/1}}
+/* sideways the name and the numbers stand beside the list too */@media(orientation:landscape) and (max-height:500px){#create#create{max-width:760px}#createForm{grid-template:auto auto auto auto auto 1fr/minmax(0,1fr) minmax(0,1fr);gap:10px 14px;padding-top:0}#createForm .each{padding-left:14px}#createForm>.asks{grid-area:1/2/7/3;align-content:start}#createForm>.go{grid-area:5/1}}
 #aiForm{display:flex;gap:8px}#aiForm .icon{width:54px;height:54px;border-radius:16px;background:var(--card);color:var(--ink)}
 .composer .tweak{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.tweak button{flex:none}
 .count{display:grid;grid-template-columns:auto repeat(4,1fr);gap:8px;align-items:center;font-weight:700}.count span{padding-right:6px;color:var(--soft)}.count button{min-height:44px;padding:0;border-radius:12px}.count button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
@@ -107,6 +107,11 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
   <header class="head"><button class="icon" id="createBack" aria-label="Back"><svg class="i"><use href="#back-i"/></svg></button><span class="loud"></span><button class="icon tune" type="button"></button><button class="bare" data-page="feedback">Feedback</button></header>
   <form id="createForm"><div class="top"><h1>Name your Bucket</h1><p>Players drop songs into the Bucket, then guess what plays and who dropped it.</p><input id="bname" placeholder="Friday party" maxlength="24" autocomplete="off" aria-label="Name of your Bucket" aria-describedby="bnameN" enterkeyhint="go"><p class="note" id="bnameN">The person who makes the game sees this name.</p><p class="msg" id="cmsg" role="status" hidden></p></div>
   <div class="each" role="group" aria-labelledby="eachT"><p><b id="eachT">Songs per player</b><small id="paceT"></small></p><button type="button" class="icon" id="eachLess" aria-label="Fewer songs"><svg class="i"><use href="#minus-i"/></svg></button><output id="eachN" aria-live="polite"></output><button type="button" class="icon" id="eachMore" aria-label="More songs"><svg class="i"><use href="#plus-i"/></svg></button></div>
+  <div class="theme" role="group" aria-labelledby="themeT"><b id="themeT">Theme</b><div class="pick four" id="themeK" role="radiogroup" aria-labelledby="themeT"></div>
+    <div id="thYears" hidden><div class="decs" id="thDecs" role="group" aria-label="Decades"></div><div class="span"><label for="thFrom">From</label><select id="thFrom"></select><label for="thTo">to</label><select id="thTo"></select></div></div>
+    <div id="thArtist" hidden><input id="thA" type="search" placeholder="Search artist" maxlength="60" autocomplete="off" aria-label="Search artist" enterkeyhint="search"><div class="chips" id="thHits" role="group" aria-label="Artists found"></div></div>
+    <input id="thOwn" placeholder="Guilty pleasures" maxlength="40" autocomplete="off" aria-label="Your own theme" enterkeyhint="done" hidden>
+    <p class="msg" id="thM" role="status" hidden></p></div>
   <div class="asks" role="group" aria-labelledby="asksT"><b id="asksT">What to guess</b><div id="asksK"></div><p class="msg" id="asksNote" role="status" hidden></p></div>
   <div class="pick" id="ptsPick" role="radiogroup" aria-label="Points or no points"><button type="button" role="radio" aria-checked="true"><b>No points</b><small>Shout your guesses</small></button><button type="button" role="radio" aria-checked="false" tabindex="-1"><b>Points<i class="beta">Beta</i></b><small>Guess on your phone</small></button></div>
   <div class="go"><button class="hot" id="startB">Start</button><button type="button" id="withAI"><svg class="i"><use href="#spark-i"/></svg>Fill it with AI first</button></div></form>
@@ -405,7 +410,13 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 /* what that number means for the evening: the length for three sizes of party. It changes with every press */
 
 /* which questions are in the game. Each is a strip in its card's color. Taken out, it goes dark, like a card that is turned over, and only its edge keeps the color */
-.asks{display:grid;gap:10px}#asksT{font-weight:700;font-stretch:100%;letter-spacing:0;line-height:1.3;padding-left:2px}.qs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.q{display:flex;align-items:center;border-radius:16px;background:var(--k);color:#240819}.q.wide{grid-column:1/-1}
+.theme{display:grid;gap:8px}.theme>div:not(.pick):not([hidden]){display:grid;gap:8px}.pick.four{grid-template-columns:repeat(4,auto);gap:2px;padding:4px;border-radius:18px}#createForm .pick.four button{min-height:46px;padding:0 6px;font-size:16px;font-weight:700;white-space:nowrap}
+.decs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#createForm .decs button{min-height:46px;padding:0;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}#createForm :is(.decs,#thHits) [aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.span{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:10px;align-items:center;padding-left:2px;color:var(--soft)}.span select{font:700 17px Archivo,system-ui,sans-serif;color:var(--cream);background:var(--lift) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff3df' stroke-width='2.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center/18px no-repeat;border:0;border-radius:16px;min-height:50px;width:100%;padding:0 34px 0 16px;-webkit-appearance:none;appearance:none;font-variant-numeric:tabular-nums}.span option{color:#240819;background:#fff3df}
+#createForm .theme input{min-height:54px;font-size:17px}#thHits:empty{display:none!important}#createForm #thHits button{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+/* the same for every song, so there is nothing to guess */.q.same{background:var(--lift);color:var(--soft)}#createForm .q.same button.on-off{opacity:1;cursor:default;font-weight:700}.q.same .on-off .i{display:none}.q.same small{display:block;font-size:14px;font-weight:550;line-height:1.25}.on-off>span{min-width:0;overflow-wrap:anywhere}
+#results li.no :is(img,.t){opacity:.6}
+.asks{display:grid;gap:10px}:is(#asksT,#themeT){font-weight:700;font-stretch:100%;letter-spacing:0;line-height:1.3;padding-left:2px}.qs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.q{display:flex;align-items:center;border-radius:16px;background:var(--k);color:#240819}.q.wide{grid-column:1/-1}
 #createForm .q button.on-off{flex:1;min-height:54px;padding:6px 14px;background:none;color:inherit;border-radius:16px;justify-content:flex-start;gap:10px;text-align:left;font-weight:800}.on-off .i{flex:none;width:26px;height:26px;padding:4px;border-radius:9px;background:#240819;color:var(--k)}
 .q:not(.on){background:var(--lift);color:var(--soft)}.q:not(.on) .on-off .i{background:none;color:#0000;box-shadow:inset 0 0 0 2px var(--k)}@media(hover:hover){.q:not(.on):hover{background:#582349}}
 .off{display:grid;grid-template-columns:44px 6.4em 44px;align-items:center;padding-right:6px;text-align:center;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}.q:not(.on) .off{display:none}#createForm .off .icon{width:44px;min-height:44px;background:#24081924;color:#240819}@media(hover:hover){#createForm .off .icon:not(:disabled):hover{background:#2408193d}}.off output{white-space:nowrap}
@@ -514,7 +525,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div id="fbDone" role="status" hidden><h2 tabindex="-1" id="fbDoneT">Got it, thank you!</h2><p>That's how the next party gets better.</p><button class="hot" id="fbClose">Done</button><button class="bare" id="fbMore">Send something else</button></div></div>
   <div class="p-privacy"><p>No accounts, cookies or ads. Everything in a Bucket is encrypted on its way between phones, and only people in it can see names, photos and who dropped what. They are deleted with the Bucket. If you press Exit, or the host removes you, your photo and songs go before that.</p>
   <p>The encrypted copy passes through two public relays, HiveMQ and EMQX, which may keep it until the host deletes the Bucket.</p>
-  <p>The game counts how it is used, like when a game starts and ends, which buttons are tapped, which songs are in a Bucket and how many people guessed right. It goes to PostHog in the EU. What you call your Bucket is saved too, exactly as you typed it, so leave your name out if you don't want it there. It stays saved after the Bucket is deleted. Players' names, photos, searches, pins, what you guessed and who dropped which song are never part of it.</p>
+  <p>The game counts how it is used, like when a game starts and ends, which buttons are tapped, which songs are in a Bucket and how many people guessed right. It goes to PostHog in the EU. What you call your Bucket and the years or artist you pick as its theme are saved too, exactly as you typed it, so leave your name out if you don't want it there. It stays saved after the Bucket is deleted. Players' names, photos, searches, pins, what you guessed and who dropped which song are never part of it.</p>
   <p>In a game with points, everyone in the Bucket sees the guesses and the scores.</p>
   <p>At the end of a game you can share a picture with your own name, photo and result, or a line about the songs you dropped. It also shows the cover of one of your songs. It is made on your phone and goes nowhere until you share it. The host can share one with the names and points of the top three, or with numbers about all the songs, without photos.</p>
   <p>Feedback is only sent when you press Send, or tap an answer to "How was the game?". It goes to PostHog too, together with the kind of phone or computer you use and a number for the game you were in. The person who makes the game reads it, with help from AI. Please leave out names and anything private.</p>
@@ -745,7 +756,7 @@ let sizeWas='';function bucketSize(){const all=deck(),l=crowd().filter(e=>e.name
 let hostShows=false;
 const liveCard=()=>({q:songT,c:cur.kind,l:!!revealed,w:opening,on:!audio.paused&&!audio.ended,s:Math.round((audio.currentTime||0)*10)/10,d:Math.round(audio.duration||30),z:Date.now(),
   r:hostShows?{t:cur.t,a:cur.a,al:cur.al,y:cur.y,art:cur.art,u:storeOf(cur),names:cur.names,pids:cur.pids.slice(0,3)}:null});
-let tellT;function tell(ms=300){clearTimeout(tellT);tellT=setTimeout(()=>{if(!room)return;const n=cur?total():deck().length;bucketSize();send('/n',{v:Date.now(),off:yearOff(),...(rd?{rd}:{}),live:cur?liveCard():null,n,...(needN()?{set:needN(),...(started()?{go:1}:{})}:{}),...(Object.keys(bench).length&&started()?{cut:range(shares())}:{}),p:crowd().filter(e=>e.name!=='AI').length,at:cur?Math.max(1,played.length):0,b:load('bname:'+room,''),pin:pinOf(),...(pts?{pt:ptOf()}:{}),...(cur?{}:{who:around().slice(0,40),say:rumors()})})},ms)}
+let tellT;function tell(ms=300){clearTimeout(tellT);tellT=setTimeout(()=>{if(!room)return;const n=cur?total():deck().length;bucketSize();send('/n',{v:Date.now(),off:yearOff(),th:themeNow(),...(rd?{rd}:{}),live:cur?liveCard():null,n,...(needN()?{set:needN(),...(started()?{go:1}:{})}:{}),...(Object.keys(bench).length&&started()?{cut:range(shares())}:{}),p:crowd().filter(e=>e.name!=='AI').length,at:cur?Math.max(1,played.length):0,b:load('bname:'+room,''),pin:pinOf(),...(pts?{pt:ptOf()}:{}),...(cur?{}:{who:around().slice(0,40),say:rumors()})})},ms)}
 const key=s=>(s.t.replace(/[([].*$/,'').replace(/ - .*$/,'')+'|'+s.a.split(/,|&| feat/i)[0]).toLowerCase().replace(/[^\p{L}\p{N}|]/gu,'');
 function deck(){const m=new Map(),on=inPlay();for(const s of Object.values(songs)){const k=key(s),h=m.get(k);if(!on.has(k))continue;if(h){if(!h.names.includes(s.by))h.names.push(s.by);if(s.pid&&!h.pids.includes(s.pid))h.pids.push(s.pid)}else m.set(k,rightYear({...s,k,names:[s.by],pids:s.pid?[s.pid]:[]}))}return[...m.values()]}
 const remaining=()=>deck().filter(s=>!played.includes(s.k)&&s.k!==cur?.k);
@@ -1199,34 +1210,72 @@ $('eachLess').onclick=()=>pickEach(wantEach-1);$('eachMore').onclick=()=>pickEac
 const ALL=KINDS.map(k=>k[0]),LIST=['song','artist','album','decade','year','player'];let wantKinds=ALL,wantOff=OFF;
 $('asksK').className='qs';$('asksK').append(...LIST.map(n=>{const k=KINDS.find(k=>k[0]===n),b=el('button',{type:'button',className:'on-off',innerHTML:'<svg class="i"><use href="#check-i"/></svg><span></span>'}),q=el('div',{className:'q'},b);
   b.lastChild.textContent=n==='player'?'The player who dropped it':k[3];b.setAttribute('role','checkbox');q.dataset.kind=n;q.style.setProperty('--k',k[2]);q.classList.toggle('wide',n==='year'||n==='player');
-  b.onclick=()=>{const next=ALL.filter(x=>wantKinds.includes(x)!==(x===n));if(!next.length)return say('asksNote','Keep at least one.');wantKinds=next;drawAsks()};
-  if(n==='year'){const s=(id,label,i,d)=>{const x=el('button',{type:'button',className:'icon',id,innerHTML:icon(i)});x.setAttribute('aria-label',label);x.onclick=()=>pickOff(wantOff+d);return x},o=el('output',{id:'offN'});o.setAttribute('aria-live','polite');q.append(el('div',{className:'off',role:'group',ariaLabel:'Years off that still count'},s('offLess','Fewer years off','minus',-1),o,s('offMore','More years off','plus',1)))}
+  b.onclick=()=>{const next=ALL.filter(x=>wantKinds.includes(x)!==(x===n)),same=sameAll(wantTheme());if(!next.some(k=>!same[k]))return say('asksNote','Keep at least one.');wantKinds=next;drawAsks()};
+  if(n==='year'){const s=(id,label,i,d)=>{const x=el('button',{type:'button',className:'icon',id,innerHTML:icon(i)});x.setAttribute('aria-label',label);x.onclick=()=>pickOff(offNow()+d);return x},o=el('output',{id:'offN'});o.setAttribute('aria-live','polite');q.append(el('div',{className:'off',role:'group',ariaLabel:'Years off that still count'},s('offLess','Fewer years off','minus',-1),o,s('offMore','More years off','plus',1)))}
   return q}));
-function drawAsks(){say('asksNote','');for(const q of $('asksK').children){const on=wantKinds.includes(q.dataset.kind);q.classList.toggle('on',on);q.firstChild.setAttribute('aria-checked',String(on))}
-  $('offN').textContent=wantOff?(wantOff===1?'1 year':wantOff+' years')+' off':'Exact year';$('offLess').disabled=!wantOff;$('offMore').disabled=wantOff===MOSTOFF}
-function pickOff(n){wantOff=Math.max(0,Math.min(MOSTOFF,n));drawAsks()}
-drawAsks();
+function drawAsks(){say('asksNote','');const same=sameAll(wantTheme()),most=mostOff(),n=offNow();
+  for(const q of $('asksK').children){const k=q.dataset.kind,b=q.firstChild,on=asksNow().includes(k),t=k==='player'?'The player who dropped it':KINDS.find(x=>x[0]===k)[3];q.classList.toggle('on',on);q.classList.toggle('same',!!same[k]);b.disabled=!!same[k];b.setAttribute('aria-checked',String(on));b.lastChild.replaceChildren(t,...(same[k]?[el('small',{textContent:'Always '+same[k]})]:[]))}
+  $('offN').textContent=n?(n===1?'1 year':n+' years')+' off':'Exact year';$('offLess').disabled=!n;$('offMore').disabled=n>=most}
+function pickOff(n){wantOff=Math.max(0,Math.min(mostOff(),n));drawAsks()}
+/* ---- the theme: which songs can be dropped ----
+{y:[from,to]} first released in those years, {a,i} by one artist (i is Apple's number for them), {t} the host's own words, or null for any song.
+The phones check years and artist while people pick. Nobody can check the host's own words, so they are only shown */
+const THEMES=[['any','Any song'],['years','Years'],['artist','Artist'],['own','Your own']],YEAR1=1920,thisYear=()=>new Date().getFullYear(),tens=y=>(y<2000?y%100:y)+'s';
+const cleanTheme=o=>{if(!o||typeof o!=='object')return null;if(Array.isArray(o.y)){const[f,t]=o.y;return Number.isInteger(f)&&Number.isInteger(t)&&f>=1900&&f<=t&&t<2100?{y:[f,t]}:null}if(typeof o.a==='string'&&o.a.trim())return{a:str(o.a,80),i:+o.i||0};return typeof o.t==='string'&&o.t.trim()?{t:str(o.t,40)}:null};
+const themeNow=()=>cleanTheme(!isHost&&info.th!==undefined?info.th:load('theme:'+room,null));
+const spanText=([f,t])=>f===t?String(f):f%10===0&&(t===f+9||t>=thisYear()&&t<f+9)?'the '+tens(f):f+' to '+t;
+// "5 songs from the 90s", "5 songs by ABBA"
+const themed=(n,th=themeNow())=>plural(n)+(th?.y?' from '+spanText(th.y):th?.a?' by '+th.a:'');
+// an artist can be one of several on a song
+const credits=a=>[a,...a.split(/\s*(?:,|&|\/|\bfeat\.?|\bft\.?|\bx\b|\bwith\b)\s*/i)].map(flat);
+const fitsTheme=(s,th=themeNow())=>th?.y?+s.y>=th.y[0]&&+s.y<=th.y[1]:th?.a?!!th.i&&s.aid===th.i||credits(s.a).includes(flat(th.a)):true;
+let themeK='any',thSpan=[1980,1989],thArt=null,thN=0,thT;
+const wantTheme=()=>themeK==='years'?{y:thSpan}:themeK==='artist'?thArt:themeK==='own'&&$('thOwn').value.trim()?{t:$('thOwn').value.trim()}:null;
+// a question with the same answer for every song is left out, and so is a year that can't be missed: with 1990 to 1999 and 5 years off, 1995 would always be right
+const sameAll=th=>{if(th?.a)return{artist:th.a};if(!th?.y)return{};const[f,t]=th.y;return{...(f===t?{year:String(f)}:{}),...(ageOf(String(f))===ageOf(String(t))?{decade:ageOf(String(f))}:{})}};
+const mostOff=()=>{const y=wantTheme()?.y;return y?Math.max(0,Math.min(MOSTOFF,Math.ceil((y[1]-y[0])/2)-1)):MOSTOFF},offNow=()=>Math.min(wantOff,mostOff()),asksNow=()=>{const same=sameAll(wantTheme());return wantKinds.filter(k=>!same[k])};
+function drawTheme(){[...$('themeK').children].forEach((b,i)=>{const on=THEMES[i][0]===themeK;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1});
+  $('thYears').hidden=themeK!=='years';$('thArtist').hidden=themeK!=='artist';$('thOwn').hidden=themeK!=='own';say('thM','');
+  for(const b of $('thDecs').children){const d=+b.dataset.y;b.setAttribute('aria-pressed',String(thSpan[0]===d&&thSpan[1]===Math.min(d+9,thisYear())))}
+  $('thFrom').value=thSpan[0];$('thTo').value=thSpan[1];for(const b of $('thHits').children)b.setAttribute('aria-pressed',String(thArt?.i===+b.dataset.i));
+  if(!asksNow().length)wantKinds=ALL;drawAsks()}
+function pickTheme(k,focus){themeK=k;drawTheme();if(focus)$('themeK').children[THEMES.findIndex(t=>t[0]===k)].focus()}
+$('themeK').append(...THEMES.map(([k,t])=>{const b=el('button',{type:'button',textContent:t});b.setAttribute('role','radio');b.onclick=()=>{pickTheme(k);if(k==='artist'&&!thArt)$('thA').focus();if(k==='own')$('thOwn').focus()};return b}));
+$('themeK').onkeydown=e=>{const d=/^Arrow(Right|Down)$/.test(e.key)?1:/^Arrow(Left|Up)$/.test(e.key)?-1:0;if(d){e.preventDefault();pickTheme(THEMES[(THEMES.findIndex(t=>t[0]===themeK)+d+THEMES.length)%THEMES.length][0],true)}};
+$('thDecs').append(...ages().map(t=>{const d=parseInt(t),b=el('button',{type:'button',textContent:tens(d)});b.dataset.y=d;b.onclick=()=>{thSpan=[d,Math.min(d+9,thisYear())];drawTheme()};return b}));
+for(const id of['thFrom','thTo'])$(id).append(...Array.from({length:thisYear()-YEAR1+1},(_,i)=>el('option',{textContent:thisYear()-i,value:thisYear()-i})));
+$('thFrom').onchange=()=>{const v=+$('thFrom').value;thSpan=[v,Math.max(v,thSpan[1])];drawTheme()};$('thTo').onchange=()=>{const v=+$('thTo').value;thSpan=[Math.min(v,thSpan[0]),v];drawTheme()};
+// the artists come from the song search, since that is the one that works on iPhones. The host has to tap one, so the players' phones know exactly who is meant
+async function findArtist(){const q=$('thA').value.trim(),n=++thN;if(thArt&&q===thArt.a)return;thArt=null;$('thHits').replaceChildren();drawTheme();if(q.length<2)return;
+  try{const by=new Map;for(const x of await apple(q)){const e=by.get(x.aid)||{a:x.a,i:x.aid,n:0};e.n++;if(x.a.length<e.a.length)e.a=x.a;if(x.aid)by.set(x.aid,e)}if(n!==thN)return;
+    const Q=flat(q),l0=[...by.values()].sort((a,b)=>(flat(b.a)===Q)-(flat(a.a)===Q)||flat(b.a).startsWith(Q)-flat(a.a).startsWith(Q)||b.n-a.n),hits=l0.filter(e=>flat(e.a).includes(Q)),l=(hits.length?hits:l0).slice(0,4);
+    $('thHits').replaceChildren(...l.map(e=>{const b=el('button',{type:'button',textContent:e.a});b.dataset.i=e.i;b.onclick=()=>{thArt={a:e.a,i:e.i};thN++;$('thA').value=e.a;$('thHits').replaceChildren(b);drawTheme()};return b}));drawTheme();if(!l.length)say('thM','No artist found. Check the spelling.')}
+  catch{if(n===thN)say('thM','Search did not answer. Wait a minute and try again.')}}
+$('thA').oninput=()=>{clearTimeout(thT);thT=setTimeout(findArtist,600)};
+$('thA').onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();clearTimeout(thT);findArtist()};$('thOwn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('thOwn').blur()}};$('thOwn').oninput=()=>say('thM','');
+function themeOk(){if(themeK==='any'||wantTheme())return true;say('thM',themeK==='own'?'Write your theme, or choose Any song.':$('thHits').children.length?'Tap the artist you mean.':'Find an artist, or choose Any song.');$(themeK==='own'?'thOwn':'thA').focus();return false}
+drawTheme();
 // how many songs each player drops in this Bucket. 0 is a Bucket from before 2026-12-28, where everyone could drop what they liked
 const needN=()=>isHost?setNow():info.set||load('each:'+room,0);
 function creating(){pickPts(wantPts);pickEach(wantEach);const me=load('name','');if(!$('bname').value){const v=(me.split(' ')[0]||'')+(/s$/i.test(me.split(' ')[0])?"' Bucket":"'s Bucket");$('bname').value=!me?'':v.length>24?'My Bucket':v};say('cmsg','');show('create');$('bname').focus({preventScroll:true});$('bname').select()}
 const bucketNamed=()=>{const n=$('bname').value.trim();if(!n){say('cmsg','Give your Bucket a name first.');$('bname').focus()}return n};
 async function launch(list){const n=$('bname').value.trim(),old=load('host',null);
   if(old){if(!await sure('Delete '+nameOf(old)+'?','You can only host one Bucket at a time. Everyone in the old one is removed, and all its songs and photos are deleted.','Delete it and start','Cancel'))return;openOld();await connect();endRoom()}
-  startRoom(n);track('bucket_created',{bucket_name:n,ai_songs:list.length,replaced_old:!!old,points:wantPts,songs_each:wantEach,questions:wantKinds,years_off:wantKinds.includes('year')?wantOff:undefined});$('bname').value='';for(const s of list)receive({...s,i:rid(12),by:'AI',pid:'',rd});if(load('tour',0)!==1)tour(1);else if(pts&&!load('tourP',0))tour(LOBBY,true);if(pts)save('tourP',1);pickPts(false);pickEach(EACH);wantKinds=ALL;pickOff(OFF)}
-$('createForm').onsubmit=e=>{e.preventDefault();if(bucketNamed())launch([])};
-$('withAI').onclick=()=>{if(wantKinds.join()==='player'){say('asksNote',"No player drops the AI's songs. Pick one more.");$('asksNote').scrollIntoView({block:'center'});return}if(bucketNamed()){history.pushState({st:'mix'},'');mixing()}};
+  startRoom(n);track('bucket_created',{bucket_name:n,ai_songs:list.length,replaced_old:!!old,points:wantPts,songs_each:wantEach,questions:asksNow(),years_off:asksNow().includes('year')?offNow():undefined,theme:themeK,theme_years:wantTheme()?.y?.join('-'),theme_artist:wantTheme()?.a});$('bname').value='';for(const s of list)receive({...s,i:rid(12),by:'AI',pid:'',rd});if(load('tour',0)!==1)tour(1);else if(pts&&!load('tourP',0))tour(LOBBY,true);if(pts)save('tourP',1);pickPts(false);pickEach(EACH);wantKinds=ALL;thArt=null;$('thA').value=$('thOwn').value='';$('thHits').replaceChildren();pickTheme('any');pickOff(OFF)}
+$('createForm').onsubmit=e=>{e.preventDefault();if(bucketNamed()&&themeOk())launch([])};
+$('withAI').onclick=()=>{if(asksNow().join()==='player'){say('asksNote',"No player drops the AI's songs. Pick one more.");$('asksNote').scrollIntoView({block:'center'});return}if(bucketNamed()&&themeOk()){history.pushState({st:'mix'},'');mixing()}};
 // a Bucket this device already hosts
 function openOld(){room=load('host',null);isHost=true;songs=load('songs:'+room,{});for(const i in songs)songs[i]=notDeezer(songs[i]);rd=load('rd:'+room,0);played=load('played:'+room,[]);turns=load('turns:'+room,{});photos=load('photos:'+room,{});people=load('people:'+room,{});doneIn=load('ready:'+room,{});blocked=load('blocked:'+room,{});stays=load('stays:'+room,{});late={};bench=load('bench:'+room,{});asks=load('asks:'+room,{});letIn=load('letIn:'+room,{});wereIn=load('wereIn:'+room,{});years=load('years:'+room,{});mine=load('mine:'+room,[]);picks=load('picks:'+room,[]);cur=upcoming=null;loadPts();idle('')}
 $('resume').onclick=()=>{if(!load('host',null)){const i=lastIn();if(i){track('guest_came_back');flush();skipInvite(i.r);location.hash=i.r}return}openOld();track('bucket_opened_again',{songs:deck().length,played:played.length});openHost();connect();checkYears()};
 $('exit').onclick=async()=>{const n=deck().length;
   if(await sure('Exit and delete this Bucket?','Everyone is removed, and '+(n?(n===1?'the song':'all '+plural(n))+' and photos are':'everything in it is')+' deleted. You can\'t undo this.','Delete Bucket','Stay')){$('menu').close();endRoom()}};
 function startRoom(n){
-  step='';room=rid(16);isHost=true;rd=0;save('host',room);save('bname:'+room,n);if(wantPts)save('points:'+room,1);save('each:'+room,wantEach);if(wantKinds.length<KINDS.length)save('kinds:'+room,wantKinds);save('off:'+room,wantOff);loadPts();songs={};photos={};people={};doneIn={};blocked={};stays={};late={};bench={};asks={};letIn={};wereIn={};years={};played=[];turns={};cur=upcoming=null;mine=[];picks=[];audio.pause();$('title').textContent='';side(false);idle('');
+  step='';room=rid(16);isHost=true;rd=0;save('host',room);save('bname:'+room,n);if(wantPts)save('points:'+room,1);save('each:'+room,wantEach);if(asksNow().length<KINDS.length)save('kinds:'+room,asksNow());save('off:'+room,offNow());if(wantTheme())save('theme:'+room,wantTheme());loadPts();songs={};photos={};people={};doneIn={};blocked={};stays={};late={};bench={};asks={};letIn={};wereIn={};years={};played=[];turns={};cur=upcoming=null;mine=[];picks=[];audio.pause();$('title').textContent='';side(false);idle('');
   history.replaceState(null,'',location.pathname+(TEST?'?test':''));connect();openHost()}
 function endRoom(){hideRate();const g=played.length>2&&load('rated','')!==room&&{room,role:'host'};for(const s of remaining())track('song_waiting_at_end',songInfo(s));track('bucket_deleted',{songs:deck().length,people:crowd().filter(e=>e.name!=='AI').length,played:played.length});audio.pause();send('/n',{end:1});
   for(const t of[...Object.keys(songs).map(i=>'/s/'+i),...Object.values(asks).flatMap(a=>Object.keys(a.s).map(i=>'/s/'+i)),...Object.keys({...people,...photos,...blocked}).flatMap(i=>['/p/'+i,'/k/'+i]),...(pts?Object.keys(people).map(i=>'/g/'+i):[])])wipe(t);setStage('');pts=false;rounds=[];round=null;drawPts();
   const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;ours=true;band();clearTimeout(tellT);stopWait();say('net','');setTimeout(()=>old.forEach(c=>c.end()),8000);
-  try{localStorage.removeItem('host');for(const k of['songs','photos','people','ready','blocked','played','turns','years','mine','picks','joined','done','bname','code','points','rounds','albums','know','guess','stay','stays','each','kinds','off','rd','bench','asks','letIn','wereIn','asked'])localStorage.removeItem(k+':'+was)}catch{}
+  try{localStorage.removeItem('host');for(const k of['songs','photos','people','ready','blocked','played','turns','years','mine','picks','joined','done','bname','code','points','rounds','albums','know','guess','stay','stays','each','kinds','off','theme','rd','bench','asks','letIn','wereIn','asked'])localStorage.removeItem(k+':'+was)}catch{}
   landing();if(g){ratedGame=g;askRate($('land'),null,600)}}
 // party covers behind the start screen, 1970s to 2020s, mixed with Icelandic ones. Shown from Apple's own servers, like the covers in the game
 const COVERS=`Music125/v4/69/4d/b4/694db440-1fdd-0112-16a0-ae501501cb32/14UMGIM07610.rgb.jpg Music112/v4/0c/f3/fe/0cf3fea7-5d28-d10f-93a8-f2188866b68d/5690738001322_Cover.jpg Music115/v4/ee/49/ac/ee49accc-78bd-bcdb-1aff-c40c1ac3ccc4/074643959520.jpg Music221/v4/88/85/6e/88856e99-7323-7737-3634-435da9fcefa0/13UABIM59225.rgb.jpg Music122/v4/92/5d/89/925d89ee-fd6f-46e6-32eb-ef61ef8d80bf/5690738058586_Cover.jpg Music115/v4/ab/f6/3d/abf63d25-a582-a1ef-dcc1-65dcda1ecbcb/mzi.klximtlq.jpg Music211/v4/73/27/6d/73276d48-69bd-d691-15df-b2d606cb5784/5056167123125.jpg Music123/v4/6f/ab/10/6fab1076-6c3c-7346-5003-fe902066e2d5/07UMGIM07720.rgb.jpg Music122/v4/6a/6a/83/6a6a8324-100a-1513-09d6-289bb5bc7933/5690738631123_Cover.jpg Music211/v4/00/17/f2/0017f24f-e580-b77a-71a8-1bc7b75881bf/603497822065.jpg Music/72/5b/84/mzi.cpvzvkqh.jpg
@@ -1266,7 +1315,7 @@ let step='',info={who:[],say:[]};
 // once in, a player stays in: name, photo and songs can't change any more, also not with the phone's back button or a reload
 function setStep(st){if(step==='gone')return;if(st!=='gone')st=load('done:'+room,0)?'in':isAsking()?'ask':st;if(isHost&&st==='in')return backToHost();step=st;seen('add-'+st);const a=$('add');a.dataset.step=st;a.classList.toggle('first',st!=='in');
   const k=['name','photo','songs'].indexOf(st);[...document.querySelectorAll('#add .steps li')].forEach((l,i)=>l.className=i<=k?'on':'');
-  say('jmsg','');say('pmsg','');say('amsg','');if(st!=='songs'){$('q').value='';qN++;found=[];drawFound()}
+  say('jmsg','');say('pmsg','');say('amsg','');if(st!=='songs'){$('q').value='';qN++;found=[];drawFound()}else if(themeNow()?.a&&!found.length)search();$('q').placeholder=themeNow()?.a?'Search their songs':'Search song or artist';
   drawMe();drawMine();scrollTo(0,0);if(st==='in'){drawNews();awake()}if(st==='ask')awake();if(st==='name')$('name').focus({preventScroll:true})}
 // phone back button steps back through the screens instead of leaving
 function goStep(st){history.pushState({st},'');setStep(st)}
@@ -1279,12 +1328,12 @@ addEventListener('scroll',()=>$('guest').classList.toggle('stuck',document.query
 function news(o){if(o.end)return gone('The host deleted this Bucket','All songs and photos in it are gone. Thanks for playing! You can create your own Bucket now.');
   if(+o.v<newsV)return;newsV=+o.v||0; // two relays bring the same news, sometimes in the wrong order
   roundOf(o);if(o.at==1)endCard=null;
-  const each=Math.min(MOST,Math.max(0,Math.floor(+o.set)||0));if(each)save('each:'+room,each);
-  info={set:each,off:o.off,go:!!o.go,cut:str(o.cut,20),n:+o.n||0,p:+o.p||0,at:+o.at||0,b:str(o.b,28),pin:/^\d{6}$/.test(o.pin)?o.pin:'',live:o.live&&typeof o.live==='object'?o.live:null,
+  const each=Math.min(MOST,Math.max(0,Math.floor(+o.set)||0));if(each)save('each:'+room,each);const th=cleanTheme(o.th);save('theme:'+room,th);
+  info={set:each,th,off:o.off,go:!!o.go,cut:str(o.cut,20),n:+o.n||0,p:+o.p||0,at:+o.at||0,b:str(o.b,28),pin:/^\d{6}$/.test(o.pin)?o.pin:'',live:o.live&&typeof o.live==='object'?o.live:null,
     who:(Array.isArray(o.who)?o.who:[]).slice(0,40).map(e=>({p:str(e?.p,20),n:str(e?.n,24),in:!!e?.in})),say:(Array.isArray(o.say)?o.say:[]).slice(0,20).map(t=>str(t,60)),pt:cleanPt(o.pt)};drawNews()}
 function drawNews(){
   $('inviteT').textContent=info.b?'Join '+info.b:'Join the Bucket';
-  $('inviteP').textContent='Drop in '+(needN()?plural(needN()):'songs')+' from your phone. The host plays them out loud, and you guess along on your own screen.';if(step==='songs')drawMine();
+  const th=themeNow();$('inviteP').textContent=(th?.t?'The theme is '+th.t+'. ':'')+'Drop in '+(needN()?themed(needN(),th):'songs')+(th?.y?'':' from your phone')+'. The host plays them out loud, and you guess along on your own screen.';if(step==='songs')drawMine();
   $('inviteN').textContent=info.n?plural(info.n)+' in it so far':'';
   $('gQr').hidden=!info.pin;$('gName').textContent=info.b||'Bop Bucket';if(step==='in')save('in',{r:room,b:info.b,z:Date.now()});$('gTally').toggleAttribute('data-cut',!!info.cut);$('gTally').textContent=info.cut?info.cut+' each':(info.p?(info.p===1?'1 person':info.p+' people')+', ':'')+(info.n?plural(info.n):'no songs yet');if(step==='in')fit($('gName'));
   stage=info.at&&info.pt?.v||'';drawBoard();if($('live').contains($('card')))drawLive();drawPts()}
@@ -1369,7 +1418,8 @@ const answers=new Map,sent=[];
 async function apple(q,patient){const k=q.trim().toLowerCase();if(answers.has(k))return answers.get(k);
   if(patient)for(;;){while(sent.length&&Date.now()-sent[0]>60000)sent.shift();if(sent.length<18)break;await wait(500)}
   sent.push(Date.now());const r=await jsonp('https://itunes.apple.com/search?entity=song&limit=25&term='+encodeURIComponent(q),8000);
-  const l=r.results.filter(x=>x.previewUrl).map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),p:x.previewUrl,al:album(x.collectionName),art:(x.artworkUrl100||'').replace('100x100','600x600'),s:'a',id:String(x.trackId),u:x.trackViewUrl||'',g:x.primaryGenreName||'',aid:x.artistId||0})),out=l.map(x=>({...x,y:firstYear(l,x)||x.y}));answers.set(k,out);return out}
+  const out=asSongs(r.results);answers.set(k,out);return out}
+function asSongs(res){const l=res.filter(x=>x.previewUrl).map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),p:x.previewUrl,al:album(x.collectionName),art:(x.artworkUrl100||'').replace('100x100','600x600'),s:'a',id:String(x.trackId),u:x.trackViewUrl||'',g:x.primaryGenreName||'',aid:x.artistId||0})),n=l.length>60?l.map(x=>bare(x.t)):null;return l.map(x=>({...x,y:firstYear(n?l.filter((_,i)=>n[i]===bare(x.t)):l,x)||x.y}))}
 // the year a song first came out: the earliest one Apple lists for the same title and artist. A live version, a remix or "Taylor's Version" is a song of its own
 const bare=t=>flat(t.replace(FEAT,'').replace(/\s*(?:[([]| - )(?![^)\]]*\b(?:live|remix|acoustic|demo)\b)[^)\]]*\b(?:remaster(?:ed)?|mono|stereo|(?:album|single|original|radio|international|full length) (?:version|edit|mix))\b.*$/i,''));
 function firstYear(l,s){const T=bare(s.t),A=flat(s.a),n={};if(!T||!A)return'';
@@ -1380,14 +1430,24 @@ let qT,qN=0;$('q').oninput=()=>{clearTimeout(qT);qT=setTimeout(search,800)};$('q
 // results stay while songs are added, so several can be picked from one search
 let found=[];const same=s=>m=>m.s===s.s&&m.id===s.id;
 const full=()=>!!needN()&&picks.length>=needN();
-const mark=(b,s)=>{const has=picks.some(same(s)),is=has?'check':'plus';if(b.dataset.is!==is){b.dataset.is=is;b.innerHTML=icon(is);b.classList.toggle('yes',has)}b.setAttribute('aria-disabled',String(!has&&full()));b.setAttribute('aria-label',(has?'Take out ':'Choose ')+s.t)};
+// with an artist as the theme all their songs are there from the start, and typing narrows them down
+let allBy=null;async function songsBy(th){if(allBy?.i!==th.i){let l=[];try{const seen=new Set;l=asSongs(await appleSongs('id='+th.i)).filter(s=>{const k=key(s);return fitsTheme(s,th)&&!seen.has(k)&&seen.add(k)})}catch{}if(!l.length)return(await apple(th.a)).filter(s=>fitsTheme(s,th));allBy={i:th.i,l}}return allBy.l}
+async function searchBy(q,th){const all=await songsBy(th),Q=flat(q),l=!Q||flat(th.a).startsWith(Q)?all:all.filter(s=>flat(s.t).includes(Q));if(l.length||q.length<3)return l.slice(0,60);return(await apple(th.a+' '+q)).filter(s=>fitsTheme(s,th))}
+// only songs from the right years. The others stay below, so it is clear that they were found
+const byFit=(l,th)=>th?.y?[...l.filter(s=>fitsTheme(s,th)),...l.filter(s=>!fitsTheme(s,th))]:l;
+const onlyText=th=>'Only '+(th.y?spanText(th.y):th.a);
+// a remaster can have the wrong year, so the song is looked up once more before the answer is no
+async function pickLate(s){const th=themeNow();if(full())return hint('Take one out first',true);if(s.sure)return hint(onlyText(th),true);hint('Checking the year');
+  try{const y=firstYear(await apple(s.a+' '+clean(s.t.replace(FEAT,''))),s);if(y)s.y=y;s.sure=1}catch{return hint('Try again in a moment',true)}
+  if(!found.includes(s))return;if(fitsTheme(s,th)){pick(s);drawFound()}else{hint(onlyText(th),true);drawFound()}}
+const mark=(b,s)=>{const has=picks.some(same(s)),is=has?'check':'plus';if(b.dataset.is!==is){b.dataset.is=is;b.innerHTML=icon(is);b.classList.toggle('yes',has)}b.setAttribute('aria-disabled',String(!has&&(full()||!fitsTheme(s))));b.setAttribute('aria-label',(has?'Take out ':'Choose ')+s.t)};
 const markAll=()=>[...$('results').children].forEach((li,k)=>found[k]&&mark(li.lastChild,found[k]));
 function drawFound(){$('add').classList.toggle('finding',!!found.length);$('results').replaceChildren(...found.map(s=>{const b=el('button',{className:'icon'});mark(b,s);
-  b.onclick=()=>{const m=picks.find(same(s));if(m)unpick(m);else pick(s)};
-  return el('li',{},el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'}),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),b)}))}
-async function search(){const q=$('q').value.trim(),n=++qN,sT=Date.now();if(q.length<2){found=[];drawFound();return}
-  for(let i=1;;i++){try{const r=await apple(q);if(n!==qN)return;say('amsg',r.length?'':'No songs found. Try the artist and title together.');
-      found=r;drawFound();track('searched',{results:r.length,from:r[0]?'apple':'',letters:q.length,seconds:secs(sT),tries:i});return}
+  b.onclick=()=>{const m=picks.find(same(s));if(m)unpick(m);else if(fitsTheme(s))pick(s);else pickLate(s)};
+  return el('li',{className:fitsTheme(s)?'':'no'},el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'}),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),b)}))}
+async function search(){const q=$('q').value.trim(),n=++qN,sT=Date.now(),th=themeNow();if(q.length<2&&!th?.a){found=[];drawFound();return}
+  for(let i=1;;i++){try{const r=th?.a?await searchBy(q,th):byFit(await apple(q),th);if(n!==qN)return;say('amsg',!r.length?th?.a?'No song by '+th.a+' found. Try another title.':'No songs found. Try the artist and title together.':th?.y&&!fitsTheme(r[0],th)?'None of these are from '+spanText(th.y)+'.':'');
+      found=r;drawFound();if(q)track('searched',{results:r.length,from:r[0]?'apple':'',letters:q.length,seconds:secs(sT),tries:i});return}
     catch{if(n!==qN)return;if(i===5){track('search_failed',{seconds:secs(sT)});return say('amsg','Search did not answer. Wait a minute and try again.')}
       // many phones searching at once: Apple says no for a moment, so ask again without anyone having to press anything
       say('amsg','Lots of searching right now. Hang on, trying again...');await wait(3000*i+Math.random()*2000);if(n!==qN)return}}}
@@ -1408,7 +1468,7 @@ function drawMine(){const p=picks.length;
 $('slots').style.setProperty('--per',Math.max(5,n<8?n:Math.min(7,Math.ceil(n/2))));drawSlots(Math.max(n,p))}
   const go=!isHost&&info.go;$('final').textContent=go?'The game has started, so the host is asked first.':"You can't change your songs, name or photo after this.";
   $('songsOk').textContent=ok?go?'Ask to join with '+plural(p):'Done, drop '+plural(p):!n?'Join without songs':left<0?'Take out '+plural(-left):p?'Pick '+left+' more':'Pick '+plural(n);
-  $('songsOk').classList.toggle('quiet',!ok);$('final').style.visibility=n&&!ok?'hidden':'';$('songsT').textContent=n?'Pick '+plural(n):p?'Your songs':'Add your songs';$('songsP').hidden=!(isHost?pts:info.pt);$('songsP').textContent=n===1?'Pick one you know. You guess it too.':'Pick ones you know. You guess them too.';$('pickhead').hidden=!p;$('pickhead').textContent=n?'Your songs':'Ready to drop';
+  $('songsOk').classList.toggle('quiet',!ok);$('final').style.visibility=n&&!ok?'hidden':'';$('songsT').textContent=n?'Pick '+themed(n):p?'Your songs':'Add your songs';const own=themeNow()?.t,sc=isHost?pts:info.pt;$('songsP').hidden=!sc&&!own;$('songsP').textContent=(own?'Theme: '+own+'. ':'')+(!sc?'':n===1?'Pick one you know. You guess it too.':'Pick ones you know. You guess them too.');$('pickhead').hidden=!p;$('pickhead').textContent=n?'Your songs':'Ready to drop';
   $('picklist').replaceChildren(...picks.map(s=>{const x=el('button',{className:'icon yes',innerHTML:icon('check')});x.setAttribute('aria-label','Take out '+s.t);x.onclick=()=>unpick(s);
     return el('li',{},...(s.art?[el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'})]:[]),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),x)}))}
 
@@ -1856,6 +1916,7 @@ async function askAI(n,id){
   const {asks,songs,no}=mix,line=s=>s.a+' - '+s.t;
   const p='You choose songs for a music guessing game. '+(asks.length>1?'The host asked, in order: '+asks.map((a,i)=>(i+1)+') "'+a+'"').join(' ')+'. The last request matters most, but keep to the earlier ones where they do not conflict. ':'The host asked for: "'+asks[0]+'". ')
     +(songs.length?'The list now: '+songs.map(line).join('; ')+'. Change it to follow the last request: keep the songs that still fit, and replace the rest. ':'')
+    +(wantTheme()?'Every song must '+(t=>t.y?'be first released from '+t.y[0]+' to '+t.y[1]:t.a?'be by '+t.a+', and many songs by them are fine':'fit the theme "'+t.t+'"')(wantTheme())+'. ':'')
     +(no.length?'Never pick: '+no.slice(-30).map(line).join('; ')+'. ':'')
     +'Give '+n+' real, well-known songs, best fit first. Use as many different artists as possible, never more than 2 songs by the same artist, unless the host asked for one artist. Use the year the song was FIRST released, never a remaster year. Reply with only the songs, one per line, exactly like this: Artist | Title | Year';
   for(let i=0;i<4;i++){
@@ -1885,10 +1946,10 @@ async function clip(w,range){
   return{...h,t:clean(h.t),y}}
 // "80s", "1990s", "2000s" in the request means only songs from that decade
 function decade(q){const m=[...q.matchAll(/(?:^|\D)((?:19|20)?\d0)['’]?s\b/gi)].map(v=>{const n=+v[1];return n>=1900?n:n>=30?1900+n:2000+n});return m.length?[Math.min(...m),Math.max(...m)+9]:null}
-function mixing(){show('mix');drawMix();$('aiq').focus({preventScroll:true})}
+function mixing(){show('mix');drawIdeas();drawMix();$('aiq').focus({preventScroll:true})}
 $('mixBack').onclick=()=>history.back();
 const chip=(t,go)=>el('button',{type:'button',textContent:t,onclick:()=>{$('aiq').value=t;if(go)$('aiForm').requestSubmit()}});
-$('ideas').append(...['80s rock','90s pop','2000s party','Eurovision','One-hit wonders','Songs everyone can sing'].map(t=>chip(t,true)));
+const drawIdeas=()=>{const th=wantTheme();$('ideas').replaceChildren(...(!th?['80s rock','90s pop','2000s party','Eurovision','One-hit wonders','Songs everyone can sing']:th.a?['Biggest hits','Fan favorites','Songs everyone can sing']:['Biggest hits','Party songs','One-hit wonders','Songs everyone can sing']).map(t=>chip(t,true)))};
 $('tweaks').append(...['More happy songs','Bigger hits','More variety','Harder to guess','Newer songs','Older songs'].map(t=>chip(t,true)));
 for(const b of document.querySelectorAll('.count button'))b.onclick=()=>{size=+b.dataset.n;drawMix();if(mix.songs.length>size){before=structuredClone(mix);mix.songs=mix.songs.slice(0,size);drawMix()}else if(mix.songs.length&&mix.songs.length<size&&!busyMix)request('More songs like these')};
 let busyMix=false;
@@ -1904,13 +1965,13 @@ $('undo').onclick=()=>{if(before){mix=before;before=null;drawMix()}};
 $('aiForm').onsubmit=e=>{e.preventDefault();const q=$('aiq').value.trim();if(busyMix)return;if(!q){say('aimsg',mix.songs.length?'Write what you want to change.':'Write what kind of music you want.');$('aiq').focus();return}request(q)};
 async function request(q){
   const id=++ask,old=structuredClone(mix),n=size,aT=Date.now();track('ai_asked',{songs:n,change:mix.songs.length>0,times:mix.asks.length+1,letters:q.length});busyMix=true;mix.asks.push(q);$('aiq').value='';$('aiq').blur();drawMix();say('aimsg','AI is choosing songs…');
-  try{const range=[...mix.asks].reverse().map(decade).find(Boolean)||null,had=new Set(old.songs.map(key)),no=new Set(mix.no.map(key));
+  try{const th=wantTheme(),range=th?.y||[...mix.asks].reverse().map(decade).find(Boolean)||null,had=new Set(old.songs.map(key)),no=new Set(mix.no.map(key));
     let got=[];const keys=new Set;
     const search=async raw=>{const seen=new Set,per={},first=[],spare=[];
-      for(const w of raw){const k=key(w),a=flat(w.a);if(seen.has(k)||no.has(k))continue;seen.add(k);per[a]=(per[a]||0)+1;(per[a]<3?first:spare).push(w)}
+      for(const w of raw){const k=key(w),a=flat(w.a);if(seen.has(k)||no.has(k))continue;seen.add(k);per[a]=(per[a]||0)+1;(per[a]<3||th?.a?first:spare).push(w)}
       const list=[...first,...spare];let at=0,busy=0;
       const worker=async()=>{while(got.length+busy<n&&at<list.length&&id===ask){if(!got.length&&at>=12)return;const i=at++,w=list[i];busy++;let f;try{f=known.get(key(w))||await clip(w,range)}catch{}finally{busy--}
-        if(f&&range&&(+f.y<range[0]||+f.y>range[1]))f=null;
+        if(f&&(range&&(+f.y<range[0]||+f.y>range[1])||!fitsTheme(f,th)))f=null;
         if(f&&got.length<n&&!keys.has(key(f))&&!no.has(key(f))){keys.add(key(f));known.set(key(w),f);known.set(key(f),f);got.push([i,f])}say('aimsg','Finding the songs: '+got.length+' of '+n)}};
       while(got.length<n&&at<list.length&&id===ask&&(got.length||at<12))await Promise.all([1,2,3,4].map(worker))};
     for(let go=0;go<2&&!got.length&&id===ask&&Date.now()>appleDown;go++){const raw=await askAI(Math.min(75,Math.ceil(n*1.5)+4),id);await search(raw);

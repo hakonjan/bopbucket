@@ -36,7 +36,7 @@ The room is dim and loud. A big screen is nice but never needed: the host may ha
 - Everyone drops the same number of songs. A player can only enter with exactly that many. The host sees how long that takes, and can shorten the game when starting it: random songs stay out, as evenly as possible.
 - Friends can still come after the start. They ask to join, and the host lets them in with a longer game, with the same length, or not at all.
 - Points are a choice when a Bucket is created, marked as beta. Then everyone guesses on their own phone and gets a point for every right answer, also on their own songs. The game checks and counts, and at the end the three best are revealed one by one, each with a song they dropped. Without points, people keep score themselves, or don't. Both end with a card to share: the result, or the music taste of the person who shares it.
-- Theme ideas are inspiration only. Nothing enforces them.
+- The host can give a Bucket a theme: songs from certain years, songs by one artist, or a theme in their own words. Phones only let players pick songs from those years or by that artist. Nothing enforces the host's own words or the ideas under Game ideas.
 - Songs, clips and covers come only from Apple's search. Clips are 30 seconds. There are no full songs, but the back of each card links to the song on Apple Music. Apple is not a partner and has not approved the game: never suggest it.
 - No accounts, no installation, no cookies, no ads. The game counts how it is used, as described on its Privacy page. Don't call it anonymous or untracked.
 - One file, `index.html`, without a build step or framework. Fonts and two libraries are in `vendor/`. Pushing to `main` publishes it.
