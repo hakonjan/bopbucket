@@ -31,9 +31,6 @@ label.f{display:grid;gap:8px;font-weight:700}
 input,textarea{font:600 17px Archivo,system-ui,sans-serif;color:var(--cream);caret-color:var(--card);background:var(--lift);border:2px solid transparent;border-radius:16px;width:100%;min-height:54px;padding:0 16px;-webkit-appearance:none;appearance:none}
 textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 :is(input,textarea)::placeholder{color:var(--soft);opacity:1}:is(input,textarea):focus{outline:0;border-color:var(--cream)}
-input[type=range]{padding:0;background:none;border:0;min-height:44px}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--line)}input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--line)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-12px;border-radius:50%;background:var(--cream)}input[type=range]::-moz-range-thumb{width:32px;height:32px;border:0;border-radius:50%;background:var(--cream)}
 .note{font-size:15px;color:var(--soft)}.msg{background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 14px;font-size:15px;font-weight:600}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pic{border-radius:50%;overflow:hidden;background:var(--lift);display:grid;place-items:center;flex:none;aspect-ratio:1}.pic svg{width:52%;fill:var(--soft)}.pic img{width:100%;height:100%;object-fit:cover;display:block}
@@ -361,13 +358,18 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 .s-songs,.s-in{gap:14px}.quiet{background:var(--lift);color:var(--cream)}@media(hover:hover){.quiet:hover{background:#582349}}p{text-wrap:balance}.s-welcome .fan{width:100%;height:clamp(0px,32dvh,250px)}@media(max-height:500px){.s-welcome .fan{display:none}}
 /* one place per song to drop, filled with its cover. It stays in view while people search, so nobody has to count */
 #quota{margin-bottom:10px}#quota p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:650}#quotaN{font-size:22px;font-weight:850;font-stretch:112%;font-variant-numeric:tabular-nums}
-#slots{grid-template-columns:repeat(var(--per),minmax(0,56px));gap:6px;margin-top:8px}#slots li{display:grid;place-items:center;padding:0;border:0;color:var(--soft);font-size:14px;font-weight:700;aspect-ratio:1;border-radius:10px;background:var(--lift);overflow:hidden}#slots li.on{background:var(--cream)}#slots img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
-#add[data-full] #q{display:none}@media(max-height:500px){#slots{grid-template-columns:repeat(var(--per),minmax(0,36px))}}
+#slots{grid-template-columns:repeat(var(--per),minmax(0,56px));gap:6px;margin-top:8px}#slots li{display:grid;place-items:center;padding:0;border:0;color:var(--soft);font-size:14px;font-weight:700;aspect-ratio:1;border-radius:10px;background:var(--lift)}
+/* a cover up here is a button: a tap takes the song out again, and the small x says so */
+#slots button{position:relative;width:100%;height:100%;min-height:0;padding:0;border-radius:10px;background:var(--cream);overflow:hidden}#slots button.new{animation:slot .32s var(--ease)}@keyframes slot{from{transform:scale(.6);opacity:0}}#slots img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}#slots .i{position:absolute;top:3px;right:3px;width:20px;height:20px;padding:4px;stroke-width:4;border-radius:50%;background:var(--cream);color:var(--ink)}
+#slots.full{animation:full .36s ease-out}@keyframes full{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+@media(max-height:500px){#slots{grid-template-columns:repeat(auto-fill,44px)}}
 .find{position:sticky;top:0;z-index:2;background:#2a0c20e6;padding:8px 16px;margin:-8px -16px}
 ul{list-style:none;margin:0;padding:0;display:grid}
 li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--lift)}li:last-child{border:0}
 li img{width:54px;height:54px;border-radius:10px;background:var(--lift);flex:none}.t{flex:1;line-height:1.250}.t b,.t span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.t b{font-weight:700;overflow-wrap:anywhere}.t span{font-size:15px;color:var(--soft)}
 li .icon.yes{background:var(--cream);color:var(--ink)}
+/* a song that isn't chosen has an empty ring, a chosen one is filled with cream. The ring fades when all places are taken */
+#add li>.icon:not(.yes){background:none;box-shadow:inset 0 0 0 2px var(--soft)}#add li>.icon[aria-disabled=true]{opacity:.35}
 .bar{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .finding .rest,#add:not(.finding):not(:has(#picklist li)) .credit,#mixList:empty+.credit{display:none!important}.rest{gap:12px}
 dialog{border:0;border-radius:26px;background:var(--lift);color:var(--cream);max-width:460px;width:calc(100% - 32px);max-height:calc(100dvh - 32px);padding:22px;overflow-y:auto}dialog::backdrop{background:#12030dcc}
@@ -400,7 +402,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 #asksK .i{width:26px;height:26px;padding:4px;border-radius:9px;color:#0000;box-shadow:inset 0 0 0 2px var(--soft)}#asksK [aria-checked=true] .i{background:var(--cream);color:var(--ink);box-shadow:none}#asksL .each{background:none;padding-block:4px}#createForm #asksNote{min-height:0;padding:4px 18px 0;text-align:left}#asksNote:empty{display:none}@media(hover:hover){#createForm .asks button:not(.icon):hover{background:var(--lift-hover,#582349)}}
 /* how far off a year may be, printed under the question */#card:not([data-lobby]) #ask>small{display:block;width:max-content;margin:.35em auto 0}#card.intro #ask>small{font-size:.42em}
 /* Start the game: how long it takes, and a slider to make it shorter */
-.box h2.long{font-size:30px;text-wrap:wrap}.box p.even{min-height:2.8em}.box label{display:grid;font-weight:700;margin-top:18px}.box input[type=range]{width:100%;margin-top:4px}.box input[type=range]:focus-visible{outline:3px solid var(--cream);outline-offset:3px;border-radius:16px}.box input[type=range]::-webkit-slider-thumb{background:var(--cream)}.box input[type=range]::-moz-range-thumb{background:var(--cream)}.box button.hot{margin-top:16px;color:var(--ink)}
+.box h2.long{font-size:30px;text-wrap:wrap}.box p.even{min-height:2.8em;margin-top:8px}.box label{display:grid;font-weight:700;margin-top:18px}.mins{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;margin-top:8px}.mins .icon{width:56px;height:56px;border-radius:16px}.mins .icon:disabled{opacity:.45}.mins span{display:flex;align-items:center;justify-content:center;gap:6px;border-radius:16px;background:var(--lift);font-weight:700;cursor:text}.mins span:focus-within{box-shadow:inset 0 0 0 2px var(--cream)}.mins input{width:4ch;min-height:56px;padding:0;border:0;outline:0;background:none;color:inherit;font-size:26px;font-weight:900;text-align:right;font-variant-numeric:tabular-nums}.box button.hot{margin-top:16px;color:var(--ink)}
 /* somebody wants in after the start: a small cream button at the top, until the host has time for it. On a phone it takes the place of the Bucket's name, so nothing moves */
 #host .head #askB:not([hidden]){display:flex;background:var(--cream);color:var(--ink);font-size:15px;min-height:44px!important;border-radius:22px;padding:0 14px 0 6px;flex:0 1 auto;overflow:hidden;gap:7px}#askB .pic{width:32px;height:32px;background:var(--ink);color:var(--cream);font-weight:850}#askB span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#askB span+span{flex:none}@media(hover:hover){#host .head #askB:hover{background:#fff}}
 @media(max-width:859px),(max-height:500px){.head:has(#askB:not([hidden])) .who{display:none}#askB{margin-right:auto}.head:has(#askB:not([hidden])) #toQr{font-size:0;gap:0;width:48px;padding:0;border-radius:50%;flex:none}}
@@ -453,7 +455,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <p class="s-in" id="endNote" role="status" hidden>That was the last song. What's next is up to the host.</p>
   <button class="hot s-in" id="endShare" hidden>Share your card</button>
   <h1 class="s-songs" id="songsT">Add your songs</h1>
-  <div class="find s-songs"><div id="quota" hidden><p role="status"><b id="quotaN"></b><span id="quotaT"></span></p><ul id="slots" aria-hidden="true"></ul></div><input id="q" type="search" placeholder="Search song or artist" autocomplete="off" aria-label="Search song or artist" enterkeyhint="search"></div>
+  <div class="find s-songs"><div id="quota" hidden><p role="status"><b id="quotaN"></b><span id="quotaT"></span></p><ul id="slots" aria-label="Your songs"></ul></div><input id="q" type="search" placeholder="Search song or artist" autocomplete="off" aria-label="Search song or artist" enterkeyhint="search"></div>
   <p class="msg s-songs" id="amsg" role="status" hidden></p>
   <ul id="results" class="s-songs"></ul>
   <p class="note s-songs credit">Songs and covers provided courtesy of iTunes</p>
@@ -468,7 +470,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="foot s-gone"><button class="hot" id="again" hidden>Join again</button><button class="hot" id="goneShare" hidden>Share your card</button><button class="hot" id="own">Back to start screen</button><button class="bare" data-page="feedback">Feedback</button></div>
 </div></main>
 <dialog id="sure" aria-labelledby="sureT" aria-describedby="sureP"><h2 id="sureT"></h2><p id="sureP"></p><button class="stop" id="sureY"></button><button id="sureN" autofocus></button></dialog>
-<dialog id="lenD" class="box" aria-labelledby="lenT" aria-describedby="lenN"><h2 class="long" id="lenT" aria-live="polite"></h2><p id="lenN"></p><div id="lenCut"><label for="lenR">Too long? Make it shorter</label><input type="range" id="lenR"><p class="even" id="lenE" role="status"></p></div><p id="lenW"></p><button class="hot" id="lenGo" autofocus>Start the game<svg class="i"><use href="#play-i"/></svg></button><button id="lenNo">Not yet</button></dialog>
+<dialog id="lenD" class="box" aria-labelledby="lenT" aria-describedby="lenN"><h2 class="long" id="lenT" aria-live="polite"></h2><p id="lenN"></p><div id="lenCut"><label for="lenM">Too long? Type the minutes you have</label><div class="mins"><button type="button" class="icon" id="lenLess" aria-label="Shorter"><svg class="i"><use href="#minus-i"/></svg></button><span><input id="lenM" inputmode="numeric" autocomplete="off" maxlength="4" enterkeyhint="done" aria-describedby="lenE">min</span><button type="button" class="icon" id="lenMore" aria-label="Longer"><svg class="i"><use href="#plus-i"/></svg></button></div><p class="even" id="lenE" role="status"></p></div><p id="lenW"></p><button class="hot" id="lenGo" autofocus>Start the game<svg class="i"><use href="#play-i"/></svg></button><button id="lenNo">Not yet</button></dialog>
 <dialog id="askD" class="box" aria-labelledby="askT"><div class="top"><div id="askF"></div><div><h2 id="askT"></h2><p id="askP"></p></div></div><button class="hot" id="askYes"></button><button id="askTrim">Let them in, same length<span id="askS"></span></button><button id="askNo">Not this time</button></dialog>
 <dialog id="shareD" aria-label="Your card to share"><button class="icon" id="shareX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button><img id="shareI" alt=""><button class="hot" id="shareGo"></button><p class="note" id="shareN"></p><p class="msg" id="shareM" role="status" hidden></p><div class="pair"><button id="shareL">Another line</button><button id="shareS">Save</button><button id="shareC">Copy link</button></div></dialog>
 <dialog id="invite" aria-labelledby="inviteH"><div class="ticket"><h2 id="inviteH">Scan to join</h2><div id="qr2"></div><div class="or"><span>OR</span></div><div class="pin"><p>Enter the pin at</p><b id="site2"></b><strong id="pin2" aria-label="Pin to join"></strong></div><button id="inviteX">Close</button></div></dialog>
@@ -619,7 +621,7 @@ Measured in two real games of 54 and 49 songs: 79 and 78 seconds from song to so
 bench holds the songs that were left out to make the game shorter. They are picked at random and nobody is told which, since that would say who dropped what */
 let bench={};
 const PACE=75,minsOf=(n,p=pts)=>n*(PACE+(p?8:0))/60;
-const lasts=m=>{m=m<10?Math.max(1,Math.round(m)):Math.round(m/5)*5;const h=Math.floor(m/60);return h?h+' h'+(m%60?' '+m%60+' min':''):m+' min'};
+const rounded=m=>m<10?Math.max(1,Math.round(m)):Math.round(m/5)*5,hm=m=>{const h=Math.floor(m/60);return h?h+' h'+(m%60?' '+m%60+' min':''):m+' min'},lasts=m=>hm(rounded(m));
 const inPlay=()=>new Set(Object.values(songs).filter(s=>!bench[s.i]).map(key));
 const started=()=>!!cur||played.length>0;
 // which songs go if n of those to come should stay. The AI's songs go first. Then always one from whoever has the most, so everyone ends up as equal as it gets, and never somebody's last one
@@ -633,14 +635,22 @@ const range=l=>{const lo=Math.min(...l),hi=Math.max(...l);return!l.length?'':lo=
 const shares=()=>crowd().filter(e=>e.c&&e.name!=='AI').map(e=>e.c);
 // whoever joins after the start drops as many as the one who has the most
 const setNow=()=>{const n=load('each:'+room,0);return n&&started()?Math.max(0,...shares())||n:n};
-let lenPlan=null,lenFull=true;
-function drawLen(first){const n=remaining().length,R=$('lenR');if(!n)return $('lenD').close();
-  const min=Math.min(n,plan(0).left);R.min=min;R.max=n;if(first||lenFull)R.value=n;$('lenCut').hidden=min===n;
-  const slow=around().filter(e=>!e.in).map(e=>e.n);$('lenW').hidden=!slow.length;$('lenW').textContent=listOf(slow)+(slow.length>1?' are':' is')+' still picking songs. They can ask to join after the start.';slide1()}
-function slide1(){const R=$('lenR'),n=+R.max,k=+R.value,who=shares().length;lenFull=k===n;lenPlan=plan(k);const c=Object.values(lenPlan.count),t='About '+lasts(minsOf(lenPlan.left));
-  $('lenT').textContent=t;R.setAttribute('aria-valuetext',t);$('lenN').textContent=plural(lenPlan.left)+(who?' from '+(who===1?'1 player':who+' players'):'');
-  const o=lenPlan.out.length;$('lenE').textContent=o?(c.length?(c.length>1?'Now ':'')+range(c)+' per player. ':'')+(lenPlan.out.every(e=>!e.pids.length)?o===1?"1 of the AI's songs stays out.":o+" of the AI's songs stay out.":o===1?'1 random song stays out.':o+' random songs stay out.'):c.length?'All songs are in, '+range(c)+' per player.':'All songs are in.'}
-$('lenR').oninput=slide1;$('lenNo').onclick=()=>$('lenD').close();
+let lenPlan=null,lenMins=0,lenMin=0; // lenMins: the minutes the host asked for, 0 is everything
+const lenEnds=()=>[rounded(minsOf(lenMin)),rounded(minsOf(remaining().length))];
+function drawLen(first){const n=remaining().length;if(!n)return $('lenD').close();
+  lenMin=Math.min(n,plan(0).left);if(first)lenMins=0;$('lenCut').hidden=lenMin===n;
+  const slow=around().filter(e=>!e.in).map(e=>e.n);$('lenW').hidden=!slow.length;$('lenW').textContent=listOf(slow)+(slow.length>1?' are':' is')+' still picking songs. They can ask to join after the start.';cutTo(lenMins,document.activeElement===$('lenM'))}
+// as many songs as fit in m minutes. While somebody types, the field is left alone
+function cutTo(m,typing){const n=remaining().length,[lo,hi]=lenEnds(),who=shares().length;lenMins=m>=hi?0:m;const all=!lenMins;
+  lenPlan=plan(all?n:m<=lo?lenMin:Math.max(lenMin,Math.min(n,Math.floor(m/minsOf(1)+.01))));const c=Object.values(lenPlan.count),o=lenPlan.out.length;
+  $('lenT').textContent='About '+(all||m<=lo?lasts(minsOf(lenPlan.left)):hm(m));$('lenN').textContent=plural(lenPlan.left)+(who?' from '+(who===1?'1 player':who+' players'):'');
+  if(!typing)$('lenM').value=all?hi:Math.max(lo,m);$('lenLess').disabled=!all&&m<=lo;$('lenMore').disabled=all;
+  $('lenE').textContent=(!all&&m<lo?"That's as short as it gets. ":'')+(o?(c.length?(c.length>1?'Now ':'')+range(c)+' per player. ':'')+(lenPlan.out.every(e=>!e.pids.length)?o===1?"1 of the AI's songs stays out.":o+" of the AI's songs stay out.":o===1?'1 random song stays out.':o+' random songs stay out.'):c.length?'All songs are in, '+range(c)+' per player.':'All songs are in.')}
+$('lenM').oninput=()=>{const v=$('lenM').value.replace(/\D/g,'');if(v!==$('lenM').value)$('lenM').value=v;cutTo(+v,true)};$('lenM').onfocus=()=>$('lenM').select();$('lenM').onblur=()=>{if($('lenD').open)cutTo(lenMins)};
+$('lenM').onkeydown=e=>{const d={ArrowUp:1,ArrowDown:-1}[e.key];if(d){e.preventDefault();lenStep(d)}else if(e.key==='Enter'){e.preventDefault();$('lenM').blur()}};$('lenM').parentNode.onclick=()=>$('lenM').focus();
+// to the next whole 5 minutes, or 1 in a short game
+function lenStep(d){const[lo,hi]=lenEnds(),by=hi>30?5:1,m=lenMins||hi;cutTo(Math.max(lo,Math.min(hi,d>0?Math.floor(m/by)*by+by:Math.ceil(m/by)*by-by)))}
+$('lenLess').onclick=()=>lenStep(-1);$('lenMore').onclick=()=>lenStep(1);$('lenNo').onclick=()=>$('lenD').close();
 $('lenGo').onclick=()=>{const o=lenPlan.out;track('length_chosen',{songs:lenPlan.left,left_out:o.length,minutes:Math.round(minsOf(lenPlan.left)),people:shares().length});if(o.length)leaveOut(o);upcoming=null;$('lenD').close();view('record');draw(true)};
 /* ---- joining after the start ----
 The songs come along with the question, but wait outside the Bucket (asks) until the host has answered. letIn is who got a yes, for which stay.
@@ -1317,9 +1327,11 @@ let appleDown=0;
 let qT,qN=0;$('q').oninput=()=>{clearTimeout(qT);qT=setTimeout(search,800)};$('q').onkeydown=e=>{if(e.key==='Enter'){clearTimeout(qT);search();$('q').blur()}};
 // results stay while songs are added, so several can be picked from one search
 let found=[];const same=s=>m=>m.s===s.s&&m.id===s.id;
-const mark=(b,s)=>{const has=picks.some(same(s));b.innerHTML=icon(has?'check':'plus');b.classList.toggle('yes',has);b.setAttribute('aria-label',(has?'Take out ':'Choose ')+s.t)};
+const full=()=>!!needN()&&picks.length>=needN();
+const mark=(b,s)=>{const has=picks.some(same(s)),is=has?'check':'plus';if(b.dataset.is!==is){b.dataset.is=is;b.innerHTML=icon(is);b.classList.toggle('yes',has)}b.setAttribute('aria-disabled',String(!has&&full()));b.setAttribute('aria-label',(has?'Take out ':'Choose ')+s.t)};
+const markAll=()=>[...$('results').children].forEach((li,k)=>found[k]&&mark(li.lastChild,found[k]));
 function drawFound(){$('add').classList.toggle('finding',!!found.length);$('results').replaceChildren(...found.map(s=>{const b=el('button',{className:'icon'});mark(b,s);
-  b.onclick=()=>{const m=picks.find(same(s));if(m)unpick(m);else pick(s);[...$('results').children].forEach((li,k)=>mark(li.lastChild,found[k]))};
+  b.onclick=()=>{const m=picks.find(same(s));if(m)unpick(m);else pick(s)};
   return el('li',{},el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'}),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),b)}))}
 async function search(){const q=$('q').value.trim(),n=++qN,sT=Date.now();if(q.length<2){found=[];drawFound();return}
   for(let i=1;;i++){try{const r=await apple(q);if(n!==qN)return;say('amsg',r.length?'':'No songs found. Try the artist and title together.');
@@ -1327,20 +1339,25 @@ async function search(){const q=$('q').value.trim(),n=++qN,sT=Date.now();if(q.le
     catch{if(n!==qN)return;if(i===5){track('search_failed',{seconds:secs(sT)});return say('amsg','Search did not answer. Wait a minute and try again.')}
       // many phones searching at once: Apple says no for a moment, so ask again without anyone having to press anything
       say('amsg','Lots of searching right now. Hang on, trying again...');await wait(3000*i+Math.random()*2000);if(n!==qN)return}}}
-async function pick(s){const need=needN();if(need&&picks.length>=need)return;if(picks.some(m=>key(m)===key(s)))return say('amsg','You already have that one, in another version.');
-  const o={...s,i:rid(12)};picks.unshift(o);keep();track('song_picked',{place_in_results:found.indexOf(s)+1,waiting:picks.length});say('amsg','');drawMine();if(need&&picks.length===need)setTimeout(allPicked,still.matches?0:450)}
-// that was the last one: the search makes room for the list, with Done under it
-function allPicked(){if(step!=='songs'||picks.length<needN())return;$('q').value='';$('q').blur();qN++;found=[];drawFound();drawMine();scrollTo(0,0);$('songsOk').focus({preventScroll:true})}
+// a short answer beside the count, so nothing under it moves
+let hintT;function hint(t,shake){clearTimeout(hintT);$('quotaT').textContent=t;if(shake){$('slots').classList.remove('full');void $('slots').offsetWidth;$('slots').classList.add('full')}hintT=setTimeout(drawMine,2500)}
+function pick(s){const need=needN();if(full())return hint('Take one out first',true);if(picks.some(m=>key(m)===key(s)))return need?hint('You have that one'):say('amsg','You already have that one, in another version.');
+  const o={...s,i:rid(12)};picks.unshift(o);keep();track('song_picked',{place_in_results:found.indexOf(s)+1,waiting:picks.length});say('amsg','');drawMine();if(full())$('q').blur()} // the search and its results stay, so a song can still be swapped. Only the keyboard goes, because it covers the button
 function unpick(s){track('song_unpicked');picks=picks.filter(m=>m!==s);keep();drawMine()}
 function dropPicks(){const l=picks.map(o=>({...o,by:load('name','')||'Someone',pid,rd,j:stayNow(),...(isAsking()?{k:1}:{})}));if(l.length)track('songs_dropped',{songs:l.length,total:mine.length+l.length});picks=[];keep();mine=[...l,...mine];save('mine:'+room,mine);for(const o of[...l].reverse())put(o);drawMine()}
+// covers that are already there are kept, so nothing blinks when one is added or taken out
+function drawSlots(n){const box=$('slots'),old=new Map([...box.querySelectorAll('button')].map(b=>[b.dataset.i,b])),at=[...box.querySelectorAll('button')].indexOf(document.activeElement),first=!box.children.length;
+  box.replaceChildren(...Array.from({length:n},(_,i)=>{const s=picks[picks.length-1-i];if(!s){const li=el('li',{textContent:i+1});li.setAttribute('aria-hidden','true');return li}
+    let b=old.get(s.i);if(b)b.className='';else{b=el('button',{type:'button',className:first?'':'new',innerHTML:icon('x')});b.dataset.i=s.i;b.setAttribute('aria-label','Take out '+s.t);if(s.art)b.prepend(el('img',{src:s.art.replace('600x600','100x100'),alt:''}));b.onclick=()=>unpick(picks.find(x=>x.i===b.dataset.i))}
+    return el('li',{},b)}));if(at>=0){const l=box.querySelectorAll('button');(l[Math.min(at,l.length-1)]||$('q')).focus({preventScroll:true})}}
 function drawMine(){const p=picks.length;
-  const n=needN(),left=n-p,ok=n?!left:p>0;$('quota').hidden=!n;$('add').toggleAttribute('data-full',!!n&&left<=0&&!found.length);
-  if(n){$('quotaN').textContent=p+' of '+n;$('quotaT').textContent=left>0?(p?left+' to go':'Everyone drops '+n):left?'Take out '+-left:'Ready to drop';
-    $('slots').style.setProperty('--per',Math.max(5,Math.min(10,n)));$('slots').replaceChildren(...Array.from({length:n},(_,i)=>{const s=picks[p-1-i];return el('li',{className:s?'on':''},...(s?.art?[el('img',{src:s.art.replace('600x600','100x100'),alt:''})]:[String(i+1)]))}))}
+  const n=needN(),left=n-p,ok=n?!left:p>0;$('quota').hidden=!n;clearTimeout(hintT);markAll();
+  if(n){$('quotaN').textContent=p+' of '+n;$('quotaT').textContent=left>0?left+' to go':left?'Take out '+-left:'Ready to drop';
+$('slots').style.setProperty('--per',Math.max(5,n<8?n:Math.min(7,Math.ceil(n/2))));drawSlots(Math.max(n,p))}
   const go=!isHost&&info.go;$('final').textContent=go?'The game has started, so the host is asked first.':"You can't change your songs, name or photo after this.";
   $('songsOk').textContent=ok?go?'Ask to join with '+plural(p):'Done, drop '+plural(p):!n?'Join without songs':left<0?'Take out '+plural(-left):p?'Pick '+left+' more':'Pick '+plural(n);
-  $('songsOk').classList.toggle('quiet',!ok);$('final').hidden=!!n&&!ok;$('songsT').textContent=n?ok?(n===1?"That's your song":"That's all "+n):'Pick '+plural(n):p?'Your songs':'Add your songs';$('pickhead').hidden=!p||!!n&&ok;$('pickhead').textContent=n?'Your songs so far':'Ready to drop';
-  $('picklist').replaceChildren(...picks.map(s=>{const x=el('button',{className:'icon',innerHTML:icon('x')});x.setAttribute('aria-label','Remove '+s.t);x.onclick=()=>{unpick(s);[...$('results').children].forEach((li,k)=>mark(li.lastChild,found[k]))};
+  $('songsOk').classList.toggle('quiet',!ok);$('final').style.visibility=n&&!ok?'hidden':'';$('songsT').textContent=n?'Pick '+plural(n):p?'Your songs':'Add your songs';$('pickhead').hidden=!p;$('pickhead').textContent=n?'Your songs':'Ready to drop';
+  $('picklist').replaceChildren(...picks.map(s=>{const x=el('button',{className:'icon yes',innerHTML:icon('check')});x.setAttribute('aria-label','Take out '+s.t);x.onclick=()=>unpick(s);
     return el('li',{},...(s.art?[el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'})]:[]),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),x)}))}
 
 /* ---------- points (beta) ----------
