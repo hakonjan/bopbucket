@@ -88,6 +88,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 #mixList.busy{opacity:.45}#mixList .new b::after{content:'New';font-size:12px;font-weight:800;background:#74d38f;color:var(--ink);border-radius:6px;padding:2px 6px;margin-left:8px;vertical-align:2px}
 #mixList.hush .t,#mixList.hush .y{filter:blur(9px);user-select:none}#mixList.hush img{filter:blur(14px)}
 #mixList .y{font-weight:800;font-variant-numeric:tabular-nums}
+#withAI small{display:block;font-size:14px;font-weight:500;color:var(--soft)}#withAI span{text-align:left}
 .composer{display:grid;gap:10px}@media(max-height:530px){.tweak{display:none!important}.composer{gap:8px}#createForm h1{font-size:24px}#createForm input{min-height:50px}#create{padding-block:6px}}
 /* sideways the name and the numbers stand beside the list too */@media(orientation:landscape) and (max-height:500px){#create#create{max-width:760px}#createForm{grid-template:auto auto auto auto 1fr/minmax(0,1fr) minmax(0,1fr);gap:10px 14px;padding-top:0}#createForm .each{padding-left:14px}#createForm>.asks{grid-area:1/2/6/3;align-content:start}#createForm>.go{grid-area:4/1}}
 #aiForm{display:flex;gap:8px}#aiForm .icon{width:54px;height:54px;border-radius:16px;background:var(--card);color:var(--ink)}
@@ -109,7 +110,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
   <div class="each" role="group" aria-labelledby="eachT"><p><b id="eachT">Songs per player</b><small id="paceT"></small></p><button type="button" class="icon" id="eachLess" aria-label="Fewer songs"><svg class="i"><use href="#minus-i"/></svg></button><output id="eachN" aria-live="polite"></output><button type="button" class="icon" id="eachMore" aria-label="More songs"><svg class="i"><use href="#plus-i"/></svg></button></div>
   <div class="asks" role="group" aria-labelledby="asksT"><b id="asksT">What to guess</b><div id="asksK"></div><p class="msg" id="asksNote" role="status" hidden></p></div>
   <div class="pick" id="ptsPick" role="radiogroup" aria-label="Points or no points"><button type="button" role="radio" aria-checked="true"><b>No points</b><small>Shout your guesses</small></button><button type="button" role="radio" aria-checked="false" tabindex="-1"><b>Points<i class="beta">Beta</i></b><small>Guess on your phone</small></button></div>
-  <div class="go"><button class="hot" id="startB">Start</button><button type="button" id="withAI"><svg class="i"><use href="#spark-i"/></svg>Fill it with AI first</button></div></form>
+  <div class="go"><button class="hot" id="startB">Create Bucket</button><button type="button" id="withAI"><svg class="i"><use href="#spark-i"/></svg><span>Fill it with AI first<small>Good when you're few</small></span></button></div></form>
 </main>
 <main id="mix" hidden>
   <header class="head"><button class="icon" id="mixBack" aria-label="Back"><svg class="i"><use href="#back-i"/></svg></button><b class="loud">Fill it with AI</b><button id="undo" hidden>Undo</button><button class="icon tune" type="button"></button><button class="icon" data-page="feedback" aria-label="Feedback"><svg class="i"><use href="#talk-i"/></svg></button></header>
@@ -140,7 +141,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 #host[data-view=record] .side,#host:not([data-view=record]) .game{display:none}
 #lobby{display:grid}
 .side{grid-template-rows:minmax(0,1fr)}
-/* the first Bucket: three short notes, each next to the real thing it is about. Everything stays usable meanwhile */
+/* the first Bucket: short notes, each next to the real thing it is about */
 #spot,#tour{position:fixed;left:0;top:0;z-index:20}#spot[hidden],#tour[hidden]{display:none}
 #spot{pointer-events:none;border-radius:var(--r,20px);box-shadow:0 0 0 4px #fff3df,0 0 0 9999px #12030db8}#spot.move{transition:left .32s var(--ease),top .32s var(--ease),width .32s var(--ease),height .32s var(--ease)}
 /* each note is a small light purple card, since the other colors mean something to guess. It is dealt onto the screen a bit crooked, like the song cards */
@@ -156,7 +157,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 @keyframes tipB{0%,60%,100%{transform:none}25%{transform:scale(1.09)}}@keyframes peek{0%,55%,100%{transform:none}68%{transform:perspective(1100px) rotateY(-13deg)}82%{transform:perspective(1100px) rotateY(5deg)}}#tour h2{font-size:21px;line-height:1.15}#tour p{font-size:16px;line-height:1.35;font-weight:550;text-wrap:pretty}
 #tour div{display:flex;align-items:center;gap:6px;margin-top:6px}#tour i{font-style:normal;font-size:14px;font-weight:650;margin-right:auto;font-variant-numeric:tabular-nums;color:var(--soft)}#tour button{min-height:46px;font-size:16px;padding:0 18px}#tour .bare{padding:0 10px}
 /* on a phone the QR card makes room, so the note never covers the pin it talks about */
-@media(max-width:859px) and (orientation:portrait){#host[data-tour1] .mid{padding-bottom:112px}#host[data-tour1] #qr{width:clamp(90px,min(74vw,100dvh - 500px),340px)}#host[data-tour1] #here{display:none}}
+@media(max-width:859px) and (orientation:portrait){#host[data-tour1] .mid{padding-bottom:112px}#host[data-tour1] #qr{width:clamp(90px,min(74vw,100dvh - 520px),340px)}#host[data-tour1] #here{display:none}}
 @media(prefers-reduced-motion:reduce){#spot.move{transition:none}#tour#tour,#card.nudge :is(#tip,#show),#card.nudge #front{animation:none}}
 /* how was it? Asked once per game: after the last song, or when the Bucket is gone. A small light purple card like the notes, never in the way of a button */
 #rate{position:relative;z-index:4;padding:14px 16px 16px;border-radius:22px;display:grid;gap:12px;box-shadow:0 12px 34px #12030d80;transform:rotate(-1.5deg);animation:dealA .5s var(--ease)}
@@ -364,7 +365,10 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 @media(max-height:500px){.ask{gap:8px}.ask h1{font-size:24px}.foot{grid-auto-flow:column;grid-auto-columns:1fr}.foot button{min-height:52px;font-size:16px}.foot .pair{gap:8px}}
 .foot{position:sticky;bottom:0;gap:8px;margin-top:auto;padding:12px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#2a0c20e6 20px);margin-inline:-16px;padding-inline:16px!important;z-index:2}.foot button{width:100%}.foot.s-songs{padding-top:24px;background:linear-gradient(transparent,#2a0c20 22px)}#final{text-align:center;max-width:none;justify-self:center}
 #tip{text-align:center}
-.s-songs,.s-in{gap:14px}.quiet{background:var(--lift);color:var(--cream)}@media(hover:hover){.quiet:hover{background:#582349}}p{text-wrap:balance}.s-welcome .fan{width:100%;height:clamp(0px,32dvh,250px)}@media(max-height:500px){.s-welcome .fan{display:none}}
+.s-songs,.s-in{gap:14px}.quiet{background:var(--lift);color:var(--cream)}@media(hover:hover){.quiet:hover{background:#582349}}p{text-wrap:balance}.s-welcome .fan{width:100%;height:clamp(0px,100dvh - 570px,250px)}@media(max-height:680px){.s-welcome .fan{display:none}}
+/* what happens, in three steps. The first time it also shows after typing the pin */
+#inviteP{display:grid;margin:0;padding:0;gap:14px;text-align:left;width:100%;max-width:340px;counter-reset:n}#inviteP li{counter-increment:n;border:0;padding:0;align-items:flex-start;gap:14px}#inviteP li::before{content:counter(n);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--ink);font-weight:850}#inviteP b,#inviteP span{display:block}#inviteP b{font-size:18px;font-weight:850;font-stretch:112%;line-height:1.25}#inviteP span{color:var(--soft);line-height:1.35;text-wrap:pretty}
+@media(orientation:landscape) and (max-height:500px){#guest:has(#add[data-step=welcome]){max-width:760px}#inviteP{grid-template-columns:repeat(3,1fr);max-width:none}#inviteP li{gap:10px}#inviteP span{font-size:15px}}@media(max-height:500px){.s-welcome .fan{display:none}}
 /* one place per song to drop, filled with its cover. It stays in view while people search, so nobody has to count */
 #quota{margin-bottom:10px}#quota p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:650}#quotaN{font-size:22px;font-weight:850;font-stretch:112%;font-variant-numeric:tabular-nums}
 #slots{grid-template-columns:repeat(var(--per),minmax(0,56px));gap:6px;margin-top:8px}#slots li{display:grid;place-items:center;padding:0;border:0;color:var(--soft);font-size:14px;font-weight:700;aspect-ratio:1;border-radius:10px;background:var(--lift)}
@@ -472,7 +476,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 <div id="spot" hidden></div><section id="tour" role="dialog" aria-labelledby="tourT" aria-describedby="tourP" tabindex="-1" hidden><h2 id="tourT"></h2><p id="tourP"></p><div><i id="tourN"></i><button class="bare" id="tourX">Skip</button><button class="hot" id="tourGo"></button></div></section>
 <main id="guest" hidden><header id="gHead"><div class="who" id="gWho"><b class="loud" id="gName"></b><span id="gTally"></span></div><button id="gQr" aria-label="Show QR"><svg class="i"><use href="#qr-i"/></svg>QR</button><button class="bare" id="gFb" data-page="feedback" aria-label="Feedback"><svg class="i"><use href="#talk-i"/></svg><span>Feedback</span></button><button class="bare" id="leave">Exit</button></header><div id="add" data-step="welcome">
   <ol class="steps" aria-hidden="true"><li></li><li></li><li></li></ol>
-  <section class="ask s-welcome"><h1 id="inviteT">Join the Bucket</h1><p id="inviteP">Drop in songs from your phone. The host plays them out loud, and you guess along on your own screen.</p><p class="note" id="inviteN"></p></section>
+  <section class="ask s-welcome"><h1 id="inviteT">Join the Bucket</h1><ol id="inviteP"><li><div><b></b><span>Keep them secret.</span></div></li><li><div><b>Hear them all</b><span>The host plays everyone's songs out loud, in random order.</span></div></li><li><div><b>Guess</b><span></span></div></li></ol></section>
   <section class="ask s-name"><h1>What's your name?</h1><input id="name" placeholder="Your name" autocomplete="given-name" maxlength="24" aria-label="Your name" enterkeyhint="next"><p class="msg" id="jmsg" role="status" hidden></p></section>
   <section class="ask s-photo"><h1 id="photoT">Add a photo</h1><div class="pic big" id="preview"></div><p class="note">Your face shows up before the game and when your song is revealed. Only people in this Bucket can see it.</p><p class="msg" id="pmsg" role="status" hidden></p></section>
   <section class="ask s-ask"><h1>Asking the host</h1><p>The game has started, so the host has to let you in. Keep this open, it happens by itself.</p></section>
@@ -505,9 +509,10 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <nav class="p-list"><button id="mMine" hidden><svg class="i"><use href="#plus-i"/></svg>Drop your songs<span></span><svg class="i"><use href="#go-i"/></svg></button><button id="mPeople"><svg class="i"><use href="#people-i"/></svg>People<span id="mN"></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="how"><svg class="i"><use href="#help-i"/></svg>How it works<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="ideas"><svg class="i"><use href="#spark-i"/></svg>Game ideas<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="privacy"><svg class="i"><use href="#lock-i"/></svg>Privacy<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="feedback"><svg class="i"><use href="#talk-i"/></svg>Feedback<span></span><svg class="i"><use href="#go-i"/></svg></button><button id="mExit"><svg class="i"><use href="#exit-i"/></svg>Exit and delete Bucket</button></nav>
   <nav class="p-list p-info"><button data-page="how"><svg class="i"><use href="#help-i"/></svg>How it works<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="ideas"><svg class="i"><use href="#spark-i"/></svg>Game ideas<span></span><svg class="i"><use href="#go-i"/></svg></button><button data-page="privacy"><svg class="i"><use href="#lock-i"/></svg>Privacy<span></span><svg class="i"><use href="#go-i"/></svg></button></nav>
   <div class="p-people"><p id="nobody">Nobody here yet. Friends join with the QR or the pin under it.</p><ul id="crowd"></ul></div>
-  <div class="p-how"><ol><li>Create a Bucket on the device that plays the music. A phone and a speaker will do.</li><li>Invite friends to enter your Bucket and drop songs into it using the QR or the game pin at <b class="site">hakonjan.github.io/<wbr>bopbucket</b>. Everyone who is in has the QR on their phone too.</li><li>Everyone drops the same number of songs. You choose it when you create the Bucket. Whoever leaves takes their songs with them, and can always join again.</li><li>When you press Start, you see how long the game takes and can make it shorter. The game then leaves out random songs, as evenly as it can. Whoever comes later asks to join, and you decide when it suits you.</li><li>Start the game and get guessing.</li><li>When the time is up, the card turns and reveals the song. Tap it to reveal sooner. Everyone sees it on their own phone, so you don't need a big screen.</li><li>Hosting on a phone? You can drop your own songs and play too.</li></ol>
+  <div class="p-how"><ol><li>One device is the host. It creates the Bucket and plays the music. A phone and a speaker will do.</li><li>Everyone else joins on their own phone, with the QR or the pin at <b class="site">hakonjan.github.io/<wbr>bopbucket</b>, and picks songs.</li><li>The songs play in random order, 30 seconds of each. The card says what to guess.</li><li>When the time is up, the card turns and shows the song and who dropped it.</li></ol>
   <h2>The color says what to guess</h2><ul class="kinds" id="kinds"></ul><p>The host picks which of them are in the game when creating a Bucket.</p>
   <h2>Points <i class="beta">Beta</i></h2><p>Choose "Points" when you create a Bucket, and the game keeps score. Everyone guesses on their own phone.</p><ul class="rules"><li>A right guess is 1 point, however fast you are.</li><li>Your own songs count too, so drop songs you know.</li><li>Tap one of four answers, or roll to the year. You can change it until the card turns.</li><li>A year can be a few off. The host picks how many.</li><li>Wrong call? The host taps the name on the score card to give or take the point.</li></ul>
+  <h2>Good to know</h2><ul class="rules"><li>You don't need a big screen. Everyone sees the card on their own phone.</li><li>The host can play too: on the same phone, or from their own phone when a laptop is the host.</li><li>Everyone picks the same number of songs. The host chooses how many.</li><li>Too long? The host can shorten the game at the start. Then random songs stay out, as evenly as possible.</li><li>Whoever comes late can ask to join, and the host lets them in.</li><li>Whoever leaves takes their songs along, and can always come back.</li></ul>
   <h2>The format is open</h2><p>You can also ignore the color and guess something completely different.</p><p>Without points in the game, keep track in your notes, on paper, or don't keep track at all and just shout it out!</p></div>
   <div class="p-ideas"><dl><dt>Desert Island</dt><dd>You're going to a desert island and can only bring 10 songs. Drop them in and see if your friends really know you.</dd><dt>Guilty Pleasures</dt><dd>Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public. (Close circle only.)</dd><dt>All-time Favs</dt><dd>Drop your TOP 10 favorite songs EVER (no pressure). It can also be your 10 most played from last year, or just 10 songs you like right now.</dd><dt>Blast from the Past</dt><dd>Drop the bangers we have all somehow forgotten about.</dd><dt>Slept-on</dt><dd>Drop songs or artists that are criminally underrated but actually slap.</dd><dt>Artist Special</dt><dd>Going to a concert? Warm up by dropping your favorite songs by the artist, and see if your friends agree with you.</dd><dt>Movies and TV Shows</dt><dd>Drop an iconic movie or TV soundtrack that also hits hard beyond the screen.</dd><dt>Adult Time</dt><dd>Songs you would put on when... you know.</dd><dt>Gym PR</dt><dd>You have to set a PR (personal record) in the gym to save your life. What songs are blasting in your headphones?</dd><dt>Deep Cuts</dt><dd>Drop an OG or underrated track from a big artist, and see who's a real fan and who's just riding the hype. (Goes well with Artist Special.)</dd><dt>3AM Drive</dt><dd>The kind of music that makes you take an extra lap around the block just to finish the song.</dd><dt>Anything else</dt><dd>Do your thing, get creative with it!</dd></dl></div>
   <div class="p-feedback"><form id="fbForm"><label class="f"><span id="fbQ"></span><textarea id="fbText" rows="5" maxlength="1000" placeholder="The pin was hard to read from the sofa" enterkeyhint="enter"></textarea></label><p class="note">It goes to the person who makes the game. Leave out names and anything private.</p><p class="msg" id="fbMsg" role="status" hidden></p><button class="hot" id="fbGo">Send feedback</button></form>
@@ -918,7 +923,7 @@ function lobby(){if(!isHost&&step!=='in')return idle('');
   const slow=who.filter(e=>!e.in&&e.p!==pid).map(e=>e.n),picking=slow.length?listOf(slow)+(slow.length>1?' are':' is')+' picking songs':'';
   $('tip').textContent=picking||(me?'Waiting for host to start':n?'':'Friends join with the QR or the pin');
   if(isHost){$('here').lastChild.textContent=picking||(who.length?'Everyone here is in':'Friends show up here when they join');$('here').firstChild.replaceChildren(...who.slice(0,5).map(e=>mug('mug',e)))}
-  headline();scene(who,n)}
+  headline();scene(who,n);tourDue()}
 // Between the rumors come lines that are the same in every Bucket. Facts and quotes are about real people: only add one with a source that has the exact words, and write it here.
 // b is who said it, m is Apple's box after the words
 const LINES=[
@@ -1208,11 +1213,12 @@ function pickOff(n){wantOff=Math.max(0,Math.min(MOSTOFF,n));drawAsks()}
 drawAsks();
 // how many songs each player drops in this Bucket. 0 is a Bucket from before 2026-12-28, where everyone could drop what they liked
 const needN=()=>isHost?setNow():info.set||load('each:'+room,0);
-function creating(){pickPts(wantPts);pickEach(wantEach);const me=load('name','');if(!$('bname').value){const v=(me.split(' ')[0]||'')+(/s$/i.test(me.split(' ')[0])?"' Bucket":"'s Bucket");$('bname').value=!me?'':v.length>24?'My Bucket':v};say('cmsg','');show('create');$('bname').focus({preventScroll:true});$('bname').select()}
+function creating(){pickPts(wantPts);pickEach(wantEach);const me=load('name','');if(!$('bname').value){const v=(me.split(' ')[0]||'')+(/s$/i.test(me.split(' ')[0])?"' Bucket":"'s Bucket");$('bname').value=!me?'':v.length>24?'My Bucket':v};say('cmsg','');show('create');if(load('tour',0))nameIt();else tour(1)}
+const nameIt=()=>{if($('create').hidden)return;scrollTo(0,0);$('bname').focus({preventScroll:true});$('bname').select()};
 const bucketNamed=()=>{const n=$('bname').value.trim();if(!n){say('cmsg','Give your Bucket a name first.');$('bname').focus()}return n};
 async function launch(list){const n=$('bname').value.trim(),old=load('host',null);
   if(old){if(!await sure('Delete '+nameOf(old)+'?','You can only host one Bucket at a time. Everyone in the old one is removed, and all its songs and photos are deleted.','Delete it and start','Cancel'))return;openOld();await connect();endRoom()}
-  startRoom(n);track('bucket_created',{bucket_name:n,ai_songs:list.length,replaced_old:!!old,points:wantPts,songs_each:wantEach,questions:wantKinds,years_off:wantKinds.includes('year')?wantOff:undefined});$('bname').value='';for(const s of list)receive({...s,i:rid(12),by:'AI',pid:'',rd});if(load('tour',0)!==1)tour(1);else if(pts&&!load('tourP',0))tour(LOBBY,true);if(pts)save('tourP',1);pickPts(false);pickEach(EACH);wantKinds=ALL;pickOff(OFF)}
+  startRoom(n);track('bucket_created',{bucket_name:n,ai_songs:list.length,replaced_old:!!old,points:wantPts,songs_each:wantEach,questions:wantKinds,years_off:wantKinds.includes('year')?wantOff:undefined});$('bname').value='';for(const s of list)receive({...s,i:rid(12),by:'AI',pid:'',rd});if(load('tour',0)===1){if(pts&&!load('tourP',0))tour(START,true)}else{save('tour',INVITE);tourDue()}if(pts)save('tourP',1);pickPts(false);pickEach(EACH);wantKinds=ALL;pickOff(OFF)}
 $('createForm').onsubmit=e=>{e.preventDefault();if(bucketNamed())launch([])};
 $('withAI').onclick=()=>{if(wantKinds.join()==='player'){say('asksNote',"No player drops the AI's songs. Pick one more.");$('asksNote').scrollIntoView({block:'center'});return}if(bucketNamed()){history.pushState({st:'mix'},'');mixing()}};
 // a Bucket this device already hosts
@@ -1284,10 +1290,10 @@ function news(o){if(o.end)return gone('The host deleted this Bucket','All songs 
     who:(Array.isArray(o.who)?o.who:[]).slice(0,40).map(e=>({p:str(e?.p,20),n:str(e?.n,24),in:!!e?.in})),say:(Array.isArray(o.say)?o.say:[]).slice(0,20).map(t=>str(t,60)),pt:cleanPt(o.pt)};drawNews()}
 function drawNews(){
   $('inviteT').textContent=info.b?'Join '+info.b:'Join the Bucket';
-  $('inviteP').textContent='Drop in '+(needN()?plural(needN()):'songs')+' from your phone. The host plays them out loud, and you guess along on your own screen.';if(step==='songs')drawMine();
-  $('inviteN').textContent=info.n?plural(info.n)+' in it so far':'';
+  const how=$('inviteP').children;how[0].querySelector('b').textContent='Pick '+(needN()?plural(needN()):'your songs');
+  how[2].querySelector('span').textContent='Your phone says what to guess about each song. '+(info.pt?'Tap your answer. A right one is 1 point.':'Shout it out!');if(step==='songs')drawMine();
   $('gQr').hidden=!info.pin;$('gName').textContent=info.b||'Bop Bucket';if(step==='in')save('in',{r:room,b:info.b,z:Date.now()});$('gTally').toggleAttribute('data-cut',!!info.cut);$('gTally').textContent=info.cut?info.cut+' each':(info.p?(info.p===1?'1 person':info.p+' people')+', ':'')+(info.n?plural(info.n):'no songs yet');if(step==='in')fit($('gName'));
-  stage=info.at&&info.pt?.v||'';drawBoard();if($('live').contains($('card')))drawLive();drawPts()}
+  stage=info.at&&info.pt?.v||'';drawBoard();if($('live').contains($('card')))drawLive();drawPts();if(tourN)tourAt()}
 // the player's card follows the host's: same color, same number, spinning while the song plays, and turned when the host turns it
 let liveQ=null,beatT=0,rateQ=null;
 function drawLive(){const L=info.live,on=!!info.at;$('guest').toggleAttribute('data-live',on);
@@ -1924,40 +1930,48 @@ $('mixDone').onclick=async()=>{await launch(mix.songs.map(({fresh,i,...s})=>s));
 
 for(const d of['menu','sure','shareD','lenD','askD'])$(d).addEventListener('click',e=>{if(e.target===$(d))$(d).close()});
 
-/* ---------- the first Bucket on this device: six short notes ----------
-Four before the first song, next to the real QR, Game ideas, Feedback and Start the game. Two during it: one while people guess, one when the card is turned.
-Only for the host. Guests join in the middle of a party, and their steps explain themselves. Pressing the real button counts as Next.
-Saved as "tour": 2 = the notes about the card are still to come, 1 = all done or skipped */
-const LOBBY=4; // how many of the notes come before the first song
+/* ---------- the first Bucket on this device: short notes, each at the moment it is needed ----------
+The host gets four while making the Bucket, one with the QR, one when the first player is in, one while people guess and one when the card is turned. A guest gets one, while waiting for the first song: what happens before that stands on the invite.
+Saved as "tour": the number of the next note, 1 = all done or skipped, 0 = never seen. Before 2026-12-28 a 2 meant the notes about the card. A guest's is saved as "waited" */
+const INVITE=5,START=6,GUESS=7,TURN=8,WAIT=9,MAKING=INVITE-1; // the place of each in TOUR, counted from 1. The ones before INVITE are on the create screen
 let tourN=0,tourSolo=false,tourT0=0,tourOff=false,nudgeT=0;
-const ideasB=()=>[document.querySelector('#host .head [data-page=ideas]'),$('help'),$('menuB')].find(b=>b.offsetWidth);
 const TOUR=[
-  ['Drop your songs',()=>'Everyone drops '+(needN()?plural(needN()):'their own songs')+(pts?' they know':'')+' from their phone into the Bucket. Playing too? '+(onPhone()?'Drop yours with the button below.':'Join from your own phone, like the others.'),()=>document.querySelector('.ticket')],
-  ['Want a theme?','Guilty Pleasures? 3AM Drive? Gym PR? Steal one from Game ideas, or go completely rogue.',ideasB],
-  ['Got feedback?','Something broken, or a brilliant idea? Tap here any time, and it goes to the person who makes the game.',()=>$('fb')],
-  [()=>tourSolo?'How points work':"Start when everyone's in",()=>pts?'Everyone taps one of four answers on their own phone, or rolls to the year. Right is 1 point, and your own songs count too.':'The songs play in a random order. The color of the card says what to guess: song name, artist, album, year or player.',()=>$('go').offsetWidth?$('go'):$('show')],
-  ['Know this one?',()=>pts?'The color of the card says what to guess. The card turns when the time is up. Tap it to reveal sooner.':'Keep track of points in your notes, or just shout it out! The game format is loose.'],
-  [()=>droppers()+' dropped that?',()=>"Didn't know "+(cur?.names.length>1?'they':who()==='The AI'?'robots':who())+' had such good taste! Continue until the Bucket is empty. More friends can join with their songs at any time.']];
+  ["You're the host",'This device plays the music, so turn it up or connect a speaker. Everyone else joins from their own phone.'],
+  ['How long will it take?',()=>'Everyone picks this many songs. With 6 people, '+plural(wantEach)+' each '+(wantEach===1?'takes':'take')+' about '+Math.max(5,Math.round(wantEach*1.6)*5)+' minutes.',()=>document.querySelector('#createForm .each')],
+  ['What do people guess?',"Every song gets one of these questions, on a card in that color. Take out the ones you don't want.",()=>$('asksK')],
+  ['Keep score?','Without points, everyone just shouts. With points, everyone taps an answer on their phone and the game counts.',()=>$('ptsPick')],
+  ['Get everyone in',()=>onPhone()?'Let a friend scan this with their phone camera. Then their phone has the QR too. Playing yourself? Drop your songs below.':'Everyone scans this with their phone camera, or types the pin. Playing yourself? Do the same with your phone.',()=>document.querySelector('.ticket')],
+  [()=>tourSolo?'How points work':"Start when everyone's in",()=>tourSolo?'Everyone taps one of four answers on their own phone, or rolls to the year. Right is 1 point, and your own songs count too.':'Give people time to pick their songs. Whoever comes later can still join.',()=>$('go').offsetWidth?$('go'):$('show')],
+  [()=>pts?'Tap your answers!':'Shout it out!',()=>(pts?'Everyone guesses on their own phone. The card':'The card says what to guess. It')+' turns when the time is up. Tap it to reveal sooner.'],
+  [()=>droppers()+' dropped that?',()=>"Didn't know "+(cur?.names.length>1?'they':who()==='The AI'?'robots':who())+' had such good taste! Press Next song until the Bucket is empty.'],
+  ["That's it for now",()=>'Keep this page open. When the host starts, a card here says what to guess. '+(info.pt?'You have 30 seconds to tap your answer.':'After 30 seconds it turns and shows the answer.')]];
 const who=()=>(cur?.names||[]).map(n=>n==='AI'?'The AI':n).join(' and ')||'Who',droppers=()=>{const l=cur?.names||[],w=who();return l.length>1&&w.length>26?l.length+' of you':w};
-let tourAtT=0;function tour(n,solo=false){tourN=n;tourSolo=solo;tourOff=false;tourAtT=Date.now();$('spot').classList.toggle('move',n>1);if(n===1){tourT0=Date.now();track('tour_started')}else track('tour_step',{step:n});if(n===LOBBY+1)save('tour',2);
-  const b=$('tour');b.className='';b.style.setProperty('--tilt',(n%2?-1.5:1.5)+'deg');tourAt();void b.offsetWidth;b.className=n%2?'a':'b';if(!b.hidden&&n<=LOBBY)b.focus({preventScroll:true})}
-function tourEnd(how){if(!tourN)return;track(how==='skip'?'tour_skipped':'tour_finished',{how,step:tourN,seconds:secs(tourT0)});tourN=0;save('tour',1);tourAt()}
+let tourAtT=0;function tour(n,solo=false){const more=n>1&&n<INVITE;tourN=n;tourSolo=solo;tourOff=false;tourAtT=Date.now();$('spot').classList.toggle('move',n>2&&more);if(!more)tourT0=Date.now();track(n===1?'tour_started':'tour_step',{step:n});if(n===GUESS)save('tour',GUESS);
+  if(n<INVITE)TOUR[n-1][2]?.().scrollIntoView({block:'center'});
+  const b=$('tour');b.className='';b.style.setProperty('--tilt',(n%2?-1.5:1.5)+'deg');tourAt();void b.offsetWidth;b.className=n%2?'a':'b';if(!b.hidden&&n<GUESS)b.focus({preventScroll:true})}
+function tourEnd(how){if(!tourN)return;const making=tourN<INVITE;track(how==='skip'?'tour_skipped':'tour_finished',{how,step:tourN,seconds:secs(tourT0)});tourN=0;save('tour',1);tourAt();if(making)nameIt()}
+// this note is read, and the next one comes when its moment does
+function tourNext(){const n=tourN;tourN=0;if(n===WAIT)save('waited',1);else save('tour',n+1);tourAt();if(n===MAKING)nameIt()}
+// the notes that wait for something to happen before the first song
+function tourDue(){if(tourN||cur)return;if(!isHost){if(step==='in'&&!load('waited',0)&&!info.at)tour(WAIT);return}
+  const t=load('tour',0);if(t===INVITE)tour(INVITE);else if(t===START&&Object.keys(doneIn).some(p=>p!==pid)&&deck().length)tour(START)}
 // put the note beside its button, on the side where there is room. Hidden while the host is doing something else
-function tourAt(){const H0=$('host'),card=tourN>LOBBY,on=tourN&&!tourOff&&!H0.hidden&&(card?!!$('card').offsetWidth:H0.dataset.view==='qr');
-  $('tour').hidden=!on;$('spot').hidden=!on||card;H0.toggleAttribute('data-tour1',on&&tourN===1);H0.toggleAttribute('data-note',on&&card);$('tour').toggleAttribute('data-card',card);if(!on)return;
-  const[t,p,at]=TOUR[tourN-1],b=$('tour'),say=v=>typeof v==='string'?v:v();
-  $('tourT').textContent=say(t);$('tourP').textContent=say(p);$('tourN').textContent=card||tourSolo?'':tourN+' of '+LOBBY;$('tourGo').textContent=tourN<LOBBY?'Next':'Got it';$('tourX').hidden=tourN>=LOBBY;
+function tourAt(){const H0=$('host'),wait=tourN===WAIT,card=tourN>=GUESS,lobbyUp=!H0.hidden&&H0.dataset.view==='qr',on=tourN&&!tourOff&&(tourN<INVITE?!$('create').hidden:wait?!$('guest').hidden&&step==='in'&&!info.at:card?!H0.hidden&&!!$('card').offsetWidth:lobbyUp);
+  const[t,p,at]=TOUR[tourN-1]||[];$('tour').hidden=!on;$('spot').hidden=!on||card;H0.toggleAttribute('data-tour1',on&&tourN===INVITE);H0.toggleAttribute('data-note',on&&card&&!wait);$('tour').toggleAttribute('data-card',card);if(!on)return;
+  const b=$('tour'),say=v=>typeof v==='string'?v:v(),making=tourN<INVITE;
+  $('tourT').textContent=say(t);$('tourP').textContent=say(p);$('tourN').textContent=making?tourN+' of '+MAKING:'';$('tourGo').textContent=tourN<MAKING?'Next':'Got it';$('tourX').hidden=tourN>=MAKING;
   // sideways the note stays beside the card, so it never covers the question or the answer
   b.style.maxWidth=card&&innerWidth>innerHeight&&!document.querySelector('.ticket').offsetWidth?Math.max(190,innerWidth-$('card').getBoundingClientRect().right-30)+'px':'';
   const w=b.offsetWidth,h=b.offsetHeight,W=innerWidth,H=innerHeight,g=16,m=14,fit=(v,max)=>Math.max(m,Math.min(v,max-m)),put=(x,y)=>{b.style.left=fit(x,W-w)+'px';b.style.top=fit(y,H-h)+'px'};
+  if(wait){const c=$('card').getBoundingClientRect();return W>H?put(c.right-w-g,c.bottom-h-g):put(W/2-w/2,c.bottom-h-10)}
+  if(!at&&!card){const o=$('spot').style;o.left=o.top='-99px';o.width=o.height=0;return put(W/2-w/2,H/2-h/2)}
   if(card){H0.style.setProperty('--noteH',h+8+'px');const q=document.querySelector('.ticket').getBoundingClientRect(),d=document.querySelector('.dock').getBoundingClientRect(),c=$('card').getBoundingClientRect();
     // laptop: over the pin, so the song card stays free and the QR can still be scanned. Phone: between the card and the buttons, or beside the card when held sideways
     return q.width?put(q.left+q.width/2-w/2,q.bottom-h+4):W>H?put(c.right+g,m):put(W/2-w/2,d.top-h-10)}
-  const r=at().getBoundingClientRect(),S=$('spot').style,pad=tourN===1?0:4,cx=r.left+r.width/2-w/2,cy=r.top+r.height/2-h/2;
+  const r=at().getBoundingClientRect(),S=$('spot').style,pad=tourN===INVITE?0:4,cx=r.left+r.width/2-w/2,cy=r.top+r.height/2-h/2;
   S.left=r.left-pad+'px';S.top=r.top-pad+'px';S.width=r.width+2*pad+'px';S.height=r.height+2*pad+'px';S.setProperty('--r',(parseFloat(getComputedStyle(at()).borderRadius)||16)+pad+'px');
   r.bottom+g+h+m<=H?put(cx,r.bottom+g):r.top-g-h>=m?put(cx,r.top-g-h):r.left-g-w>=m?put(r.left-g-w,cy):r.right+g+w+m<=W?put(r.right+g,cy):put(cx,H-h-m)}
-// closing a note only hides it: the next one comes when its moment does
-$('tourGo').onclick=()=>{if(tourSolo)return tourEnd('read');if(tourN<LOBBY)return tour(tourN+1);if(tourN===LOBBY)save('tour',2);if(tourN===LOBBY+2)return tourEnd('read');tourOff=true;tourAt()};$('tourX').onclick=()=>tourEnd('skip');
+$('tourGo').onclick=()=>{if(tourSolo||tourN===TURN)return tourEnd('read');if(tourN<MAKING)return tour(tourN+1);if(tourN===GUESS){tourOff=true;return tourAt()}tourNext()};$('tourX').onclick=()=>tourEnd('skip');
 // while a note is up, a tap anywhere or any key is Next. That press does nothing else, so it can't start the game or turn the card by accident.
 // Only Skip keeps its own meaning, and Tab still moves between the buttons. A press right after a note came in was meant for what was there before, so it only gets swallowed
 const noteUp=()=>!$('tour').hidden&&!document.querySelector('dialog[open]'),halt=e=>{e.preventDefault();e.stopImmediatePropagation()};
@@ -1965,11 +1979,9 @@ const tourTap=e=>{halt(e);if(Date.now()-tourAtT>350){tourAtT=Date.now();$('tourG
 document.addEventListener('click',e=>{if(noteUp()&&!$('tourX').contains(e.target))tourTap(e)},true);
 let heldKey='';document.addEventListener('keydown',e=>{if(!noteUp()||e.ctrlKey||e.metaKey||e.altKey||e.target===$('tourX')&&/^(Enter| )$/.test(e.key)||!(e.key.length===1||/^(Enter|Backspace|Arrow|Page)/.test(e.key)))return;heldKey=e.key;if(e.repeat)halt(e);else tourTap(e)},true);
 document.addEventListener('keyup',e=>{if(e.key===heldKey){heldKey='';halt(e)}},true); // some browsers press a button when the space bar comes up again
-addEventListener('resize',tourAt);new ResizeObserver(tourAt).observe(document.querySelector('.ticket'));addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tour').hidden&&!document.querySelector('dialog[open]'))tourEnd('skip')});
-for(const b of document.querySelectorAll('[data-page=ideas]:not(dialog)'))b.addEventListener('click',()=>{if(tourN===2)tour(3)});
-$('fb').addEventListener('click',()=>{if(tourN===3)tour(4)});
-function tourPlay(){if(tourN===LOBBY+2)return tourEnd('played');if(tourN===LOBBY+1)return;if(tourN||load('tour',0)===2)tour(LOBBY+1)}
-function tourReveal(){if(tourN===LOBBY+1)setTimeout(()=>{if(tourN===LOBBY+1&&shown&&cur)tour(LOBBY+2)},900)}
+addEventListener('resize',tourAt);addEventListener('scroll',()=>{if(tourN&&tourN<INVITE)tourAt()},{passive:true});new ResizeObserver(tourAt).observe(document.querySelector('.ticket'));addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tour').hidden&&!document.querySelector('dialog[open]'))tourN===WAIT?tourNext():tourEnd('skip')});
+function tourPlay(){if(tourN===TURN)return tourEnd('played');if(tourN===GUESS)return;const t=load('tour',0);if(tourSolo&&tourN)tourEnd('played');else if(t>1)tour(GUESS)}
+function tourReveal(){if(tourN===GUESS)setTimeout(()=>{if(tourN===GUESS&&shown&&cur)tour(TURN)},900)}
 // until the host has turned a card once on this device, a card left alone for 5 seconds asks to be tapped
 function nudge(on){clearTimeout(nudgeT);$('card').classList.remove('nudge');if(on&&isHost&&!load('turned',0))nudgeT=setTimeout(()=>{if(cur&&!shown){$('card').classList.add('nudge');track('tap_hint_shown')}},5000)}
 
@@ -1978,6 +1990,6 @@ lateBye().catch(()=>{});
 if(!room)landing();
 else{if(isHost){wall(400);openOld();openHost();checkYears()}
   else{wall(200);rd=load('rd:'+room,0);$('live').append($('card').parentNode);$('live').after($('guess'));show('guest');if(load('joined:'+room,0)&&mine.length&&!isAsking())save('done:'+room,1);setStep(load('done:'+room,0)?'in':load('joined:'+room,0)?'songs':'welcome');drawNews();
-    try{if(sessionStorage.getItem('typed')===room){sessionStorage.removeItem('typed');if(step==='welcome')setStep('name')}}catch{}}connect()}
+    try{if(sessionStorage.getItem('typed')===room){sessionStorage.removeItem('typed');if(step==='welcome'&&load('name',''))setStep('name')}}catch{}}connect()}
 addEventListener('hashchange',()=>location.reload());
 }</script></body></html>
