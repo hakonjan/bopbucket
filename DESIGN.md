@@ -366,7 +366,7 @@ Everything is heard on the host's device only. Players' phones are silent. The g
 Often on the big screen while guests watch, so it also has to tell them what the game is. Picture: [design/what-to-guess.png](design/what-to-guess.png).
 
 - **One line explains the game** before anything is asked: "Players drop songs into the Bucket, then guess what plays and who dropped it." Without it, "Songs per player" and "The player who dropped it" mean nothing to someone new.
-- **The order is the order people think in:** "Create a Bucket" and the line about the game above everything, across the whole width. Then "What to guess", the most colorful part and so what everyone reads first. Then the name, songs per player, theme, points, and the buttons.
+- **The order is the order people think in:** "Create a Bucket" and the line about the game above everything, across the whole width. Then "What to guess", the most colorful part and so what everyone reads first. Then the name, songs per player, theme, points, with points the game mode, and the buttons.
 - **No line under the name field.** The Privacy page says that the name is saved. The owner took that line out, don't put it back.
 - **Points or not** says who counts: "Shout it out, or keep track yourselves" against "Guess on your phone, and the game counts".
 - **"Better too many: you can shorten the game later."** stands in the same box, because a host can take songs away at Start but never add more.
@@ -383,13 +383,13 @@ Often on the big screen while guests watch, so it also has to tell them what the
 
 ### Guess the decade
 
-Lime, and the only question without a color on the bingo card. With points, all eight decades from the 1950s on are there to tap, so the choice gives nothing away. Songs from before 1950 get another question.
+Lime, and the only question without a color on the printed bingo card the game began with. With points, all eight decades from the 1950s on are there to tap, so the choice gives nothing away. Songs from before 1950 get another question.
 
 ### Points (beta)
 
 A choice when a Bucket is created: "No points" (the default) or "Points" with a small "Beta" pill. The pill stays until the owner says it is ready. A Bucket without points looks and works as if points didn't exist. Picture: [design/points.png](design/points.png).
 
-**The rules:** a right guess is 1 point, in whole numbers. Speed never counts, because messages reach some phones a second later than others. That is all of it: no exceptions. Whoever dropped the song guesses like everyone else and gets the point too, so it pays to drop songs you know. Any album Apple lists the song on counts, and a year can be as many years off as the host allows. The host is the referee and can change any point.
+**The rules in Classic,** the mode that is on from the start: a right guess is 1 point, in whole numbers. Speed never counts, because messages reach some phones a second later than others. That is all of it: no exceptions. The other [game modes](#game-modes) count the same right and wrong guesses in another way. Whoever dropped the song guesses like everyone else and gets the point too, so it pays to drop songs you know. Any album Apple lists the song on counts, and a year can be as many years off as the host allows. The host is the referee and can change any point.
 
 - **Guessing** sits under the card on every player's phone, the same four answers in the same order for everybody, from the moment the question is there. Pictures: [design/four-answers.png](design/four-answers.png).
   - **Four answers** in two rows of two, at least 68px high. One tap sends, another tap changes it until the reveal. The chosen one is cream with ink text. They are never in the card colors, because those mean what to guess. The laptop's card doesn't show them.
@@ -397,6 +397,7 @@ A choice when a Bucket is created: "No points" (the default) or "Points" with a 
   - **Who dropped it** has faces beside the names. Only whoever dropped the song sees their own name. For the others another one takes its place.
   - The big button says "Reveal (4 of 6 in)". Whoever dropped the song has the same buttons, with "This one is yours, so it should be easy" under them, so nobody can tell by looking at their hands.
 - **The wrong answers** have to fit the song as well as the right one, look the same (no "(Remastered)" on one of them), and never be right too. Song: others by the same artist, well-known ones first, then the same album and time. Album: others by the same artist that don't have the song on them, never a "Best of". Artist: the same kind of voice, language, genre and time. Who dropped it: the people whose own songs are most like this one. A song without three good wrong answers gets another question.
+- **What a song gave** stands beside the score in a small ink pill: "+1", or "−2" where a mode takes points.
 - **The score card** comes between two songs, on every screen at once, dealt like a song card. It is orange, because it asks nothing. The best is on top, a darker bar shows how far everyone is, and rows move to their new place. Under each name stands what that person guessed: people laugh about that more than about the score. Your own row is ink. It goes on to the next song by itself after 8 seconds, so it costs no press.
 - **After the last song** there is no score card. The button says "See the results" and goes straight to the winners.
 - **The winners get a show,** about 25 seconds, on every screen at once. Pictures: [design/winners.png](design/winners.png). Nothing of what is coming may be seen before its moment, also not at the edge of the card.
@@ -416,6 +417,24 @@ A choice when a Bucket is created: "No points" (the default) or "Points" with a 
 - **The share screen** shows the picture, one main button "Share" and under it "Pick Instagram to put it in your story". Then three small ones: "New card", "Save" and "Copy link", for Instagram's link sticker. A web page can't open the story editor with a picture in it, only the phone's own share sheet can, so never promise "Share to Instagram" on a button. Only the picture is shared, without text or a link, because some phones then share the link and drop the picture.
 - **The picture leaves room for Instagram:** name, card and address stay clear of the top 14% and the bottom 20%.
 - **A new round** keeps the Bucket, its name, pin, people and choices, and takes everyone back to picking songs. The players see "New round! Pick new songs."
+
+### Game modes
+
+With points, the host picks one of four: Classic, Bingo, Streak or Halve it. The choice only shows once "Points" is picked, and one line under it says how that mode counts. Picture: [design/game-modes.png](design/game-modes.png).
+
+| Mode | How it counts |
+| --- | --- |
+| Classic | A right guess is 1 point |
+| Bingo | A right guess fills a square in its color. A square is 1 point, four in a row (across, down or corner to corner) 5 more |
+| Streak | Right guesses in a row are worth 1, 2, 3, 4 and then 5 points. A wrong one starts again at 1 |
+| Halve it | A right guess is 2 points. A wrong one cuts your points in half, rounded down. From darts |
+
+- **A mode only changes the counting.** Questions, answers, the card, the host as referee and the winners stay the same, so nobody has to learn a new game. A new mode has to fit in one short line, or it is too hard for a party.
+- **No guess is a wrong guess** for someone who was in the Bucket when the song played. Whoever comes later loses nothing for the songs before.
+- **The bingo card** has 16 squares in the card colors, as many of each question as fits, in another order for everyone and a new one each round. It sits beside the result after the reveal, never during the question. An open square is only an edge in its color. A filled one has the whole color and an ink check, so it doesn't depend on color alone. A finished row gets a cream edge.
+- **The game picks the square,** the one that gets furthest with a row, so there is nothing to tap. When a color is full, a right guess says "Right, but that color is full".
+- **When someone gets a row,** the score card's title is "Bingo for Anna!".
+- A mode can't be changed after the Bucket is created, and a new round keeps it.
 
 ### The fan (the picture of the game)
 
