@@ -16,11 +16,11 @@ colors:
   panel-line: "#b684d3"
   panel-soft: "#4a1f40"
   panel-accent: "#7a2f98"
-  card-song: "#ff9ec7"
-  card-artist: "#a970ff"
-  card-album: "#86c5ff"
+  card-song: "#ffa9d2"
+  card-artist: "#8f5cff"
+  card-album: "#76bcff"
   card-year: "#ffc83d"
-  card-player: "#7fd6a8"
+  card-player: "#74d38f"
   card-waiting: "#ff6a4d"
   danger: "#ff6a4d"
   danger-text: "#ff8f78"
@@ -182,14 +182,14 @@ Each color means one thing to guess. The card also says it in words, so nobody h
 
 | Token | Hex | Meaning | Words on the card |
 |---|---|---|---|
-| card-song | #ff9ec7 pink | Song name | Guess the song name |
-| card-artist | #a970ff purple | Artist | Guess the artist |
-| card-album | #86c5ff blue | Album | Guess the album |
+| card-song | #ffa9d2 light pink | Song name | Guess the song name |
+| card-artist | #8f5cff deep purple | Artist | Guess the artist |
+| card-album | #76bcff blue | Album | Guess the album |
 | card-year | #ffc83d yellow | Year | Guess the year |
-| card-player | #7fd6a8 green | Player | Guess who dropped it |
+| card-player | #74d38f green | Player | Guess who dropped it |
 | card-waiting | #ff6a4d orange | No question: before the first song, the scores and the winners | Who's first? / You're in, Leo / Leo is in the lead |
 
-Yellow, blue, purple, green and pink are the five colors of a printed Hitster bingo card, in our own shades. The owner plays with one, so keep these five and keep them easy to tell apart from across a room. The card before the first song is orange because orange is not on the bingo card. The purple of the artist card is stronger than the light purple of the panels: don't mix them up.
+Yellow, blue, purple, green and pink are the five colors of a printed Hitster bingo card, in our own shades. The owner plays with one, so keep these five and keep them easy to tell apart from across a room, also on a projector. A projector washes colors out and pulls purple toward pink (seen at a real game on 2026-12-27), so the purple is deep and leans to blue, the pink is light, and green and blue are clearly apart. When you change one, compare all five washed out and with less blue, and keep ink text on it at 4.5 to 1 or more. The card before the first song is orange because orange is not on the bingo card. The purple of the artist card is stronger than the light purple of the panels: don't mix them up.
 
 ### Tertiary: the light purple panel
 
@@ -271,16 +271,17 @@ Big, soft corners on everything, and circles for the record, faces and icon butt
 
 The whole brand in one object. It has a front (the question) and a back (the answer), in the same color.
 
-- **Front, top to bottom:** count pill "Bop #2 of 14", the question, the record, "Tap the card to reveal".
-- **Back, top to bottom:** the album cover, with the count pill in its top left corner and a small record with the face of whoever dropped the song on its lower right corner, song name, artist, a thin line, then Album, Year and Dropped by in one size, and last the Apple row. Always this order.
+- **Front, top to bottom:** count pill "Bop #2 of 14", the question, the record, "Tap the card to reveal". On a laptop the record is on the left, and the count pill sits right above the question on the right.
+- **The count pill** always belongs to the biggest text on the laptop card: right above the question on the front, right above the song name on the back, same column and same size. So it never floats alone and is easy to find after the turn. On a phone it is in the top left corner of the cover on the back.
+- **Back, top to bottom:** the album cover (on a phone with the count pill in its corner) and a small record with the face of whoever dropped the song on its lower right corner, song name, artist, a thin line, then Album, Year and Dropped by in one size, and last the Apple row. Always this order.
 - **The face record:** the record from the front comes back small, with the photo of whoever dropped the song as its label. Ink vinyl with two thin groove rings and the soft light wedges, a thin cream rim, then the photo (78% of the record). Never a rim in the card's color: ink outside and cream inside stand out on every cover, light or dark. 42% of the card's width on a phone and 21% on a laptop, hanging slightly over the edge of the cover. Two or three droppers get smaller records that overlap by an eighth, so no face is covered. Without a photo there is only the cover, without a cover the photo takes its place. On a phone the cover runs edge to edge; on a laptop it is a whole square beside the text.
 - **Only one side is seen at a time.** It turns edge-on, and the other side turns up from there. Never show both sides of one card, except in the fan. In the code both sides are always painted, so the turn has nothing left to draw: don't go back to showing and hiding them with `display`.
 
 ### The Apple row
 
-Every song, clip and cover comes from Apple, so the last thing on every back is a link to that song, on the right edge: "Listen on" in the size of the facts, and after it Apple's box with the icon and the name. The owner chose this on 2026-12-27 and had the lines "Want the whole song?" and "Preview provided courtesy of iTunes" removed: don't put them back without asking. The credit is on the Privacy page and under the lists with covers.
+Every song, clip and cover comes from Apple, so the last thing on every back is a link to that song, small and quiet in the bottom right corner of the card: "Listen on" (14px or more), and after it Apple's box with the icon and the name. On a laptop the corner is right above the button. It has a line of its own, apart from the facts, so it reads as a footnote and not as one more fact. The owner chose this on 2026-12-27 and had the lines "Want the whole song?" and "Preview provided courtesy of iTunes" removed: don't put them back without asking. The credit is on the Privacy page and under the lists with covers.
 
-- **The box** is `vendor/apple-music-box.svg`: Apple's badge with the words "Listen on" taken out, because the game writes them itself. Apple only offers badges with those words inside, so this version is the owner's choice and not one of Apple's. The badge as Apple made it is `vendor/listen-on-apple-music.svg`; use that one if Apple asks. Never recolor, tilt, animate or add effects to either. At least 30px high, with free space of a tenth of its height around it. One per card, smaller than the song name's block and the picture.
+- **The box** is `vendor/apple-music-box.svg`: Apple's badge with the words "Listen on" taken out, because the game writes them itself. Apple only offers badges with those words inside, so this version is the owner's choice and not one of Apple's. The badge as Apple made it is `vendor/listen-on-apple-music.svg`; use that one if Apple asks. Never recolor, tilt, animate or add effects to either. 30px high on a phone and up to 3.8% of the card's width on a laptop, never under 30px, with free space of a tenth of its height around it. One per card, smaller than the song name's block and the picture.
 - **It always links** to that song in Apple's store, or to Apple Music itself from the start card. The song's link is the answer, so it never exists on the front or on a player's phone before the reveal.
 - **Lists with covers** (search, a player's songs, the AI's songs) end with the note "Songs and covers provided courtesy of iTunes".
 - **Don't suggest that Apple sponsors, approves or works with Bop Bucket.** The Privacy page has the trademark line. Don't use Apple's logo or the music note on its own.
@@ -312,7 +313,7 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 | People and songs arrive | orange, the pile with everyone around it, and a rumor | "Start the game" with a play icon, once there is a song |
 | Question first, 2.4 seconds | question color with only the count pill and the question, as big as it fits. No record, no sound | "Play now", for a host who doesn't want to wait |
 | Guessing | question color, front, countdown | "Reveal", with a small "Skip" beside it |
-| Time is up | the same, "Time's up!" | "Time's up! Reveal" |
+| Time is up, 3 seconds (up to 6 with points) | the same, "Time's up!". Then the card turns by itself | "Time's up! Reveal", for a host who doesn't want to wait |
 | Revealed | same color, back | "Next song" |
 | Between songs, only with points | the orange score card | "Next song in 8", counting down |
 | After the last song | the last card stays | Two equal main buttons: "Share your card" (host who plays) or "Share the result" (laptop), and "New round, new songs". On a phone Share is where the big button always is, and the new round comes under it. On a laptop both are on the card. Exit stands in the corner of the phone, quiet and underlined, where the players have theirs, and asks first |
@@ -326,7 +327,7 @@ Friends can join and drop songs in every state. A player's phone shows the same 
 | When | Words |
 |---|---|
 | Before the first song | "Waiting for host to start", or who is still picking songs |
-| Guessing | "Shout out your guess", then "Time's up!" |
+| Guessing | "Shout out your guess", then "Time's up!" (with points "Time's up! Last guesses") |
 | The host pressed pause | "The host paused the song" |
 | Last song revealed | under the card: "That was the last song. What's next is up to the host.", with the main button "Share your card" |
 | After Exit, on the start screen | "Back to Friday party" as the main button, for 12 hours or until the Bucket is deleted |
@@ -344,6 +345,19 @@ People want to know what to listen for before they hear anything. So every song,
 - **Every phone shows it too**, and leaves it when the host's music starts.
 - **It is not a new screen or a separate card,** and there is no spinning wheel: a wheel shows all five colors while people wait for one, and is slow the tenth time.
 
+### Sound
+
+Everything is heard on the host's device only. Players' phones are silent. The game's own sounds are made in the code, from the same few bell notes, so they sound like one family. Nothing else beeps.
+
+| When | What is heard |
+|---|---|
+| The start screen, and waiting for the game to start | An upbeat disco song without words, in a loop, quieter than the clips. It starts with the first tap or key, because browsers allow no sound before that, and goes on without a break into the Bucket. Guests' phones stay silent: it stops for whoever types a pin. It fades out in 0.7 seconds when the first song is dealt, and the question comes in silence. The speaker button in the top corner turns it off and on, and the device remembers it. Free to use: [vendor/PARTY-MUSIC.md](vendor/PARTY-MUSIC.md) |
+| The last 5 seconds | a short tick each second, the last one higher. The clip fades out in the last 1.2 seconds, so it doesn't just stop |
+| Time is up | the bell: the chord the ticks lead to, struck twice. Only when the time really ran out, never when the host reveals early |
+| The card turns | a short swish while it turns and a soft knock as it lands, also when the host reveals early. Then the clip starts from its beginning, every time the card is turned, to either side |
+
+**The card turns by itself** 3 seconds after the bell: enough to shout one last guess. With points it waits up to 6 seconds, or until every guess is in, because a phone can be a second behind and people are still typing. Playing the clip again calls it off until that is over. A tap on the big button within a second of the turn doesn't count, because it was meant as Reveal and the button already says Next song.
+
 ### Points (beta)
 
 A choice when a Bucket is created: "No points" (the default) or "Points" with a small "Beta" pill. The pill stays until the owner says it is ready. A Bucket without points looks and works as if points didn't exist. Picture: [design/points.png](design/points.png).
@@ -357,7 +371,7 @@ A choice when a Bucket is created: "No points" (the default) or "Points" with a 
 - **Then the main button is "Share your card"** for every player. The host has the same two main buttons as in a game without points: Share and "New round, new songs".
 - **The card to share** is a picture, 1080 x 1920, drawn on the phone itself: one tilted card on drawn tiles, with the face on a record, the place, the points and one line about something that really happened ("Said Toto. It was ABBA"). Its color is what that person was best at, so the color still means something. "Another line" picks another remark. It never holds real covers or another player's name. The host's version has the top three with first letters, never photos, because players were told that only people in the Bucket see those.
 - **Without points** (`design/end-of-game.png`) the card is about the person's own music taste, made only from the songs on their own phone. It is orange, because there was nothing to be best at. The pill says how many songs, the line is a remark ("Dropped ABBA twice", "Lives in the 80s"), and the facts are Oldest, Newest and Mostly (the genre). A laptop host gets the same about all songs together, with a plain record and no names or photos.
-- **The share button can't be hit by a double tap on Reveal.** It comes to the same place, so it waits 0.7 seconds.
+- **The share button can't be hit by a double tap on Reveal.** It comes to the same place, so it waits a second.
 - **The share screen** shows the picture, one main button "Share" and under it "Pick Instagram to put it in your story". Then three small ones: "Another line", "Save" and "Copy link", for Instagram's link sticker. A web page can't open the story editor with a picture in it, only the phone's own share sheet can, so never promise "Share to Instagram" on a button. Only the picture is shared, without text or a link, because some phones then share the link and drop the picture.
 - **The picture leaves room for Instagram:** name, card and address stay clear of the top 14% and the bottom 20%.
 - **A new round** keeps the Bucket, its name, pin, people and choices, and takes everyone back to picking songs. The players see "New round! Pick new songs."
