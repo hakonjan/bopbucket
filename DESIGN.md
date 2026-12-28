@@ -467,6 +467,17 @@ Everyone drops the same number of songs, chosen by the host with the Bucket ("So
 - **After the last one nothing moves.** The search and its results stay, and only the button lights up. The other rings fade, and a tap on one shakes the covers and says "Take one out first" beside the count. So people can add one, take one out, and add another from the same search.
 - **Short answers go beside the count,** never between the search and the results, where they would push the songs away from under the finger.
 
+### Suggestions
+
+Picture: [design/suggestions.png](design/suggestions.png). Six songs under the search while nothing is searched, for people who go blank in front of an empty field. The heading is one word, "Suggestions", with "Show others" beside it. The rows look and work like search results.
+
+- **Before the first pick** they are party songs from [the songs of Bopify](#the-songs-of-bopify), from different decades. **No two phones get the same ones:** the host gives every player a number, and each phone takes its own six from the same shuffled list. A phone in Iceland, or one set to Icelandic, gets one Icelandic song among the six.
+- **After that they follow the songs picked so far,** all of them in turn: language first, then the kind of music, the time and the voice. Nothing is remembered from an earlier game.
+- **A tap shows the check for a moment, then all six change** in the same places. Titles are one line, so the list never gets higher or lower. For a third of a second after the change a tap does nothing, so nobody gets a song they didn't mean.
+- **When all songs are picked nothing moves any more,** like in the search.
+- **With years as the theme** only songs from those years come. With an artist there are none, because all their songs are there already.
+- If Apple doesn't answer, there is simply no list. Never an error for something nobody asked for.
+
 ### How long the game takes
 
 Picture: [design/game-length.png](design/game-length.png). The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from two real games: 75 seconds per song, 83 with points. Under 10 minutes it is to the minute, above that to five. It always says "about".
@@ -560,6 +571,24 @@ Like a friend explaining the game over the music: short, plain, a bit cheeky. Se
 **The tagline** is exactly: The music party game to uncover your friends' real music taste. In a design it stands **without a full stop at the end**.
 
 Never write: "ultimate", "revolutionary", "take your party to the next level", "vibes", exclamation marks in a row, hashtags in the design, emoji.
+
+## The songs of Bopify
+
+The songs we choose ourselves are part of the brand: what plays while people wait, and what is suggested before a player has picked anything. Everything else comes from the players.
+
+**One idea: the song that makes somebody shout "oh, this one!"** A party with three generations and one speaker.
+
+- **Party songs from every decade,** the 50s to now, with no decade in the majority. Disco, 80s pop, 90s dance, 2000s pop and rap, today's hits.
+- **Songs a whole room knows after five seconds,** and can sing or dance to. The original, never a cover, karaoke or live version.
+- **Some Icelandic ones,** because that is where the game comes from: Páll Óskar ("Allt fyrir ástina", "International", "Stanslaust stuð") and Aron Can ("Enginn mórall", "Fullir vasar") first, then Birnir, ClubDub, Herra Hnetusmjör, JóiPé & Króli, Emmsjé Gauti, Daði Freyr, Sálin hans Jóns míns, Skítamórall, GusGus, XXX Rottweiler hundar and friends.
+- **Not:** ballads, sad songs, Christmas songs, songs about drugs or violence, anything that needs explaining, and background music without a chorus.
+
+| Where | What |
+|---|---|
+| Suggestions before the first pick | `w` (227 party songs) and `is` (72 Icelandic ones) in `vendor/songs.json` |
+| Waiting for the game to start | the DJ set, `SET` in `index.html`. The same kind of songs, but only ones between about 122 and 127 beats a minute, so they mix. It has no Icelandic song yet: a new one needs its tempo and first beat measured |
+
+A song belongs in both lists if it fits both. In ads none of them may be used: see [what you may put in a public ad](#what-you-may-put-in-a-public-ad).
 
 ## Ads and Graphics
 
