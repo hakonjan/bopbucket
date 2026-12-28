@@ -408,9 +408,14 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 .rules{gap:8px;padding-left:20px;margin-top:8px;color:var(--soft)}.rules li{display:list-item;list-style:disc;border:0;padding:0}
 #guess{display:grid;gap:8px;align-content:center;text-align:center}#guess form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#guess form .hot{min-width:88px;min-height:56px}#guess input{min-height:56px;font-size:18px}#show{text-wrap:balance}#guess .note{overflow-wrap:anywhere;font-size:15px;line-height:1.3;min-height:1.3em}
 #guess .names{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-height:156px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:3px}#guess .names button{min-height:46px;border-radius:99px;padding:0 16px 0 6px;font-size:16px;gap:8px;max-width:100%}#guess .names .mug{width:34px;flex:none}#guess .names .pic{font-size:16px;background:#dcb0f5;color:#240819}#guess .names [aria-pressed=true]{background:var(--cream);color:var(--ink)}
+/* the four answers, and the roll for the year */
+#guess .four{display:grid;grid-template-columns:1fr 1fr;gap:8px}#guess .four button{min-height:68px;padding:8px 12px;border-radius:16px;font-size:18px;line-height:1.15;gap:10px;min-width:0}#guess .four .long{font-size:15px}#guess .four span{min-width:0;overflow-wrap:anywhere;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}#guess .four .mug{width:42px;flex:none}#guess .four .long:has(.mug){padding:8px;gap:8px}#guess .four .long .mug{width:36px}#guess .four .pic{font-size:19px;background:#dcb0f5;color:#240819}#guess .four [aria-pressed=true]{background:var(--cream);color:var(--ink)}
+@media(orientation:landscape) and (max-height:500px){#guess .four button{padding:8px 6px;font-size:16px}#guess .four button:has(.mug){flex-direction:column;gap:4px}#guess .four button .mug{width:32px}#guess .four .long{font-size:14px}/* a host who plays has the big buttons under the answers too */#host:has(.game>#guess:not([hidden])) .who{visibility:hidden}#host .game>#guess{gap:4px}#host #guess .four{gap:6px}#host #guess .four button{min-height:56px;padding:4px 6px}#host #guess .four .mug{display:none}#host #guess .roll,#host #guess .year .hot{height:120px;min-height:0}#guess .year .hot{padding:0}#guess .year .hot b{font-size:24px}#guess .roll .on{font-size:23px}#host #guess .roll{padding:38px 0;background-size:calc(100% - 12px) 44px,auto}}
+#guess .year{display:grid;grid-template-columns:1fr 1fr;gap:8px}#guess .roll{height:132px;overflow-y:scroll;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:16px;padding:44px 0;background:linear-gradient(var(--line),var(--line)) center/calc(100% - 12px) 44px no-repeat,var(--lift);touch-action:pan-y;-webkit-user-select:none;user-select:none}#guess .roll::-webkit-scrollbar{display:none}#guess .roll span{display:grid;place-items:center;height:44px;scroll-snap-align:center;font-size:19px;font-weight:650;color:var(--soft);font-variant-numeric:tabular-nums;cursor:pointer}#guess .roll .on{font-size:27px;font-weight:850;font-stretch:108%;color:var(--cream)}#guess .roll:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+#guess .year .hot{display:grid;align-content:center;gap:2px;height:132px;border-radius:16px}#guess .year .hot b{font-size:30px;font-weight:900;font-stretch:112%;line-height:1;font-variant-numeric:tabular-nums}#guess .year .hot.hot:disabled{background:var(--lift);color:var(--soft);opacity:1}#guess .year .hot:disabled b{color:var(--cream)}
 #guess .sent{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 6px 6px 16px;border-radius:16px;background:var(--lift);text-align:left}#guess .sent p{flex:1;font-size:15px;line-height:1.2;color:var(--soft);text-wrap:wrap}#guess .sent b{display:block;font-size:18px;color:var(--cream);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#guess .sent button{min-height:44px;background:var(--line);border-radius:12px;font-size:16px}
 #guess .got{font-size:22px}#guess .got+p{font-weight:650}#guess>.hot{width:100%}
-/* a host who plays has two buttons here. Reveal stays the main one */#host #guess form .hot{background:var(--line);color:var(--cream)}
+/* a host who plays has two buttons here. Reveal stays the main one */#host #guess :is(form,.year) .hot:not(:disabled){background:var(--line);color:var(--cream)}
 #board{position:absolute;inset:0;margin:auto;z-index:4;width:min(100cqw,71cqh);height:min(152cqw,100cqh);container-type:size;border-radius:26px;overflow:hidden;background:#ff6a4d;color:#240819;--ink:#240819;--cream:#fff3df;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:10px;padding:18px 14px 14px;text-align:center}
 .slot[data-stage] #card{visibility:hidden}
 #boardT{font-size:clamp(21px,min(7.4cqw,6cqh),46px);min-height:1.08em;overflow-wrap:anywhere}#boardN{font-size:max(14px,min(4cqw,2.6cqh));font-weight:650;line-height:1.3}#boardN:empty{display:none}
@@ -474,7 +479,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="p-people"><p id="nobody">Nobody here yet. Friends join with the QR or the pin under it.</p><ul id="crowd"></ul></div>
   <div class="p-how"><ol><li>Create a Bucket on the device that plays the music. A phone and a speaker will do.</li><li>Invite friends to enter your Bucket and drop songs into it using the QR or the game pin at <b class="site">hakonjan.github.io/<wbr>bopbucket</b>. Everyone who is in has the QR on their phone too.</li><li>Everyone drops the same number of songs. You choose it when you create the Bucket. Whoever leaves takes their songs with them, and can always join again.</li><li>When you press Start, you see how long the game takes and can make it shorter. The game then leaves out random songs, as evenly as it can. Whoever comes later asks to join, and you decide when it suits you.</li><li>Start the game and get guessing.</li><li>When the time is up, the card turns and reveals the song. Tap it to reveal sooner. Everyone sees it on their own phone, so you don't need a big screen.</li><li>Hosting on a phone? You can drop your own songs and play too.</li></ol>
   <h2>The color says what to guess</h2><ul class="kinds" id="kinds"></ul><p>The host picks which of them are in the game when creating a Bucket.</p>
-  <h2>Points <i class="beta">Beta</i></h2><p>Choose "Points" when you create a Bucket, and the game keeps score. Everyone guesses on their own phone.</p><ul class="rules"><li>A right guess is 1 point. How fast you are doesn't matter.</li><li>Your own song gives you 1 point if somebody gets it, but not if everybody does.</li><li>Typos are fine, and a year can be a few off. The host picks how many.</li><li>Wrong call? The host taps the name on the score card to give or take the point.</li></ul>
+  <h2>Points <i class="beta">Beta</i></h2><p>Choose "Points" when you create a Bucket, and the game keeps score. Everyone guesses on their own phone.</p><ul class="rules"><li>A right guess is 1 point. How fast you are doesn't matter.</li><li>Your own song gives you 1 point if somebody gets it, but not if everybody does.</li><li>Tap one of four answers, or roll to the year. You can change it until the card turns.</li><li>A year can be a few off. The host picks how many.</li><li>Wrong call? The host taps the name on the score card to give or take the point.</li></ul>
   <h2>The format is open</h2><p>You can also ignore the color and guess the decade, or something completely different.</p><p>Without points in the game, keep track in your notes, on paper, or don't keep track at all and just shout it out!</p>
   <h2>For a more strategic twist</h2><p>Give a point for your song if someone guesses it, but not if everyone does. So pick songs that aren't too easy, but also not too hard.</p></div>
   <div class="p-ideas"><dl><dt>Desert Island</dt><dd>You're going to a desert island and can only bring 10 songs. Drop them in and see if your friends really know you.</dd><dt>Guilty Pleasures</dt><dd>Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public. (Close circle only.)</dd><dt>All-time Favs</dt><dd>Drop your TOP 10 favorite songs EVER (no pressure). It can also be your 10 most played from last year, or just 10 songs you like right now.</dd><dt>Blast from the Past</dt><dd>Drop the bangers we have all somehow forgotten about.</dd><dt>Slept-on</dt><dd>Drop songs or artists that are criminally underrated but actually slap.</dd><dt>Artist Special</dt><dd>Going to a concert? Warm up by dropping your favorite songs by the artist, and see if your friends agree with you.</dd><dt>Movies and TV Shows</dt><dd>Drop an iconic movie or TV soundtrack that also hits hard beyond the screen.</dd><dt>Adult Time</dt><dd>Songs you would put on when... you know.</dd><dt>Gym PR</dt><dd>You have to set a PR (personal record) in the gym to save your life. What songs are blasting in your headphones?</dd><dt>Deep Cuts</dt><dd>Drop an OG or underrated track from a big artist, and see who's a real fan and who's just riding the hype. (Goes well with Artist Special.)</dd><dt>3AM Drive</dt><dd>The kind of music that makes you take an extra lap around the block just to finish the song.</dd><dt>Anything else</dt><dd>Do your thing, get creative with it!</dd></dl></div>
@@ -685,13 +690,16 @@ function receive(o){
 // the host looks up the year each song first came out, because a phone may only know the year of the album. One at a time, the next song first, and slowly, since the players on the same wifi need Apple's searches too
 let years={},yearsOn=false;const noYear={};
 const rightYear=s=>{const y=years[s.k];if(y&&(!s.y||y<s.y))s.y=y;return s};
+// slowly while people are still searching for their songs
+const slow=()=>pts&&(cur||around().every(e=>e.in))?6000:12000;
 async function checkYears(){if(yearsOn)return;yearsOn=true;
-  try{while(isHost&&room){const at=room,l=deck().filter(s=>!(s.k in years)&&(noYear[at+s.k]||0)<3&&(pts||s.names.some(n=>n!=='AI')));if(!l.length)break; // the AI's songs already have theirs
+  try{while(isHost&&room){const at=room,l=deck().filter(s=>(!(s.k in years)||missing(s)==='id')&&(noYear[at+s.k]||0)<3&&(pts||s.names.some(n=>n!=='AI'))||(s.k in years)&&missing(s)&&missing(s)!=='id');if(!l.length)break; // the AI's songs already have their year
     const s=l.find(x=>x.k===cur?.k)||l.find(x=>x.k===upcoming?.k)||l[0];
-    if(Date.now()>appleDown){let y;try{const hits=await apple(s.a+' '+clean(s.t.replace(FEAT,'')),true);y=firstYear(hits,s);if(pts){albums[s.k]=albumsOf(hits,s);save('albums:'+room,albums)}}catch{appleDown=Date.now()+60000;noYear[at+s.k]=(noYear[at+s.k]||0)+1}
+    const more=missing(s);if(more&&more!=='id'){if(Date.now()>appleDown)try{await fetchFor(s,more)}catch{appleDown=Date.now()+60000}await wait(slow());continue}
+    if(Date.now()>appleDown){let y;try{const hits=await apple(s.a+' '+clean(s.t.replace(FEAT,'')),true);y=firstYear(hits,s);if(pts){albums[s.k]=albumsOf(hits,s);save('albums:'+room,albums);know.id[s.k]=hits.find(x=>fitsSong(x,s))?.aid||0;keepKnow()}}catch{appleDown=Date.now()+60000;noYear[at+s.k]=(noYear[at+s.k]||0)+1}
       if(room!==at)continue;
       if(y!==undefined){years[s.k]=y;save('years:'+room,years);if(upcoming?.k===s.k)rightYear(upcoming);if(cur?.k===s.k){rightYear(cur);if(onCard===cur)$('year').textContent=cur.y||'?';if(round?.closed){check();drawHost()}tell()}}}
-    await wait(12000)}}finally{yearsOn=false}}
+    await wait(slow())}}finally{yearsOn=false}}
 function receivePhoto(o){
   if(!o||typeof o.pid!=='string'||!o.pid||o.pid.length>20)return;if(o.out)return hasLeft(o.pid,o.j);if(!staying(o.pid,o.j))return;
   if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(o.img)&&o.img.length<200000)photos[o.pid]=o.img;else delete photos[o.pid];
@@ -814,10 +822,10 @@ const kindOn=k=>(l=>!Array.isArray(l)||l.includes(KINDS[k][0]))(load('kinds:'+ro
 // how many years off still counts, 0 is only the exact year. The host sends it to the phones, since everyone needs to know before they guess
 const OFF=2,MOSTOFF=10,yearOff=()=>{const n=isHost?load('off:'+room,OFF):info.off;return Number.isInteger(n)&&n>=0&&n<=MOSTOFF?n:OFF},offText=n=>n?(n===1?'1 year':n+' years')+' off is fine':'Only the exact year counts';
 // those in the game come around equally often, in random order and not twice in a row. A song only gets a question it has a fair answer to.
-// If that leaves nothing, the same question may come again, and then one without a fair answer. Never one the host left out
+// With points it also needs three good wrong answers. If that leaves nothing, the same question may come again, then one with weaker answers, and then one without a fair answer. Never one the host left out
 let bag=[],lastKind=-1;
 function pickKind(s){const on=KINDS.map((_,k)=>k).filter(kindOn),fair=k=>({album:s.al&&flat(album(s.al))!==flat(clean(s.t)),year:/^\d{4}$/.test(s.y),player:s.pids.length&&crowd().filter(e=>e.c&&e.name!=='AI').length>1}[KINDS[k][0]]??true);
-  const may=[on.filter(k=>fair(k)&&k!==lastKind),on.filter(fair),on].find(l=>l.length),at=()=>bag.findIndex(k=>may.includes(k));
+  const well=on.filter(k=>fair(k)&&askWell(KINDS[k][0],s)),may=[well.filter(k=>k!==lastKind),well,on.filter(k=>fair(k)&&k!==lastKind),on.filter(fair),on].find(l=>l.length),at=()=>bag.findIndex(k=>may.includes(k));
   if(at()<0){const more=on.filter(k=>!bag.includes(k));for(let a=more.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[more[a],more[b]]=[more[b],more[a]]}bag.push(...more)}
   return lastKind=bag.splice(at(),1)[0]}
 function paintKind(k){if($('card').hasAttribute('data-lobby')){$('card').removeAttribute('data-lobby');$('ask').setAttribute('aria-live','polite');clearScene()}const q=KINDS[k]||KINDS[0];$('card').style.setProperty('--card',q[2]);$('ask').replaceChildren(...q[1].match(/^(\S+ \S+) (.+)/).slice(1).flatMap((w,i)=>[i?' ':'',el('span',{textContent:w})]),...(q[0]==='year'?[el('small',{textContent:offText(yearOff())})]:[]));$('card').classList.toggle('intro',opening)}
@@ -1044,7 +1052,7 @@ function swish(){if(!sound)return;const t=sound.currentTime,c=sound,l=still.matc
 const LAND=440;let freshT=0;
 function fresh(){clearTimeout(freshT);if(loaded!==cur)return;const s=cur;wanted=true;fade(null,0,.15);freshT=setTimeout(()=>{if(cur!==s||loaded!==s||!wanted)return;audio.currentTime=0;start(.2)},still.matches?160:LAND)}
 /* Nobody has to press Reveal when the time is up: the bell, a moment for the last guesses, and then the card turns by itself.
-With points the moment is longer until every guess is in, because a phone can be a second behind and people are still typing. What they have typed by then counts too.
+With points the moment is longer until every guess is in, because a phone can be a second behind and people are still choosing. A year they have rolled to by then counts too.
 Reveal turns it sooner, and playing the clip again calls it off until that is over */
 const LAST=3000,LAST_PT=6000;let autoT=0;
 function timeIsUp(){bell();const q=songT,t0=Date.now();clearTimeout(autoT);const look=()=>{if(!room||!cur||songT!==q||!timeUp())return;if(scored()&&!allIn()&&Date.now()-t0<LAST_PT)autoT=setTimeout(look,250);else turnCard(true)};autoT=setTimeout(look,LAST)}
@@ -1154,7 +1162,7 @@ function startRoom(n){
 function endRoom(){hideRate();const g=played.length>2&&load('rated','')!==room&&{room,role:'host'};for(const s of remaining())track('song_waiting_at_end',songInfo(s));track('bucket_deleted',{songs:deck().length,people:crowd().filter(e=>e.name!=='AI').length,played:played.length});audio.pause();send('/n',{end:1});
   for(const t of[...Object.keys(songs).map(i=>'/s/'+i),...Object.values(asks).flatMap(a=>Object.keys(a.s).map(i=>'/s/'+i)),...Object.keys({...people,...photos,...blocked}).flatMap(i=>['/p/'+i,'/k/'+i]),...(pts?Object.keys(people).map(i=>'/g/'+i):[])])wipe(t);setStage('');pts=false;rounds=[];round=null;drawPts();
   const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;ours=true;band();clearTimeout(tellT);stopWait();say('net','');setTimeout(()=>old.forEach(c=>c.end()),8000);
-  try{localStorage.removeItem('host');for(const k of['songs','photos','people','ready','blocked','played','years','mine','picks','joined','done','bname','code','points','rounds','albums','guess','stay','stays','each','kinds','off','rd','bench','asks','letIn','wereIn','asked'])localStorage.removeItem(k+':'+was)}catch{}
+  try{localStorage.removeItem('host');for(const k of['songs','photos','people','ready','blocked','played','years','mine','picks','joined','done','bname','code','points','rounds','albums','know','guess','stay','stays','each','kinds','off','rd','bench','asks','letIn','wereIn','asked'])localStorage.removeItem(k+':'+was)}catch{}
   landing();if(g){ratedGame=g;askRate($('land'),null,600)}}
 // party covers behind the start screen, 1970s to 2020s, mixed with Icelandic ones. Shown from Apple's own servers, like the covers in the game
 const COVERS=`Music125/v4/69/4d/b4/694db440-1fdd-0112-16a0-ae501501cb32/14UMGIM07610.rgb.jpg Music112/v4/0c/f3/fe/0cf3fea7-5d28-d10f-93a8-f2188866b68d/5690738001322_Cover.jpg Music115/v4/ee/49/ac/ee49accc-78bd-bcdb-1aff-c40c1ac3ccc4/074643959520.jpg Music221/v4/88/85/6e/88856e99-7323-7737-3634-435da9fcefa0/13UABIM59225.rgb.jpg Music122/v4/92/5d/89/925d89ee-fd6f-46e6-32eb-ef61ef8d80bf/5690738058586_Cover.jpg Music115/v4/ab/f6/3d/abf63d25-a582-a1ef-dcc1-65dcda1ecbcb/mzi.klximtlq.jpg Music211/v4/73/27/6d/73276d48-69bd-d691-15df-b2d606cb5784/5056167123125.jpg Music123/v4/6f/ab/10/6fab1076-6c3c-7346-5003-fe902066e2d5/07UMGIM07720.rgb.jpg Music122/v4/6a/6a/83/6a6a8324-100a-1513-09d6-289bb5bc7933/5690738631123_Cover.jpg Music211/v4/00/17/f2/0017f24f-e580-b77a-71a8-1bc7b75881bf/603497822065.jpg Music/72/5b/84/mzi.cpvzvkqh.jpg
@@ -1297,7 +1305,7 @@ const answers=new Map,sent=[];
 async function apple(q,patient){const k=q.trim().toLowerCase();if(answers.has(k))return answers.get(k);
   if(patient)for(;;){while(sent.length&&Date.now()-sent[0]>60000)sent.shift();if(sent.length<18)break;await wait(500)}
   sent.push(Date.now());const r=await jsonp('https://itunes.apple.com/search?entity=song&limit=25&term='+encodeURIComponent(q),8000);
-  const l=r.results.filter(x=>x.previewUrl).map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),p:x.previewUrl,al:album(x.collectionName),art:(x.artworkUrl100||'').replace('100x100','600x600'),s:'a',id:String(x.trackId),u:x.trackViewUrl||'',g:x.primaryGenreName||''})),out=l.map(x=>({...x,y:firstYear(l,x)||x.y}));answers.set(k,out);return out}
+  const l=r.results.filter(x=>x.previewUrl).map(x=>({t:x.trackName,a:x.artistName,y:(x.releaseDate||'').slice(0,4),p:x.previewUrl,al:album(x.collectionName),art:(x.artworkUrl100||'').replace('100x100','600x600'),s:'a',id:String(x.trackId),u:x.trackViewUrl||'',g:x.primaryGenreName||'',aid:x.artistId||0})),out=l.map(x=>({...x,y:firstYear(l,x)||x.y}));answers.set(k,out);return out}
 // the year a song first came out: the earliest one Apple lists for the same title and artist. A live version, a remix or "Taylor's Version" is a song of its own
 const bare=t=>flat(t.replace(FEAT,'').replace(/\s*(?:[([]| - )(?![^)\]]*\b(?:live|remix|acoustic|demo)\b)[^)\]]*\b(?:remaster(?:ed)?|mono|stereo|(?:album|single|original|radio|international|full length) (?:version|edit|mix))\b.*$/i,''));
 function firstYear(l,s){const T=bare(s.t),A=flat(s.a),n={};if(!T||!A)return'';
@@ -1341,8 +1349,8 @@ rounds is one entry per revealed song: d who dropped it, on who was in, here who
 Players' phones only get guesses and right or wrong after the reveal. Everything about points is in pt in the host's message, so a Bucket without points works as before */
 let pts=false,wantPts=false,rounds=[],round=null,albums={},stage='',stageAt=0,stageT=0,left5=0,my=room?load('guess:'+room,{}):{},endCard=null;
 const keepRounds=()=>pts&&save('rounds:'+room,rounds),scored=()=>pts&&around().some(e=>e.in);
-function loadPts(){pts=!!load('points:'+room,0);rounds=load('rounds:'+room,[]);albums=load('albums:'+room,{});my=load('guess:'+room,{});round=null;stage='';clearInterval(stageT);drawBoard()}
-function pickPts(on,focus){wantPts=on;[...$('ptsPick').children].forEach((b,i)=>{b.setAttribute('aria-checked',String(!!i===on));b.tabIndex=!!i===on?0:-1;if(focus&&!!i===on)b.focus()});pickEach(wantEach);$('ptsNote').textContent=on?'Everyone guesses on their own phone, and the game keeps score.':'Shout out your guesses. Keep score yourselves, or not at all.'}
+function loadPts(){pts=!!load('points:'+room,0);rounds=load('rounds:'+room,[]);albums=load('albums:'+room,{});know=load('know:'+room,{id:{},cat:{}});usedArt={};my=load('guess:'+room,{});round=null;stage='';clearInterval(stageT);drawBoard()}
+function pickPts(on,focus){wantPts=on;[...$('ptsPick').children].forEach((b,i)=>{b.setAttribute('aria-checked',String(!!i===on));b.tabIndex=!!i===on?0:-1;if(focus&&!!i===on)b.focus()});pickEach(wantEach);$('ptsNote').textContent=on?'Everyone taps an answer on their own phone, and the game keeps score.':'Shout out your guesses. Keep score yourselves, or not at all.'}
 [...$('ptsPick').children].forEach((b,i)=>b.onclick=()=>pickPts(!!i));$('ptsPick').onkeydown=e=>{if(/^Arrow/.test(e.key)){e.preventDefault();pickPts(!wantPts,true)}};pickPts(false);
 
 // is it right? People type with one thumb and a drink in the other hand, so small mistakes count as right. Numbers in a name have to match: Led Zeppelin II is not Led Zeppelin IV
@@ -1363,24 +1371,180 @@ const isRight=(kind,g,s)=>{if(kind==='player')return s.pids.includes(g);
 // one song can be on many albums, and Apple's pick is not always the one people know. So every album Apple lists it on counts
 const albumsOf=(l,s)=>[...new Set(l.filter(x=>fitsSong(x,s)&&!altered(x,s)).map(x=>x.al).filter(Boolean))].slice(0,12);
 
+/* ---- the four answers ----
+Players tap one of four answers, and roll to a year. Three wrong ones only make a good question if they fit the song as well as the right one does, and if none of them is right too:
+song     other songs by the same artist: well-known ones first, then from the same album and the same time
+album    other albums by the same artist from around then. Each one is looked up first, and is out if the song is on it as well
+artist   artists with the same kind of voice, language, genre and time
+player   the people whose own songs are most like this one
+The host's device makes them once and sends the same four, in the same order, to everybody.
+Apple's songs of an artist are fetched ahead of time in checkYears. Until they are here, that song gets another question (askWell).
+know is what has been fetched: id is the artist of each song, cat the songs and albums of each artist */
+let know={id:{},cat:{}},usedArt={};const noCat={};
+const keepKnow=()=>save('know:'+room,know),catOf=s=>know.cat[know.id[s.k]];
+// all four look alike: no "(Remastered)", "(feat. …)" or "(Deluxe)" that would point at one of them
+const tidy=t=>noBrackets(clean(t.replace(FEAT,'')))||clean(t)||t,tidyAlbum=a=>noBrackets(album(a)).replace(/ deluxe$/i,'')||a,shuffle=l=>{for(let i=l.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[l[i],l[k]]=[l[k],l[i]]}return l};
+const NOT_SONG=/karaoke|tribute|\blive\b|remix|\bmix\b|rework|re-?recorded|instrumental|acoustic|\bdemo\b|commentary|interlude|\bintro\b|\boutro\b|\bskit\b|sped up|slowed|a ?cappella|medley|version\b|christmas|santa|reindeer|winter wonderland|\bfuck|\bbitch|nigg/i;
+// a collection has songs from other albums on it, so it can always be right as well
+const COLLECTION=/best of|\bhits\b|\bgold\b|collection|collected|anthology|essential|singles|\blive\b|remix|platinum|ultimate|definitive|complete|greatest|karaoke|instrumental|commentary|bestu|\blögin\b|\blög\b|safn|box set|playlist|unplugged|acoustic|\bdemos\b|sessions|in concert|very best|alive| EP$|^\d$|number ones|soundtrack|christmas/i;
+// what is still to be fetched for a song, or false
+const missing=s=>{if(!pts||played.includes(s.k))return false;if(!(s.k in know.id))return'id';const a=know.id[s.k];if(!a||(noCat[a]||0)>2)return false;return!know.cat[a]?'songs':!know.cat[a].al?'albums':false};
+const appleSongs=async q=>{sent.push(Date.now());return(await jsonp('https://itunes.apple.com/lookup?entity=song&limit=200&'+q,12000)).results};
+async function fetchFor(s,what){const a=know.id[s.k];try{
+    if(what==='songs'){const l=(await appleSongs('id='+a)).filter(x=>x.kind==='song'),n={},out=[],al={};
+      for(const x of l){const t=tidy(x.trackName||''),k=bare(x.trackName||''),own=!x.collectionArtistName||flat(x.collectionArtistName)===flat(x.artistName),A=tidyAlbum(x.collectionName||''),y=+(x.releaseDate||'').slice(0,4)||0;
+        if(own&&A&&x.trackCount>4&&!COLLECTION.test(x.collectionName)){const e=al[flat(A)]||={n:A,i:x.collectionId,y,c:0};e.c++;e.y=Math.min(e.y||y,y)}
+        if(!k||n[k]||t.length>60||NOT_SONG.test(x.trackName)||x.trackTimeMillis<75000||out.length>=60)continue;n[k]=1;out.push({t,al:A,y})}
+      know.cat[a]={n:l.find(x=>x.artistId===a)?.artistName||'',s:out,look:Object.values(al).sort((p,q)=>q.c-p.c).slice(0,8)}}
+    else{const c=know.cat[a],on={};if(c.look.length>2)for(const x of await appleSongs('id='+c.look.map(e=>e.i).join()))if(x.kind==='song')(on[x.collectionId]||=[]).push(bare(x.trackName||''));
+      c.al=c.look.filter(e=>on[e.i]).map(({n,i,y,c})=>({n,y,c,on:on[i]}));delete c.look}
+    keepKnow()}catch(e){noCat[a]=(noCat[a]||0)+1;throw e}}
+const best=(l,score,n)=>l.map(x=>[score(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]);
+const wrong=(kind,s)=>{const had=new Set;return t=>{const k=flat(t);if(!k||had.has(k)||isRight(kind,t,s))return false;had.add(k);return true}};
+function otherSongs(s){const c=catOf(s),T=bare(s.t),A=flat(tidyAlbum(s.al)),ok=wrong('song',s);if(!c)return[];
+  return best(c.s.map((x,i)=>({...x,i})).filter(x=>{const k=bare(x.t);return!k.includes(T)&&!T.includes(k)&&ok(x.t)}),x=>2.5*Math.max(0,1-x.i/40)+(A&&flat(x.al)===A?1.5:0)+Math.max(0,1.5-Math.abs(x.y-s.y)/4)+Math.random()*.6,3).map(x=>x.t)}
+function otherAlbums(s){const c=catOf(s),T=bare(s.t),ok=wrong('album',s);if(!c?.al||COLLECTION.test(s.al))return[];
+  return best(c.al.filter(x=>!x.on.some(t=>t.startsWith(T)||T.startsWith(t)&&t.length>3)&&ok(x.n)),x=>Math.min(1.5,x.c/6)+Math.max(0,2-Math.abs(x.y-s.y)/4)+Math.random()*.6,3).map(x=>x.n)}
+/* the artists, in groups: voice (f, m or x for both), genre, language, and the year in the middle of their time. It is the voice people hear in the songs that counts, also for a band */
+const ARTISTS=`f pop en 1980:Madonna;Whitney Houston;Cyndi Lauper;Kate Bush;Bonnie Tyler;Kim Wilde;Belinda Carlisle;Olivia Newton-John;Paula Abdul;Kylie Minogue;Laura Branigan;Irene Cara
+f pop en 1965:Dusty Springfield;Nancy Sinatra;Petula Clark;Cilla Black;Brenda Lee;The Supremes;The Ronettes;Peggy Lee;Doris Day;Connie Francis
+f pop en 1975:Barbra Streisand;Carly Simon;Carole King;Linda Ronstadt;Roberta Flack
+f pop en 1995:Spice Girls;Britney Spears;Christina Aguilera;Céline Dion;Mariah Carey;Shania Twain;Natalie Imbruglia;Dido;Jewel;Des'ree;Sarah McLachlan;All Saints;Atomic Kitten;The Corrs
+f pop en 2004:Avril Lavigne;Kelly Clarkson;P!nk;Gwen Stefani;Natasha Bedingfield;Nelly Furtado;Norah Jones;Fergie;The Pussycat Dolls;Sugababes;Hilary Duff;KT Tunstall;Vanessa Carlton;Michelle Branch;Jennifer Lopez;Anastacia
+f pop en 2011:Adele;Katy Perry;Lady Gaga;Rihanna;Kesha;Taylor Swift;Jessie J;Ellie Goulding;Carly Rae Jepsen;Ariana Grande;Miley Cyrus;Selena Gomez;Sia;Meghan Trainor;Tove Lo;Robyn;Loreen;Little Mix;Lorde;Allie X;Nicki Minaj
+f pop en 2021:Olivia Rodrigo;Sabrina Carpenter;Billie Eilish;Dua Lipa;Chappell Roan;Tate McRae;Gracie Abrams;Zara Larsson;Charli xcx;RAYE;Doja Cat;Tones And I;Addison Rae;Madison Beer;Olivia Dean;Ava Max;Camila Cabello;Lola Young
+f indie en 2012:Lana Del Rey;Florence + The Machine;Feist;Regina Spektor;Bat for Lashes;St. Vincent;Phoebe Bridgers;Mitski;Clairo;beabadoobee;Marina;Lykke Li;Laufey;MØ;Birdy
+f rnb en 2000:Beyoncé;Alicia Keys;Destiny's Child;TLC;Aaliyah;Lauryn Hill;Ashanti;Mary J. Blige;Brandy;Erykah Badu;En Vogue;Toni Braxton
+f rnb en 2019:SZA;H.E.R.;Jorja Smith;Ella Mai;Lizzo;Summer Walker;Solange;Tyla;Victoria Monét
+f soul en 1970:Aretha Franklin;Diana Ross;Gloria Gaynor;Donna Summer;Etta James;Nina Simone;Gladys Knight & The Pips;Chaka Khan;Sister Sledge;Tina Turner;Bette Midler;The Pointer Sisters
+f soul en 2007:Amy Winehouse;Duffy;Joss Stone;Corinne Bailey Rae;Paloma Faith;Gabrielle
+f rock en 1980:Blondie;Pretenders;Joan Jett & The Blackhearts;Heart;Pat Benatar;The Bangles;Siouxsie and the Banshees;Eurythmics;Stevie Nicks;Janis Joplin
+f rock en 1996:Alanis Morissette;The Cranberries;No Doubt;Garbage;Hole;Sheryl Crow;Skunk Anansie;PJ Harvey;Meredith Brooks;Republica;The Cardigans;Texas
+f rock en 2007:Paramore;Evanescence;Yeah Yeah Yeahs;The Ting Tings;Within Temptation;Nightwish;Flyleaf;Halestorm
+f hip en 2005:Missy Elliott;M.I.A.;Lil' Kim;Eve;Salt-N-Pepa;Foxy Brown;Ms. Dynamite;Queen Latifah;Azealia Banks;Iggy Azalea
+f hip en 2020:Cardi B;Megan Thee Stallion;Doechii;Ice Spice;Little Simz;GloRilla;Latto;Flo Milli
+f country en 2000:Dolly Parton;Carrie Underwood;Faith Hill;Miranda Lambert;Kacey Musgraves;The Chicks;LeAnn Rimes;Reba McEntire;Tammy Wynette
+f folk en 1970:Joni Mitchell;Joan Baez;Judy Collins;Sandy Denny;Melanie;Joan Armatrading;Tracy Chapman;Suzanne Vega;Enya
+m pop en 1985:Michael Jackson;George Michael;Wham!;Rick Astley;a-ha;Duran Duran;Phil Collins;Lionel Richie;Elton John;Billy Joel;Spandau Ballet;Paul Young;Tears for Fears;Hall & Oates;Simply Red;Culture Club;Pet Shop Boys;Kenny Loggins;Huey Lewis & The News
+m pop en 1975:Bee Gees;Neil Diamond;Barry Manilow;Cat Stevens;Stevie Wonder;Paul McCartney;Supertramp;10cc;Electric Light Orchestra;Boney M.;The Alan Parsons Project;Gerry Rafferty
+m pop en 1960:Frank Sinatra;Elvis Presley;Dean Martin;Roy Orbison;Bobby Darin;Tom Jones;The Beach Boys;The Everly Brothers;Cliff Richard;Ricky Nelson;Paul Anka;Nat "King" Cole;Louis Armstrong;Chuck Berry;Buddy Holly;Little Richard;Jerry Lee Lewis
+m pop en 1998:Backstreet Boys;*NSYNC;Westlife;Boyzone;Take That;Robbie Williams;Ricky Martin;Savage Garden;Seal;Ronan Keating;Five;Lou Bega;Enrique Iglesias;Hanson
+m pop en 2005:Justin Timberlake;James Blunt;Daniel Powter;Jason Mraz;Maroon 5;Gavin DeGraw;Craig David;Michael Bublé;Mika;James Morrison;Daughtry;The Script;Snow Patrol
+m pop en 2012:Bruno Mars;Ed Sheeran;Justin Bieber;One Direction;Shawn Mendes;Lukas Graham;Charlie Puth;OneRepublic;Jason Derulo;John Legend;Taio Cruz;Olly Murs;Robin Thicke;MAGIC!;Passenger;Jonas Brothers;James Arthur;Gotye;Pharrell Williams;Hozier
+m pop en 2021:Harry Styles;Lewis Capaldi;The Weeknd;Benson Boone;Teddy Swims;Alex Warren;Conan Gray;Lauv;Troye Sivan;Dean Lewis;Tom Grennan;Rag'n'Bone Man;Joji;sombr
+m pop sv 2010:Kent;Håkan Hellström;Hov1;Måns Zelmerlöw;Eric Saade;Darin
+m rock en 1968:The Beatles;The Rolling Stones;The Who;The Kinks;The Doors;Jimi Hendrix;Led Zeppelin;Pink Floyd;Creedence Clearwater Revival;The Animals;Cream;Deep Purple;The Monkees;The Zombies;Simon & Garfunkel;Bob Dylan;Steppenwolf
+m rock en 1977:Queen;Eagles;Aerosmith;Dire Straits;David Bowie;Boston;Kansas;Foreigner;Meat Loaf;Bruce Springsteen;Thin Lizzy;Toto;Steely Dan;The Clash;Ramones;The Police;Tom Petty & The Heartbreakers;Bad Company;Lynyrd Skynyrd;Styx;Genesis;Journey
+m rock en 1987:Bon Jovi;Guns N' Roses;U2;Def Leppard;Van Halen;Europe;Poison;Scorpions;Bryan Adams;Survivor;Whitesnake;Mötley Crüe;KISS;Queensrÿche;ZZ Top
+m rock en 1995:Nirvana;Pearl Jam;Foo Fighters;Red Hot Chili Peppers;Oasis;Blur;Radiohead;Green Day;Soundgarden;Stone Temple Pilots;The Smashing Pumpkins;Weezer;Pulp;The Verve;Goo Goo Dolls;Counting Crows;Blink-182;The Offspring;Third Eye Blind;Beck;Live;Bush
+m rock en 2003:Linkin Park;Coldplay;The Killers;Muse;The Strokes;Kings of Leon;Franz Ferdinand;Nickelback;3 Doors Down;Sum 41;Fall Out Boy;My Chemical Romance;Kaiser Chiefs;Keane;The White Stripes;System of a Down;Tenacious D;Creed;Hoobastank;Incubus;Audioslave;Queens of the Stone Age;Arctic Monkeys
+m rock en 2014:Imagine Dragons;Twenty One Pilots;Panic! At The Disco;Bastille;The 1975;Royal Blood;Greta Van Fleet;Måneskin;The Black Keys;Kaleo;Sam Fender;Mumford & Sons;The Lumineers;Two Door Cinema Club
+m indie en 2016:Tame Impala;Bon Iver;MGMT;Phoenix;Vampire Weekend;Foster the People;Mac DeMarco;Glass Animals;alt-J;Steve Lacy;Rex Orange County;Noah Kahan;Dominic Fike;Cage the Elephant;The Neighbourhood;Hippo Campus;Wallows
+m metal en 1990:Metallica;Volbeat;Iron Maiden;Black Sabbath;AC/DC;Judas Priest;Megadeth;Slayer;Pantera;Motörhead;Ozzy Osbourne;Rammstein;Slipknot;Korn;Rage Against the Machine;Disturbed;Alice in Chains;Faith No More
+m rnb en 2004:Usher;Ne-Yo;Chris Brown;Akon;Mario;Sean Paul;Shaggy;Boyz II Men;D'Angelo;Musiq Soulchild;Trey Songz;Gnarls Barkley;Sean Kingston;T-Pain
+m rnb en 2019:Frank Ocean;Daniel Caesar;Brent Faiyaz;Khalid;Miguel;6LACK;Bryson Tiller;Giveon;PARTYNEXTDOOR;Anderson .Paak;Childish Gambino;Leon Bridges
+m soul en 1972:Marvin Gaye;Otis Redding;James Brown;Al Green;Bill Withers;The Temptations;The Jackson 5;Curtis Mayfield;Ray Charles;Sam Cooke;Barry White;Four Tops;Isaac Hayes;Wilson Pickett;Ben E. King
+m soul en 1979:Earth, Wind & Fire;Kool & The Gang;Village People;KC and the Sunshine Band;Commodores;Prince;The Isley Brothers;The Trammps;Rick James
+m hip en 1995:2Pac;The Notorious B.I.G.;Snoop Dogg;Dr. Dre;Coolio;Wu-Tang Clan;Nas;Cypress Hill;Vanilla Ice;MC Hammer;House of Pain;Beastie Boys;A Tribe Called Quest;Public Enemy;Run-DMC;Pras;Will Smith;Warren G;DMX;Ice Cube
+m hip en 2005:Eminem;50 Cent;JAY-Z;Kanye West;Outkast;Nelly;Ludacris;Lil Wayne;T.I.;Flo Rida;Pitbull;Soulja Boy Tell 'Em;Xzibit;Busta Rhymes;Ja Rule;The Game;Chamillionaire;Lil Jon
+m hip en 2014:Drake;Kendrick Lamar;J. Cole;Macklemore & Ryan Lewis;Wiz Khalifa;Big Sean;A$AP Rocky;Tyler, The Creator;Future;Fetty Wap;Mac Miller;Meek Mill;2 Chainz;Chance the Rapper;Logic
+m hip en 2019:Travis Scott;Post Malone;Lil Nas X;Pop Smoke;Lil Pump;YoungBoy Never Broke Again;Juice WRLD;XXXTENTACION;21 Savage;Playboi Carti;Lil Baby;DaBaby;Gunna;Roddy Ricch;Young Thug;Migos;Trippie Redd;Lil Yachty;Jack Harlow
+m hip uk 2020:Stormzy;Dave;Central Cee;Skepta;EsDeeKid;Ndotz;KSI;AJ Tracey;Tion Wayne;J Hus;Headie One;slowthai;Aitch;Fakemink
+m dance en 2012:Calvin Harris;David Guetta;Swedish House Mafia;Avicii;Alesso;Basshunter;Martin Solveig;Skrillex;Martin Garrix;Kygo;Tiësto;Marshmello;The Chainsmokers;Zedd;Diplo;deadmau5;DJ Snake;Robin Schulz;Fred again..;Alan Walker;Armin van Buuren;Alex Cruz;Afrojack
+m dance en 1999:Daft Punk;The Chemical Brothers;Fatboy Slim;The Prodigy;Moby;Basement Jaxx;Eiffel 65;Justice;Underworld;Faithless;Darude;Stardust;Gigi D'Agostino;Haddaway;Scooter;Aphex Twin
+m country en 1990:Johnny Cash;Willie Nelson;Garth Brooks;Kenny Rogers;John Denver;Alan Jackson;George Strait;Tim McGraw;Hank Williams;Billy Ray Cyrus
+m country en 2020:Morgan Wallen;Luke Combs;Zach Bryan;Chris Stapleton;Shaboozey;Tyler Childers;Kane Brown;Jelly Roll;Luke Bryan
+m folk en 1972:Neil Young;James Taylor;Leonard Cohen;Nick Drake;Gordon Lightfoot;Don McLean;Harry Chapin;Van Morrison;Jim Croce;Paul Simon
+m folk en 2010:Damien Rice;Ben Howard;José González;Jack Johnson;Vance Joy;George Ezra;Iron & Wine;Sufjan Stevens;Fleet Foxes;Ray LaMontagne
+m folk en 1978:Bob Marley & The Wailers;Jimmy Cliff;UB40;Peter Tosh;Toots & The Maytals;Eddy Grant;Inner Circle;Burning Spear
+x pop en 1976:ABBA;The Mamas & The Papas;The Carpenters;Sonny & Cher;The Human League;Roxette;Bucks Fizz;Baccara;The B-52's
+x pop en 1997:Aqua;Ace of Base;Steps;Vengaboys;S Club;Alcazar;A*Teens;2 Unlimited;Snap!;Black Box;Culture Beat
+m pop is 2014:Friðrik Dór;Jón Jónsson;Páll Óskar;Sverrir Bergmann;Ásgeir;Daði Freyr;Hipsumhaps;Retro Stefson;Moses Hightower;Júníus Meyvant;Luigi;PATRK;VÆB;Húbert Nói;Séra Bjössi;Valdimar;Prins Póló;Ingó veðurguð;Eyþór Ingi;Matti Matt;Issi;Fjallabræður;Baggalútur
+m hip is 2018:Birnir;Floni;JóiPé;Króli;JóiPé & Króli;Emmsjé Gauti;Herra Hnetusmjör;Aron Can;BlazRoca;Gísli Pálmi;Daniil;Joey Christ;Sturla Atlas;Úlfur Úlfur;XXX Rottweiler hundar;ClubDub;Lil Binni;Haki;Yung Nigo Drippin';Þormóður;Reynir
+m pop is 1985:Bubbi Morthens;Björgvin Halldórsson;Pálmi Gunnarsson;Stuðmenn;Sálin hans Jóns míns;Stefán Hilmarsson;Raggi Bjarna;Magnús Eiríksson;Megas;Egill Ólafsson;Haukur Morthens;Rúnar Júlíusson;KK;Geirmundur Valtýsson;Vilhjálmur Vilhjálmsson;Hljómar;Brimkló;Nýdönsk;Helgi Björnsson;Magnús Þór Sigmundsson
+m rock is 2002:Skítamórall;Land og synir;Á móti sól;Sóldögg;Í svörtum fötum;Botnleðja;Maus;Ensími;Mínus;Quarashi;Mugison;Hjálmar;Jeff Who?;Sigur Rós;Dikta;Buttercup;200.000 naglbítar;Skálmöld;Sólstafir
+f pop is 2018:GDRN;BRÍET;Una Torfa;Salka Sól;Klara Elias;Elín Hall;Diljá;gugusar;RAKEL;Jóhanna Guðrún;Lay Low;Elín Ey;Kristín Sesselja;ZÖE;Vök;Ylja;Sylvía Erla;MAMMÚT
+f pop is 2002:Björk;Emilíana Torrini;Hafdís Huld;Birgitta Haukdal;Írafár;Selma Björnsdóttir;Hera Björk;Regína Ósk;Margrét Eir;Eivør;Guðrún Gunnarsdóttir;Védís Hervör;Ragnheiður Gröndal
+f pop is 1980:Elly Vilhjálms;Ragga Gísla;Sigríður Beinteinsdóttir;Ellen Kristjánsdóttir;Diddú;Edda Heiðrún Backman;Erla Þorsteinsdóttir;Margrét Örnólfsdóttir;Grýlurnar;Ingibjörg Þorbergs
+f hip is 2016:Reykjavíkurdætur;Cell7;Alvia Islandia;Countess Malaise;Cyber
+x pop is 2008:GusGus;FM Belfast;Hjaltalín;Todmobile;Stjórnin;Sykur;AmabAdamA;Múm;Mezzoforte;Ríó Tríó;Þú og ég;Spilverk þjóðanna
+m latin es 2019:Bad Bunny;Daddy Yankee;J Balvin;Maluma;Ozuna;Rauw Alejandro;Don Omar;Luis Fonsi;Feid;Anuel AA;Peso Pluma;Romeo Santos;Wisin & Yandel
+f latin es 2015:Shakira;ROSALÍA;KAROL G;Anitta;Becky G;Natti Natasha;Thalia;Aitana;Emilia;TINI;Gloria Estefan;Paulina Rubio
+m hip it 2019:Ghali;Sfera Ebbasta;Fedez;Mahmood;Lazza;Capo Plaza;Marracash;J-AX;Salmo;Gué
+m pop it 1990:Eros Ramazzotti;Lucio Dalla;Umberto Tozzi;Zucchero;Andrea Bocelli;Adriano Celentano;Al Bano;Lucio Battisti
+f pop it 2010:Laura Pausini;Elodie;Annalisa;Giorgia;Elisa;Emma;Mina
+m hip da 2020:Tobias Rahim;Gilli;Kesi;Lord Siva;Icekiid;Benny Jamz;Artigeardit;Sivas;Node;Lamin
+m pop da 2008:Rasmus Seebach;Kim Larsen;Burhan G;Christopher;Mads Langer;Nephew;Thomas Helmig;Andreas Odbjerg
+f pop da 2014:Medina;Agnes Obel;Oh Land;Tina Dickow;Mille;Tessa;Jada;Aura Dione
+f pop sv 2015:Miss Li;Veronica Maggio;September;Molly Sandén;Laleh;Carola;First Aid Kit
+m pop no 2015:Kvelertak;Kaizers Orchestra;Karpe;Ylvis;Röyksopp;Madcon;Cezinando;Marcus & Martinus
+f indie en 2017:AURORA;Sigrid;Astrid S;Dagny;Maria Mena;girl in red;Lene Marlin;Emelie Hollow
+x folk pl 2000:Brathanki;Golec uOrkiestra;Enej;Zakopower;Bajm;Budka Suflera;Lady Pank;Perfect;Kombi;T.Love;Kayah;Maryla Rodowicz
+m hip pl 2020:Mata;Taco Hemingway;Quebonafide;Bedoes;White 2115;Żabson;PRO8L3M;Paluch
+m pop de 2008:Peter Fox;Mark Forster;Cro;Herbert Grönemeyer;Apache 207;Die Ärzte;Tokio Hotel;Udo Jürgens;Die Toten Hosen
+f pop de 2005:Nena;Helene Fischer;Sarah Connor;LEA;Yvonne Catterfeld;Namika;Nina Hagen
+m pop fr 2013:Stromae;GIMS;Jacques Brel;Serge Gainsbourg;Johnny Hallyday;Charles Aznavour;Joe Dassin;Vianney;Francis Cabrel
+f pop fr 2010:Édith Piaf;Aya Nakamura;Indila;Zaz;Angèle;Alizée;Françoise Hardy;Mylène Farmer
+m kpop ko 2019:BTS;PSY;EXO;Stray Kids;SEVENTEEN;BIGBANG;TOMORROW X TOGETHER;ATEEZ
+f kpop ko 2020:BLACKPINK;TWICE;NewJeans;LE SSERAFIM;aespa;ROSÉ;JENNIE;LISA;(G)I-DLE;Red Velvet;KATSEYE
+m classical xx 1850:Ludwig van Beethoven;Wolfgang Amadeus Mozart;Johann Sebastian Bach;Frédéric Chopin;Claude Debussy;Antonio Vivaldi;Pyotr Ilyich Tchaikovsky;Franz Schubert;Erik Satie;Edvard Grieg;Johannes Brahms;Richard Wagner
+m score en 2005:Hans Zimmer;John Williams;Ludovico Einaudi;Ennio Morricone;Yann Tiersen;Ólafur Arnalds;Jóhann Jóhannsson;Max Richter;Danny Elfman;Yiruma
+m indie en 1985:The Cure;Depeche Mode;The Smiths;Simple Minds;Talking Heads;R.E.M.;INXS;New Order;Joy Division;Echo & The Bunnymen;The Psychedelic Furs
+x rock en 1977:Fleetwood Mac
+x hip en 2003:Black Eyed Peas;Fugees;Arrested Development;Gorillaz
+x dance en 2013:Clean Bandit;Major Lazer;Rudimental;Icona Pop;LMFAO;Far East Movement;Cascada
+x indie en 2014:The xx;Arcade Fire;Khruangbin;Grouplove;Edward Sharpe & The Magnetic Zeros;Beach House
+x indie is 2012:Of Monsters and Men;Árstíðir;Seabear
+x country en 2010:Lady A;Sugarland;Little Big Town;Johnny Cash & June Carter Cash`;
+// a singer and their band are the same voice, so one is never a wrong answer for the other
+const SAME=['George Michael|Wham!','Paul McCartney|The Beatles','Phil Collins|Genesis','Robbie Williams|Take That','Ronan Keating|Boyzone','Harry Styles|One Direction','Justin Timberlake|*NSYNC','Michael Jackson|The Jackson 5','Lionel Richie|Commodores','Diana Ross|The Supremes',"Beyoncé|Destiny's Child",'Gwen Stefani|No Doubt','Fergie|Black Eyed Peas','Stevie Nicks|Fleetwood Mac','Lauryn Hill|Fugees|Pras','Ozzy Osbourne|Black Sabbath','Paul Simon|Simon & Garfunkel','Julian Casablancas|The Strokes','Tina Turner|Ike & Tina Turner','JAY-Z|The Carters|Beyoncé','ROSÉ|JENNIE|LISA|BLACKPINK','Foo Fighters|Dave Grohl|Nirvana','Audioslave|Soundgarden|Chris Cornell','Queens of the Stone Age|Eagles of Death Metal','Gorillaz|Blur','New Order|Joy Division','Bruno Mars|Silk Sonic|Anderson .Paak','JóiPé|Króli|JóiPé & Króli','Björk|Sykurmolarnir|The Sugarcubes','Emmsjé Gauti|Úlfur Úlfur','BlazRoca|XXX Rottweiler hundar','Egill Ólafsson|Stuðmenn|Þursaflokkurinn|Spilverk þjóðanna','Stefán Hilmarsson|Sálin hans Jóns míns','Pálmi Gunnarsson|Brimkló|Mannakorn|Magnús Eiríksson','Björgvin Halldórsson|Brimkló|Hljómar','Rúnar Júlíusson|Hljómar','Sigríður Beinteinsdóttir|Stjórnin','Ragga Gísla|Grýlurnar|Stuðmenn','Birgitta Haukdal|Írafár','Valdimar|Valdimar Guðmundsson','Ingó veðurguð|Ingó og Veðurguðirnir','Jónsi|Sigur Rós|Í svörtum fötum'];
+let artists=null;const allArtists=()=>artists||=new Map(ARTISTS.split('\n').flatMap(l=>{const i=l.indexOf(':'),[v,g,c,y]=l.slice(0,i).split(' ');return l.slice(i+1).split(';').map(n=>[flat(n),{n,v,g,c,y:+y}])}));
+const KIN={pop:'dance rnb latin kpop indie',dance:'pop',rnb:'soul hip pop',soul:'rnb pop',hip:'rnb',rock:'metal indie',metal:'rock',indie:'rock folk pop',folk:'indie country',country:'folk',latin:'pop',kpop:'pop',score:'classical',classical:'score'};
+const genreOf=g=>/hip-?hop|rap/i.test(g)?'hip':/r&b/i.test(g)?'rnb':/soul|funk/i.test(g)?'soul':/metal/i.test(g)?'metal':/alternative|indie/i.test(g)?'indie':/rock|punk/i.test(g)?'rock':/dance|electro|house|techno/i.test(g)?'dance':/country/i.test(g)?'country':/folk|songwriter|reggae/i.test(g)?'folk':/latin/i.test(g)?'latin':/k-pop/i.test(g)?'kpop':/classical/i.test(g)?'classical':/soundtrack|score/i.test(g)?'score':'pop';
+// the language that leaves the most signs in the names. Only a guess, for artists who are not in the list
+const SIGNS={is:/[þð]|ö|æ|[áéíóúý](?=.*k)|k(?=.*[áéíóúý])|\b(?:og|ég|þú|er|mig|minn|mín|við|hún|hann|ást|ekki|í|á)\b/gi,pl:/[łąęśżźćń]|\b(?:nie|się|jest|na|w)\b/gi,es:/[ñ¿¡]|\b(?:el|los|las|que|mi|tu|amor|la|de|en)\b/gi,it:/\b(?:che|di|il|della|non|sono|un|amore|la|per)\b/gi,da:/[åø]|\b(?:jeg|ikke|og|det|dig|min)\b/gi,de:/ß|ü|\b(?:ich|und|der|die|nicht|das|ein)\b/gi,fr:/ç|è|\b(?:je|les|des|une|pas|la|et|moi)\b/gi,ko:/[\uac00-\ud7af]/g};
+const langOf=t=>{let to='en',n=1;for(const k in SIGNS){const c=(t.match(SIGNS[k])||[]).length*(k==='is'?2:1);if(c>n){n=c;to=k}}return to};
+// the one who is named first. "Earth, Wind & Fire" is one name, "BRÍET & Birnir" are two
+const lead=s=>{const n=catOf(s)?.n,first=s.a.split(/\s*(?:,|&|\bfeat\.?|\bx\b)\s*/i)[0];return allArtists().has(flat(s.a))?s.a:n&&flat(s.a).includes(flat(n))?n:first||s.a};
+const artistOf=s=>{const n=lead(s);return allArtists().get(flat(n))||{n,v:'?',g:genreOf(s.g||''),c:langOf([s.a,s.t,s.al,...(catOf(s)?.s||[]).slice(0,25).map(x=>x.t)].join(' ')),y:+s.y||2010}};
+function otherArtists(s){const T=artistOf(s),ok=wrong('artist',s),credits=flat(s.a+' '+s.t),kin=new Set(SAME.map(l=>l.split('|').map(flat)).filter(l=>l.some(n=>credits.includes(n))).flat()),far={en:1,uk:1},
+    score=x=>-(x.v===T.v?0:x.v==='?'||T.v==='?'?x.v==='?'?2.5:0:x.v==='x'||T.v==='x'?2:6)-(x.c===T.c?0:far[x.c]&&far[T.c]?.7:5)-(x.g===T.g?0:KIN[T.g]?.includes(x.g)?1:3)-Math.min(4,Math.abs(x.y-T.y)/8)-(usedArt[x.n]||0)*1.5+Math.random()*1.4,
+    // the artists in this Bucket fit these people best
+    here=deck().filter(x=>!bench[x.i]&&x.k!==s.k).map(artistOf),near=new Set(here.map(x=>x.n)),all=[...allArtists().values(),...here.filter(x=>!allArtists().has(flat(x.n)))].filter(x=>!credits.includes(flat(x.n))&&!kin.has(flat(x.n))&&ok(x.n));
+  const l=best(all,x=>score(x)+(near.has(x.n)?.6:0),40);
+  // nobody told us whose voice it is, so both kinds are among the answers and neither gives it away
+  const out=T.v!=='?'?l.slice(0,3):[l.find(x=>x.v==='f'),l.find(x=>x.v==='m'),...l].filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,3);for(const x of out)usedArt[x.n]=(usedArt[x.n]||0)+1;return out.map(x=>x.n)}
+const alike=(a,b)=>(flat(a.a)===flat(b.a)?3:0)+(genreOf(a.g||'')===genreOf(b.g||'')?1:0)+(langOf(a.t+' '+a.a)===langOf(b.t+' '+b.a)?1:0)+Math.max(0,1-Math.abs(a.y-b.y)/15);
+// who dropped it: with five people or fewer everyone else is an answer. Otherwise four, and a fifth that takes the place of someone's own name on their own phone, so nobody sees themself and nobody learns anything from it
+function whoElse(s){const l=around().filter(e=>e.in).map(e=>e.p);if(l.length<6)return{op:shuffle(l)};
+  const taste=p=>{const m=Object.values(songs).filter(x=>x.pid===p&&key(x)!==s.k).map(x=>alike(x,s));return m.length?Math.max(...m)+m.reduce((a,b)=>a+b,0)/m.length:0},o=best(l.filter(p=>!s.pids.includes(p)),p=>taste(p)+Math.random(),4);
+  return{op:shuffle([s.pids[Math.floor(Math.random()*s.pids.length)],...o.slice(0,3)]),sp:o[3]||''}}
+const OTHERS={song:otherSongs,album:otherAlbums,artist:otherArtists},right4=(kind,s)=>kind==='song'?tidy(s.t):kind==='album'?tidyAlbum(s.al):lead(s);
+// is there everything it takes to ask this well?
+const askWell=(kind,s)=>!pts||(kind==='player'?around().filter(e=>e.in).length>2:kind==='year'?s.y>1930:kind==='artist'||OTHERS[kind](s).length>2);
+// if the host only wants a question that this song has no good answers for, the rest comes from the other songs in the Bucket
+function answers4(kind,s){if(kind==='year')return{};if(kind==='player')return whoElse(s);const yes=right4(kind,s).slice(0,90);let l=OTHERS[kind](s);
+  if(l.length<3){const ok=wrong(kind,s);for(const t of[...l])ok(t);l=[...l,...best(deck().filter(x=>!bench[x.i]&&x.k!==s.k),x=>alike(x,s)+Math.random()*.5,60).map(x=>right4(kind,x)).filter(t=>t&&ok(t)&&!(catOf(s)?.al||[]).some(a=>flat(a.n)===flat(t)))].slice(0,3)}
+  return l.length?{op:shuffle([yes,...l.map(t=>t.slice(0,90))]),yes}:{}}
+
 /* the host's side */
-function newRound(){round=pts?{q:songT,k:KINDS[cur.kind][0],t:cur.t.replace(FEAT,''),d:cur.pids,on:around().filter(e=>e.in).map(e=>e.p),ans:{},ok:{},fix:{}}:null}
+function newRound(){round=pts?{q:songT,k:KINDS[cur.kind][0],t:cur.t.replace(FEAT,''),d:cur.pids,on:around().filter(e=>e.in).map(e=>e.p),ans:{},ok:{},fix:{},...answers4(KINDS[cur.kind][0],cur)}:null}
 // someone who left, or put the phone away, must not stand in the way of "everybody got it": who has let three songs pass is not counted until they guess again
 const taking=p=>round.ans[p]!=null||(l=>l.length<3||l.some(r=>r.ans[p]!=null))(rounds.filter(r=>r!==round&&r.on.includes(p)&&!r.d.includes(p)).slice(-3));
-function check(){for(const p in round.ans)round.ok[p]=isRight(round.k,round.ans[p],cur);keepRounds()}
+function check(){for(const p in round.ans)round.ok[p]=round.yes&&round.op.includes(round.ans[p])?round.ans[p]===round.yes:isRight(round.k,round.ans[p],cur);keepRounds()}
 function closeRound(){if(!round||round.closed)return;round.here=around().filter(e=>e.in&&taking(e.p)).map(e=>e.p);round.closed=1;round.is={song:round.t,artist:cur.a,album:album((cur.al||'').replace(FEAT,'')),year:cur.y,player:''}[round.k];rounds.push(round);check();
   setTimeout(r=>{const g=gains(r),n=r.here.filter(p=>!r.d.includes(p));track('round_scored',{question:r.k,people:n.length,guesses:n.filter(p=>r.ans[p]!=null).length,right:n.filter(p=>g[p]).length})},3000,round)}
 function gains(r){const g={},l=[...new Set([...r.here,...Object.keys(r.fix)])].filter(p=>!r.d.includes(p)),right=l.filter(p=>r.fix[p]??r.ok[p]);for(const p of right)g[p]=1;
   for(const p of r.d)if(r.fix[p]??(right.length>0&&right.length<l.length))g[p]=1;return g}
-let ansT=0;function receiveGuess(p,o){if(!round||!o||o.q!==round.q||!people[p]||round.closed&&Date.now()-revealed>2500)return; // what someone was still typing at the reveal comes a moment later
-  const a=str(o.a,60).trim();if(!a||round.ans[p]===a)return;round.ans[p]=a;if(round.closed){if(!round.here.includes(p))round.here.push(p);check()}
+let ansT=0;function receiveGuess(p,o){if(!round||!o||o.q!==round.q||!people[p]||round.closed&&Date.now()-revealed>2500)return; // a year someone had rolled to at the reveal comes a moment later
+  const a=str(o.a,90).trim();if(!a||round.ans[p]===a)return;round.ans[p]=a;if(round.closed){if(!round.here.includes(p))round.here.push(p);check()}
   drawHost();ansT||=setTimeout(()=>{ansT=0;tell(0)},300)}
 const inNow=()=>{const l=around().filter(e=>e.in&&taking(e.p));return[l.filter(e=>round.ans[e.p]!=null).length,l.length]},allIn=()=>{const[n,of]=round?inNow():[0,0];return n===of};
 const revealText=()=>{const[n,of]=inNow();return of>1&&n===of?'All '+n+' are in. Reveal':(timeUp()?"Time's up! ":'')+'Reveal ('+n+' of '+of+' in)'};
 // best first. Equal points share a place
 function standings(){const t={},open=!!cur&&!!revealed&&!!round?.closed,now=open?gains(round):{};for(const r of rounds)for(const p in gains(r))t[p]=(t[p]||0)+1;
   return around().filter(e=>e.in).map(e=>({p:e.p,n:e.n,s:t[e.p]||0,...(open?{g:now[e.p]||0,d:round.d.includes(e.p)?1:0,a:round.ans[e.p]==null?'':round.k==='player'?people[round.ans[e.p]]||round.gone?.[round.ans[e.p]]||'':round.ans[e.p]}:{})})).sort((a,b)=>b.s-a.s||a.n.localeCompare(b.n))}
-function ptOf(){const l=standings(),open=round&&!round.closed;return{v:stage,sc:l.slice(0,40),got:round?Object.keys(round.ans):[],h:round?round.d.map(p=>mark53(round.q+'|'+p)):[],i:rounds.length,z:remaining().length?0:1,x:open?Object.entries(round.gone||{}).filter(([p])=>!people[p]).map(([p,n])=>({p,n})):[],
+function ptOf(){const l=standings(),open=round&&!round.closed;return{v:stage,sc:l.slice(0,40),got:round?Object.keys(round.ans):[],h:round?round.d.map(p=>mark53(round.q+'|'+p)):[],i:rounds.length,z:remaining().length?0:1,x:open?Object.entries(round.gone||{}).filter(([p])=>!people[p]).map(([p,n])=>({p,n})):[],...(open&&round.op?{op:round.op,sp:round.sp}:{}),
   ...(stage==='end'?{me:Object.fromEntries(l.slice(0,40).map(e=>[e.p,resultOf(e,l)]))}:{})}}
 // tells a phone that the song is its own, without telling the others whose it is
 const mark53=x=>{let h=0xdeadbeef;for(const c of x)h=Math.imul(h^c.charCodeAt(0),2654435761);return(h^h>>>16)>>>0};
@@ -1415,14 +1579,26 @@ function fix(e){if(!round?.closed)return;round.fix[e.p]=!gains(round)[e.p];clear
 
 /* everyone's side: the host's own screen and the players' phones draw the same things from the same data */
 function cleanPt(o){if(!o||typeof o!=='object')return null;const l=v=>Array.isArray(v)?v.slice(0,40):[],m=o.me?.[pid];
-  return{v:/^(board|end)$/.test(o.v)?o.v:'',i:+o.i||0,z:o.z?1:0,got:l(o.got).map(x=>str(x,20)),h:l(o.h),x:l(o.x).map(e=>({p:str(e?.p,20),n:str(e?.n,24)})),sc:l(o.sc).map(e=>({p:str(e?.p,20),n:str(e?.n,24),s:+e?.s||0,g:e?.g?1:0,d:e?.d?1:0,a:str(e?.a,60)})),
+  return{v:/^(board|end)$/.test(o.v)?o.v:'',i:+o.i||0,z:o.z?1:0,got:l(o.got).map(x=>str(x,20)),h:l(o.h),x:l(o.x).map(e=>({p:str(e?.p,20),n:str(e?.n,24)})),sc:l(o.sc).map(e=>({p:str(e?.p,20),n:str(e?.n,24),s:+e?.s||0,g:e?.g?1:0,d:e?.d?1:0,a:str(e?.a,90)})),op:l(o.op).slice(0,5).map(x=>str(x,90)),sp:str(o.sp,20),
     me:m?{r:+m.r||0,of:+m.of||0,b:str(m.b,10),say:l(m.say).slice(0,6).map(t=>str(t,110))}:null}}
 const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th'),points=n=>n===1?'1 point':n+' points';
 const nowPt=()=>isHost?pts&&cur?ptOf():null:info.at?info.pt:null;
 const mySelf=()=>isHost?plays()&&!!load('done:'+room,0):step==='in';
-function sendGuess(a){a=a.trim().slice(0,60);const q=isHost?songT:info.live?.q;if(!a||!q)return;track('guessed',{again:my.q===q});my={q,a,at:Date.now()};save('guess:'+room,my);if(isHost)receiveGuess(pid,my);else send('/g/'+pid,{q,a})}
+function sendGuess(a){a=a.trim().slice(0,90);const q=isHost?songT:info.live?.q;if(!a||!q)return;track('guessed',{again:my.q===q});my={q,a,at:Date.now()};save('guess:'+room,my);if(isHost)receiveGuess(pid,my);else send('/g/'+pid,{q,a})}
 let guessKey='',draft='',draftQ=0;
-// redrawn only when something about it changed, or the keyboard would close while someone types
+// the year is rolled, not typed. Everyone starts at 2000, so where it starts says nothing about the song. A year that was rolled to but not sent counts at the reveal, like half a word does
+const FIRST=1930,ROW=44;
+function rollYear(G,hint){const end=new Date().getFullYear(),w=el('div',{className:'roll',tabIndex:0}),b=el('button',{className:'hot'}),note=el('p',{className:'note',role:'status'});let y=+(draft||my.a)||2000,moved=!!draft;
+  w.append(...Array.from({length:end-FIRST+1},(_,i)=>el('span',{textContent:FIRST+i})));w.setAttribute('role','spinbutton');w.setAttribute('aria-label','Year');w.setAttribute('aria-valuemin',FIRST);w.setAttribute('aria-valuemax',end);
+  const paint=()=>{const is=String(y)===my.a;w.setAttribute('aria-valuenow',y);[...w.children].forEach((e,i)=>e.classList.toggle('on',FIRST+i===y));b.disabled=is;b.replaceChildren(is?'Sent':'Send',el('b',{textContent:y}));note.textContent=hint||(is?'Sent. Roll again to change it':'Roll to a year, then send it')},
+    to=(v,ms)=>w.scrollTo({top:(Math.max(FIRST,Math.min(end,v))-FIRST)*ROW,behavior:ms&&!still.matches?'smooth':'auto'});
+  w.onscroll=()=>{const v=Math.max(FIRST,Math.min(end,FIRST+Math.round(w.scrollTop/ROW)));if(v===y||!moved)return;y=v;draft=String(y);paint()};
+  for(const e of['pointerdown','touchstart','wheel'])w.addEventListener(e,()=>moved=true,{passive:true});
+  w.onclick=e=>{if(e.target.tagName==='SPAN'){moved=true;to(+e.target.textContent,1)}};
+  w.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1,PageDown:10,PageUp:-10}[e.key];if(d){e.preventDefault();moved=true;y=Math.max(FIRST,Math.min(end,y+d));draft=String(y);paint();to(y)}else if(e.key==='Enter'){e.preventDefault();b.click()}};
+  b.onclick=()=>{draft='';sendGuess(String(y));paint()};
+  G.replaceChildren(el('div',{className:'year'},w,b),note);paint();to(y)}
+// redrawn only when something about it changed, or the keyboard would close while someone types, and the roll would stop
 function drawPts(faces){const G=$('guess'),pt=nowPt(),L=isHost?cur&&{q:songT,c:cur.kind,l:!!revealed}:info.live,me=pt?.sc.find(e=>e.p===pid);
   if(!pt||!L||!me||!mySelf()||stage==='board'||isHost&&stage){G.hidden=true;guessKey='';return}
   if(stage==='end'){endCard={e:me,l:pt.sc,...(isHost?resultOf(me,pt.sc):pt.me||{r:0,of:0,b:'',say:['Would like a rematch']})};
@@ -1433,9 +1609,15 @@ function drawPts(faces){const G=$('guess'),pt=nowPt(),L=isHost?cur&&{q:songT,c:c
     const right=pt.sc.filter(e=>!e.d&&e.g).length,[a,b]=me.d?me.g?['Your song got you 1 point','Somebody knew it, but not everybody']:right?['Everybody got yours','No point for that one']:['Nobody got yours','No point for that one']:me.g?['Right! 1 point',me.a&&'You said '+me.a]:[me.a?'Not this time':'No guess this time',me.a&&'You said '+me.a],now=pt.z?'':standing(me,pt.sc),k=['done',L.q,a,b,now].join();
     if(k===guessKey)return;guessKey=k;G.hidden=false;if(innerHeight<620)G.style.minHeight='';G.replaceChildren(el('p',{className:'loud got',textContent:a}),el('p',{className:'note',textContent:[b,now].filter(Boolean).join('. ')}));return}
   if(my.a&&!isHost&&!pt.got.includes(pid)&&Date.now()-my.at>4000){my.at=Date.now();send('/g/'+pid,{q:my.q,a:my.a})} // it got lost on the way
-  const others=kind==='player'?[...pt.sc,...pt.x].filter(e=>e.p!==pid).sort((a,b)=>a.n.localeCompare(b.n)):[],k=[L.q,c,my.a||'',my.edit||'',yours,others.map(e=>e.p+(photos[e.p]?1:0)).join()].join('|');if(k===guessKey)return;guessKey=k;G.hidden=false;
+  const others=kind==='player'?[...pt.sc,...pt.x].filter(e=>e.p!==pid).sort((a,b)=>a.n.localeCompare(b.n)):[],
+    op=pt.op||[],four=kind==='player'?op.map(p=>others.find(e=>e.p===(p===pid?pt.sp:p))).filter(Boolean):op.map(t=>({t})),k=[L.q,c,kind==='year'?'':my.a||'',my.edit||'',yours,op.join('|'),pt.sp,others.map(e=>e.p+(photos[e.p]?1:0)).join()].join('|');if(k===guessKey)return;guessKey=k;G.hidden=false;
   const hint=yours?'This one is yours. Send a bluff, so nobody notices':'';
-  if(kind==='player'){if(!isHost)askFaces(others.map(e=>e.p));const box=G.querySelector('.names')?.scrollTop||0,list=el('div',{className:'names',role:'group',ariaLabel:'Who dropped it?'},...others.map(e=>{const b=el('button',{},mug('mug',{...e,in:true}),e.n);b.setAttribute('aria-pressed',String(my.a===e.p));b.onclick=()=>{sendGuess(e.p);drawPts()};return b}));
+  if(kind==='year')rollYear(G,hint);
+  else if(four.length>1){if(!isHost)askFaces(four.map(e=>e.p).filter(Boolean));
+    G.replaceChildren(el('div',{className:'four',role:'group',ariaLabel:KINDS[c][1]},...four.map(e=>{const v=e.p||e.t,t=e.n||e.t,b=el('button',{className:t.length>32||t.split(' ').some(w=>w.length>(e.p?8:14))?'long':''},...(e.p?[mug('mug',{...e,in:true})]:[]),el('span',{textContent:t}));b.setAttribute('aria-pressed',String(my.a===v));b.onclick=()=>{sendGuess(v);drawPts();G.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};return b})),
+      el('p',{className:'note',role:'status',textContent:hint||(my.a?'Sent. You can still change it':'Tap your answer')}))}
+  // a host whose page is older, or a Bucket with too little in it for four answers
+  else if(kind==='player'){if(!isHost)askFaces(others.map(e=>e.p));const box=G.querySelector('.names')?.scrollTop||0,list=el('div',{className:'names',role:'group',ariaLabel:'Who dropped it?'},...others.map(e=>{const b=el('button',{},mug('mug',{...e,in:true}),e.n);b.setAttribute('aria-pressed',String(my.a===e.p));b.onclick=()=>{sendGuess(e.p);drawPts()};return b}));
     G.replaceChildren(list,el('p',{className:'note',textContent:hint||(my.a?'Sent. Tap another name to change it':'Who dropped it? Tap a name')}));list.scrollTop=box}
   else if(my.a&&!my.edit){const b=el('button',{textContent:'Change'});b.onclick=()=>{my.edit=1;draft=my.a;drawPts();G.querySelector('input').focus();G.querySelector('input').select()};
     G.replaceChildren(el('div',{className:'sent'},el('p',{role:'status'},'Your guess',el('b',{textContent:my.a})),b),el('p',{className:'note',textContent:hint||'Sent. You can change it until the reveal'}))}
@@ -1618,7 +1800,7 @@ const TOUR=[
   ['Drop your songs',()=>'Everyone drops '+(needN()?plural(needN()):'their own songs')+' from their phone into the Bucket. Playing too? '+(onPhone()?'Drop yours with the button below.':'Join from your own phone, like the others.'),()=>document.querySelector('.ticket')],
   ['Want a theme?','Guilty Pleasures? 3AM Drive? Gym PR? Steal one from Game ideas, or go completely rogue.',ideasB],
   ['Got feedback?','Something broken, or a brilliant idea? Tap here any time, and it goes to the person who makes the game.',()=>$('fb')],
-  [()=>tourSolo?'How points work':"Start when everyone's in",()=>pts?'Everyone guesses on their own phone. Right is 1 point. Your own song gives you 1 if somebody gets it, but not if everybody does.':'The songs play in a random order. The color of the card says what to guess: song name, artist, album, year or player.',()=>$('go').offsetWidth?$('go'):$('show')],
+  [()=>tourSolo?'How points work':"Start when everyone's in",()=>pts?'Everyone taps one of four answers on their own phone, or rolls to the year. Right is 1 point. Your own song gives you 1 if somebody gets it, but not if everybody does.':'The songs play in a random order. The color of the card says what to guess: song name, artist, album, year or player.',()=>$('go').offsetWidth?$('go'):$('show')],
   ['Know this one?',()=>pts?'The color of the card says what to guess. The card turns when the time is up. Tap it to reveal sooner.':'Keep track of points in your notes, or just shout it out! The game format is loose.'],
   [()=>droppers()+' dropped that?',()=>"Didn't know "+(cur?.names.length>1?'they':who()==='The AI'?'robots':who())+' had such good taste! Continue until the Bucket is empty. More friends can join with their songs at any time.']];
 const who=()=>(cur?.names||[]).map(n=>n==='AI'?'The AI':n).join(' and ')||'Who',droppers=()=>{const l=cur?.names||[],w=who();return l.length>1&&w.length>26?l.length+' of you':w};
