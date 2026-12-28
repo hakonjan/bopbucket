@@ -46,7 +46,7 @@ The room is dim and loud. A big screen is nice but never needed: the host may ha
 
 - Name: Bopify (Bop Bucket until 28 December 2026). The shared pile of songs is still called the Bucket. Tagline: "The music party game to uncover your friends' real music taste", with no dot at the end.
 - Words: "Bucket", "drop", "pin". Voice: short, casual, playful. See DESIGN.md.
-- Address: https://hakonjan.github.io/bopbucket/ (add `?test` when testing, so the visit isn't counted).
+- Address: https://hakonjan.github.io/bopify/ (add `?test` when testing, so the visit isn't counted). The old address, /bopbucket/, forwards there from the repository hakonjan/hakonjan.github.io. Never create a repository called bopbucket again: that would break it.
 
 ## Evidence on Hand
 
