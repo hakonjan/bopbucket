@@ -315,7 +315,7 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 | People and songs arrive | orange, the pile with everyone around it, and a rumor | "Start the game" with a play icon, once there is a song |
 | Question first, 2.4 seconds | question color with only the count pill and the question, as big as it fits. No record, no sound | "Play now", for a host who doesn't want to wait |
 | Guessing | question color, front, countdown | "Reveal", with a small "Skip" beside it |
-| Time is up, 3 seconds (up to 6 with points) | the same, "Time's up!". Then the card turns by itself | "Time's up! Reveal", for a host who doesn't want to wait |
+| Time is up, about a second (up to 3 with points) | the same, "Time's up!". Then the card turns by itself | "Time's up! Reveal", for a host who doesn't want to wait |
 | Revealed | same color, back | "Next song" |
 | Between songs, only with points | the orange score card | "Next song in 8", counting down |
 | After the last song | the last card stays | Two equal main buttons: "Share your card" (host who plays) or "Share the result" (laptop), and "New round, new songs". On a phone Share is where the big button always is, and the new round comes under it. On a laptop both are on the card. Exit stands in the corner of the phone, quiet and underlined, where the players have theirs, and asks first |
@@ -358,7 +358,7 @@ Everything is heard on the host's device only. Players' phones are silent. The g
 | Time is up | the bell: the chord the ticks lead to, struck twice. Only when the time really ran out, never when the host reveals early |
 | The card turns | a short swish while it turns and a soft knock as it lands, also when the host reveals early. Then the clip starts from its beginning, every time the card is turned, to either side |
 
-**The card turns by itself** 3 seconds after the bell: enough to shout one last guess. With points it waits up to 6 seconds, or until every guess is in, because a phone can be a second behind and people are still choosing. Playing the clip again calls it off until that is over. A tap on the big button within a second of the turn doesn't count, because it was meant as Reveal and the button already says Next song.
+**The card turns by itself** about a second after the bell, so the bell leads straight into the turn. With points it waits up to 3 seconds, or until every guess is in, because a phone can be a second behind and people are still choosing. Playing the clip again calls it off until that is over. A tap on the big button within a second of the turn doesn't count, because it was meant as Reveal and the button already says Next song.
 
 ### Creating a Bucket
 

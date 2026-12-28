@@ -197,7 +197,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 #here{justify-content:flex-start;gap:12px;min-height:48px;padding:0 4px;background:none;font-size:15px;font-weight:600;line-height:1.2;text-align:left}#here>div{display:flex;flex:none}#here>div:empty{display:none}#here .mug{width:36px;margin-left:-10px}#here .mug:first-child{margin-left:0}#here .mug .pic{font-size:16px;background:#dcb0f5;color:#240819}#here .mug.picking .pic{opacity:.6}
 #prog{transition:stroke-dashoffset .1s linear}
 /* the seconds left, in the middle of the record. The last five stand out */
-#left{font:900 46px Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em;fill:#240819;text-anchor:middle;transform-box:fill-box;transform-origin:center}
+#left{font:900 46px Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em;fill:#240819;text-anchor:middle}
 .hurry .label circle{fill:#240819}.hurry .label path{stroke:var(--card)}.hurry #left{fill:var(--card)}
 #back{display:grid;grid-template-rows:minmax(0,1fr) auto auto}
 /* the whole square cover, never cropped, like a sleeve on the card. It is as tall as the text leaves room for, and the record sticks out on its right */
@@ -664,7 +664,7 @@ function admit(p,trim){const a=asks[p],before=remaining().length,mid=started();i
   save('songs:'+room,songs);save('ready:'+room,doneIn);keepAsks();send('/k/'+p,{ok:1,j:a.j});track('let_in',{songs:a.c,trimmed:out.length,after_start:mid});tell();drawHost();checkYears()}
 function turnDown(p){track('turned_down');send('/k/'+p,{no:1,j:asks[p]?.j});wipe('/p/'+p);takeOut(p)}
 let askP='';
-function drawAsks(){const l=asking1(),b=$('askB'),p=l[0];b.hidden=!l.length;if(!l.length){askP='';if($('askD').open)$('askD').close();return}
+function drawWaiting(){const l=asking1(),b=$('askB'),p=l[0];b.hidden=!l.length;if(!l.length){askP='';if($('askD').open)$('askD').close();return}
   const t=l.length>1?'+'+(l.length-1)+' want in':'wants in',k=people[p]+t+(photos[p]||'').length;if(b.dataset.k!==k){b.dataset.k=k;b.replaceChildren(mug('mug',{p,n:people[p],in:true}).firstChild,el('span',{textContent:people[p]}),el('span',{textContent:t}))}
   if(!$('askD').open)return;if(!l.includes(askP))askP=p;const n=people[askP],c=asks[askP].c,m=longer(askP),left=remaining().length;
   $('askF').replaceChildren(mug('mug',{p:askP,n,in:true}).firstChild);$('askT').textContent='Let '+n+' in?';$('askP').textContent='With '+plural(c)+'. '+(left?'There are about '+lasts(minsOf(left))+' left.':'The last song is on.');
@@ -672,8 +672,8 @@ function drawAsks(){const l=asking1(),b=$('askB'),p=l[0];b.hidden=!l.length;if(!
   const cut=m&&left?plan2(askP,left):0;$('askTrim').hidden=!cut;$('askS').textContent=cut?(cut===1?'1 random song stays':cut+' random songs stay')+' out to make room':''}
 // how many songs would have to go, tried without changing anything
 function plan2(p,n){const was=songs;songs={...songs,...asks[p].s};try{return plan(n).out.length}finally{songs=was}}
-$('askB').onclick=()=>{askP='';$('askD').showModal();drawAsks();track('page_opened',{page:'ask',from:''})};
-const answer1=f=>()=>{const p=askP;if(!asks[p])return;askP='';f(p);drawAsks()};
+$('askB').onclick=()=>{askP='';$('askD').showModal();drawWaiting();track('page_opened',{page:'ask',from:''})};
+const answer1=f=>()=>{const p=askP;if(!asks[p])return;askP='';f(p);drawWaiting()};
 $('askYes').onclick=answer1(p=>admit(p));$('askTrim').onclick=answer1(p=>admit(p,true));$('askNo').onclick=answer1(turnDown);
 // a new round starts without songs, so nothing is left out and nobody waits outside
 const freshSongs=()=>{bench={};asks={};letIn={};wereIn={};save('bench:'+room,bench);keepAsks()};
@@ -783,7 +783,7 @@ const AGAIN='New round, new songs';
 function buttons(){if(!isHost)return;const r=remaining().length,guess=!!cur&&!shown,n=deck().length,go=r?'Next song'+icon('next'):scored()?'See the guesses':shareText(),begin=!n?'Waiting for songs':!played.length?'Start the game'+icon('play'):r?'Keep playing':AGAIN,show=!cur?begin:opening?'Play now'+icon('play'):scored()&&round&&!round.closed?revealText():(timeUp()?"Time's up! ":'')+'Reveal';
   for(const[i,t]of[['go',begin],['next',stage==='board'?onText():stage?shareText():!cur||guess?show:go],['next2',go],['show',show]])if($(i).innerHTML!==t)$(i).innerHTML=t;const noSkip=!guess||!r||!!stage;if($('skip').hidden!==noSkip){$('skip').hidden=noSkip;fitName()}$('again2').hidden=!cur||guess||r>0||scored();afterButtons()}
 function drawHost(){
-  sweepAsks();drawAsks();if($('lenD').open)drawLen();
+  sweepAsks();drawWaiting();if($('lenD').open)drawLen();
   const n=deck().length;
   $('bucketName').textContent=load('bname:'+room,'')||'Bop Bucket';if(cur&&onCard===cur)bopNo();
   const l=crowd();
@@ -1064,11 +1064,13 @@ function fresh(){clearTimeout(freshT);if(loaded!==cur)return;const s=cur;wanted=
 /* Nobody has to press Reveal when the time is up: the bell, a moment for the last guesses, and then the card turns by itself.
 With points the moment is longer until every guess is in, because a phone can be a second behind and people are still choosing. A year they have rolled to by then counts too.
 Reveal turns it sooner, and playing the clip again calls it off until that is over */
-const LAST=3000,LAST_PT=6000;let autoT=0;
+const LAST=1100,LAST_PT=3000;let autoT=0;
 function timeIsUp(){bell();const q=songT,t0=Date.now();clearTimeout(autoT);const look=()=>{if(!room||!cur||songT!==q||!timeUp())return;if(scored()&&!allIn()&&Date.now()-t0<LAST_PT)autoT=setTimeout(look,250);else turnCard(true)};autoT=setTimeout(look,LAST)}
 const timeUp=()=>!!cur&&loaded===cur&&!revealed&&audio.ended;
 // the number on the record: seconds left, or empty when there is nothing to count
-function count(n){const t=String(n),e=$('left');if(e.textContent===t)return;e.textContent=t;$('hub').style.opacity=t?0:1;const last=t!==''&&n<=5;$('card').classList.toggle('hurry',last);if(last&&n&&!still.matches)e.animate([{transform:'scale(1.35)'},{transform:'none'}],{duration:350,easing:'ease-out'})}
+function count(n){const t=String(n),e=$('left');if(e.textContent===t)return;e.textContent=t;$('hub').style.opacity=t?0:1;const last=t!==''&&n<=5;$('card').classList.toggle('hurry',last);if(last&&n)pop(e)}
+// a new second lands a bit bigger. The middle is written out in numbers: iPhones got it wrong as an animation in CSS, and the number slid in from the side
+let popN=0;function pop(e){const me=++popN,t0=performance.now();if(still.matches)return;const step=()=>{if(me!==popN)return;const k=Math.min(1,(performance.now()-t0)/350),z=1+.35*(1-k)**2;e.setAttribute('transform','translate(100 100) scale('+z.toFixed(3)+') translate(-100 -100)');if(k<1)requestAnimationFrame(step)};step()}
 const secondsOf=left=>Math.min(30,Math.max(0,Math.ceil(left-.05)));
 function clock(){if(!isHost||!cur)return;listen();const on=loaded===cur,d=on&&audio.duration||30,left=on?Math.max(0,d-audio.currentTime):d;
   if(revealed){ring(0);count('');if(on&&left<FADE&&!fading&&!audio.paused){fading=true;fade(null,0,left-.1)}return}
