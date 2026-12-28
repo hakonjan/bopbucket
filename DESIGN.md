@@ -387,7 +387,7 @@ Lime, and the only question without a color on the printed bingo card the game b
 
 ### Points (beta)
 
-A choice when a Bucket is created: "No points" (the default) or "Points" with a small "Beta" pill. The pill stays until the owner says it is ready. A Bucket without points looks and works as if points didn't exist. Picture: [design/points.png](design/points.png).
+A choice when a Bucket is created: "Points" (the default) with a small "Beta" pill, or "No points". The pill stays until the owner says it is ready. A Bucket without points looks and works as if points didn't exist. Picture: [design/points.png](design/points.png).
 
 **The rules in Classic,** the mode that is on from the start: a right guess is 3 points in the first 10 seconds of the song, 2 in the next 10, and 1 after that (the owner's wish after a game with family, 2026-12-28). A wrong one is always 0. The time is read from the countdown on the player's own phone, so a slow connection costs nobody anything, and changing the answer counts from the new tap. After the time is up it stays 1, also if the clip plays again. The other [game modes](#game-modes) count the same right and wrong guesses in another way. Whoever dropped the song guesses like everyone else and gets the point too, so it pays to drop songs you know. Any album Apple lists the song on counts, and a year can be as many years off as the host allows. The host is the referee and can change any point.
 
@@ -642,12 +642,12 @@ These lines are drafts, not approved slogans. The only approved line is the tagl
 
 | Allowed | Not allowed |
 |---|---|
-| Cards, record, wall tiles and icon drawn from this brief | Real album covers |
-| Made-up songs, artists and albums (list below) | Song clips, or any music without a license for ads |
+| Cards, record, wall tiles and icon, drawn as DESIGN.md says | Real album covers |
+| Made-up songs, artists and albums (the list in DESIGN.md) | Song clips, or any music without a license for ads |
 | Music with a license that covers ads | Names, photos or lookalikes of real artists |
 | Photos the owner supplies, with a yes from everyone in them | Photos of players from a game, or anything from a real Bucket |
 | Stock photos with a model release that covers ads | The singing group on the start screen, until its release has been checked with the photographer |
-| First names from the list below | Logos of Spotify, Apple, Kahoot or others, or hints that they are partners. The Apple Music badge belongs in the game, not in ads |
+| First names from the list in DESIGN.md | Logos of Spotify, Apple, Kahoot or others, or hints that they are partners. The Apple Music badge belongs in the game, not in ads |
 
 `bopify-share.jpg` is the picture shown when the link is shared. Older shares point to `bopbucket-share.jpg` and `bopbucket-preview.png` at the old address. Copies are in the repository hakonjan/hakonjan.github.io. It contains that photo and a real song, so don't use it as an ad. Apps remember pictures by their address: if the picture changes, give the file a new name and update `og:image` in `index.html`.
 
@@ -661,7 +661,7 @@ These lines are drafts, not approved slogans. The only approved line is the tagl
 
 Where the card needs a face, use the person symbol from the kit: soft on lift.
 
-**True claims:** free, no app to install, no account, no ads in the game, works in the phone's browser, one device plays the music and everyone else joins with a QR or a pin. **Never claim:** full songs (clips are 30 seconds), automatic scoring (it is a beta), number of players, reviews, awards, or anything else that isn't in PRODUCT.md.
+**True claims:** free, no app to install, no account, no ads in the game, works in the phone's browser, one device plays the music and everyone else joins with a QR or a pin. **Never claim:** full songs (clips are 30 seconds), automatic scoring (it is a beta), number of players, reviews, awards, or anything else that PRODUCT.md or the brand book doesn't say.
 
 ### Sizes for Meta (Facebook and Instagram)
 

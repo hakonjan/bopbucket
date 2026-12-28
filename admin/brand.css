@@ -1,0 +1,58 @@
+/* The brand book. On screen it is a cream page on the dark room. Printed, or saved as PDF, it is A4 on white, because not every browser can color the margins, with a full page of color in front */
+body.book>:not(#book){display:none!important}
+#book{max-width:900px;margin:auto;padding:clamp(16px,3vw,32px) clamp(12px,3vw,32px) 64px}
+#book .bar{display:grid;gap:18px;margin-bottom:24px}
+#book .bar h1{outline:0;font-size:clamp(26px,4vw,36px)}
+#book .bar .row .hot{flex:0 1 260px}
+#book .bar .pickrow b{font-weight:700}#book .bar .seg{justify-self:start}
+#paper{background:#fff3df;color:#240819;border-radius:26px;overflow:hidden;box-shadow:0 0 0 2px var(--line);font-size:16px;line-height:1.5}
+#paper ::selection{background:#7a2f98;color:#fff3df}
+#paper section{padding:clamp(32px,6vw,64px) clamp(20px,6vw,64px) 0}#paper section:last-child{padding-bottom:clamp(32px,6vw,64px)}
+#paper .front{position:relative;overflow:hidden;background:#2a0c20;color:#fff3df;padding:clamp(32px,7vw,72px);min-height:min(1100px,150vw);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+#paper .front h1{font-size:clamp(56px,14vw,112px);line-height:.98}
+#paper .front .tag{font-size:clamp(20px,3.4vw,28px);font-weight:650;line-height:1.3;max-width:20em;margin-top:16px;text-wrap:balance}
+#paper .front .what{font-size:18px;font-weight:700}#paper .front .what span{display:block;font-weight:500;color:#dfbfd2}
+.gamecard{align-self:center;width:min(300px,62vw);aspect-ratio:5/7;border-radius:26px;background:var(--card);color:#240819;transform:rotate(4deg);box-shadow:0 12px 40px #12030d99;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:7% 6%;text-align:center}
+.gamecard b{font-weight:850;font-stretch:118%;letter-spacing:-.02em;line-height:1.08;font-size:clamp(20px,5vw,26px)}
+.gamecard svg{width:88%}.gamecard p{font-weight:700;font-size:15px}
+#paper h2{font-size:clamp(32px,6vw,46px);margin-bottom:20px;text-wrap:balance;overflow-wrap:anywhere}
+#paper h3{font-size:21px;font-weight:850;font-stretch:118%;letter-spacing:-.02em;line-height:1.1;margin:32px 0 10px}
+#paper p{max-width:70ch;text-wrap:pretty}#paper p+p{margin-top:10px}
+#paper b{font-weight:750}#paper a{font-weight:650;overflow-wrap:anywhere}
+#paper :is(ul,ol){display:grid;gap:7px;padding-left:22px;max-width:70ch}#paper ul{list-style:disc}#paper ol{list-style:decimal}#paper ol ::marker{font-weight:800}
+#paper table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.4;margin:14px 0}
+#paper :is(th,td){text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-top:1.5px solid #24081930;overflow-wrap:break-word}
+#paper table a{overflow-wrap:break-word}#paper thead th{font-weight:800;border-top:0}#paper td:first-child{font-weight:700}#paper .even td:first-child{font-weight:500}
+#paper .keys td:first-child{width:30%}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 18px}
+.swatches div{border-radius:16px;padding:14px;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px;line-height:1.35}
+.swatches b{font-size:17px;line-height:1.2}
+.swatches .edge{box-shadow:inset 0 0 0 1.5px #24081930}
+#paper h4{font:750 16px/1.3 Archivo,system-ui,sans-serif;margin:18px 0 0}
+.shots{display:grid;gap:14px;margin:20px 0}.shots.many{grid-template-columns:repeat(4,minmax(0,1fr))}
+.shots figure{margin:0}.shots img{display:block;width:100%;height:auto;border-radius:12px}.shots.ad{max-width:300px}
+.shots figcaption{font-size:14px;font-weight:650;margin-top:7px}
+.type{display:grid;gap:14px;margin:12px 0}.type .big{font-weight:850;font-stretch:118%;letter-spacing:-.02em;line-height:1;font-size:clamp(40px,9vw,68px)}
+.type .abc{font-size:20px;line-height:1.4;overflow-wrap:anywhere}
+.marks{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin:12px 0 18px}.marks div{border-radius:16px;min-height:150px;display:grid;place-items:center;background:#2a0c20;color:#fff3df;font-weight:850;font-stretch:118%;letter-spacing:-.02em;font-size:clamp(32px,8vw,60px)}.marks div+div{background:#efdcfa}.marks img{width:92px}
+.asked{background:#dcb0f5;border-radius:16px;padding:18px 20px;margin-top:26px}#paper .asked h3{margin-top:0}.asked p{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:600px){.swatches,.shots.many{grid-template-columns:repeat(2,minmax(0,1fr))}#paper td{padding-right:10px}#paper table{font-size:14px}#paper .keys td:first-child{width:34%}#book .bar .row>*{flex:1}}
+
+@page{size:A4;margin:15mm 17mm}
+@page front{margin:0}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ :root{color-scheme:light}html,body.book,#paper{background:#fff}
+ #book{max-width:none;padding:0;margin:0}#book .bar{display:none}
+ #paper{border-radius:0;box-shadow:none;overflow:visible;font-size:10pt}
+ #paper section,#paper section:last-child{padding:0;break-before:page}
+ #paper .front{page:front;break-before:auto;height:297mm;min-height:0;padding:20mm 18mm}
+ #paper .front h1{font-size:92pt}#paper .front .tag{font-size:19pt}#paper .front .what{font-size:12pt}
+ .gamecard{width:88mm;border-radius:7.500mm}.gamecard b{font-size:20pt}.gamecard p{font-size:11.500pt}
+ #paper h2{font-size:32pt;margin-bottom:5mm}#paper h3{font-size:14pt;margin:6mm 0 2mm}#paper :is(ul,ol){gap:1.300mm}.shots{margin:4mm 0}.shots.one{max-width:104mm}#paper h4{font-size:11pt}
+ #paper :is(h2,h3,h4){break-after:avoid}#paper :is(li,table,figure,.swatches div,.marks,.type,.asked){break-inside:avoid}#paper :is(p,ul,ol){max-width:82ch}#paper p{orphans:3;widows:3}
+ #paper table{font-size:9.500pt;margin:2.500mm 0}#paper :is(th,td){padding:1.600mm 4mm 1.600mm 0}
+ .swatches{grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm}.swatches div{min-height:25mm;padding:3mm;font-size:8.500pt}.swatches b{font-size:11pt}
+ .shots.many{grid-template-columns:repeat(4,minmax(0,1fr))}.shots figcaption{font-size:9pt}.shots.ad{max-width:62mm}
+ .marks div{min-height:36mm;font-size:40pt}.marks img{width:24mm}.type .big{font-size:46pt}.type .abc{font-size:13pt}
+}
