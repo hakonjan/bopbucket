@@ -371,6 +371,7 @@ Often on the big screen while guests watch, so it also has to tell them what the
 - **What to guess is always open.** Each question is a strip in its card color with ink text and an ink tick. Taken out, the strip goes dark and only the edge of its box keeps the color, like a card turned over. Never a small dot of color on a purple row. No summary of what is chosen, the colors say it.
 - **The years stand in the Year strip:** minus, "2 years off", plus. 0 to 10, and 0 says "Exact year". Never call it radius, range or margin. No example under it.
 - **The card says it too,** small and right under "Guess the year": "2 years off is fine", or "Only the exact year counts". It is there from the first moment, on the host's screen and on every phone, with and without points.
+- **Fair between players:** each player's songs all get different questions, as far as there are enough of them, and overall every question comes about equally often. The same one doesn't come twice in a row, unless a player would otherwise get it twice.
 - **A question that is not ticked never comes.** If the only ones left don't suit a song, the game asks one of them anyway. A new round keeps the choice. The last tick can't be taken away.
 - **On a laptop** the name and the numbers stand on the left and the strips on the right, equally high. On a phone held sideways too. Everything is left-aligned.
 
@@ -382,13 +383,13 @@ Lime, and the only question without a color on the bingo card. With points, all 
 
 A choice when a Bucket is created: "No points" (the default) or "Points" with a small "Beta" pill. The pill stays until the owner says it is ready. A Bucket without points looks and works as if points didn't exist. Picture: [design/points.png](design/points.png).
 
-**The rules:** a right guess is 1 point, in whole numbers. Speed never counts, because messages reach some phones a second later than others. Whoever dropped the song gets 1 point if somebody gets it, but not if everybody does. Any album Apple lists the song on counts, and a year can be as many years off as the host allows. The host is the referee and can change any point.
+**The rules:** a right guess is 1 point, in whole numbers. Speed never counts, because messages reach some phones a second later than others. That is all of it: no exceptions. Whoever dropped the song guesses like everyone else and gets the point too, so it pays to drop songs you know. Any album Apple lists the song on counts, and a year can be as many years off as the host allows. The host is the referee and can change any point.
 
 - **Guessing** sits under the card on every player's phone, the same four answers in the same order for everybody, from the moment the question is there. Pictures: [design/four-answers.png](design/four-answers.png).
   - **Four answers** in two rows of two, at least 68px high. One tap sends, another tap changes it until the reveal. The chosen one is cream with ink text. They are never in the card colors, because those mean what to guess. The laptop's card doesn't show them.
   - **The year is a roll,** never typed. It always starts at 2000, so it gives no hint. The button beside it says what it sends: "Send 1987". A year that was rolled to but not sent counts at the reveal.
-  - **Who dropped it** has faces beside the names. Nobody sees their own name: another one takes its place.
-  - The big button says "Reveal (4 of 6 in)". Whoever dropped the song sees the same answers with "This one is yours. Send a bluff, so nobody notices", so nobody can tell by looking at their hands.
+  - **Who dropped it** has faces beside the names. Only whoever dropped the song sees their own name. For the others another one takes its place.
+  - The big button says "Reveal (4 of 6 in)". Whoever dropped the song has the same buttons, with "This one is yours, so it should be easy" under them, so nobody can tell by looking at their hands.
 - **The wrong answers** have to fit the song as well as the right one, look the same (no "(Remastered)" on one of them), and never be right too. Song: others by the same artist, well-known ones first, then the same album and time. Album: others by the same artist that don't have the song on them, never a "Best of". Artist: the same kind of voice, language, genre and time. Who dropped it: the people whose own songs are most like this one. A song without three good wrong answers gets another question.
 - **The score card** comes between two songs, on every screen at once, dealt like a song card. It is orange, because it asks nothing. The best is on top, a darker bar shows how far everyone is, and rows move to their new place. Under each name stands what that person guessed: people laugh about that more than about the score. Your own row is ink. It goes on to the next song by itself after 8 seconds, so it costs no press.
 - **After the last song** there is no score card. The button says "See the results" and goes straight to the winners.
@@ -437,7 +438,7 @@ Six small notes in the host's first Bucket. A tap anywhere or any key goes on to
 
 Everyone drops the same number of songs, chosen by the host with the Bucket ("Songs per player", a minus and a plus, 5 to start with). A player can only enter with that number, so the number is the loudest thing on the screen:
 
-- **The heading is the task:** "Pick 5 songs". It stays the same the whole time.
+- **The heading is the task:** "Pick 5 songs". It stays the same the whole time. Only in a game with points one line stands under it: "Pick ones you know. You guess them too."
 - **One numbered place per song,** filled with its cover. With "2 of 5" on the left and "3 to go" on the right, above the search. All of it stays in view while people scroll. A cover is a button with a small x: a tap takes the song out again.
 - **The places are a ranking.** Number 1 is the song the player wants most, and the last one is the first to go when the host shortens the game. New songs go last. A cover is dragged to another place, the others step aside, and nothing else on the screen moves. One line says why: "Drag your favorites first. The last may be cut." Arrow keys do the same, and so does the arrow on each row under "Your songs".
 - **The button says what is missing:** "Pick 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Done, drop 5 songs".
@@ -472,6 +473,8 @@ Picture: [design/game-length.png](design/game-length.png). The host doesn't care
 ### Join card
 
 Cream. "Scan to join", QR in ink, a line with the "OR" pill, "Enter the pin at", the address, the pin. The QR and the pin are clearly either/or. Every player who is in can open the same card from "QR" on their own phone, with a Close button, so a big group doesn't line up at the host's phone.
+
+"Copy invite" is for people who are not in the room. One press copies the link and the pin together, as a short message ready to paste. The button says "Copied" for a moment. There is only this one, never separate buttons for the link and the pin. On a laptop it fills the row under the pin, on a phone it stands beside the pin so the QR stays big, and on players' phones beside Close. In a very low laptop window only its icon shows.
 
 ### Feedback
 
