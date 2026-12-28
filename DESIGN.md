@@ -356,7 +356,7 @@ Everything is heard on the host's device only. Players' phones are silent. The g
 | Time is up | the bell: the chord the ticks lead to, struck twice. Only when the time really ran out, never when the host reveals early |
 | The card turns | a short swish while it turns and a soft knock as it lands, also when the host reveals early. Then the clip starts from its beginning, every time the card is turned, to either side |
 
-**The card turns by itself** 3 seconds after the bell: enough to shout one last guess. With points it waits up to 6 seconds, or until every guess is in, because a phone can be a second behind and people are still typing. Playing the clip again calls it off until that is over. A tap on the big button within a second of the turn doesn't count, because it was meant as Reveal and the button already says Next song.
+**The card turns by itself** 3 seconds after the bell: enough to shout one last guess. With points it waits up to 6 seconds, or until every guess is in, because a phone can be a second behind and people are still choosing. Playing the clip again calls it off until that is over. A tap on the big button within a second of the turn doesn't count, because it was meant as Reveal and the button already says Next song.
 
 ### What to guess
 
@@ -372,9 +372,14 @@ The host chooses it with the Bucket, and a new round keeps it. Picture: [design/
 
 A choice when a Bucket is created: "No points" (the default) or "Points" with a small "Beta" pill. The pill stays until the owner says it is ready. A Bucket without points looks and works as if points didn't exist. Picture: [design/points.png](design/points.png).
 
-**The rules:** a right guess is 1 point, in whole numbers. Speed never counts, because messages reach some phones a second later than others. Whoever dropped the song gets 1 point if somebody gets it, but not if everybody does. Typos count as right, any album Apple lists the song on counts, and a year can be as many years off as the host allows. The host is the referee and can change any point.
+**The rules:** a right guess is 1 point, in whole numbers. Speed never counts, because messages reach some phones a second later than others. Whoever dropped the song gets 1 point if somebody gets it, but not if everybody does. Any album Apple lists the song on counts, and a year can be as many years off as the host allows. The host is the referee and can change any point.
 
-- **Guessing** sits under the card on every player's phone: one field and "Send", or everyone's names to tap when the question is who dropped it. It can be changed until the reveal, and what someone is still typing at the reveal counts. The big button says "Reveal (4 of 6 in)". Whoever dropped the song sees the same field with "This one is yours. Send a bluff, so nobody notices", so nobody can tell by looking at their hands.
+- **Guessing** sits under the card on every player's phone, the same four answers in the same order for everybody, from the moment the question is there. Pictures: [design/four-answers.png](design/four-answers.png).
+  - **Four answers** in two rows of two, at least 68px high. One tap sends, another tap changes it until the reveal. The chosen one is cream with ink text. They are never in the five card colors, because those mean what to guess. The laptop's card doesn't show them.
+  - **The year is a roll,** never typed. It always starts at 2000, so it gives no hint. The button beside it says what it sends: "Send 1987". A year that was rolled to but not sent counts at the reveal.
+  - **Who dropped it** has faces beside the names. Nobody sees their own name: another one takes its place.
+  - The big button says "Reveal (4 of 6 in)". Whoever dropped the song sees the same answers with "This one is yours. Send a bluff, so nobody notices", so nobody can tell by looking at their hands.
+- **The wrong answers** have to fit the song as well as the right one, look the same (no "(Remastered)" on one of them), and never be right too. Song: others by the same artist, well-known ones first, then the same album and time. Album: others by the same artist that don't have the song on them, never a "Best of". Artist: the same kind of voice, language, genre and time. Who dropped it: the people whose own songs are most like this one. A song without three good wrong answers gets another question.
 - **The score card** comes between two songs, on every screen at once, dealt like a song card. It is orange, because it asks nothing. The best is on top, a darker bar shows how far everyone is, and rows move to their new place. Under each name stands what that person guessed: people laugh about that more than about the score. Your own row is ink. It goes on to the next song by itself after 8 seconds, so it costs no press.
 - **After the last song** the score card shows only the guesses, and the button is "See who won". Never show the scores there: they would spoil the winner.
 - **The winners** stand on three ink steps, with their faces as records: 3rd, then 2nd, then 1st. Equal points share a step. No confetti.
