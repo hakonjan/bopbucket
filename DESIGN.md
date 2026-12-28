@@ -366,6 +366,7 @@ Often on the big screen while guests watch, so it also has to tell them what the
 
 - **One line explains the game** before anything is asked: "Players drop songs into the Bucket, then guess what plays and who dropped it." Without it, "Songs per player" and "The player who dropped it" mean nothing to someone new.
 - **Under the name field** stands "The person who makes the game sees this name." The name is saved, also when the host's own name is in it, so this line has to stay.
+- **"Better too many: you can shorten the game later."** stands in the same box, because a host can take songs away at Start but never add more.
 - **How long it takes** is one small line under "Songs per player": "3 songs take 4 minutes", from two real games (79 and 78 seconds per song). No table of lengths: the owner found it hard to read.
 - **Theme** limits which songs can be dropped. It is called theme, never constraint, limit, filter or rule. One row, "Any song" from the start: Any song, Years, Artist, Your own. Only the chosen one opens its fields. Years has the decades to tap and From and to for any other years, or a single one. Artist has to be tapped in the list, so the phones know exactly who is meant. Your own is the host's words, and is only shown to the players, since nobody can check it.
 - **What a theme makes pointless goes dark** in What to guess and says why: "Always ABBA", "Always 1990s". Years off can't get so high that one guess is always right.
@@ -441,8 +442,9 @@ Everyone drops the same number of songs, chosen by the host with the Bucket ("So
 
 - **The heading is the task:** "Pick 5 songs". It stays the same the whole time. Only in a game with points one line stands under it: "Pick ones you know. You guess them too."
 - **One numbered place per song,** filled with its cover. With "2 of 5" on the left and "3 to go" on the right, above the search. All of it stays in view while people scroll. A cover is a button with a small x: a tap takes the song out again.
+- **The places are a ranking.** Number 1 is the song the player wants most, and the last one is the first to go when the host shortens the game. New songs go last. A cover is dragged to another place, the others step aside, and nothing else on the screen moves. One line says why: "Drag your favorites first. The last may be cut." Arrow keys do the same, and so does the arrow on each row under "Your songs".
 - **The button says what is missing:** "Pick 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Done, drop 5 songs".
-- **An empty ring with a plus** is a song that isn't chosen, **a cream circle with a check** is one that is. The same circle everywhere, also under "Your songs", which shows while nothing is searched. Never an x on a row.
+- **An empty ring with a plus** is a song that isn't chosen, **a cream circle with a check** is one that is. Never an x on a row. "Your songs", which shows while nothing is searched, is the ranking with titles, so its rows have a number and an arrow up instead.
 - **After the last one nothing moves.** The search and its results stay, and only the button lights up. The other rings fade, and a tap on one shakes the covers and says "Take one out first" beside the count. So people can add one, take one out, and add another from the same search.
 - **Short answers go beside the count,** never between the search and the results, where they would push the songs away from under the finger.
 
@@ -451,8 +453,8 @@ Everyone drops the same number of songs, chosen by the host with the Bucket ("So
 Picture: [design/game-length.png](design/game-length.png). The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from two real games: 75 seconds per song, 83 with points. Under 10 minutes it is to the minute, above that to five. It always says "about".
 
 - **When choosing "Songs per player"** one line says "3 songs take 4 minutes". The real length comes at Start, when it is known how many are playing.
-- **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a field, "Too long? Set the minutes", with a minus and a plus that go 5 minutes at a time (1 in a short game). While the host types, the time and the songs per player change with it: "Now 7 or 8 songs per player. 40 random songs stay out."
-- **What stays out** is random and as even as possible: always one from whoever has the most, never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who dropped what.
+- **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a field, "Too long? Set the minutes", with a minus and a plus that go 5 minutes at a time (1 in a short game). While the host types, the time and the songs per player change with it: "Now 7 or 8 songs per player. The 40 lowest ranked songs stay out."
+- **What stays out** is as even as possible: always one from whoever has the most, and of theirs the one they ranked lowest. Never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who dropped what.
 - **Every player's phone** says "7 or 8 songs each" under the Bucket's name.
 
 **With a theme** the heading says it: "Pick 5 songs from the 90s", "Pick 5 songs by ABBA". The host's own words stand under it: "Theme: Guilty pleasures." With years, songs from other years stay in the results, dimmed and last, with their year in sight, so nobody thinks the search is broken. A tap on one looks its year up once more, because remasters can have the wrong one, and then either picks it or says "Only the 90s" beside the count. With an artist, all their songs are there before anyone types.
@@ -461,7 +463,7 @@ Picture: [design/game-length.png](design/game-length.png). The host doesn't care
 
 - **The new player** picks as many songs as the one who has the most, and the button says "Ask to join with 4 songs". Then they wait on "Asking the host".
 - **The host gets a quiet notice:** a small cream button at the top, "Zoe wants in", with the face. No sound, no pop-up, nothing moves, and it waits as long as it has to. On a phone it takes the place of the Bucket's name.
-- **A tap opens three answers:** "Let them in" (how much longer the game gets), "Let them in, same length" (how many random songs make room), and "Not this time".
+- **A tap opens three answers:** "Let them in" (how much longer the game gets), "Let them in, same length" (how many of the lowest ranked songs make room), and "Not this time".
 - **Someone who was in and left** comes back without asking. Someone the host removed or turned down can ask again.
 
 ### Coming and going
