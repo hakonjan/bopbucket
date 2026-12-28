@@ -480,7 +480,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <section class="s-in" id="live"></section>
   <p class="s-in" id="endNote" role="status" hidden>That was the last song. What's next is up to the host.</p>
   <button class="hot s-in" id="endShare" hidden>Share your card</button>
-  <h1 class="s-songs" id="songsT">Add your songs</h1>
+  <h1 class="s-songs" id="songsT">Add your songs</h1><p class="s-songs" id="songsP" hidden></p>
   <div class="find s-songs"><div id="quota" hidden><p role="status"><b id="quotaN"></b><span id="quotaT"></span></p><ul id="slots" aria-label="Your songs"></ul></div><input id="q" type="search" placeholder="Search song or artist" autocomplete="off" aria-label="Search song or artist" enterkeyhint="search"></div>
   <p class="msg s-songs" id="amsg" role="status" hidden></p>
   <ul id="results" class="s-songs"></ul>
@@ -507,9 +507,8 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="p-people"><p id="nobody">Nobody here yet. Friends join with the QR or the pin under it.</p><ul id="crowd"></ul></div>
   <div class="p-how"><ol><li>Create a Bucket on the device that plays the music. A phone and a speaker will do.</li><li>Invite friends to enter your Bucket and drop songs into it using the QR or the game pin at <b class="site">hakonjan.github.io/<wbr>bopbucket</b>. Everyone who is in has the QR on their phone too.</li><li>Everyone drops the same number of songs. You choose it when you create the Bucket. Whoever leaves takes their songs with them, and can always join again.</li><li>When you press Start, you see how long the game takes and can make it shorter. The game then leaves out random songs, as evenly as it can. Whoever comes later asks to join, and you decide when it suits you.</li><li>Start the game and get guessing.</li><li>When the time is up, the card turns and reveals the song. Tap it to reveal sooner. Everyone sees it on their own phone, so you don't need a big screen.</li><li>Hosting on a phone? You can drop your own songs and play too.</li></ol>
   <h2>The color says what to guess</h2><ul class="kinds" id="kinds"></ul><p>The host picks which of them are in the game when creating a Bucket.</p>
-  <h2>Points <i class="beta">Beta</i></h2><p>Choose "Points" when you create a Bucket, and the game keeps score. Everyone guesses on their own phone.</p><ul class="rules"><li>A right guess is 1 point. How fast you are doesn't matter.</li><li>Your own song gives you 1 point if somebody gets it, but not if everybody does.</li><li>Tap one of four answers, or roll to the year. You can change it until the card turns.</li><li>A year can be a few off. The host picks how many.</li><li>Wrong call? The host taps the name on the score card to give or take the point.</li></ul>
-  <h2>The format is open</h2><p>You can also ignore the color and guess something completely different.</p><p>Without points in the game, keep track in your notes, on paper, or don't keep track at all and just shout it out!</p>
-  <h2>For a more strategic twist</h2><p>Give a point for your song if someone guesses it, but not if everyone does. So pick songs that aren't too easy, but also not too hard.</p></div>
+  <h2>Points <i class="beta">Beta</i></h2><p>Choose "Points" when you create a Bucket, and the game keeps score. Everyone guesses on their own phone.</p><ul class="rules"><li>A right guess is 1 point, however fast you are.</li><li>Your own songs count too, so drop songs you know.</li><li>Tap one of four answers, or roll to the year. You can change it until the card turns.</li><li>A year can be a few off. The host picks how many.</li><li>Wrong call? The host taps the name on the score card to give or take the point.</li></ul>
+  <h2>The format is open</h2><p>You can also ignore the color and guess something completely different.</p><p>Without points in the game, keep track in your notes, on paper, or don't keep track at all and just shout it out!</p></div>
   <div class="p-ideas"><dl><dt>Desert Island</dt><dd>You're going to a desert island and can only bring 10 songs. Drop them in and see if your friends really know you.</dd><dt>Guilty Pleasures</dt><dd>Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public. (Close circle only.)</dd><dt>All-time Favs</dt><dd>Drop your TOP 10 favorite songs EVER (no pressure). It can also be your 10 most played from last year, or just 10 songs you like right now.</dd><dt>Blast from the Past</dt><dd>Drop the bangers we have all somehow forgotten about.</dd><dt>Slept-on</dt><dd>Drop songs or artists that are criminally underrated but actually slap.</dd><dt>Artist Special</dt><dd>Going to a concert? Warm up by dropping your favorite songs by the artist, and see if your friends agree with you.</dd><dt>Movies and TV Shows</dt><dd>Drop an iconic movie or TV soundtrack that also hits hard beyond the screen.</dd><dt>Adult Time</dt><dd>Songs you would put on when... you know.</dd><dt>Gym PR</dt><dd>You have to set a PR (personal record) in the gym to save your life. What songs are blasting in your headphones?</dd><dt>Deep Cuts</dt><dd>Drop an OG or underrated track from a big artist, and see who's a real fan and who's just riding the hype. (Goes well with Artist Special.)</dd><dt>3AM Drive</dt><dd>The kind of music that makes you take an extra lap around the block just to finish the song.</dd><dt>Anything else</dt><dd>Do your thing, get creative with it!</dd></dl></div>
   <div class="p-feedback"><form id="fbForm"><label class="f"><span id="fbQ"></span><textarea id="fbText" rows="5" maxlength="1000" placeholder="The pin was hard to read from the sofa" enterkeyhint="enter"></textarea></label><p class="note">It goes to the person who makes the game. Leave out names and anything private.</p><p class="msg" id="fbMsg" role="status" hidden></p><button class="hot" id="fbGo">Send feedback</button></form>
   <div id="fbDone" role="status" hidden><h2 tabindex="-1" id="fbDoneT">Got it, thank you!</h2><p>That's how the next party gets better.</p><button class="hot" id="fbClose">Done</button><button class="bare" id="fbMore">Send something else</button></div></div>
@@ -1409,14 +1408,14 @@ function drawMine(){const p=picks.length;
 $('slots').style.setProperty('--per',Math.max(5,n<8?n:Math.min(7,Math.ceil(n/2))));drawSlots(Math.max(n,p))}
   const go=!isHost&&info.go;$('final').textContent=go?'The game has started, so the host is asked first.':"You can't change your songs, name or photo after this.";
   $('songsOk').textContent=ok?go?'Ask to join with '+plural(p):'Done, drop '+plural(p):!n?'Join without songs':left<0?'Take out '+plural(-left):p?'Pick '+left+' more':'Pick '+plural(n);
-  $('songsOk').classList.toggle('quiet',!ok);$('final').style.visibility=n&&!ok?'hidden':'';$('songsT').textContent=n?'Pick '+plural(n):p?'Your songs':'Add your songs';$('pickhead').hidden=!p;$('pickhead').textContent=n?'Your songs':'Ready to drop';
+  $('songsOk').classList.toggle('quiet',!ok);$('final').style.visibility=n&&!ok?'hidden':'';$('songsT').textContent=n?'Pick '+plural(n):p?'Your songs':'Add your songs';$('songsP').hidden=!(isHost?pts:info.pt);$('songsP').textContent=n===1?'Pick one you know. You guess it too.':'Pick ones you know. You guess them too.';$('pickhead').hidden=!p;$('pickhead').textContent=n?'Your songs':'Ready to drop';
   $('picklist').replaceChildren(...picks.map(s=>{const x=el('button',{className:'icon yes',innerHTML:icon('check')});x.setAttribute('aria-label','Take out '+s.t);x.onclick=()=>unpick(s);
     return el('li',{},...(s.art?[el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'})]:[]),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),x)}))}
 
 /* ---------- points (beta) ----------
 A choice when a Bucket is created. Everyone guesses on their own phone, and the host's device checks the guesses and counts.
 A right guess is 1 point, whole numbers only: a guess can take a second or more through the relays, so counting speed would reward the better connection.
-Whoever dropped the song doesn't guess. They get 1 point if somebody gets it, but not if everybody does.
+Whoever dropped the song guesses too, and gets the point like anyone else. So it pays to drop songs you know.
 rounds is one entry per revealed song: d who dropped it, on who was in, here who was taking part, ans the guesses, ok which were right, fix what the host changed by hand.
 Players' phones only get guesses and right or wrong after the reveal. Everything about points is in pt in the host's message, so a Bucket without points works as before */
 let pts=false,wantPts=false,rounds=[],round=null,albums={},stage='',stageAt=0,stageT=0,left5=0,my=room?load('guess:'+room,{}):{},endCard=null;
@@ -1587,7 +1586,7 @@ function otherArtists(s){const T=artistOf(s),ok=wrong('artist',s),credits=flat(s
   // nobody told us whose voice it is, so both kinds are among the answers and neither gives it away
   const out=T.v!=='?'?l.slice(0,3):[l.find(x=>x.v==='f'),l.find(x=>x.v==='m'),...l].filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,3);for(const x of out)usedArt[x.n]=(usedArt[x.n]||0)+1;return out.map(x=>x.n)}
 const alike=(a,b)=>(flat(a.a)===flat(b.a)?3:0)+(genreOf(a.g||'')===genreOf(b.g||'')?1:0)+(langOf(a.t+' '+a.a)===langOf(b.t+' '+b.a)?1:0)+Math.max(0,1-Math.abs(a.y-b.y)/15);
-// who dropped it: with five people or fewer everyone else is an answer. Otherwise four, and a fifth that takes the place of someone's own name on their own phone, so nobody sees themself and nobody learns anything from it
+// who dropped it: with five people or fewer everyone else is an answer. Otherwise four, and a fifth that takes the place of someone's own name on their own phone. Only whoever dropped it sees their own name
 function whoElse(s){const l=around().filter(e=>e.in).map(e=>e.p);if(l.length<6)return{op:shuffle(l)};
   const taste=p=>{const m=Object.values(songs).filter(x=>x.pid===p&&key(x)!==s.k).map(x=>alike(x,s));return m.length?Math.max(...m)+m.reduce((a,b)=>a+b,0)/m.length:0},o=best(l.filter(p=>!s.pids.includes(p)),p=>taste(p)+Math.random(),4);
   return{op:shuffle([s.pids[Math.floor(Math.random()*s.pids.length)],...o.slice(0,3)]),sp:o[3]||''}}
@@ -1601,13 +1600,12 @@ function answers4(kind,s){if(kind==='year'||kind==='decade')return{};if(kind==='
 
 /* the host's side */
 function newRound(){round=pts?{q:songT,k:KINDS[cur.kind][0],t:cur.t.replace(FEAT,''),d:cur.pids,on:around().filter(e=>e.in).map(e=>e.p),ans:{},ok:{},fix:{},...answers4(KINDS[cur.kind][0],cur)}:null}
-// someone who left, or put the phone away, must not stand in the way of "everybody got it": who has let three songs pass is not counted until they guess again
-const taking=p=>round.ans[p]!=null||(l=>l.length<3||l.some(r=>r.ans[p]!=null))(rounds.filter(r=>r!==round&&r.on.includes(p)&&!r.d.includes(p)).slice(-3));
+// Reveal says how many guesses are in. Someone who left, or put the phone away, is not waited for: who has let three songs pass is not counted until they guess again
+const taking=p=>round.ans[p]!=null||(l=>l.length<3||l.some(r=>r.ans[p]!=null))(rounds.filter(r=>r!==round&&r.on.includes(p)).slice(-3));
 function check(){for(const p in round.ans)round.ok[p]=round.yes&&round.op.includes(round.ans[p])?round.ans[p]===round.yes:isRight(round.k,round.ans[p],cur);keepRounds()}
 function closeRound(){if(!round||round.closed)return;round.here=around().filter(e=>e.in&&taking(e.p)).map(e=>e.p);round.closed=1;round.is={song:round.t,artist:cur.a,album:album((cur.al||'').replace(FEAT,'')),year:cur.y,decade:ageOf(cur.y),player:''}[round.k];rounds.push(round);check();
   setTimeout(r=>{const g=gains(r),n=r.here.filter(p=>!r.d.includes(p));track('round_scored',{question:r.k,people:n.length,guesses:n.filter(p=>r.ans[p]!=null).length,right:n.filter(p=>g[p]).length})},3000,round)}
-function gains(r){const g={},l=[...new Set([...r.here,...Object.keys(r.fix)])].filter(p=>!r.d.includes(p)),right=l.filter(p=>r.fix[p]??r.ok[p]);for(const p of right)g[p]=1;
-  for(const p of r.d)if(r.fix[p]??(right.length>0&&right.length<l.length))g[p]=1;return g}
+function gains(r){const g={};for(const p of new Set([...r.here,...Object.keys(r.fix)]))if(r.fix[p]??r.ok[p])g[p]=1;return g}
 let ansT=0;function receiveGuess(p,o){if(!round||!o||o.q!==round.q||!people[p]||round.closed&&Date.now()-revealed>2500)return; // a year someone had rolled to at the reveal comes a moment later
   const a=str(o.a,90).trim();if(!a||round.ans[p]===a)return;round.ans[p]=a;if(round.closed){if(!round.here.includes(p))round.here.push(p);check()}
   drawHost();ansT||=setTimeout(()=>{ansT=0;tell(0)},300)}
@@ -1622,10 +1620,10 @@ function ptOf(){const l=standings(),open=round&&!round.closed;return{v:stage,sc:
 const mark53=x=>{let h=0xdeadbeef;for(const c of x)h=Math.imul(h^c.charCodeAt(0),2654435761);return(h^h>>>16)>>>0};
 /* what goes on the card to share: how it went, and lines about something that really happened. Never the name of another player, because the picture leaves the Bucket */
 const placeOf=(e,l)=>1+l.filter(x=>x.s>e.s).length;
-function resultOf(e,l){const p=e.p,mine=rounds.filter(r=>r.here.includes(p)&&!r.d.includes(p)).map(r=>({r,ok:!!gains(r)[p]})),right=mine.filter(x=>x.ok),place=placeOf(e,l),cut=x=>x.length>34?x.slice(0,32).trim()+'…':x;
-  const by={};for(const x of mine){const b=by[x.r.k]||=[0,0];b[0]+=x.ok;b[1]++}const best=Object.entries(by).filter(x=>x[1][0]).sort((a,b)=>b[1][0]-a[1][0]||a[1][1]-b[1][1])[0]?.[0]||'';
+function resultOf(e,l){const p=e.p,mine=rounds.filter(r=>r.here.includes(p)).map(r=>({r,own:r.d.includes(p),ok:!!gains(r)[p]})),right=mine.filter(x=>x.ok),place=placeOf(e,l),cut=x=>x.length>34?x.slice(0,32).trim()+'…':x;
+  const by={};for(const x of mine)if(!x.own){const b=by[x.r.k]||=[0,0];b[0]+=x.ok;b[1]++}const best=Object.entries(by).filter(x=>x[1][0]).sort((a,b)=>b[1][0]-a[1][0]||a[1][1]-b[1][1])[0]?.[0]||'';
   let run=0,top=0;for(const x of mine)top=Math.max(top,run=x.ok?run+1:0);
-  const only=right.filter(x=>x.r.here.length>3&&x.r.here.filter(q=>!x.r.d.includes(q)&&gains(x.r)[q]).length===1).map(x=>x.r.k==='player'?'Knew exactly who dropped '+cut(x.r.t):'The only one who got '+cut(x.r.t)),
+  const only=right.filter(x=>!x.own&&x.r.here.length>3&&x.r.here.filter(q=>!x.r.d.includes(q)&&gains(x.r)[q]).length===1).map(x=>x.r.k==='player'?'Knew exactly who dropped '+cut(x.r.t):'The only one who got '+cut(x.r.t)),
     off=mine.filter(x=>!x.ok&&!x.r.ok[p]&&(x.r.ans[p]||'').length>2&&x.r.is).sort((a,b)=>b.r.k==='year'?Math.abs(b.r.ans[p]-b.r.is)||0:-1).map(x=>'Said '+cut(x.r.ans[p])+'. It was '+cut(x.r.is)),
     quiet=rounds.filter(r=>r.d.includes(p)&&r.here.length>2&&!r.here.some(q=>!r.d.includes(q)&&gains(r)[q])).map(r=>'Dropped '+cut(r.t)+' and nobody got it');
   const say=[mine.length>2&&right.length===mine.length&&'Got every single one right',place===1&&top>2&&'Got '+top+' in a row',only[0],place>1&&off[0],place>1&&top>2&&'Got '+top+' in a row',quiet[0],place===1&&e.s&&'Winner keeps the aux',off[1]||off[0],only[1],!e.s&&'Came for the music, not the points',e.s&&placeOf(e,l)===l.length&&l.length>2&&'Somebody has to come last','Would like a rematch'].filter(Boolean);
@@ -1679,12 +1677,12 @@ function drawPts(faces){const G=$('guess'),pt=nowPt(),L=isHost?cur&&{q:songT,c:c
   const c=+L.c||0,kind=KINDS[c][0],yours=pt.h.includes(mark53(L.q+'|'+pid));if(my.q!==L.q)my={};if(draftQ!==L.q){draftQ=L.q;draft='';G.style.minHeight=''}
   if(L.l){if(draft&&draft!==my.a&&draft.length>1&&Date.now()-(+L.q||0)>0){sendGuess(draft);if(isHost){draft='';return drawPts()}}draft='';
     // right after the reveal the host may still be counting the last guesses
-    const right=pt.sc.filter(e=>!e.d&&e.g).length,[a,b]=me.d?me.g?['Your song got you 1 point','Somebody knew it, but not everybody']:right?['Everybody got yours','No point for that one']:['Nobody got yours','No point for that one']:me.g?['Right! 1 point',me.a&&'You said '+me.a]:[me.a?'Not this time':'No guess this time',me.a&&'You said '+me.a],now=pt.z?'':standing(me,pt.sc),k=['done',L.q,a,b,now].join();
+    const [a,b]=me.g?['Right! 1 point',me.a&&'You said '+me.a]:[me.a?me.d?'Not even your own song?':'Not this time':'No guess this time',me.a&&'You said '+me.a],now=pt.z?'':standing(me,pt.sc),k=['done',L.q,a,b,now].join();
     if(k===guessKey)return;guessKey=k;G.hidden=false;if(innerHeight<620)G.style.minHeight='';G.replaceChildren(el('p',{className:'loud got',textContent:a}),el('p',{className:'note',textContent:[b,now].filter(Boolean).join('. ')}));return}
   if(my.a&&!isHost&&!pt.got.includes(pid)&&Date.now()-my.at>4000){my.at=Date.now();send('/g/'+pid,{q:my.q,a:my.a})} // it got lost on the way
-  const others=kind==='player'?[...pt.sc,...pt.x].filter(e=>e.p!==pid).sort((a,b)=>a.n.localeCompare(b.n)):[],
-    op=pt.op||[],four=kind==='player'?op.map(p=>others.find(e=>e.p===(p===pid?pt.sp:p))).filter(Boolean):kind==='decade'?ages().map(t=>({t})):op.map(t=>({t})),k=[L.q,c,kind==='year'?'':my.a||'',my.edit||'',yours,op.join('|'),pt.sp,others.map(e=>e.p+(photos[e.p]?1:0)).join()].join('|');if(k===guessKey)return;guessKey=k;G.hidden=false;
-  const hint=yours?'This one is yours. Send a bluff, so nobody notices':'';
+  const others=kind==='player'?[...pt.sc,...pt.x].filter(e=>e.p!==pid||yours).sort((a,b)=>a.n.localeCompare(b.n)):[],
+    op=pt.op||[],four=kind==='player'?op.map(p=>others.find(e=>e.p===(p===pid&&!yours?pt.sp:p))).filter(Boolean):kind==='decade'?ages().map(t=>({t})):op.map(t=>({t})),k=[L.q,c,kind==='year'?'':my.a||'',my.edit||'',yours,op.join('|'),pt.sp,others.map(e=>e.p+(photos[e.p]?1:0)).join()].join('|');if(k===guessKey)return;guessKey=k;G.hidden=false;
+  const hint=yours?'This one is yours, so it should be easy':'';
   if(kind==='year')rollYear(G,hint);
   else if(four.length>1){if(!isHost)askFaces(four.map(e=>e.p).filter(Boolean));
     G.replaceChildren(el('div',{className:kind==='decade'?'four ages':'four',role:'group',ariaLabel:KINDS[c][1]},...four.map(e=>{const v=e.p||e.t,t=e.n||e.t,b=el('button',{className:t.length>32||t.split(' ').some(w=>w.length>(e.p?8:14))?'long':''},...(e.p?[mug('mug',{...e,in:true})]:[]),el('span',{textContent:t}));b.setAttribute('aria-pressed',String(my.a===v));b.onclick=()=>{sendGuess(v);drawPts();G.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};return b})),
@@ -1715,7 +1713,7 @@ function drawBoard(){const B=$('board'),slot=B.parentNode,pt=stage?nowPt():null;
   $('boardT').textContent=secret?'That was the last song':!top?stage==='end'?'Nobody got a single point':'Nobody has a point yet':listOf(first)+(first.length>1?' share the lead':stage==='end'?' wins':' is in the lead');
   // the rows start in the order from before this song, and then move to their new places
   const was=[...l].sort((a,b)=>b.s-b.g-a.s+a.g||a.n.localeCompare(b.n)),moves=fresh&&!still.matches&&!secret,box=$('rows'),at=box.scrollTop;box.style.setProperty('--n',Math.max(4,l.length));box.classList.toggle('secret',secret);
-  const rows=l.map(e=>{const row=el(isHost?'button':'div',{className:'br'+(e.p===pid&&mySelf()?' me':'')},el('i',{textContent:placeOf(e,l)}),mug('mug',{...e,in:true}),el('div',{className:'t'},el('b',{textContent:e.n}),el('span',{textContent:e.d?'Dropped it':e.a?'Said '+e.a:'No guess'})),e.g?el('span',{className:'up',textContent:'+1'}):el('span'),el('strong',{textContent:moves?e.s-e.g:e.s}));
+  const rows=l.map(e=>{const row=el(isHost?'button':'div',{className:'br'+(e.p===pid&&mySelf()?' me':'')},el('i',{textContent:placeOf(e,l)}),mug('mug',{...e,in:true}),el('div',{className:'t'},el('b',{textContent:e.n}),el('span',{textContent:e.d?'Dropped it'+(e.a&&!e.g?', said '+e.a:''):e.a?'Said '+e.a:'No guess'})),e.g?el('span',{className:'up',textContent:'+1'}):el('span'),el('strong',{textContent:moves?e.s-e.g:e.s}));
     const part=s=>row.style.setProperty('--part',top&&!secret?s/top:0);part(moves?e.s-e.g:e.s);if(isHost){row.onclick=()=>fix(e);row.setAttribute('aria-label',e.n+(secret?'':', '+points(e.s))+(e.g?', got the point. Take it away':', no point for this song. Give it'))}
     if(moves)setTimeout(()=>{part(e.s);row.querySelector('strong').textContent=e.s},1100);return row});
   box.replaceChildren(...rows);box.scrollTop=at;
@@ -1934,10 +1932,10 @@ const LOBBY=4; // how many of the notes come before the first song
 let tourN=0,tourSolo=false,tourT0=0,tourOff=false,nudgeT=0;
 const ideasB=()=>[document.querySelector('#host .head [data-page=ideas]'),$('help'),$('menuB')].find(b=>b.offsetWidth);
 const TOUR=[
-  ['Drop your songs',()=>'Everyone drops '+(needN()?plural(needN()):'their own songs')+' from their phone into the Bucket. Playing too? '+(onPhone()?'Drop yours with the button below.':'Join from your own phone, like the others.'),()=>document.querySelector('.ticket')],
+  ['Drop your songs',()=>'Everyone drops '+(needN()?plural(needN()):'their own songs')+(pts?' they know':'')+' from their phone into the Bucket. Playing too? '+(onPhone()?'Drop yours with the button below.':'Join from your own phone, like the others.'),()=>document.querySelector('.ticket')],
   ['Want a theme?','Guilty Pleasures? 3AM Drive? Gym PR? Steal one from Game ideas, or go completely rogue.',ideasB],
   ['Got feedback?','Something broken, or a brilliant idea? Tap here any time, and it goes to the person who makes the game.',()=>$('fb')],
-  [()=>tourSolo?'How points work':"Start when everyone's in",()=>pts?'Everyone taps one of four answers on their own phone, or rolls to the year. Right is 1 point. Your own song gives you 1 if somebody gets it, but not if everybody does.':'The songs play in a random order. The color of the card says what to guess: song name, artist, album, year or player.',()=>$('go').offsetWidth?$('go'):$('show')],
+  [()=>tourSolo?'How points work':"Start when everyone's in",()=>pts?'Everyone taps one of four answers on their own phone, or rolls to the year. Right is 1 point, and your own songs count too.':'The songs play in a random order. The color of the card says what to guess: song name, artist, album, year or player.',()=>$('go').offsetWidth?$('go'):$('show')],
   ['Know this one?',()=>pts?'The color of the card says what to guess. The card turns when the time is up. Tap it to reveal sooner.':'Keep track of points in your notes, or just shout it out! The game format is loose.'],
   [()=>droppers()+' dropped that?',()=>"Didn't know "+(cur?.names.length>1?'they':who()==='The AI'?'robots':who())+' had such good taste! Continue until the Bucket is empty. More friends can join with their songs at any time.']];
 const who=()=>(cur?.names||[]).map(n=>n==='AI'?'The AI':n).join(' and ')||'Who',droppers=()=>{const l=cur?.names||[],w=who();return l.length>1&&w.length>26?l.length+' of you':w};

@@ -382,13 +382,13 @@ Lime, and the only question without a color on the bingo card. With points, all 
 
 A choice when a Bucket is created: "No points" (the default) or "Points" with a small "Beta" pill. The pill stays until the owner says it is ready. A Bucket without points looks and works as if points didn't exist. Picture: [design/points.png](design/points.png).
 
-**The rules:** a right guess is 1 point, in whole numbers. Speed never counts, because messages reach some phones a second later than others. Whoever dropped the song gets 1 point if somebody gets it, but not if everybody does. Any album Apple lists the song on counts, and a year can be as many years off as the host allows. The host is the referee and can change any point.
+**The rules:** a right guess is 1 point, in whole numbers. Speed never counts, because messages reach some phones a second later than others. That is all of it: no exceptions. Whoever dropped the song guesses like everyone else and gets the point too, so it pays to drop songs you know. Any album Apple lists the song on counts, and a year can be as many years off as the host allows. The host is the referee and can change any point.
 
 - **Guessing** sits under the card on every player's phone, the same four answers in the same order for everybody, from the moment the question is there. Pictures: [design/four-answers.png](design/four-answers.png).
   - **Four answers** in two rows of two, at least 68px high. One tap sends, another tap changes it until the reveal. The chosen one is cream with ink text. They are never in the card colors, because those mean what to guess. The laptop's card doesn't show them.
   - **The year is a roll,** never typed. It always starts at 2000, so it gives no hint. The button beside it says what it sends: "Send 1987". A year that was rolled to but not sent counts at the reveal.
-  - **Who dropped it** has faces beside the names. Nobody sees their own name: another one takes its place.
-  - The big button says "Reveal (4 of 6 in)". Whoever dropped the song sees the same answers with "This one is yours. Send a bluff, so nobody notices", so nobody can tell by looking at their hands.
+  - **Who dropped it** has faces beside the names. Only whoever dropped the song sees their own name. For the others another one takes its place.
+  - The big button says "Reveal (4 of 6 in)". Whoever dropped the song has the same buttons, with "This one is yours, so it should be easy" under them, so nobody can tell by looking at their hands.
 - **The wrong answers** have to fit the song as well as the right one, look the same (no "(Remastered)" on one of them), and never be right too. Song: others by the same artist, well-known ones first, then the same album and time. Album: others by the same artist that don't have the song on them, never a "Best of". Artist: the same kind of voice, language, genre and time. Who dropped it: the people whose own songs are most like this one. A song without three good wrong answers gets another question.
 - **The score card** comes between two songs, on every screen at once, dealt like a song card. It is orange, because it asks nothing. The best is on top, a darker bar shows how far everyone is, and rows move to their new place. Under each name stands what that person guessed: people laugh about that more than about the score. Your own row is ink. It goes on to the next song by itself after 8 seconds, so it costs no press.
 - **After the last song** there is no score card. The button says "See the results" and goes straight to the winners.
@@ -437,7 +437,7 @@ Six small notes in the host's first Bucket. A tap anywhere or any key goes on to
 
 Everyone drops the same number of songs, chosen by the host with the Bucket ("Songs per player", a minus and a plus, 5 to start with). A player can only enter with that number, so the number is the loudest thing on the screen:
 
-- **The heading is the task:** "Pick 5 songs". It stays the same the whole time.
+- **The heading is the task:** "Pick 5 songs". It stays the same the whole time. Only in a game with points one line stands under it: "Pick ones you know. You guess them too."
 - **One numbered place per song,** filled with its cover. With "2 of 5" on the left and "3 to go" on the right, above the search. All of it stays in view while people scroll. A cover is a button with a small x: a tap takes the song out again.
 - **The button says what is missing:** "Pick 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Done, drop 5 songs".
 - **An empty ring with a plus** is a song that isn't chosen, **a cream circle with a check** is one that is. The same circle everywhere, also under "Your songs", which shows while nothing is searched. Never an x on a row.
