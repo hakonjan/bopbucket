@@ -430,7 +430,7 @@ Everyone drops the same number of songs, chosen by the host with the Bucket ("So
 Picture: [design/game-length.png](design/game-length.png). The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from two real games: 75 seconds per song, 83 with points. Under 10 minutes it is to the minute, above that to five. It always says "about".
 
 - **When choosing "Songs per player"** three lengths stand under it, for 4, 8 and 12 players. They change with every press.
-- **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a field, "Too long? Type the minutes you have", with a minus and a plus that go 5 minutes at a time (1 in a short game). While the host types, the time and the songs per player change with it: "Now 7 or 8 songs per player. 40 random songs stay out."
+- **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a field, "Too long? Set the minutes", with a minus and a plus that go 5 minutes at a time (1 in a short game). While the host types, the time and the songs per player change with it: "Now 7 or 8 songs per player. 40 random songs stay out."
 - **What stays out** is random and as even as possible: always one from whoever has the most, never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who dropped what.
 - **Every player's phone** says "7 or 8 songs each" under the Bucket's name.
 
