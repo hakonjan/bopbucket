@@ -370,6 +370,7 @@ Often on the big screen while guests watch, so it also has to tell them what the
 - **What to guess is always open.** Each question is a strip in its card color with ink text and an ink tick. Taken out, the strip goes dark and only the edge of its box keeps the color, like a card turned over. Never a small dot of color on a purple row. No summary of what is chosen, the colors say it.
 - **The years stand in the Year strip:** minus, "2 years off", plus. 0 to 10, and 0 says "Exact year". Never call it radius, range or margin. No example under it.
 - **The card says it too,** small and right under "Guess the year": "2 years off is fine", or "Only the exact year counts". It is there from the first moment, on the host's screen and on every phone, with and without points.
+- **Fair between players:** each player's songs all get different questions, as far as there are enough of them, and overall every question comes about equally often. The same one doesn't come twice in a row, unless a player would otherwise get it twice.
 - **A question that is not ticked never comes.** If the only ones left don't suit a song, the game asks one of them anyway. A new round keeps the choice. The last tick can't be taken away.
 - **On a laptop** the name and the numbers stand on the left and the strips on the right, equally high. On a phone held sideways too. Everything is left-aligned.
 
