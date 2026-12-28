@@ -135,13 +135,17 @@ form .seg button{flex:1;padding:0 6px}.pickrow{display:grid;gap:6px}
  #inbox li{grid-template-columns:minmax(0,1fr)}#inbox .seg button,#g-host button,#kinds button{padding:0 2px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-#login{max-width:380px;margin:clamp(48px,14vh,140px) auto 0;padding:0 20px;display:grid;gap:16px}#login h1{margin-bottom:4px}#login .hot{margin-top:4px}#login p{margin:0}
+.gate{max-width:380px;margin:clamp(48px,14vh,140px) auto 0;padding:0 20px;display:grid;gap:16px}.gate h1{margin-bottom:4px}.gate .hot{margin-top:4px}.gate p{margin:0}
 body.out>header,body.out>main{display:none}
 </style></head><body class="out">
-<form id="login" hidden><h1>Bopify admin</h1>
+<form id="login" class="gate" hidden><h1>Bopify admin</h1>
  <label>Email<input id="l-mail" type="email" autocomplete="username" required></label>
  <label>Password<input id="l-pass" type="password" autocomplete="current-password" required></label>
- <button class="hot" type="submit">Sign in</button><p class="msg" id="l-msg" role="status" hidden></p></form>
+ <button class="hot" type="submit">Sign in</button><p class="msg" id="l-msg" role="status" hidden></p><button class="bare" type="button" id="l-forgot">Forgot password?</button></form>
+<form id="fresh-pass" class="gate" hidden><h1>New password</h1>
+ <label>Email<input id="n-mail" type="email" autocomplete="username" readonly></label>
+ <label>New password<input id="n-pass" type="password" autocomplete="new-password" minlength="8" required></label>
+ <button class="hot" type="submit">Save and open the admin</button><p class="msg" id="n-msg" role="status" hidden></p></form>
 <header><span class="disc" aria-hidden="true"></span><div><h1>Bopify admin</h1><p class="soft"><span id="glance">Loading tasks</span> <a href="#feedback">What players say</a> <a href="#numbers">See the numbers</a></p></div><button class="hot" id="add">Add task</button></header>
 <main>
 <p class="msg" id="dbmsg" role="status" hidden></p>
@@ -420,10 +424,28 @@ async function start(){$('login').hidden=true;document.body.classList.remove('ou
 $('login').onsubmit=async e=>{e.preventDefault();const b=$('login').querySelector('button');b.disabled=true;$('l-msg').hidden=true;
   try{await auth('password',{email:$('l-mail').value.trim(),password:$('l-pass').value});$('l-pass').value='';start()}
   catch(x){$('l-msg').hidden=false;$('l-msg').textContent=x?.code==='login'?'Wrong email or password.':'Could not reach the server. Try again.'}b.disabled=false};
+// a new password: the link in the email comes back here with a short-lived login after the #
+const note=(id,t)=>{$(id).hidden=!t;$(id).textContent=t};
+$('l-forgot').onclick=async()=>{const mail=$('l-mail');note('l-msg','');if(!mail.value.trim()||!mail.checkValidity()){note('l-msg','Type your email first, then press this again.');mail.focus();return}
+  const b=$('l-forgot');b.disabled=true;let a=null;try{a=await fetch(API.url+'/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',headers:{apikey:API.key,'Content-Type':'application/json'},body:JSON.stringify({email:mail.value.trim()})})}catch{}
+  note('l-msg',a?.ok?'If that is the admin\'s email, a link is on its way. Open it on this device.':a?.status===429?'Too many tries. Wait an hour, then try again.':'The email could not be sent. Try again.');b.disabled=false};
+const account=(method,body)=>fetch(API.url+'/auth/v1/user',{method,headers:{apikey:API.key,Authorization:'Bearer '+me.at,'Content-Type':'application/json'},body:body&&JSON.stringify(body)});
+async function fromEmail(h){history.replaceState(null,'',location.pathname);$('login').hidden=true;
+  keepMe({access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_in:+h.get('expires_in')||3600});
+  let u=null;try{const a=await account('GET');if(a.ok)u=await a.json()}catch{}
+  if(!u){signedOut();note('l-msg','That link did not work. Ask for a new one.');return}
+  $('n-mail').value=u.email||'';$('fresh-pass').hidden=false;$('n-pass').focus()}
+$('fresh-pass').onsubmit=async e=>{e.preventDefault();const b=$('fresh-pass').querySelector('button');b.disabled=true;note('n-msg','');
+  try{const a=await account('PUT',{password:$('n-pass').value});if(a.ok){$('n-pass').value='';$('fresh-pass').hidden=true;start()}
+    else{const code=(await a.json().catch(()=>({}))).error_code;note('n-msg',code==='same_password'?'That is the password you already have. Pick another one.':code==='weak_password'?'That password is too easy to guess. Pick a longer one.':'That was not saved. Ask for a new link and try again.')}}
+  catch{note('n-msg','Could not reach the server. Try again.')}b.disabled=false};
 $('signout').onclick=()=>{const t=me?.at;signedOut();if(t)fetch(API.url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey:API.key,Authorization:'Bearer '+t}}).catch(()=>{})};
 // chats change the board too, so look again every 20 seconds, and when the page comes back
 const again=()=>{if(me&&!document.hidden)readAll()};setInterval(again,2e4);setInterval(()=>{if(me&&!document.hidden)fetchNumbers()},3e5);
 document.addEventListener('visibilitychange',again);
-if(me)start();else $('login').hidden=false;
+const h=new URLSearchParams(location.hash.slice(1));
+if(h.get('type')==='recovery'&&h.get('access_token'))fromEmail(h);
+else if(me)start();
+else{$('login').hidden=false;if(h.get('error_code')){history.replaceState(null,'',location.pathname);note('l-msg','That link has run out or was already used. Type your email and ask for a new one.')}}
 }
 </script></body></html>
