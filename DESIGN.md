@@ -378,7 +378,7 @@ Often on the big screen while guests watch, so it also has to tell them what the
 - **The card says it too,** small and right under "Guess the year": "2 years off is fine", or "Only the exact year counts". It is there from the first moment, on the host's screen and on every phone, with and without points.
 - **Fair between players:** each player's songs all get different questions, as far as there are enough of them, and overall every question comes about equally often. The same one doesn't come twice in a row, unless a player would otherwise get it twice.
 - **A question that is not ticked never comes.** If the only ones left don't suit a song, the game asks one of them anyway. A new round keeps the choice. The last tick can't be taken away.
-- **On a laptop** the six strips are three across and two rows, with the settings below them in two columns. On a phone held sideways the first four strips share a row, and Year and the player share the next. On an upright phone everything is below each other. Everything is left-aligned.
+- **On a laptop** the six strips are three across and two rows, with the settings below them in two columns. On a phone held sideways and in a window narrower than 980 the first four strips share a row, and Year and the player share the next. On an upright phone everything is below each other. Everything is left-aligned.
 - **The cursor starts in the name field** only with a mouse. On a phone the keyboard would cover What to guess.
 
 ### Guess the decade
