@@ -25,6 +25,7 @@ The music party game to uncover your friends' real music taste. The songs come f
 3. The host presses play. The card's color and words say what to guess: song name, artist, album, decade, year, or who dropped it.
 4. Everyone shouts, or in a game with points taps one of four answers on their phone (the year is picked on a roll). When the time is up the card turns by itself, or the host taps it to reveal sooner.
 5. When the Bucket is empty, the host can play all again. Exit deletes the Bucket for everyone.
+   In the first game on a device, short notes show the host each step, and every new guest sees the game in three steps before joining. Nobody has to explain anything out loud.
 6. Everyone is asked once how the game was. Feedback can be sent from any screen, any time.
 
 The room is dim and loud. A big screen is nice but never needed: the host may have only a phone and a speaker, and then every player follows the whole game on their own phone. A big screen is read from the sofa, a phone at a glance.

@@ -432,9 +432,25 @@ Typing never takes anyone anywhere: the player presses the button. When all six 
 
 Filled with lift, 16px corners, 54px high (64px and centered when it is the only thing on the screen). A cream border when focused. The placeholder is a real example ("Friday party", "80s rock for a party"). One input per screen.
 
-### Onboarding notes
+### Onboarding
 
-Six small notes in the host's first Bucket. A tap anywhere or any key goes on to the next one, and that press does nothing else: it never starts the game or turns the card. Only "Skip" ends them all.
+The bar: somebody who has never heard of the game opens the site in a room full of people, and nobody has to ask anything. Picture: [design/onboarding.png](design/onboarding.png). Each thing is told once, at the moment it is needed, and only if the screen doesn't already say it.
+
+**The host** gets short light purple notes in their first Bucket, each beside the real thing:
+
+| When | Note |
+|---|---|
+| Making the Bucket, "1 of 4" to "4 of 4" | You're the host / How long will it take? / What do people guess? / Keep score? After the last one the cursor is in the name field |
+| The QR is there | Get everyone in |
+| The first player is in | Start when everyone's in |
+| The first song plays | Shout it out! (with points: Tap your answers!) |
+| The first card is turned | Leo dropped that? |
+
+- A tap anywhere or any key goes on, and that press does nothing else: it never starts the game or turns the card. "Skip" ends them all.
+- A note that isn't read yet comes back after a reload. One that is read never comes again on that device.
+- A host who has done all this gets one more note, about points, in their first Bucket with points.
+
+**A guest** gets the whole game in three steps on the invite, before anything is asked: "Pick 5 songs. Keep them secret." / "Hear them all" / "Guess". Someone who typed the pin sees it too, unless this phone has a name from an earlier game. Once they are in, one note says what happens next, that the page has to stay open, and how long they have. It disappears by itself when the game starts. Nothing covers a guest's phone while a song plays.
 
 ### Picking songs
 
@@ -632,7 +648,7 @@ Checked December 2026 in guides that quote Meta's own. Check again before a camp
 - **Don't** put cream or white text on a card color.
 - **Don't** put two main buttons on a screen, or a new screen where a sentence would do. The one exception, chosen by the owner, is the end of a game on the host's screen: Share and a new round.
 - **Don't** add themes to choose from, or a tutorial before the start screen. They were considered and left out on purpose.
-- **Don't** give guests an onboarding. They join in the middle of a party.
+- **Don't** stop a guest with more than the invite and the one note. They join in the middle of a party.
 - **Don't** use emoji, mascots, confetti, music notes, headphones, microphones or disco balls as decoration. The record is the only music symbol.
 - **Don't** redesign the look unless the owner asks for exactly that.
 
