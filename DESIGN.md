@@ -475,6 +475,7 @@ The bar: somebody who has never heard of the game opens the site in a room full 
 | The first song plays | Shout it out! (with points: Tap your answers!) |
 | The first card is turned | Leo dropped that? |
 
+- **Before all of them, beta testers in Iceland get a hello from the owner,** in Icelandic and in the owner's own words, with the number they are in the row of hosts and a phone number to text. "Let's go" leads to a small note at the Feedback button, "Þessi takki :P", and then the notes above follow. Once per device, also for hosts who have read the others. It is the only Icelandic text in the game. Take it out when the beta is over.
 - **The first note tells the whole game** in three steps, like the guest's invite: everyone drops songs, this device plays them, everyone guesses. Nothing about questions, settings or points comes before it, because a new host doesn't know yet that anyone guesses.
 - A tap anywhere or any key goes on, and that press does nothing else: it never starts the game or turns the card. "Skip" ends them all.
 - A note that isn't read yet comes back after a reload. One that is read never comes again on that device.
