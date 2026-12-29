@@ -422,7 +422,7 @@ A choice when a Bucket is created: "Points" (the default) with a small "Beta" pi
 - **The share button can't be hit by a double tap on Reveal.** It comes to the same place, so it waits a second.
 - **The share screen** shows the picture, one main button "Share" and under it "Pick Instagram to put it in your story". Then three small ones: "New card", "Save" and "Copy link", for Instagram's link sticker. A web page can't open the story editor with a picture in it, only the phone's own share sheet can, so never promise "Share to Instagram" on a button. Only the picture is shared, without text or a link, because some phones then share the link and drop the picture.
 - **The picture leaves room for Instagram:** name, card and address stay clear of the top 14% and the bottom 20%.
-- **A new round** keeps the Bucket, its name, pin, people and choices, and takes everyone back to picking songs. The players see "New round! You're still in, so just pick new songs." under the empty places, until the first pick. The host's QR card says "Everyone's still in" and under it "Only new players scan this", because people asked whether they had to scan again.
+- **A new round** keeps the Bucket, its name, pin, people and choices, and takes everyone back to picking songs. The players see "New round! You're still in, so just drop new songs." beside the empty bucket, until the first one. The host's QR card says "Everyone's still in" and under it "Only new players scan this", because people asked whether they had to scan again.
 
 ### Game modes
 
@@ -480,25 +480,27 @@ The bar: somebody who has never heard of the game opens the site in a room full 
 - A note that isn't read yet comes back after a reload. One that is read never comes again on that device.
 - A host who has done all this gets one more note, about points, in their first Bucket with points.
 
-**A guest** gets the whole game in three steps on the invite, before anything is asked: "Pick 5 songs. Keep them secret." / "Hear them all" / "Guess", with the questions of this game as pills in their colors. Under the heading stands "Everyone who plays joins on their own phone.", and under the name field that people who share a phone are a team. While picking, a line under the categories says what everyone is going to guess. Someone who typed the pin sees it too, unless this phone has a name from an earlier game. Once they are in, one note says what happens next, that the page has to stay open, and how long they have. It disappears by itself when the game starts. Nothing covers a guest's phone while a song plays.
+**A guest** gets the whole game in three steps on the invite, before anything is asked: "Drop 5 songs. Keep them secret." / "Hear them all" / "Guess", with the questions of this game as pills in their colors. Under the heading stands "Everyone who plays joins on their own phone.", and under the name field that people who share a phone are a team. While picking, a line under the categories says what everyone is going to guess. Someone who typed the pin sees it too, unless this phone has a name from an earlier game. Once they are in, one note says what happens next, that the page has to stay open, and how long they have. It disappears by itself when the game starts. Nothing covers a guest's phone while a song plays.
 
 ### Picking songs
 
-Everyone drops the same number of songs, chosen by the host with the Bucket ("Songs per player", a minus and a plus, 5 to start with). A player can only enter with that number, so the number is the loudest thing on the screen:
+Picture: [design/bucket.png](design/bucket.png). Everyone drops the same number of songs, chosen by the host with the Bucket ("Songs per player", a minus and a plus, 5 to start with). A player can only enter with that number. **The songs are dropped one at a time, and there is no taking back** (the owner's rule, 2026-12-29):
 
-- **The heading is the task:** "Pick 5 songs". It stays the same the whole time. Only in a game with points one line stands under it: "Pick ones you know. You guess them too."
-- **One numbered place per song,** filled with its cover. With "2 of 5" on the left and "3 to go" on the right, right under the search. All of it stays in view while people scroll. A cover is a button with a small x: a tap takes the song out again.
-- **The places are a ranking.** Number 1 is the song the player wants most, and the last one is the first to go when the host shortens the game. New songs go last. A cover is dragged to another place, the others step aside, and nothing else on the screen moves. One line says why: "Drag your favorites first. The last may be cut." Arrow keys do the same, and so does the arrow on each row under "Your songs".
-- **The button says what is missing:** "Pick 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Done, drop 5 songs".
-- **An empty ring with a plus** is a song that isn't chosen, **a cream circle with a check** is one that is. Never an x on a row. "Your songs", which shows while nothing is searched, is the ranking with titles, so its rows have a number and an arrow up instead.
-- **After the last one nothing moves.** The search and its results stay, and only the button lights up. The other rings fade, and a tap on one shakes the covers and says "Take one out first" beside the count. So people can add one, take one out, and add another from the same search.
-- **Short answers go beside the count,** never between the search and the results, where they would push the songs away from under the finger.
+- **The heading is the task:** "Drop 5 songs". It stays the same the whole time.
+- **The bucket** stands above the button, always in view: flat orange, a cream handle, dark inside. Up to six covers stick out, each on a small cream card, tilted, and each stays where it fell.
+- **A tap on the plus drops the song at once.** Its card lifts off the row, flies over in a curve and sinks behind the front of the bucket, which gives a little. The keyboard goes away first, because it covers the bucket.
+- **Beside it** the count, "2 of 5", and one line. Before the first song: "Drop songs you know. No taking back." After that: "Favorites first. The last may be cut." With all songs in: "You can't change your name or photo after this." Short answers ("No taking back", "That's all of yours") take the place of that line for a moment, never a place between the search and the results, where they would push the songs away from under the finger.
+- **The order is a ranking.** The last song dropped is the first to go when the host shortens the game. Nothing is dragged.
+- **The button says what is missing:** "Drop 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Join the game". Nobody is in before they press it, and only then do the songs reach the host.
+- **An empty ring with a plus** can be dropped, **a cream circle with a check** is in the bucket. A tap on the check shakes the bucket. "In your Bucket", which shows while nothing is searched, is the list with titles, and has no buttons.
+- **After the last one nothing moves.** The search and its results stay, the other rings fade, and only the button lights up.
+- If the host changes the theme for a new round, songs in the bucket that don't fit go by themselves. If the number got smaller, the first ones go in.
 
 ### Categories
 
 Picture: [design/categories.png](design/categories.png). Under the search while nothing is searched, for people who go blank in front of an empty field: "Or pick a category", and tiles three in a row. They replaced a list of six suggestions, because people wanted to choose where to look (a game with family, 2026-12-28).
 
-- **The search comes first,** right under the heading and before the count and the places. Its field is cream with a magnifying glass, the brightest thing on the screen until songs are picked. People missed it when it was dark, and again when it stood under the places (2026-12-29). So nothing else there is a cream box: messages are plain text, and nothing new goes between the heading and the search.
+- **The search comes first,** right under the heading with nothing in between. Its field is cream with a magnifying glass, the brightest thing on the screen until songs are picked. People missed it when it was dark, and again when it stood under the places (2026-12-29). So nothing else there is a cream box: messages are plain text, and nothing new goes between the heading and the search.
 - **The tiles:** Party, Movies, Kids, 60s and 70s, 80s, 90s, 2000s, 2010s, Pop, Rock, Hip-hop, R&B and soul, Dance, Country, Icelandic. A phone in Iceland has Icelandic second. All have the same dark color, because the card colors mean what to guess.
 - **A tile opens six songs,** with the back arrow and the name above them and "Show others" beside it. The rows look and work like search results. **No two phones get the same ones:** the host gives every player a number, and each phone takes its own six from the same shuffled list. The songs stay while you pick, so two can come from the same six.
 - **"More like yours"** is a wide tile on top once something is picked. It follows the songs picked so far, all of them in turn: language first, then the kind of music, the time and the voice. There a tap shows the check for a moment, and then all six change. Nothing is remembered from an earlier game.
@@ -512,11 +514,11 @@ Picture: [design/categories.png](design/categories.png). Under the search while 
 Picture: [design/game-length.png](design/game-length.png). The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from three real games: 45 seconds per song with points (a real game took 43), 70 without. The two games without points took 78 and 79, but before cards turned by themselves, so 70 is an estimate until there is a newer one. Under 10 minutes it is to the minute, above that to five. It always says "about".
 
 - **When choosing "Songs per player"** one line says "4 songs take 3 minutes" with points, or "5 songs take 6 minutes" without. The real length comes at Start, when it is known how many are playing.
-- **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a field, "Too long? Set the minutes", with a minus and a plus that go 5 minutes at a time (1 in a short game). While the host types, the time and the songs per player change with it: "Now 7 or 8 songs per player. The 40 lowest ranked songs stay out."
-- **What stays out** is as even as possible: always one from whoever has the most, and of theirs the one they ranked lowest. Never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who dropped what.
+- **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a field, "Too long? Set the minutes", with a minus and a plus that go 5 minutes at a time (1 in a short game). While the host types, the time and the songs per player change with it: "Now 7 or 8 songs per player. 40 songs stay out, the last ones of each player."
+- **What stays out** is as even as possible: always one from whoever has the most, and of theirs the one they dropped last. Never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who dropped what.
 - **Every player's phone** says "7 or 8 songs each" under the Bucket's name.
 
-**With a theme** the heading says it: "Pick 5 songs from the 90s", "Pick 5 songs by ABBA", "Pick 5 movie songs". With years, songs from other years stay in the results, dimmed and last, with their year in sight, so nobody thinks the search is broken. A tap on one looks its year up once more, because remasters can have the wrong one, and then either picks it or says "Only the 90s" beside the count. With an artist, all their songs are there before anyone types.
+**With a theme** the heading says it: "Drop 5 songs from the 90s", "Drop 5 songs by ABBA", "Drop 5 movie songs". With years, songs from other years stay in the results, dimmed and last, with their year in sight, so nobody thinks the search is broken. A tap on one looks its year up once more, because remasters can have the wrong one, and then either picks it or says "Only the 90s" beside the count. With an artist, all their songs are there before anyone types.
 
 ### Joining after the start
 
@@ -565,6 +567,7 @@ Three bars on top, 6px high: done in orange (#ff6a4d), the rest in lift. Only fo
 | New song | old card slides out left in 150ms, new one in from the right in 320ms, tilted 9 degrees on the way |
 | Question to its place | 480ms. Its two lines shrink together; if they end up on one line, the second goes under its place first and then up, so they never cross. The record follows after 180 to 300ms, from 88% of its size |
 | Record | one round in 2.4s, only while music plays |
+| Song into the bucket | 520ms in a curve from its row, up first and then down, 230ms to sink in, and the bucket gives for 260ms |
 | Dropped song | tossed from the seat to the pile in 550ms, 90ms apart, at most 8 at once |
 | New headline before the game | 400ms, up by a third of a line |
 | The winners | number 300ms, cover 560ms, face 680ms (800ms for the winner) with the photo spinning to a stop in 1700ms, steps 700ms and 140ms apart, flying cards up to 3.8s |
@@ -580,7 +583,7 @@ Like a friend explaining the game over the music: short, plain, a bit cheeky. Se
 
 - **Every text needs a reason.** Before you add a line, say what someone would get wrong without it. If the answer is nothing, or the screen already shows it, leave it out. The owner's rule.
 - **Length:** a heading is at most 6 words, a sentence at most about 15.
-- **Buttons** say what happens: "Create a Bucket", "Done, drop 3 songs", "Join without songs".
+- **Buttons** say what happens: "Create a Bucket", "Drop 3 more", "Join without songs".
 - **Errors** say what to do: "No songs found. Try the artist and title together." / "Lots of searching right now. Hang on, trying again..."
 - **Jokes** go in the calm moments (themes, the first reveal), never in errors or warnings.
 - **Real lines to match:** "Steal one from Game ideas, or go completely rogue." / "Didn't know Leo had such good taste!" / "Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public."

@@ -65,7 +65,7 @@ Always written **Bopify**, with one capital letter. It was called Bop Bucket unt
 ### How a game goes
 
 1. **Create.** The host makes a Bucket on a laptop, TV or phone, and picks what to guess and how many songs each player drops.
-2. **Drop.** Friends scan a QR code or type a pin, choose a name and a photo if they like, and drop their songs.
+2. **Drop.** Friends scan a QR code or type a pin, choose a name and a photo if they like, and drop their songs one at a time. There is no taking back.
 3. **Guess.** The host's device plays 30-second clips in random order. The card's color says what to guess: the song name, artist, album, year, decade, or who dropped it.
 4. **Reveal.** The card turns and shows the song, and the face of whoever dropped it.
 5. **Win and share.** The best three are revealed one at a time, and everyone gets a card to share. Then a new round, with new songs.

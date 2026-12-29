@@ -372,7 +372,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 .ask{flex:1;align-content:center;gap:16px;text-align:center;justify-items:center}.ask h1{font-size:32px}.ask p{max-width:34ch}.ask input{text-align:center;font-size:22px;min-height:64px}
 .big{width:clamp(76px,26dvh,230px)}
 @media(max-height:500px){.ask{gap:8px}.ask h1{font-size:24px}.foot{grid-auto-flow:column;grid-auto-columns:1fr}.foot button{min-height:52px;font-size:16px}.foot .pair{gap:8px}}
-.foot{position:sticky;bottom:0;gap:8px;margin-top:auto;padding:12px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#2a0c20e6 20px);margin-inline:-16px;padding-inline:16px!important;z-index:2}.foot button{width:100%}.foot.s-songs{padding-top:24px;background:linear-gradient(transparent,#2a0c20 22px)}#final{text-align:center;max-width:none;justify-self:center}
+.foot{position:sticky;bottom:0;gap:8px;margin-top:auto;padding:12px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#2a0c20e6 20px);margin-inline:-16px;padding-inline:16px!important;z-index:2}.foot button{width:100%}.foot.s-songs{padding-top:24px;background:linear-gradient(transparent,#2a0c20 22px)}
 #tip{text-align:center}
 .s-songs,.s-in{gap:14px}.quiet{background:var(--lift);color:var(--cream)}@media(hover:hover){.quiet:hover{background:#582349}}p{text-wrap:balance}.s-welcome .fan{width:100%;height:clamp(0px,100dvh - 660px,250px)}@media(max-height:760px){.s-welcome .fan{display:none}}
 /* what happens, in three steps. The first time it also shows after typing the pin */
@@ -380,22 +380,19 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 @media(orientation:landscape) and (max-height:500px){#guest:has(#add[data-step=welcome]){max-width:760px}#inviteP{grid-template-columns:repeat(3,1fr);max-width:none}#inviteP li{gap:10px}#inviteP span{font-size:15px}}@media(max-height:500px){.s-welcome .fan{display:none}}
 /* the search stands right under the heading, before the count and the places. Answers under it are plain text, because a cream box looked like a second field */
 #amsg{background:none;color:var(--cream);padding:0;font-size:16px;font-weight:650}
-/* one place per song to drop, filled with its cover. It stays in view while people search, so nobody has to count */
 /* the search is the brightest thing on the screen until songs are picked: people didn't see it when it was as dark as the rest */
 #q{background:var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23240819' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.500 15.500L21 21'/%3E%3C/svg%3E") 15px 50%/24px no-repeat;color:var(--ink);caret-color:var(--ink);padding-left:48px;min-height:58px;font-weight:650}#q::placeholder{color:#5d3a50;opacity:1}
 #inviteW{color:var(--soft);margin-top:-6px}#inviteP #inviteK{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0 0}#inviteP #inviteK:empty{display:none}@media(max-height:740px){#inviteP #inviteK{display:none}}@media(max-height:600px) and (orientation:portrait){#inviteP li:nth-child(2) span{display:none}}#inviteK i{font-style:normal;font-size:14px;font-weight:750;line-height:1.2;padding:5px 10px;border-radius:99px;color:#240819;background:var(--k)}.ticket h2 small{display:block;font-size:16px;font-weight:600;font-stretch:100%;letter-spacing:0;line-height:1.3;margin-top:2px}#guess [data-worth]{font-weight:800;color:var(--cream);font-variant-numeric:tabular-nums}
-#quota{margin-top:2px}#quota p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:650}#quotaN{font-size:22px;font-weight:850;font-stretch:112%;font-variant-numeric:tabular-nums}
-#slots{grid-template-columns:repeat(var(--per),minmax(0,56px));gap:6px;margin-top:8px}#slots li{display:grid;place-items:center;padding:0;border:0;color:var(--soft);font-size:14px;font-weight:700;aspect-ratio:1;border-radius:10px;background:var(--lift)}
-/* a cover up here is a button: a tap takes the song out again, and the small x says so */
-#slots button{position:relative;width:100%;height:100%;min-height:0;padding:0;border-radius:10px;background:var(--cream);overflow:hidden}#slots button.new{animation:slot .32s var(--ease)}@keyframes slot{from{transform:scale(.6);opacity:0}}#slots img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}#slots .i{position:absolute;top:3px;right:3px;width:20px;height:20px;padding:4px;stroke-width:4;border-radius:50%;background:var(--cream);color:var(--ink)}
-/* the number says which song goes first and which one is left out first. A cover can be dragged to another place */
-#slots button{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#slots img{pointer-events:none}#slots button b{position:absolute;left:3px;bottom:3px;min-width:20px;height:20px;padding:0 4px;border-radius:10px;background:var(--ink);color:var(--cream);font-size:13px;font-weight:850;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
-#slots.sorting button{transition:transform .2s var(--ease)}#slots.sorting button.held{transition:none;z-index:2;box-shadow:0 10px 22px #0009}#slots.sorting button.held .i{visibility:hidden}
-#quota #rankT{display:block;margin-top:8px;font-size:15px;font-weight:500;line-height:1.3;color:var(--soft)}/* on low screens the results need the room: the line stands beside the covers, and goes away while searching on a small phone */
-@media(max-height:500px){#quota:not([hidden]){display:grid;grid-template-columns:1fr auto;gap:0 14px;align-items:center}#quota>p:first-child{grid-column:1/-1}#quota #rankT{max-width:24ch;margin:0}}@media(max-height:600px) and (orientation:portrait){.finding #quota #rankT,#final[style*=hidden]{display:none}}
-#add #picklist li>.icon:not(.yes){background:var(--lift);box-shadow:none}#picklist .no{width:1.5em;margin-right:-4px;font-weight:850;text-align:center;font-variant-numeric:tabular-nums}
-#slots.full{animation:full .36s ease-out}@keyframes full{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
-@media(max-height:500px){#slots{grid-template-columns:repeat(auto-fill,44px)}}
+/* the bucket stands above the button. Every dropped song flies in from its row and stays, and it says how many are still to go. b-in is behind the front, so a card sinks into it */
+#quota{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;min-height:104px}#quotaN{font-size:26px;font-weight:850;font-stretch:112%;line-height:1.1;font-variant-numeric:tabular-nums}
+#quota :is(#rankT,#final){margin-top:5px;font-size:15px;font-weight:500;line-height:1.3;color:var(--soft);text-align:left;max-width:30ch}
+#bkt{--u:1px;position:relative;width:calc(128*var(--u));height:calc(112*var(--u));transform-origin:50% 100%}#bkt svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bc{display:block;box-sizing:border-box;width:calc(42*var(--u));height:calc(58*var(--u));padding:calc(2.5*var(--u));border-radius:calc(5*var(--u));background:var(--cream);box-shadow:0 3px 8px #12030d80}.bc img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:calc(3*var(--u))}
+#bktC .bc{position:absolute;left:calc((43 + var(--x))*var(--u));top:calc((4 + var(--y))*var(--u));transform:rotate(var(--r))}
+.fly{position:fixed;left:0;top:0;z-index:60;pointer-events:none}
+@media(max-height:700px) and (orientation:portrait){#bkt{--u:.8px}#quota{min-height:88px}}@media(max-height:600px) and (orientation:portrait){#bkt{--u:.6px}#quota{min-height:66px;gap:12px}#quotaN{font-size:22px}}
+@media(max-height:500px){#bkt{--u:.56px}#quota{min-height:66px}#quota :is(#rankT,#final){font-size:14px;margin-top:2px}.foot.s-songs{align-items:center;padding-top:20px}}
+#picklist .no{width:1.5em;margin-right:-4px;font-weight:850;text-align:center;font-variant-numeric:tabular-nums}
 .find{position:sticky;top:0;z-index:2;background:#2a0c20e6;padding:8px 16px;margin:-8px -16px}
 ul{list-style:none;margin:0;padding:0;display:grid}
 li{display:flex;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--lift)}li:last-child{border:0}
@@ -522,20 +519,21 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <p class="s-in" id="endNote" role="status" hidden>That was the last song. What's next is up to the host.</p>
   <button class="hot s-in" id="endShare" hidden>Share your card</button>
   <h1 class="s-songs" id="songsT">Add your songs</h1><p class="s-songs" id="songsP" hidden></p>
-  <div class="find s-songs"><input id="q" type="search" placeholder="Search any song or artist" autocomplete="off" aria-label="Search song or artist" enterkeyhint="search"><div id="quota" hidden><p role="status"><b id="quotaN"></b><span id="quotaT"></span></p><ul id="slots" aria-label="Your songs, the one you want most first"></ul><p id="rankT">Drag your favorites first. The last may be cut.</p></div></div>
+  <div class="find s-songs"><input id="q" type="search" placeholder="Search any song or artist" autocomplete="off" aria-label="Search song or artist" enterkeyhint="search"></div>
   <p class="msg s-songs" id="amsg" role="status" hidden></p>
   <ul id="results" class="s-songs"></ul>
   <div class="s-songs" id="sug" hidden><div class="bar"><button class="icon" id="catBack" aria-label="All categories" hidden><svg class="i"><use href="#back-i"/></svg></button><h2 id="sugT" tabindex="-1"></h2><button class="bare" id="sugMore" hidden>Show others</button></div><div id="cats"></div><p class="msg" id="sugM" role="status" hidden></p><ul id="sugL"></ul></div>
   <p class="note s-songs" id="songsQ" hidden></p>
   <p class="note s-songs credit">Songs and covers provided courtesy of iTunes</p>
-  <div class="rest s-songs"><div><h2 id="pickhead">Ready to drop</h2><ul id="picklist"></ul></div></div>
+  <div class="rest s-songs"><div><h2 id="pickhead">In your Bucket</h2><ul id="picklist"></ul></div></div>
   <div class="s-songs" id="gLinks"><div class="links"><button class="bare" data-page="how">How it works</button><button class="bare" data-page="ideas">Game ideas</button><button class="bare" data-page="privacy">Privacy</button></div></div>
   <input type="file" id="cam" accept="image/*" capture="user"><input type="file" id="file" accept="image/*">
   <div class="foot s-welcome"><button class="hot" id="toName">Join the Bucket</button><div class="links"><button class="bare" data-page="how">How it works</button><button class="bare" data-page="ideas">Game ideas</button><button class="bare" data-page="privacy">Privacy</button></div></div>
   <div class="foot s-name"><button class="hot" id="toPhoto">Next</button></div>
   <div class="foot s-photo"><button class="hot" id="photoOk">Use this photo</button><div class="pair" id="photoBtns"><button id="take"><svg class="i"><use href="#cam-i"/></svg>Take photo</button><button id="upload">Choose photo</button></div><button class="bare" id="noPhoto">Skip photo</button></div>
-  <div class="foot s-songs"><p class="note" id="final">You can't change your songs, name or photo after this.</p><button class="hot" id="songsOk">Join without songs</button></div>
-  <div class="foot s-ask"><button id="askBack">Change my songs</button></div>
+  <div class="foot s-songs"><div id="quota"><div id="bkt" aria-hidden="true"><svg viewBox="0 0 128 112"><ellipse cx="64" cy="42" rx="54" ry="10" fill="#240819"/></svg><div id="bktC"></div><svg viewBox="0 0 128 112"><path fill="#ff6a4d" d="M10 42A54 10 0 0 0 118 42L107 101Q105.500 109 97 109H31Q22.500 109 21 101Z"/><path fill="none" stroke="#fff3df" stroke-width="4" stroke-linecap="round" d="M13 51C24 92 104 92 115 51"/><circle cx="13" cy="51" r="4.500" fill="#fff3df"/><circle cx="115" cy="51" r="4.500" fill="#fff3df"/></svg></div>
+    <div role="status"><p id="quotaN"></p><p id="rankT"></p><p id="final"></p></div></div><button class="hot" id="songsOk">Join without songs</button></div>
+  <div class="foot s-ask"><button id="askBack">Cancel</button></div>
   <div class="foot s-gone"><button class="hot" id="again" hidden>Join again</button><button class="hot" id="goneShare" hidden>Share your card</button><button class="hot" id="own">Back to start screen</button><button class="bare" data-page="feedback">Feedback</button></div>
 </div></main>
 <dialog id="sure" aria-labelledby="sureT" aria-describedby="sureP"><h2 id="sureT"></h2><p id="sureP"></p><button class="stop" id="sureY"></button><button id="sureN" autofocus></button></dialog>
@@ -555,7 +553,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="p-how"><ol><li>One device is the host. It creates the Bucket and plays the music. A phone and a speaker will do. If you show the phone on a TV, hold it sideways.</li><li>Everyone else joins on their own phone, with the QR or the pin at <b class="site"></b>, and picks songs.</li><li>The songs play in random order, 30 seconds of each. The card says what to guess.</li><li>When the time is up, the card turns and shows the song and who dropped it.</li></ol>
   <h2>The color says what to guess</h2><ul class="kinds" id="kinds"></ul><p>The host picks which of them are in the game when creating a Bucket.</p>
   <h2>Points <i class="beta">Beta</i></h2><p>The game keeps score, unless the host chooses "No points". Everyone guesses on their own phone.</p><ul class="rules"><li>A right guess is 1000 points right away. That sinks to 500 when the time is up. The other game modes count differently:</li></ul><dl id="howModes"></dl><ul class="rules"><li>Your own songs count too, so drop songs you know.</li><li>Tap one of four answers, or roll to the year. You can change it until the card turns, but then the new time counts.</li><li>The card turns when everyone has answered, or when the time is up.</li><li>A year can be a few off. The host picks how many.</li><li>Same points? Whoever was faster is ahead.</li><li>Wrong call? The host taps the name on the score card to give or take the point.</li></ul>
-  <h2>Good to know</h2><ul class="rules"><li>You don't need a big screen. Everyone sees the card on their own phone.</li><li>The host can play too: on the same phone, or from their own phone when a laptop is the host.</li><li>Everyone picks the same number of songs. The host chooses how many.</li><li>Too long? The host can shorten the game at the start. Then the songs people ranked lowest stay out.</li><li>Whoever comes late can ask to join, and the host lets them in.</li><li>Whoever leaves takes their songs along, and can always come back.</li></ul>
+  <h2>Good to know</h2><ul class="rules"><li>You don't need a big screen. Everyone sees the card on their own phone.</li><li>The host can play too: on the same phone, or from their own phone when a laptop is the host.</li><li>Everyone picks the same number of songs. The host chooses how many.</li><li>Too long? The host can shorten the game at the start. Then the last songs each player dropped stay out.</li><li>Whoever comes late can ask to join, and the host lets them in.</li><li>Whoever leaves takes their songs along, and can always come back.</li></ul>
   <h2>The format is open</h2><p>You can also ignore the color and guess something completely different.</p><p>Without points in the game, keep track in your notes, on paper, or don't keep track at all and just shout it out!</p></div>
   <div class="p-ideas"><dl><dt>Desert Island</dt><dd>You're going to a desert island and can only bring 10 songs. Drop them in and see if your friends really know you.</dd><dt>Guilty Pleasures</dt><dd>Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public. (Close circle only.)</dd><dt>All-time Favs</dt><dd>Drop your TOP 10 favorite songs EVER (no pressure). It can also be your 10 most played from last year, or just 10 songs you like right now.</dd><dt>Blast from the Past</dt><dd>Drop the bangers we have all somehow forgotten about.</dd><dt>Slept-on</dt><dd>Drop songs or artists that are criminally underrated but actually slap.</dd><dt>Artist Special</dt><dd>Going to a concert? Warm up by dropping your favorite songs by the artist, and see if your friends agree with you.</dd><dt>Movies and TV Shows</dt><dd>Drop an iconic movie or TV soundtrack that also hits hard beyond the screen.</dd><dt>Adult Time</dt><dd>Songs you would put on when... you know.</dd><dt>Gym PR</dt><dd>You have to set a PR (personal record) in the gym to save your life. What songs are blasting in your headphones?</dd><dt>Deep Cuts</dt><dd>Drop an OG or underrated track from a big artist, and see who's a real fan and who's just riding the hype. (Goes well with Artist Special.)</dd><dt>3AM Drive</dt><dd>The kind of music that makes you take an extra lap around the block just to finish the song.</dd><dt>Anything else</dt><dd>Do your thing, get creative with it!</dd></dl></div>
   <div class="p-feedback"><form id="fbForm"><label class="f"><span>What should we fix, add or keep?</span><textarea id="fbText" rows="5" maxlength="1000" placeholder="The pin was hard to read from the sofa" enterkeyhint="enter"></textarea></label><p class="note">It goes to the person who makes the game. Leave out names and anything private.</p><p class="msg" id="fbMsg" role="status" hidden></p><button class="hot" id="fbGo">Send feedback</button></form>
@@ -737,7 +735,7 @@ function cutTo(m,typing){const n=remaining().length,[lo,hi]=lenEnds(),who=shares
   lenPlan=plan(all?n:m<=lo?lenMin:Math.max(lenMin,Math.min(n,Math.floor(m/minsOf(1)+.01))));const c=Object.values(lenPlan.count),o=lenPlan.out.length;
   $('lenT').textContent='About '+(all||m<=lo?lasts(minsOf(lenPlan.left)):hm(m));$('lenN').textContent=plural(lenPlan.left)+(who?' from '+(who===1?'1 player':who+' players'):'');
   if(!typing)$('lenM').value=all?hi:Math.max(lo,m);$('lenLess').disabled=!all&&m<=lo;$('lenMore').disabled=all;
-  $('lenE').textContent=(!all&&m<lo?"That's as short as it gets. ":'')+(o?(c.length?(c.length>1?'Now ':'')+range(c)+' per player. ':'')+(lenPlan.out.every(e=>!e.pids.length)?o===1?"1 of the AI's songs stays out.":o+" of the AI's songs stay out.":o===1?'The lowest ranked song stays out.':'The '+o+' lowest ranked songs stay out.'):c.length?'All songs are in, '+range(c)+' per player.':'All songs are in.')}
+  $('lenE').textContent=(!all&&m<lo?"That's as short as it gets. ":'')+(o?(c.length?(c.length>1?'Now ':'')+range(c)+' per player. ':'')+(lenPlan.out.every(e=>!e.pids.length)?o===1?"1 of the AI's songs stays out.":o+" of the AI's songs stay out.":o===1?"1 song stays out, somebody's last one.":o+' songs stay out, the last ones of each player.'):c.length?'All songs are in, '+range(c)+' per player.':'All songs are in.')}
 $('lenM').oninput=()=>{const v=$('lenM').value.replace(/\D/g,'');if(v!==$('lenM').value)$('lenM').value=v;cutTo(+v,true)};$('lenM').onfocus=()=>$('lenM').select();$('lenM').onblur=()=>{if($('lenD').open)cutTo(lenMins)};
 $('lenM').onkeydown=e=>{const d={ArrowUp:1,ArrowDown:-1}[e.key];if(d){e.preventDefault();lenStep(d)}else if(e.key==='Enter'){e.preventDefault();$('lenM').blur()}};$('lenM').parentNode.onclick=()=>$('lenM').focus();
 // to the next whole 5 minutes, or 1 in a short game
@@ -764,7 +762,7 @@ function drawWaiting(){const l=asking1(),b=$('askB'),p=l[0];b.hidden=!l.length;i
   if(!$('askD').open)return;if(!l.includes(askP))askP=p;const n=people[askP],c=asks[askP].c,m=longer(askP),left=remaining().length;
   $('askF').replaceChildren(mug('mug',{p:askP,n,in:true}).firstChild);$('askT').textContent='Let '+n+' in?';$('askP').textContent='With '+plural(c)+'. '+(left?'There are about '+lasts(minsOf(left))+' left.':'The last song is on.');
   $('askYes').innerHTML='Let them in<span></span>';$('askYes').lastChild.textContent=m?'The game gets about '+lasts(minsOf(m))+' longer':'The game stays as long as it is';
-  const cut=m&&left?plan2(askP,left):0;$('askTrim').hidden=!cut;$('askS').textContent=cut?(cut===1?'The lowest ranked song stays':'The '+cut+' lowest ranked songs stay')+' out to make room':''}
+  const cut=m&&left?plan2(askP,left):0;$('askTrim').hidden=!cut;$('askS').textContent=cut?plural(cut)+(cut===1?' stays':' stay')+' out to make room':''}
 // how many songs would have to go, tried without changing anything
 function plan2(p,n){const was=songs;songs={...songs,...asks[p].s};try{return plan(n).out.length}finally{songs=was}}
 $('askB').onclick=()=>{askP='';$('askD').showModal();drawWaiting();track('page_opened',{page:'ask',from:''})};
@@ -1489,12 +1487,14 @@ addEventListener('scroll',()=>$('guest').classList.toggle('stuck',document.query
 function news(o){if(o.end)return gone('The host deleted this Bucket','All songs and photos in it are gone. Thanks for playing! You can create your own Bucket now.');
   if(+o.v<newsV)return;newsV=+o.v||0;lag=Math.min(lag,Date.now()-newsV);lagN++; // two relays bring the same news, sometimes in the wrong order
   roundOf(o);if(o.at==1){endCard=null;cardSeen=false}
-  const each=Math.min(MOST,Math.max(0,Math.floor(+o.set)||0));if(each)save('each:'+room,each);const th=cleanTheme(o.th);save('theme:'+room,th);
+  const each=Math.min(MOST,Math.max(0,Math.floor(+o.set)||0));if(each)save('each:'+room,each);const th=cleanTheme(o.th),had=JSON.stringify(cleanTheme(load('theme:'+room,null))||0);save('theme:'+room,th);
+  // a new round with another theme: a song that doesn't fit it can't be taken out by hand, so it goes by itself
+  if(picks.length&&th&&JSON.stringify(th)!==had){picks=picks.filter(s=>fitsTheme(s,th));keep()}
   const sg=o.sg?.[pid];info={ask:(Array.isArray(o.ask)?o.ask:[]).filter(i=>Number.isInteger(i)&&KINDS[i]).slice(0,KINDS.length),set:each,th,sg:Number.isInteger(sg)&&sg>=0?sg:info.sg,off:o.off,go:!!o.go,cut:str(o.cut,20),n:+o.n||0,p:+o.p||0,at:+o.at||0,b:str(o.b,28),pin:/^\d{6}$/.test(o.pin)?o.pin:'',live:o.live&&typeof o.live==='object'?o.live:null,
     who:(Array.isArray(o.who)?o.who:[]).slice(0,40).map(e=>({p:str(e?.p,20),n:str(e?.n,24),in:!!e?.in})),say:(Array.isArray(o.say)?o.say:[]).slice(0,20).map(t=>str(t,60)),pt:cleanPt(o.pt)};drawNews()}
 function drawNews(){
   $('inviteT').textContent=info.b?'Join '+info.b:'Join the Bucket';
-  const asks0=info.ask||[],how=$('inviteP').children,th=themeNow();how[0].querySelector('b').textContent='Pick '+(needN()?themed(needN(),th):'your songs');how[0].querySelector('span').textContent=(th?.t?'The theme is '+th.t+'. ':'')+'Keep them secret.';
+  const asks0=info.ask||[],how=$('inviteP').children,th=themeNow();how[0].querySelector('b').textContent='Drop '+(needN()?themed(needN(),th):'your songs');how[0].querySelector('span').textContent=(th?.t?'The theme is '+th.t+'. ':'')+'Keep them secret.';
   how[2].querySelector('span').textContent=(info.pt?'Tap your answer. '+(info.pt.mo==='classic'?'The faster, the more points.':ruleOf(info.pt.mo)):'Shout it out!')+(asks0.length?'':' Your phone says what to guess.');
   if($('inviteK').dataset.k!==asks0.join()){$('inviteK').dataset.k=asks0.join();$('inviteK').replaceChildren(...(asks0.length?['It can be about']:[]),...asks0.map(i=>{const e=el('i',{textContent:KINDS[i][3]});e.style.setProperty('--k',KINDS[i][2]);return e}))}if(step==='songs')drawMine();
   $('gQr').hidden=!info.pin;$('gName').textContent=info.b||'Bopify';if(step==='in')save('in',{r:room,b:info.b,z:Date.now()});$('gTally').toggleAttribute('data-cut',!!info.cut);$('gTally').textContent=info.cut?info.cut+' each':(info.p?(info.p===1?'1 person':info.p+' people')+', ':'')+(info.n?plural(info.n):'no songs yet');if(step==='in')fit($('gName'));
@@ -1554,7 +1554,8 @@ function joined(){if(!load('joined:'+room,0)){newStay();if(load('bye',null)?.r==
 $('photoOk').onclick=joined;
 $('noPhoto').onclick=()=>{if(photo){photo='';save('photo','');drawMe()}else joined()};
 $('songsOk').onclick=async()=>{const n=needN(),p=picks.length;if(!n&&!isHost&&!newsV)return say('amsg','Still connecting to the Bucket. Try again in a moment.');
-  if(n&&p<n)return $('q').focus();if(n&&p>n)return say('amsg','The game is shorter now, so everyone drops '+n+'.');if(!isHost&&info.go)return askIn();
+  if(n&&p<n)return $('q').focus();if(n&&p>n){picks.length=n;keep()} // the host wants fewer songs now, so the ones dropped last stay out
+  if(!isHost&&info.go)return askIn();
   if(!n&&!p&&!await sure('Join without songs?',"You can't add any once you're in.",'Join without songs','Pick some songs'))return;dropPicks();save('done:'+room,1);sendMe({done:1});goStep('in')};
 $('again').onclick=()=>{skipInvite(room);location.reload()};
 $('own').onclick=()=>{location.href=location.pathname+(TEST?'?test':'')};
@@ -1600,14 +1601,14 @@ async function searchBy(q,th){const all=await songsBy(th),Q=flat(q),l=!Q||flat(t
 const byFit=(l,th)=>th?.y||th?.c?[...l.filter(s=>fitsTheme(s,th)),...l.filter(s=>!fitsTheme(s,th))]:l;
 const onlyText=th=>'Only '+(th.y?spanText(th.y):th.a||CATS[th.c].say+' songs');
 // a remaster can have the wrong year, and a movie song may have been found on an ordinary album. So the song is looked up once more before the answer is no
-async function pickLate(s){const th=themeNow();if(full())return hint('Take one out first',true);if(s.sure)return hint(onlyText(th),true);hint(th.c?'Checking':'Checking the year');
+async function pickLate(s){const th=themeNow();if(full())return hint("That's all of yours",true);if(s.sure)return hint(onlyText(th),true);hint(th.c?'Checking':'Checking the year');
   try{const l=await apple(s.a+' '+clean(s.t.replace(FEAT,'')));if(th.c)s.fit=l.some(x=>bare(x.t)===bare(s.t)&&fitsTheme(x,th));else{const y=firstYear(l,s);if(y)s.y=y}s.sure=1}catch{return hint('Try again in a moment',true)}
   if(!found.includes(s))return;if(s.fit||fitsTheme(s,th)){pick(s);drawFound()}else{hint(onlyText(th),true);drawFound()}}
-const mark=(b,s)=>{const has=picks.some(same(s)),is=has?'check':'plus';if(b.dataset.is!==is){b.dataset.is=is;b.innerHTML=icon(is);b.classList.toggle('yes',has)}b.setAttribute('aria-disabled',String(!has&&(full()||!s.fit&&!fitsTheme(s))));b.setAttribute('aria-label',(has?'Take out ':'Choose ')+s.t)};
+const mark=(b,s)=>{const has=picks.some(same(s)),is=has?'check':'plus';if(b.dataset.is!==is){b.dataset.is=is;b.innerHTML=icon(is);b.classList.toggle('yes',has)}b.setAttribute('aria-disabled',String(!has&&(full()||!s.fit&&!fitsTheme(s))));b.setAttribute('aria-label',s.t+(has?' is in':', drop it'))};
 const markAll=()=>{for(const[l,q]of[['results',found],['sugL',ideas]])[...$(l).children].forEach((li,k)=>q[k]&&mark(li.lastChild,q[k]))};
 function drawFound(){$('add').classList.toggle('finding',!!found.length);$('results').replaceChildren(...found.map(songRow));if(!found.length)suggest()}
 function songRow(s){const b=el('button',{className:'icon'});mark(b,s);
-  b.onclick=()=>{const m=picks.find(same(s));if(m)unpick(m);else if(s.fit||fitsTheme(s))pick(s);else pickLate(s)};
+  b.onclick=()=>{if(picks.some(same(s)))hint('No taking back',true);else if(s.fit||fitsTheme(s))pick(s);else pickLate(s)};
   return el('li',{className:s.fit||fitsTheme(s)?'':'no'},el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'}),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),b)}
 async function search(){const q=$('q').value.trim(),n=++qN,sT=Date.now(),th=themeNow();if(q.length<2&&!th?.a){found=[];drawFound();return}
   if(th?.c)await songBook();
@@ -1667,46 +1668,38 @@ function drawSug(l){const box=$('sugL'),at=[...box.querySelectorAll('button')].i
   box.replaceChildren(...l.map((s,i)=>{const li=songRow(s);li.classList.add('new');li.style.setProperty('--n',i);return li}));box.style.pointerEvents='none';clearTimeout(ideaT);ideaT=setTimeout(()=>box.style.pointerEvents='',350); // a finger on its way to the old song doesn't get the new one
   if(at>=0)box.querySelectorAll('button')[Math.min(at,l.length-1)].focus({preventScroll:true})}
 $('sugMore').onclick=()=>{track('other_suggestions',{picked:picks.length,category:openCat()});suggest(true)};
-// a short answer beside the count, so nothing under it moves
-let hintT;function hint(t,shake){clearTimeout(hintT);$('quotaT').textContent=t;if(shake){$('slots').classList.remove('full');void $('slots').offsetWidth;$('slots').classList.add('full')}hintT=setTimeout(drawMine,2500)}
-function pick(s){const need=needN();if(full())return hint('Take one out first',true);if(picks.some(m=>key(m)===key(s)))return need?hint('You have that one'):say('amsg','You already have that one, in another version.');
-  const o={...s,i:rid(12)};picks.push(o);keep();track('song_picked',{from:ideas.includes(s)?'suggestion':'search',...(ideas.includes(s)?{category:openCat()}:{}),place_in_results:(ideas.includes(s)?ideas:found).indexOf(s)+1,waiting:picks.length});say('amsg','');drawMine();if(full())$('q').blur()} // the search and its results stay, so a song can still be swapped. Only the keyboard goes, because it covers the button
-function unpick(s){track('song_unpicked');picks=picks.filter(m=>m!==s);keep();drawMine()}
+// a short answer under the count, in place of the line there, so nothing moves
+let hintT;function hint(t,shake){clearTimeout(hintT);$('rankT').textContent=t;$('rankT').hidden=false;$('final').hidden=true;if(shake&&!still.matches)$('bkt').animate([0,-5,5,-3,0].map(r=>({transform:`rotate(${r}deg)`})),{duration:380,easing:'ease-out'});hintT=setTimeout(drawMine,2500)}
+function pick(s){const need=needN();if(full())return hint("That's all of yours",true);if(picks.some(m=>key(m)===key(s)))return need?hint('You have that one'):say('amsg','You already have that one, in another version.');
+  const o={...s,i:rid(12)},typing=document.activeElement===$('q')&&matchMedia('(pointer:coarse)').matches,from=(ideas.includes(s)?$('sugL').children[ideas.indexOf(s)]:$('results').children[found.indexOf(s)])?.querySelector('img');picks.push(o);keep();track('song_picked',{from:ideas.includes(s)?'suggestion':'search',...(ideas.includes(s)?{category:openCat()}:{}),place_in_results:(ideas.includes(s)?ideas:found).indexOf(s)+1,waiting:picks.length});say('amsg','');if(typing||full())$('q').blur();flyIn(o,from,typing?260:0);drawMine()} // the search and its results stay for the next song. Only the keyboard goes, because it covers the bucket
 function dropPicks(){const l=picks.map((o,i)=>({...o,r:i+1,by:load('name','')||'Someone',pid,rd,j:stayNow(),...(isAsking()?{k:1}:{})}));if(l.length)track('songs_dropped',{songs:l.length,total:mine.length+l.length});picks=[];keep();mine=[...l,...mine];save('mine:'+room,mine);for(const o of[...l].reverse())put(o);drawMine()}
-// covers that are already there are kept, so nothing blinks when one is added or taken out. While one is dragged nothing is drawn at all
-let held=null;
-function drawSlots(n){if(held?.on)return;const box=$('slots'),old=new Map([...box.querySelectorAll('button')].map(b=>[b.dataset.i,b])),at=[...box.querySelectorAll('button')].indexOf(document.activeElement),was=at<0?'':document.activeElement.dataset.i,first=!box.children.length;
-  box.replaceChildren(...Array.from({length:n},(_,i)=>{const s=picks[i];if(!s){const li=el('li',{textContent:i+1});li.setAttribute('aria-hidden','true');return li}
-    let b=old.get(s.i);if(b)b.className='';else{b=el('button',{type:'button',className:first?'':'new',innerHTML:icon('x')+'<b></b>'});b.dataset.i=s.i;if(s.art)b.prepend(el('img',{src:s.art.replace('600x600','100x100'),alt:''}));b.onclick=()=>unpick(picks.find(x=>x.i===b.dataset.i))}
-    b.querySelector('b').textContent=i+1;b.setAttribute('aria-label',s.t+', number '+(i+1)+'. Press to take it out, or move it with the arrow keys');return el('li',{},b)}));
-  if(at>=0){const l=[...box.querySelectorAll('button')];(l.find(b=>b.dataset.i===was)||l[Math.min(at,l.length-1)]||$('q')).focus({preventScroll:true})}}
-function moveTo(from,to){if(to<0||to>=picks.length||from===to)return;picks.splice(to,0,...picks.splice(from,1));keep();drawMine();track('song_moved',{from:from+1,to:to+1})}
-// drag a cover to its new place: the others step aside, and the list only changes when it is let go
-$('slots').onpointerdown=e=>{const b=e.target.closest('button');if(!b||e.button||held||picks.length<2)return;
-  const l=[...$('slots').querySelectorAll('button')];held={b,l,id:e.pointerId,x:e.clientX,y:e.clientY,from:l.indexOf(b),to:l.indexOf(b),at:l.map(q=>q.getBoundingClientRect()),on:false}};
-addEventListener('pointermove',e=>{const h=held;if(!h||e.pointerId!==h.id)return;const x=e.clientX-h.x,y=e.clientY-h.y;
-  if(!h.on){if(Math.hypot(x,y)<8)return;h.on=true;h.b.setPointerCapture(h.id);$('slots').classList.add('sorting');h.b.className='held'}
-  const me=h.at[h.from],far=q=>Math.hypot(q.left-me.left-x,q.top-me.top-y);h.to=h.at.reduce((m,q,i)=>far(q)<far(h.at[m])?i:m,0);
-  h.b.style.transform=`translate(${x}px,${y}px) scale(1.12)`;h.l.forEach((q,i)=>{if(q===h.b)return;const p=h.from<i&&i<=h.to?i-1:h.to<=i&&i<h.from?i+1:i;q.style.transform=p===i?'':`translate(${h.at[p].left-h.at[i].left}px,${h.at[p].top-h.at[i].top}px)`})});
-function letGo(e){const h=held;if(!h||e.pointerId!==h.id)return;held=null;if(!h.on)return;
-  $('slots').classList.remove('sorting');for(const q of h.l)q.style.transform='';h.b.className='';
-  const stop=c=>{c.stopPropagation();c.preventDefault()};addEventListener('click',stop,{capture:true,once:true});setTimeout(()=>removeEventListener('click',stop,true),50); // the click after a drag takes nothing out
-  if(e.type==='pointerup'&&h.to!==h.from)moveTo(h.from,h.to);else drawMine()}
-for(const t of['pointerup','pointercancel'])addEventListener(t,letGo);
-$('slots').onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key],b=e.target.closest('button');if(d&&b){e.preventDefault();const i=picks.findIndex(s=>s.i===b.dataset.i);moveTo(i,i+d)}};
+/* the bucket shows the last six covers. Each keeps the place it fell into. A new one flies in from its row in a curve, stops over the bucket and sinks behind the front, and the bucket gives a little */
+const LIE=[[-24,3,-13],[17,1,9],[-4,-2,-3],[30,6,16],[-33,9,-20],[7,4,5]];let onWay=null;
+function drawBucket(){const box=$('bktC'),old=new Map([...box.children].map(c=>[c.dataset.i,c]));
+  box.replaceChildren(...picks.map((s,i)=>{let c=old.get(s.i);if(!c){c=bucketCard(s);c.dataset.i=s.i;const[x,y,r]=LIE[i%6];c.style.setProperty('--x',x);c.style.setProperty('--y',y);c.style.setProperty('--r',r+'deg')}return c}).slice(-6));
+  if(onWay){const f=onWay;onWay=null;sink(box.lastElementChild,f)}}
+const bucketCard=s=>el('span',{className:'bc'},...(s.art?[el('img',{src:s.art.replace('600x600','100x100'),alt:''})]:[]));
+function flyIn(s,from,late){if(still.matches||!from)return;onWay={s,at:from.getBoundingClientRect(),late}}
+async function sink(card,{s,at,late}){const up=64,u=parseFloat(getComputedStyle($('bkt')).getPropertyValue('--u'))||1,turn=getComputedStyle(card).transform,fly=520;
+  card.style.opacity=0;if(late)await wait(late);if(!card.isConnected)return;
+  card.animate([{opacity:1,transform:`translateY(${-up*u}px) ${turn}`,easing:'cubic-bezier(.5,0,.9,.6)'},{opacity:1,transform:turn}],{duration:230,delay:fly}).onfinish=()=>{card.style.opacity='';$('bkt').animate([{transform:'none'},{transform:'scale(1.05,.92)',easing:'ease-out'},{transform:'none'}],{duration:260})};
+  // the box the card lies in, before it is turned
+  const b=$('bkt').getBoundingClientRect(),w=42*u,h=58*u,X=b.left+card.offsetLeft,Y=b.top+card.offsetTop-up*u,x=at.left+at.width/2-w/2,y=at.top+at.height/2-h/2,big=at.width/w;
+  const inn=bucketCard(s),out=el('div',{className:'fly'},inn);out.style.setProperty('--u',u+'px');out.setAttribute('aria-hidden','true');document.body.append(out);
+  const top=Math.min(y,Y)-46;inn.animate([{transform:`translateY(${y}px) scale(${big})`,easing:'cubic-bezier(.2,.7,.5,1)'},{transform:`translateY(${top}px) scale(${big*1.15}) rotate(-8deg)`,offset:.38,easing:'cubic-bezier(.5,0,.75,.7)'},{transform:`translateY(${Y}px) ${turn}`}],{duration:fly,fill:'both'});
+  out.animate([{transform:`translateX(${x}px)`},{transform:`translateX(${X}px)`}],{duration:fly,easing:'cubic-bezier(.35,0,.5,1)',fill:'both'}).onfinish=()=>out.remove()}
 // what people are going to be asked, for whoever wonders while picking
 const ASKED={song:'song name',artist:'artist',album:'album',year:'year',decade:'decade',player:'who dropped it'},andList=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l.at(-1);
 let stillIn=false; // a new round has begun and this phone was in the last one
 function drawMine(){const p=picks.length;
-  const n=needN(),left=n-p,ok=n?!left:p>0;$('quota').hidden=!n;clearTimeout(hintT);markAll();
-  if(n){$('quotaN').textContent=p+' of '+n;$('quotaT').textContent=left>0?left+' to go':left?'Take out '+-left:'Ready to drop';
-$('slots').style.setProperty('--per',Math.max(5,n<8?n:Math.min(7,Math.ceil(n/2))));drawSlots(Math.max(n,p));const again=stillIn&&!p;$('rankT').hidden=n<2&&!again;$('rankT').textContent=again?"New round! You're still in, so just pick new songs.":p<2?'Pick ones you know. You guess them too.':'Drag your favorites first. The last may be cut.'}
-  suggest();const go=!isHost&&info.go;$('final').textContent=go?'The game has started, so the host is asked first.':"You can't change your songs, name or photo after this.";
-  $('songsOk').textContent=ok?go?'Ask to join with '+plural(p):'Done, drop '+plural(p):!n?'Join without songs':left<0?'Take out '+plural(-left):p?'Pick '+left+' more':'Pick '+plural(n);
-  $('songsOk').classList.toggle('quiet',!ok);$('final').style.visibility=n&&!ok?'hidden':'';$('songsT').textContent=n?'Pick '+themed(n):p?'Your songs':'Add your songs';const own=themeNow()?.t,sc=isHost?pts:info.pt;const asked=(isHost?askable():info.ask||[]).map(i=>KINDS[i][0]).sort((a,b)=>(a==='player')-(b==='player')).map(k=>ASKED[k]);$('songsP').textContent=own?'Theme: '+own:'';$('songsP').hidden=!own;$('songsQ').textContent=(asked.length?"You'll guess the "+andList(asked).replace(/^who/,'player who')+'.':'');$('songsQ').hidden=!asked.length;$('pickhead').hidden=!p;$('pickhead').textContent=n?'Your songs':'Ready to drop';
-  // with a number for everyone this list is the order in words. The arrow does what dragging does. Songs come out at the top
-  $('picklist').replaceChildren(...picks.map((s,i)=>{const x=el('button',{className:'icon'+(n?'':' yes'),innerHTML:icon(n?'up':'check')});x.setAttribute('aria-label',(n?'Move up ':'Take out ')+s.t);x.onclick=()=>n?moveTo(i,i-1):unpick(s);if(n&&!i)x.style.visibility='hidden';
-    return el('li',{},...(n>1?[el('b',{className:'no',textContent:i+1})]:[]),...(s.art?[el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'})]:[]),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})),x)}))}
+  const n=needN(),left=n-p,ok=n?left<=0:p>0;clearTimeout(hintT);markAll();drawBucket();
+  $('quotaN').textContent=n?Math.min(p,n)+' of '+n:plural(p);
+  $('rankT').hidden=ok;$('rankT').textContent=stillIn&&!p?"New round! You're still in, so just drop new songs.":!p||n<2?'Drop songs you know. No taking back.':'Favorites first. The last may be cut.'
+  suggest();const go=!isHost&&info.go;$('final').hidden=!ok;$('final').textContent=go?'The game has started, so the host is asked first.':n&&left<0?'The game is shorter now, so your first '+n+' go in.':"You can't change your name or photo after this.";
+  $('songsOk').textContent=ok?go?'Ask to join with '+plural(n?Math.min(p,n):p):'Join the game':!n?'Join without songs':p?'Drop '+left+' more':'Drop '+plural(n);
+  $('songsOk').classList.toggle('quiet',!ok);$('songsT').textContent=n?'Drop '+themed(n):p?'Your songs':'Add your songs';const own=themeNow()?.t,sc=isHost?pts:info.pt;const asked=(isHost?askable():info.ask||[]).map(i=>KINDS[i][0]).sort((a,b)=>(a==='player')-(b==='player')).map(k=>ASKED[k]);$('songsP').textContent=own?'Theme: '+own:'';$('songsP').hidden=!own;$('songsQ').textContent=(asked.length?"You'll guess the "+andList(asked).replace(/^who/,'player who')+'.':'');$('songsQ').hidden=!asked.length;$('pickhead').hidden=!p;
+  // what is in the bucket, in the order it was dropped
+  $('picklist').replaceChildren(...picks.map((s,i)=>el('li',{},...(n>1?[el('b',{className:'no',textContent:i+1})]:[]),...(s.art?[el('img',{src:s.art.replace('600x600','100x100'),alt:'',loading:'lazy'})]:[]),el('div',{className:'t'},el('b',{textContent:s.t}),el('span',{textContent:s.a+(s.y?', '+s.y:'')})))))}
 
 /* ---------- points (beta) ----------
 A choice when a Bucket is created. Everyone guesses on their own phone, and the host's device checks the guesses and counts.
