@@ -49,7 +49,7 @@ async function fill(what){const [name,...rest]=what.split(':'),arg=rest.join(':'
   if(name==='table'){const i=part.findIndex(l=>l.startsWith('|'));if(i<0)throw Error('No table under '+heading);const n=part.slice(i).findIndex(l=>!l.startsWith('|'));return[table(part.slice(i,n<0?undefined:i+n))]}
   if(name==='text'){const all=part.join('\n'),i=all.indexOf('**'+words+'**');if(i<0)throw Error('No text '+words);return[all.slice(i+words.length+4).split(/\*\*|\n\n/)[0].trim()]}
   throw Error('Unknown part '+name)}
-async function blocks(md){const l=md.replace(/<!--[\s\S]*?-->/g,'').split('\n'),out=[];
+export async function blocks(md){const l=md.replace(/<!--[\s\S]*?-->/g,'').split('\n'),out=[];
   for(let i=0;i<l.length;i++){const x=l[i],run=re=>{const s=[];while(i<l.length&&re.test(l[i]))s.push(l[i++]);i--;return s};
     if(!x.trim())continue;let m;
     if(m=x.match(/^(#+) (.+)/)){const h=el('h'+m[1].length,{textContent:m[2]});out.push(h)}
