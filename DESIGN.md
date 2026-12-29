@@ -220,7 +220,7 @@ The voice comes from width and weight, not from a second family. CSS: `font-weig
 
 ### Hierarchy
 
-- **Display** (850, width 118%, 32 to 56px, line height .98): the name "Bopify" on the start screen.
+- **Display** (850, width 118%, 32 to 56px, line height .98): the name "Bopify" on the start screen, with "Party" on its card.
 - **Headline** (850, width 118%, 32px): the one question or statement of a screen.
 - **Title** (850, width 118%, 20px): Bucket name, section headings.
 - **Card question** (850, width 118%, 8.6% of the card's width): "Guess the year".
@@ -693,6 +693,7 @@ Checked December 2026 in guides that quote Meta's own. Check again before a camp
 ### Other graphics
 
 - **Icon:** `icon.svg`, a round purple record without a square. Never tilt, recolor or outline it.
+- **"Bopify Party"** is the name with its second word (the owner's wish, 2026-12-29). Picture: [design/bopify-party.png](design/bopify-party.png). It stands on the start screen only, and may stand once in an ad. Everywhere else the name is Bopify. "Party" is a small orange card with ink text, 60% of the size of the name, tilted 5 degrees to the left, like a card thrown down beside it. Four looks were compared: in one style the two words read as a new name, in thin or purple letters "Party" looked like a mistake or a link. As a card, Bopify stays whole and can stand alone, and the card is what the game is made of. Only the card is tilted, never "Bopify".
 - **There is no separate logo.** The name is written "Bopify" in display type, on one line. Never make it look like Spotify's: no green name, no sound waves in a circle, no line that plays on both names.
 - **Slides, posters, emails:** room background or a cream page, one card color per page with its meaning kept, Archivo.
 
