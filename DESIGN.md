@@ -372,7 +372,7 @@ Often on the big screen while guests watch, so it also has to tell them what the
 - **Points or not** says who counts: "Shout it out, or keep track yourselves" against "Guess on your phone, and the game counts".
 - **"Better too many: you can shorten the game later."** stands in the same box, because a host can take songs away at Start but never add more.
 - **How long it takes** is one small line under "Songs per player": "4 songs take 3 minutes" with points, "5 songs take 6 minutes" without. It changes with the points switch. No table of lengths: the owner found it hard to read.
-- **Theme** limits which songs can be dropped. It is called theme, never constraint, limit, filter or rule. One row, "Any song" from the start: Any song, Category, Years, Artist. Category has nine to tap: Movies, Disney, Pop, Rock, Hip-hop, R&B and soul, Dance, Country and Icelandic. Phones then only let songs from it be picked. Only the chosen one opens its fields. Years has the decades to tap and From and to for any other years, or a single one. Artist has to be tapped in the list, so the phones know exactly who is meant. No theme in the host's own words: nothing can check it, so the owner took it out. Buckets made with one before still show it.
+- **Theme** limits which songs can be dropped. It is called theme, never constraint, limit, filter or rule. One row, "Any song" from the start: Any song, Category, Years, Artist. Category has nine to tap: Movies, Kids, Pop, Rock, Hip-hop, R&B and soul, Dance, Country and Icelandic. Phones then only let songs from it be picked. Only the chosen one opens its fields. Years has the decades to tap and From and to for any other years, or a single one. Artist has to be tapped in the list, so the phones know exactly who is meant. No theme in the host's own words: nothing can check it, so the owner took it out. Buckets made with one before still show it.
 - **What a theme makes pointless goes dark** in What to guess and says why: "Always ABBA", "Always 1990s". Years off can't get so high that one guess is always right.
 - **What to guess is always open.** Each question is a strip in its card color with ink text and an ink tick. Taken out, the strip goes dark and only the edge of its box keeps the color, like a card turned over. Never a small dot of color on a purple row. No summary of what is chosen, the colors say it.
 - **The years stand in the Year strip:** minus, "2 years off", plus. 0 to 10, and 0 says "Exact year". Never call it radius, range or margin. No example under it.
@@ -496,12 +496,13 @@ Everyone drops the same number of songs, chosen by the host with the Bucket ("So
 Picture: [design/categories.png](design/categories.png). Under the search while nothing is searched, for people who go blank in front of an empty field: "Or pick a category", and tiles three in a row. They replaced a list of six suggestions, because people wanted to choose where to look (a game with family, 2026-12-28).
 
 - **The search comes first,** right under the heading and before the count and the places. Its field is cream with a magnifying glass, the brightest thing on the screen until songs are picked. People missed it when it was dark, and again when it stood under the places (2026-12-29). So nothing else there is a cream box: messages are plain text, and nothing new goes between the heading and the search.
-- **The tiles:** Party, Movies, Disney, 60s and 70s, 80s, 90s, 2000s, 2010s, Pop, Rock, Hip-hop, R&B and soul, Dance, Country, Icelandic. A phone in Iceland has Icelandic second. All have the same dark color, because the card colors mean what to guess.
+- **The tiles:** Party, Movies, Kids, 60s and 70s, 80s, 90s, 2000s, 2010s, Pop, Rock, Hip-hop, R&B and soul, Dance, Country, Icelandic. A phone in Iceland has Icelandic second. All have the same dark color, because the card colors mean what to guess.
 - **A tile opens six songs,** with the back arrow and the name above them and "Show others" beside it. The rows look and work like search results. **No two phones get the same ones:** the host gives every player a number, and each phone takes its own six from the same shuffled list. The songs stay while you pick, so two can come from the same six.
 - **"More like yours"** is a wide tile on top once something is picked. It follows the songs picked so far, all of them in turn: language first, then the kind of music, the time and the voice. There a tap shows the check for a moment, and then all six change. Nothing is remembered from an earlier game.
 - Titles are one line, so the list never gets higher or lower. For a third of a second after a change a tap does nothing, so nobody gets a song they didn't mean.
 - **With a category as the theme** it is open from the start and can't be left. Songs that don't fit stay in the search results, dimmed, and a tap checks once more on Apple whether the song is on a soundtrack. **With years as the theme** the decades are gone and the other tiles only have songs from those years. With an artist there are no tiles, because all their songs are there already.
-- What belongs in a category: Movies and Disney go by the album and by a list of well-known ones, the rest by the artist. It can be wrong for a rare artist. Party can't be a theme, because nobody can check it.
+- What belongs in a category: Movies and Kids go by the album and by a list of well-known ones, Kids also by what Apple calls children's music, the rest by the artist. It can be wrong for a rare artist. Party can't be a theme, because nobody can check it.
+- **Kids** has songs children sing (Baby Shark, LazyTown, Sesame Street, films they love) and the Disney songs. It took the place of a Disney category, because the owner wanted something for families that is not one company's name.
 
 ### How long the game takes
 
@@ -610,7 +611,7 @@ The songs we choose ourselves are part of the brand: what plays while people wai
 
 | Where | What |
 |---|---|
-| The categories while picking | `w` (party songs), `is` (Icelandic ones), `movies` and `disney` in `vendor/songs.json` |
+| The categories while picking | `w` (party songs), `is` (Icelandic ones), `movies`, and `kids` with `disney` for Kids in `vendor/songs.json` |
 | Waiting for the game to start | the DJ set, `SET` in `index.html`. The same kind of songs, but only ones between about 122 and 127 beats a minute, so they mix. It has no Icelandic song yet: a new one needs its tempo and first beat measured |
 
 A song belongs in both lists if it fits both. In ads none of them may be used: see [what you may put in a public ad](#what-you-may-put-in-a-public-ad).
