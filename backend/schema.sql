@@ -133,6 +133,22 @@ select jsonb_build_array(
     from public.events where bucket = game and event in ('song_played', 'card_revealed') group by 1, 2 having count(*) filter (where event = 'song_played') > 0) s), '[]'))
 $$;
 
+-- The hello to beta testers: gives a new host the next number, and the phone number from settings (key beta_sms), which must not be in this public file.
+-- With counts = false it only looks. More than 200 in an hour are not counted.
+create table private.beta_hosts (n integer generated always as identity primary key, at timestamptz not null default now());
+alter table private.beta_hosts enable row level security;
+revoke all on private.beta_hosts from public, anon, authenticated;
+create function public.beta_host(counts boolean) returns jsonb language plpgsql security definer set search_path = '' as $$
+declare num integer;
+begin
+  if counts and (select count(*) from private.beta_hosts where at > now() - interval '1 hour') < 200 then
+    insert into private.beta_hosts default values returning n into num;
+  else
+    select coalesce(max(n), 0) + 1 into num from private.beta_hosts;
+  end if;
+  return jsonb_build_object('n', num, 'sms', (select value from public.settings where key = 'beta_sms'));
+end $$;
+
 grant usage on schema private to authenticated;
 revoke all on private.admins from anon, authenticated;
 revoke execute on all functions in schema private from public;
@@ -140,3 +156,5 @@ grant execute on function private.is_admin(), private.num(text), private.secs(ti
 revoke execute on function public.overview(), public.game_songs(text), public.log_events(jsonb) from public, anon, authenticated;
 grant execute on function public.overview(), public.game_songs(text) to authenticated;
 grant execute on function public.log_events(jsonb) to anon, authenticated;
+revoke execute on function public.beta_host(boolean) from public;
+grant execute on function public.beta_host(boolean) to anon, authenticated;
