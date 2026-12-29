@@ -419,7 +419,7 @@ A choice when a Bucket is created: "Points" (the default) with a small "Beta" pi
 - **The share button can't be hit by a double tap on Reveal.** It comes to the same place, so it waits a second.
 - **The share screen** shows the picture, one main button "Share" and under it "Pick Instagram to put it in your story". Then three small ones: "New card", "Save" and "Copy link", for Instagram's link sticker. A web page can't open the story editor with a picture in it, only the phone's own share sheet can, so never promise "Share to Instagram" on a button. Only the picture is shared, without text or a link, because some phones then share the link and drop the picture.
 - **The picture leaves room for Instagram:** name, card and address stay clear of the top 14% and the bottom 20%.
-- **A new round** keeps the Bucket, its name, pin, people and choices, and takes everyone back to picking songs. The players see "New round! You're still in, so just pick new songs." The host's QR card says "Everyone's still in" and under it "Only new players scan this", because people asked whether they had to scan again.
+- **A new round** keeps the Bucket, its name, pin, people and choices, and takes everyone back to picking songs. The players see "New round! You're still in, so just pick new songs." under the empty places, until the first pick. The host's QR card says "Everyone's still in" and under it "Only new players scan this", because people asked whether they had to scan again.
 
 ### Game modes
 
@@ -477,14 +477,14 @@ The bar: somebody who has never heard of the game opens the site in a room full 
 - A note that isn't read yet comes back after a reload. One that is read never comes again on that device.
 - A host who has done all this gets one more note, about points, in their first Bucket with points.
 
-**A guest** gets the whole game in three steps on the invite, before anything is asked: "Pick 5 songs. Keep them secret." / "Hear them all" / "Guess", with the questions of this game as pills in their colors. Under the heading stands "Everyone who plays joins on their own phone.", and under the name field that people who share a phone are a team. While picking, a line says what everyone is going to guess. Someone who typed the pin sees it too, unless this phone has a name from an earlier game. Once they are in, one note says what happens next, that the page has to stay open, and how long they have. It disappears by itself when the game starts. Nothing covers a guest's phone while a song plays.
+**A guest** gets the whole game in three steps on the invite, before anything is asked: "Pick 5 songs. Keep them secret." / "Hear them all" / "Guess", with the questions of this game as pills in their colors. Under the heading stands "Everyone who plays joins on their own phone.", and under the name field that people who share a phone are a team. While picking, a line under the categories says what everyone is going to guess. Someone who typed the pin sees it too, unless this phone has a name from an earlier game. Once they are in, one note says what happens next, that the page has to stay open, and how long they have. It disappears by itself when the game starts. Nothing covers a guest's phone while a song plays.
 
 ### Picking songs
 
 Everyone drops the same number of songs, chosen by the host with the Bucket ("Songs per player", a minus and a plus, 5 to start with). A player can only enter with that number, so the number is the loudest thing on the screen:
 
 - **The heading is the task:** "Pick 5 songs". It stays the same the whole time. Only in a game with points one line stands under it: "Pick ones you know. You guess them too."
-- **One numbered place per song,** filled with its cover. With "2 of 5" on the left and "3 to go" on the right, above the search. All of it stays in view while people scroll. A cover is a button with a small x: a tap takes the song out again.
+- **One numbered place per song,** filled with its cover. With "2 of 5" on the left and "3 to go" on the right, right under the search. All of it stays in view while people scroll. A cover is a button with a small x: a tap takes the song out again.
 - **The places are a ranking.** Number 1 is the song the player wants most, and the last one is the first to go when the host shortens the game. New songs go last. A cover is dragged to another place, the others step aside, and nothing else on the screen moves. One line says why: "Drag your favorites first. The last may be cut." Arrow keys do the same, and so does the arrow on each row under "Your songs".
 - **The button says what is missing:** "Pick 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Done, drop 5 songs".
 - **An empty ring with a plus** is a song that isn't chosen, **a cream circle with a check** is one that is. Never an x on a row. "Your songs", which shows while nothing is searched, is the ranking with titles, so its rows have a number and an arrow up instead.
@@ -495,7 +495,7 @@ Everyone drops the same number of songs, chosen by the host with the Bucket ("So
 
 Picture: [design/categories.png](design/categories.png). Under the search while nothing is searched, for people who go blank in front of an empty field: "Or pick a category", and tiles three in a row. They replaced a list of six suggestions, because people wanted to choose where to look (a game with family, 2026-12-28).
 
-- **The search comes first.** Its field is cream with a magnifying glass, the brightest thing on the screen until songs are picked: when it was dark, people didn't see that they could search.
+- **The search comes first,** right under the heading and before the count and the places. Its field is cream with a magnifying glass, the brightest thing on the screen until songs are picked. People missed it when it was dark, and again when it stood under the places (2026-12-29). So nothing else there is a cream box: messages are plain text, and nothing new goes between the heading and the search.
 - **The tiles:** Party, Movies, Disney, 60s and 70s, 80s, 90s, 2000s, 2010s, Pop, Rock, Hip-hop, R&B and soul, Dance, Country, Icelandic. A phone in Iceland has Icelandic second. All have the same dark color, because the card colors mean what to guess.
 - **A tile opens six songs,** with the back arrow and the name above them and "Show others" beside it. The rows look and work like search results. **No two phones get the same ones:** the host gives every player a number, and each phone takes its own six from the same shuffled list. The songs stay while you pick, so two can come from the same six.
 - **"More like yours"** is a wide tile on top once something is picked. It follows the songs picked so far, all of them in turn: language first, then the kind of music, the time and the voice. There a tap shows the check for a moment, and then all six change. Nothing is remembered from an earlier game.
