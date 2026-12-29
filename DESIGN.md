@@ -372,14 +372,14 @@ Often on the big screen while guests watch, so it also has to tell them what the
 - **Points or not** says who counts: "Shout it out, or keep track yourselves" against "Guess on your phone, and the game counts".
 - **"Better too many: you can shorten the game later."** stands in the same box, because a host can take songs away at Start but never add more.
 - **How long it takes** is one small line under "Songs per player": "3 songs take 4 minutes", from two real games (79 and 78 seconds per song). No table of lengths: the owner found it hard to read.
-- **Theme** limits which songs can be dropped. It is called theme, never constraint, limit, filter or rule. One row, "Any song" from the start: Any song, Category, Years, Artist, Your own. Category has nine to tap: Movies, Disney, Pop, Rock, Hip-hop, R&B and soul, Dance, Country and Icelandic. Phones then only let songs from it be picked. Only the chosen one opens its fields. Years has the decades to tap and From and to for any other years, or a single one. Artist has to be tapped in the list, so the phones know exactly who is meant. Your own is the host's words, and is only shown to the players, since nobody can check it.
+- **Theme** limits which songs can be dropped. It is called theme, never constraint, limit, filter or rule. One row, "Any song" from the start: Any song, Category, Years, Artist. Category has nine to tap: Movies, Disney, Pop, Rock, Hip-hop, R&B and soul, Dance, Country and Icelandic. Phones then only let songs from it be picked. Only the chosen one opens its fields. Years has the decades to tap and From and to for any other years, or a single one. Artist has to be tapped in the list, so the phones know exactly who is meant. No theme in the host's own words: nothing can check it, so the owner took it out. Buckets made with one before still show it.
 - **What a theme makes pointless goes dark** in What to guess and says why: "Always ABBA", "Always 1990s". Years off can't get so high that one guess is always right.
 - **What to guess is always open.** Each question is a strip in its card color with ink text and an ink tick. Taken out, the strip goes dark and only the edge of its box keeps the color, like a card turned over. Never a small dot of color on a purple row. No summary of what is chosen, the colors say it.
 - **The years stand in the Year strip:** minus, "2 years off", plus. 0 to 10, and 0 says "Exact year". Never call it radius, range or margin. No example under it.
 - **The card says it too,** small and right under "Guess the year": "2 years off is fine", or "Only the exact year counts". It is there from the first moment, on the host's screen and on every phone, with and without points.
 - **Fair between players:** each player's songs all get different questions, as far as there are enough of them, and overall every question comes about equally often. The same one doesn't come twice in a row, unless a player would otherwise get it twice.
 - **A question that is not ticked never comes.** If the only ones left don't suit a song, the game asks one of them anyway. A new round keeps the choice. The last tick can't be taken away.
-- **On a laptop** the six strips are three across and two rows, with the settings below them in two columns. On a phone held sideways and in a window narrower than 980 the first four strips share a row, and Year and the player share the next. On an upright phone everything is below each other. Everything is left-aligned.
+- **On a laptop** the six strips are stacked on top of each other on the left, and the name and the settings stand on the right. The owner prefers the stack to strips side by side. On a phone held sideways the first four strips share a row, and Year and the player share the next. On an upright phone everything is below each other, with the four short strips two by two. Everything is left-aligned.
 - **The cursor starts in the name field** only with a mouse. On a phone the keyboard would cover What to guess.
 
 ### Guess the decade
@@ -466,12 +466,13 @@ The bar: somebody who has never heard of the game opens the site in a room full 
 
 | When | Note |
 |---|---|
-| Making the Bucket, "1 of 3" to "3 of 3" | You're the host / What do people guess? / How long will it take? |
+| Making the Bucket, "1 of 3" to "3 of 3" | How it works / Choose what to guess / How long will it take? |
 | The QR is there | Get everyone in |
 | The first player is in | Start when everyone's in |
 | The first song plays | Shout it out! (with points: Tap your answers!) |
 | The first card is turned | Leo dropped that? |
 
+- **The first note tells the whole game** in three steps, like the guest's invite: everyone drops songs, this device plays them, everyone guesses. Nothing about questions, settings or points comes before it, because a new host doesn't know yet that anyone guesses.
 - A tap anywhere or any key goes on, and that press does nothing else: it never starts the game or turns the card. "Skip" ends them all.
 - A note that isn't read yet comes back after a reload. One that is read never comes again on that device.
 - A host who has done all this gets one more note, about points, in their first Bucket with points.
@@ -511,7 +512,7 @@ Picture: [design/game-length.png](design/game-length.png). The host doesn't care
 - **What stays out** is as even as possible: always one from whoever has the most, and of theirs the one they ranked lowest. Never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who dropped what.
 - **Every player's phone** says "7 or 8 songs each" under the Bucket's name.
 
-**With a theme** the heading says it: "Pick 5 songs from the 90s", "Pick 5 songs by ABBA", "Pick 5 movie songs". The host's own words stand under it: "Theme: Guilty pleasures." With years, songs from other years stay in the results, dimmed and last, with their year in sight, so nobody thinks the search is broken. A tap on one looks its year up once more, because remasters can have the wrong one, and then either picks it or says "Only the 90s" beside the count. With an artist, all their songs are there before anyone types.
+**With a theme** the heading says it: "Pick 5 songs from the 90s", "Pick 5 songs by ABBA", "Pick 5 movie songs". With years, songs from other years stay in the results, dimmed and last, with their year in sight, so nobody thinks the search is broken. A tap on one looks its year up once more, because remasters can have the wrong one, and then either picks it or says "Only the 90s" beside the count. With an artist, all their songs are there before anyone types.
 
 ### Joining after the start
 

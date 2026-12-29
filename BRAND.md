@@ -76,7 +76,7 @@ Always written **Bopify**, with one capital letter. It was called Bop Bucket unt
 
 - **Works without a big screen.** A phone and a speaker are enough, because every player sees the whole game on their own phone.
 - **With or without points.** With points, everyone taps an answer on their phone and the game counts. This part is marked as beta. Without points, people just shout.
-- **Themes.** The host can limit the songs to a category such as movies or Disney, to certain years, to one artist, or to a theme in their own words.
+- **Themes.** The host can limit the songs to a category such as movies or Disney, to certain years, or to one artist.
 - **Help with picking.** Players search for any song in Apple's catalog, or browse categories such as party, 80s or Icelandic.
 - **Game length.** The host sees how long a game will take and can shorten it. Friends can still join after the start.
 - **Private by design.** No accounts and no cookies. Names, photos and who dropped what are never recorded by the game's own statistics.
