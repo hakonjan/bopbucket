@@ -210,7 +210,7 @@ Yellow, blue, purple, green and pink are the five colors of a printed Hitster bi
 
 **The Ink On Color Rule.** Text on a card color, on cream or on a panel is always ink. Cream or white text on a card color fails contrast.
 
-**The One Loud Thing Rule.** One card color per view. Two exceptions: the fan on the start screen (yellow front, green back), and the two lists of all the colors: in How it works, and What to guess on the create screen. In ads, both cards of the fan have the same color.
+**The One Loud Thing Rule.** One card color per view. Three exceptions: the fan on the start screen (yellow front, green back), the pile before the first song, and the two lists of all the colors: in How it works, and What to guess on the create screen. In ads, both cards of the fan have the same color.
 
 ## Typography
 
@@ -249,10 +249,11 @@ One question per screen, and one clear next step, always at the bottom on a phon
 
 ## Elevation & Depth
 
-Flat. Depth comes from the dark room against solid cards, not from effects. There are only two shadows:
+Flat. Depth comes from the dark room against solid cards, not from effects. There are only three shadows:
 
 - **Lifted card** (`box-shadow:0 12px 40px #12030d99`): only tilted cards that lie on the wall.
 - **Note** (`box-shadow:0 12px 34px #12030d80`): onboarding notes.
+- **Pile card** (`#12030d66`, sized with the card): the small cards in the pile before the first song, so cards of the same color stay apart.
 
 Behind a dialog the screen is dimmed with `#12030dcc`. Straight cards, buttons and panels have no shadow. Never add blur, inner shadows or colored glow.
 
@@ -298,7 +299,7 @@ A circle in ink with five thin groove rings, two soft light wedges, and a cream 
 
 The wait has a job: **suspense**. People should suspect each other before the first song plays. The same orange card is on the host's big screen and on the phone of every player who is in.
 
-- **The pile:** one small face-down card per song (ink, lift or line color, with a mini record), tossed from the seat of whoever dropped it. More songs make the pile wider and fuller, up to 60 cards. The count pill says "14 songs".
+- **The pile:** one small face-down card per song, with a mini record and a small soft shadow, tossed from the seat of whoever dropped it. More songs make the pile wider and fuller, up to 60 cards. The count pill says "14 songs". The cards have the colors of the questions in this Bucket, in turn, so a Bucket that only asks for song and artist has a pink and purple pile. The order is fixed and never follows the real question of a song, which isn't picked yet.
 - **The seats:** a circle per person around the pile, with the photo, or the first letter of the name in cream on ink. Names are under them when there is room. Someone still choosing songs is at 45% opacity and named at the bottom: "Anna is picking songs". There are always at least five seats, and at most 16; the last one then says how many more there are.
 - **The headline** says "Leo is in" for 4 seconds. Otherwise it changes every 8 seconds, and takes turns: first something about this Bucket (a rumor or a question: "Somebody went back to the 60s" / "Two of you dropped the same song" / "Who's hiding a guilty pleasure?"), then a line that is the same in every Bucket. Those are party sayings ("They say the quiet one has the worst taste"), music facts, quotes, and what you can do on Apple Music, with Apple's box after the words. They are the list `LINES` in `index.html`.
 - **Facts and quotes** are about real people, so each one needs a source with the exact words, noted beside it in the code. No insults of groups, no swearing, nothing about illness, crime or private lives. If you can't find the source, leave it out. The one exception is the Ye line about the bee, which the owner asked for without a source. Never use them in ads.
