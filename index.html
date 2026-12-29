@@ -722,7 +722,8 @@ function hasLeft(p,j){j=+j||0;if(p in blocked&&j<=blocked[p])return;const e=crow
 Measured in two real games of 54 and 49 songs: 79 and 78 seconds from song to song. The cards turn by themselves now, which saves a few. The score card adds 8.
 bench holds the songs that were left out to make the game shorter. They are picked at random and nobody is told which, since that would say who dropped what */
 let bench={};
-const PACE=75,minsOf=(n,p=pts)=>n*(PACE+(p?8:0))/60;
+// seconds from one song to the next. With points: 43 in a real game. Without: 78 and 79 in two real games, but those cards waited for the host, and now they turn by themselves
+const PACE=70,PACEPTS=45,minsOf=(n,p=pts)=>n*(p?PACEPTS:PACE)/60;
 const rounded=m=>m<10?Math.max(1,Math.round(m)):Math.round(m/5)*5,hm=m=>{const h=Math.floor(m/60);return h?h+' h'+(m%60?' '+m%60+' min':''):m+' min'},lasts=m=>hm(rounded(m));
 const inPlay=()=>new Set(Object.values(songs).filter(s=>!bench[s.i]).map(key));
 const started=()=>!!cur||played.length>0;
@@ -1360,7 +1361,6 @@ $('createBack').onclick=()=>history.back();
 // everyone drops the same number of songs. What the host really chooses is how long the game takes, so that is what the screen shows
 const EACH=5,MOST=20;let wantEach=EACH;
 function pickEach(n){wantEach=Math.max(1,Math.min(MOST,n));$('eachN').textContent=wantEach;$('eachLess').disabled=wantEach===1;$('eachMore').disabled=wantEach===MOST}
-$('paceT').textContent='3 songs take 4 minutes'; // 79 and 78 seconds a song in two real games
 $('eachLess').onclick=()=>pickEach(wantEach-1);$('eachMore').onclick=()=>pickEach(wantEach+1);
 // what the host wants people to guess, and how many years off still counts
 // the list has its own order: the two about time are together, and the two long ones have a line of their own
@@ -1732,7 +1732,8 @@ const ruleOf=m=>(MODES.find(x=>x[0]===m)||MODES[0])[2],modeOk=m=>MODES.some(x=>x
 let pts=false,wantPts=true,rounds=[],round=null,albums={},stage='',stageAt=0,stageT=0,left5=0,my=room?load('guess:'+room,{}):{},endCard=null;
 const keepRounds=()=>pts&&save('rounds:'+room,rounds),scored=()=>pts&&around().some(e=>e.in);
 function loadPts(){pts=!!load('points:'+room,0);mode=modeOk(load('mode:'+room,''));rounds=load('rounds:'+room,[]);albums=load('albums:'+room,{});know=load('know:'+room,{id:{},cat:{}});usedArt={};my=load('guess:'+room,{});round=null;stage='';clearInterval(stageT);drawBoard()}
-function pickPts(on,focus){wantPts=on;$('modes').hidden=!on;[...$('ptsPick').children].forEach((b,i)=>{b.setAttribute('aria-checked',String(!i===on));b.tabIndex=!i===on?0:-1;if(focus&&!i===on)b.focus()});}
+// the same pace as PACE and PACEPTS, in whole numbers that are easy to picture
+function pickPts(on,focus){wantPts=on;$('paceT').textContent=on?'4 songs take 3 minutes':'5 songs take 6 minutes';$('modes').hidden=!on;[...$('ptsPick').children].forEach((b,i)=>{b.setAttribute('aria-checked',String(!i===on));b.tabIndex=!i===on?0:-1;if(focus&&!i===on)b.focus()});}
 [...$('ptsPick').children].forEach((b,i)=>b.onclick=()=>pickPts(!i));$('ptsPick').onkeydown=e=>{if(/^Arrow/.test(e.key)){e.preventDefault();pickPts(!wantPts,true)}};pickPts(true);
 function pickMode(m,focus){wantMode=m;$('modeP').textContent=ruleOf(m);[...$('modeK').children].forEach((b,i)=>{const on=MODES[i][0]===m;b.setAttribute('aria-checked',String(on));b.tabIndex=on?0:-1;if(focus&&on)b.focus()})}
 $('modeK').append(...MODES.map(([m,t])=>{const b=el('button',{type:'button',textContent:t,onclick:()=>pickMode(m)});b.setAttribute('role','radio');return b}));pickMode('classic');

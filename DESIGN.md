@@ -371,7 +371,7 @@ Often on the big screen while guests watch, so it also has to tell them what the
 - **No line under the name field.** The Privacy page says that the name is saved. The owner took that line out, don't put it back.
 - **Points or not** says who counts: "Shout it out, or keep track yourselves" against "Guess on your phone, and the game counts".
 - **"Better too many: you can shorten the game later."** stands in the same box, because a host can take songs away at Start but never add more.
-- **How long it takes** is one small line under "Songs per player": "3 songs take 4 minutes", from two real games (79 and 78 seconds per song). No table of lengths: the owner found it hard to read.
+- **How long it takes** is one small line under "Songs per player": "4 songs take 3 minutes" with points, "5 songs take 6 minutes" without. It changes with the points switch. No table of lengths: the owner found it hard to read.
 - **Theme** limits which songs can be dropped. It is called theme, never constraint, limit, filter or rule. One row, "Any song" from the start: Any song, Category, Years, Artist. Category has nine to tap: Movies, Disney, Pop, Rock, Hip-hop, R&B and soul, Dance, Country and Icelandic. Phones then only let songs from it be picked. Only the chosen one opens its fields. Years has the decades to tap and From and to for any other years, or a single one. Artist has to be tapped in the list, so the phones know exactly who is meant. No theme in the host's own words: nothing can check it, so the owner took it out. Buckets made with one before still show it.
 - **What a theme makes pointless goes dark** in What to guess and says why: "Always ABBA", "Always 1990s". Years off can't get so high that one guess is always right.
 - **What to guess is always open.** Each question is a strip in its card color with ink text and an ink tick. Taken out, the strip goes dark and only the edge of its box keeps the color, like a card turned over. Never a small dot of color on a purple row. No summary of what is chosen, the colors say it.
@@ -505,9 +505,9 @@ Picture: [design/categories.png](design/categories.png). Under the search while 
 
 ### How long the game takes
 
-Picture: [design/game-length.png](design/game-length.png). The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from two real games: 75 seconds per song, 83 with points. Under 10 minutes it is to the minute, above that to five. It always says "about".
+Picture: [design/game-length.png](design/game-length.png). The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from three real games: 45 seconds per song with points (a real game took 43), 70 without. The two games without points took 78 and 79, but before cards turned by themselves, so 70 is an estimate until there is a newer one. Under 10 minutes it is to the minute, above that to five. It always says "about".
 
-- **When choosing "Songs per player"** one line says "3 songs take 4 minutes". The real length comes at Start, when it is known how many are playing.
+- **When choosing "Songs per player"** one line says "4 songs take 3 minutes" with points, or "5 songs take 6 minutes" without. The real length comes at Start, when it is known how many are playing.
 - **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a field, "Too long? Set the minutes", with a minus and a plus that go 5 minutes at a time (1 in a short game). While the host types, the time and the songs per player change with it: "Now 7 or 8 songs per player. The 40 lowest ranked songs stay out."
 - **What stays out** is as even as possible: always one from whoever has the most, and of theirs the one they ranked lowest. Never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who dropped what.
 - **Every player's phone** says "7 or 8 songs each" under the Bucket's name.
