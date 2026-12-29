@@ -1,0 +1,17 @@
+/* The launch plan: the phase that is on now is lit like a task in progress, the rest is quiet */
+body.plan>:not(#planpage,#toast){display:none!important}
+#planpage{max-width:860px;margin:auto;padding:clamp(20px,3vw,36px) clamp(16px,4vw,40px) 64px}
+#planpage .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}#planpage h1{outline:0}
+#plantext section{padding:28px 0;border-top:2px solid var(--line)}
+#plantext .now{background:var(--well);border:0;border-radius:22px;box-shadow:inset 0 0 0 2px var(--yellow);padding:clamp(18px,3vw,28px);margin-bottom:28px}
+#plantext .now+section{border-top:0;padding-top:0}
+#plantext .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:14px}#plantext h2{text-wrap:balance}
+#plantext .tag{background:var(--yellow);color:var(--ink);border-radius:99px;padding:5px 12px;font-size:14px;font-weight:800;line-height:1.2}
+#plantext p{max-width:68ch;text-wrap:pretty}#plantext :is(p,ul,ol)+:is(p,ul,ol){margin-top:10px}#plantext h3{margin:22px 0 8px}
+#plantext :is(ul,ol){display:grid;gap:8px;padding-left:22px;max-width:68ch}#plantext ul{list-style:disc}#plantext ol{list-style:decimal}#plantext ::marker{color:var(--soft);font-weight:700}
+#plantext b{font-weight:800}
+.live{margin-top:20px}.live table{width:100%;border-collapse:collapse}
+.live :is(th,td){text-align:right;padding:12px 0 12px 16px;border-top:2px solid var(--line);font-variant-numeric:tabular-nums}
+.live :is(th,td):first-child{text-align:left;padding-left:0}.live thead th{border:0;font-size:15px;font-weight:600;color:var(--soft);padding-block:0 8px}
+.live tbody th{font-weight:700}.live td{font-weight:850;font-stretch:112%;font-size:24px;line-height:1.1}.live .no{font:600 16px/1.3 Archivo,system-ui,sans-serif;color:var(--soft)}
+.live table+p{margin-top:12px}
