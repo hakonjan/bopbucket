@@ -187,7 +187,7 @@ body.out>header,body.out>main{display:none}
  <div class="row"><button class="hot" type="submit">Save</button><button type="button" id="f-cancel">Cancel</button><button type="button" class="bare" id="f-top">Move to top</button><button type="button" class="bare" id="f-del">Delete</button></div>
 </form></dialog>
 <dialog id="gdlg" aria-labelledby="gt"><h2 id="gt" tabindex="-1" autofocus></h2><p class="soft" id="gsub"></p>
- <form id="gform"><label>Name<input id="g-name" maxlength="60" autocomplete="off" placeholder="No name saved"></label>
+ <form id="gform">
  <div class="seg" id="g-host" role="group" aria-label="Who hosted this game"></div>
  <div class="row"><button class="hot" type="submit">Save</button><button type="button" id="g-close">Close</button></div></form>
  <div id="gsaid"></div><h3>Times</h3><dl id="gtimes"></dl><h3>Songs</h3><p class="soft" id="gsmsg" role="status"></p><ol id="gsongs"></ol></dialog>
@@ -339,29 +339,29 @@ const small=g=>g.people<2||g.played<3,kindOf=g=>marks[g.id]||(g.over&&small(g)?'
 const HOSTS=[['me','I hosted'],['friends','Someone else'],['test','Just a test']],HOSTED={me:'You hosted',friends:'Someone else hosted',test:'Test'};
 const clock=t=>new Date(t*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),dayOf=t=>new Date(t*1000).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 const long=(a,b)=>{const m=Math.max(1,Math.round((b-a)/60));return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
-const titled=g=>notes[g.id]?.name||g.name||'',titleOf=g=>titled(g)||'Game without a name';
+// a game is called what its host called it, and nobody can change that here. Only a few old games, from before names were saved, have a name from game_marks
+const titled=g=>g.name||notes[g.id]?.name||'',titleOf=g=>titled(g)||'Game without a name';
 const factsOf=g=>[dayOf(g.start)+', '+clock(g.start),many(g.people,'player'),`${g.played} of ${many(g.songs,'song')}`,g.rounds.length>1?g.rounds.length+' rounds':'',g.rounds.length?long(g.start,g.last):''].filter(Boolean).join(', ');
 const hosts=(box,on,set)=>box.replaceChildren(...HOSTS.map(([v,n])=>{const b=el('button',{type:'button',textContent:n});b.setAttribute('aria-pressed',v===on);b.onclick=()=>{set(v);[...box.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};return b}));
-async function keep(g,hosted,name){const old=notes[g.id],v={...old};if(hosted)v.hosted=hosted;name=name.trim();if(name&&name!==g.name)v.name=name;else delete v.name;
+async function keep(g,hosted){const old=notes[g.id],v={...old};if(hosted)v.hosted=hosted;
   if(!await save(()=>markOf(g.id,v),readMarks))return false;
-  toast(old?.hosted?'Saved.':v.hosted?'Saved in the list of games.':'Name saved.',()=>save(()=>old?markOf(g.id,old):rest(one('game_marks',g.id),{method:'DELETE'}),readMarks));return true}
+  toast(old?.hosted?'Saved.':'Saved in the list of games.',()=>save(()=>old?markOf(g.id,old):rest(one('game_marks',g.id),{method:'DELETE'}),readMarks));return true}
 
 /* games that are over and that nobody has sorted yet. What is picked but not saved stays in drafts while the page refreshes */
 let marksIn=false;const drafts={};
 function inbox(){
-  const l=marksIn?games.filter(g=>g.over&&!kindOf(g)):[];$('inbox').hidden=!l.length;if($('inL').contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
+  const l=marksIn?games.filter(g=>g.over&&!kindOf(g)):[];$('inbox').hidden=!l.length;
   $('inT').textContent=l.length===1?'1 game is waiting for you':l.length+' games are waiting for you';
-  $('inL').replaceChildren(...l.map(g=>{const d=drafts[g.id]||={hosted:'',name:''},open=el('button',{type:'button',className:'open',textContent:titleOf(g)}),go=el('button',{type:'button',className:'hot',textContent:'Save',disabled:!d.hosted}),seg=el('div',{className:'seg'});
+  $('inL').replaceChildren(...l.map(g=>{const d=drafts[g.id]||={hosted:''},open=el('button',{type:'button',className:'open',textContent:titleOf(g)}),go=el('button',{type:'button',className:'hot',textContent:'Save',disabled:!d.hosted}),seg=el('div',{className:'seg'});
     open.onclick=()=>showGame(g);seg.setAttribute('role','group');seg.setAttribute('aria-label','Who hosted '+titleOf(g));hosts(seg,d.hosted,v=>{d.hosted=v;go.disabled=false});
-    go.onclick=async()=>{go.disabled=true;if(await keep(g,d.hosted,d.name||titled(g)))delete drafts[g.id];else go.disabled=false};
-    let name=null;if(!titled(g)){name=el('input',{value:d.name,maxLength:60,placeholder:'Give it a name, if you like',autocomplete:'off'});name.setAttribute('aria-label','Name of this game');name.oninput=()=>d.name=name.value;name.onblur=()=>setTimeout(inbox)}
-    return el('li',{},el('div',{},open,el('small',{textContent:factsOf(g)}),name),seg,go)}))}
+    go.onclick=async()=>{go.disabled=true;if(await keep(g,d.hosted))delete drafts[g.id];else go.disabled=false};
+    return el('li',{},el('div',{},open,el('small',{textContent:factsOf(g)})),seg,go)}))}
 
 /* one game, opened */
 let shownGame=null,hostPick='';const songsOf={};
 function showGame(g){
   shownGame=g;hostPick=drafts[g.id]?.hosted||kindOf(g);$('gt').textContent=titleOf(g);$('gsub').textContent=factsOf(g)+(g.own&&!titled(g)?'. The name had the host\'s own name in it, so it was not saved.':'');
-  $('g-name').value=drafts[g.id]?.name||titled(g);hosts($('g-host'),hostPick,v=>hostPick=v);
+  hosts($('g-host'),hostPick,v=>hostPick=v);
   const rows=[],row=(n,v,c='')=>rows.push(el('div',{className:c},el('dt',{textContent:n}),el('dd',{textContent:v})));
   if(g.created)row('Bucket created',clock(g.created));if(g.joined)row('First player in',clock(g.joined));
   for(const r of g.rounds){const next=g.again.find(x=>Number(x[0])===r.round+1);if(g.rounds.length>1)row('Round '+r.round,`${r.played} of ${many(r.songs,'song')}`,'rnd');
@@ -379,7 +379,7 @@ async function songs(g){if(!g.rounds.length){$('gsmsg').textContent='No song was
   $('gsongs').replaceChildren(...list.map(([round,n,at,song,artist,rev],i)=>{const o=!song&&Number(round)===1?old[n-1]:null;
     return el('li',{},el('span',{textContent:clock(at)}),el('p',{},el('b',{textContent:song||o?.t||'Song '+n}),(artist||o?.a)?' '+(artist||o.a):''),el('span',{textContent:rev==null?'':Math.round(rev)+' s'}))}))}
 $('g-close').onclick=()=>$('gdlg').close();$('gdlg').onclose=()=>{shownGame=null};
-$('gform').onsubmit=async e=>{e.preventDefault();const g=shownGame;if(!g)return;if(await keep(g,hostPick,$('g-name').value)){delete drafts[g.id];$('gdlg').close()}};
+$('gform').onsubmit=async e=>{e.preventDefault();const g=shownGame;if(!g)return;if(await keep(g,hostPick)){delete drafts[g.id];$('gdlg').close()}};
 function sums(from,to){const inside=s=>s*1000>=from&&s*1000<to,g=games.filter(x=>inside(x.start)&&counts(x)),h=data[1].filter(x=>inside(x[0])),add=(l,i)=>l.reduce((n,x)=>n+Number(x[i]),0);
   return{games:g.length,players:add(g,'people'),songs:add(g,'played'),visits:add(h,1),start:add(h,1)-add(h,2),buckets:add(h,3)}}
 function numbers(){
