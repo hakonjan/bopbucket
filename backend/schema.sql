@@ -133,20 +133,48 @@ select jsonb_build_array(
     from public.events where bucket = game and event in ('song_played', 'card_revealed') group by 1, 2 having count(*) filter (where event = 'song_played') > 0) s), '[]'))
 $$;
 
--- The hello to beta testers: gives a new host the next number, and the phone number from settings (key beta_sms), which must not be in this public file.
--- With counts = false it only looks. More than 200 in an hour are not counted.
-create table private.beta_hosts (n integer generated always as identity primary key, at timestamptz not null default now());
-alter table private.beta_hosts enable row level security;
-revoke all on private.beta_hosts from public, anon, authenticated;
-create function public.beta_host(counts boolean) returns jsonb language plpgsql security definer set search_path = '' as $$
-declare num integer;
+-- Beta testers: hosts in Iceland who played, and the name, email and phone some of them left to get the game for free later.
+-- n is given when the first game is really played, so opening the game costs no number. id is random and made on the host's device. No Bucket is noted here.
+-- Only the owner, signed in, can read it. The game can only write, through the two functions below.
+create table public.beta_testers (
+  id uuid primary key,
+  n integer unique,
+  name text check (length(name) between 1 and 80),
+  email text check (length(email) between 5 and 120),
+  phone text check (phone ~ '^\+[0-9]{7,15}$'),
+  at timestamptz not null default now(),
+  played timestamptz
+);
+alter table public.beta_testers enable row level security;
+revoke all on public.beta_testers from anon, authenticated;
+grant select on public.beta_testers to authenticated;
+create policy owner on public.beta_testers for select to authenticated using ((select private.is_admin()));
+
+-- The next number in line, and the phone number from settings (key beta_sms), which must not be in this public file. It only looks. "counts" is from the first version and does nothing.
+create function public.beta_host(counts boolean) returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object('n', (select coalesce(max(n), 0) + 1 from public.beta_testers), 'sms', (select value from public.settings where key = 'beta_sms'))
+$$;
+-- Saves what a host typed. Sent again it replaces the old answer, and with an empty name it takes the answer back.
+create function public.beta_join(tester uuid, name text, email text, phone text) returns void language plpgsql security definer set search_path = '' as $$
+#variable_conflict use_column
 begin
-  if counts and (select count(*) from private.beta_hosts where at > now() - interval '1 hour') < 200 then
-    insert into private.beta_hosts default values returning n into num;
-  else
-    select coalesce(max(n), 0) + 1 into num from private.beta_hosts;
+  if trim(coalesce(beta_join.name, '')) = '' then
+    update public.beta_testers t set name = null, email = null, phone = null where t.id = tester;
+    return;
   end if;
-  return jsonb_build_object('n', num, 'sms', (select value from public.settings where key = 'beta_sms'));
+  if not exists (select 1 from public.beta_testers t where t.id = tester) and (select count(*) from public.beta_testers t where t.at > now() - interval '1 hour') >= 200 then
+    raise exception 'too many';
+  end if;
+  insert into public.beta_testers as t (id, name, email, phone) values (tester, trim(beta_join.name), trim(beta_join.email), beta_join.phone)
+  on conflict (id) do update set name = excluded.name, email = excluded.email, phone = excluded.phone;
+end $$;
+-- The game calls this once per device, at the third song of a game with two people or more. One at a time, so no number is given twice.
+create function public.beta_played(tester uuid) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform pg_advisory_xact_lock(7102);
+  if (select count(*) from public.beta_testers t where t.played > now() - interval '1 hour') >= 200 then raise exception 'too many'; end if;
+  insert into public.beta_testers as t (id, n, played) values (tester, (select coalesce(max(b.n), 0) + 1 from public.beta_testers b), now())
+  on conflict (id) do update set n = excluded.n, played = excluded.played where t.n is null;
 end $$;
 
 grant usage on schema private to authenticated;
@@ -156,5 +184,5 @@ grant execute on function private.is_admin(), private.num(text), private.secs(ti
 revoke execute on function public.overview(), public.game_songs(text), public.log_events(jsonb) from public, anon, authenticated;
 grant execute on function public.overview(), public.game_songs(text) to authenticated;
 grant execute on function public.log_events(jsonb) to anon, authenticated;
-revoke execute on function public.beta_host(boolean) from public;
-grant execute on function public.beta_host(boolean) to anon, authenticated;
+revoke execute on function public.beta_host(boolean), public.beta_join(uuid, text, text, text), public.beta_played(uuid) from public;
+grant execute on function public.beta_host(boolean), public.beta_join(uuid, text, text, text), public.beta_played(uuid) to anon, authenticated;
