@@ -75,8 +75,8 @@ Always written **Bopify**, with one capital letter. It was called Bop Bucket unt
 ### What it can do
 
 - **Works without a big screen.** A phone and a speaker are enough, because every player sees the whole game on their own phone.
-- **With or without points.** With points, everyone taps an answer on their phone and the game counts. This part is marked as beta. Without points, people just shout.
-- **Themes.** The host can limit the songs to a category such as movies or Disney, to certain years, or to one artist.
+- **With or without points.** With points, everyone taps an answer on their phone and the game counts. A right answer gives up to 1000 points, more the faster it is. This part is marked as beta. Without points, people just shout.
+- **Themes.** The host can limit the songs to a category such as movies or kids, to certain years, or to one artist.
 - **Help with picking.** Players search for any song in Apple's catalog, or browse categories such as party, 80s or Icelandic.
 - **A link to every song.** The revealed side of each card has Apple's own "Listen on Apple Music" badge, which opens that song. It is nowhere else in the game, and Apple is not a partner.
 - **Game length.** The host sees how long a game will take and can shorten it. Friends can still join after the start.
