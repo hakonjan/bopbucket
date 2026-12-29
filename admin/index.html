@@ -151,7 +151,7 @@ body.out>header,body.out>main{display:none}
  <label>Email<input id="n-mail" type="email" autocomplete="username" readonly></label>
  <label>New password<input id="n-pass" type="password" autocomplete="new-password" minlength="8" required></label>
  <button class="hot" type="submit">Save and open the admin</button><p class="msg" id="n-msg" role="status" hidden></p></form>
-<header><span class="disc" aria-hidden="true"></span><div><h1>Bopify admin</h1><p class="soft"><span id="glance">Loading tasks</span> <a href="#feedback">What players say</a> <a href="#numbers">See the numbers</a></p></div><a class="btn" href="test/">Test the game</a><a class="btn" id="brand" href="#brand">Brand book</a><button class="hot" id="add">Add task</button></header>
+<header><span class="disc" aria-hidden="true"></span><div><h1>Bopify admin</h1><p class="soft"><span id="glance">Loading tasks</span> <a href="#feedback">What players say</a> <a href="#numbers">See the numbers</a></p></div><a class="btn" href="test/">Test the game</a><a class="btn" id="plan" href="#plan">Launch plan</a><a class="btn" id="brand" href="#brand">Brand book</a><button class="hot" id="add">Add task</button></header>
 <main>
 <p class="msg" id="dbmsg" role="status" hidden></p>
 <section id="inbox" aria-labelledby="inT" hidden><h2 id="inT"></h2><p>Say who hosted, then save. Saved games move to the list of games.</p><ul id="inL"></ul></section>
@@ -428,21 +428,26 @@ async function getNumbers(){
 $('refresh').onclick=()=>fetchNumbers();
 
 /* ---- start ---- */
-// #brand opens the brand book (brand.js), made fresh each time
-let book=null;const setting={};
-async function brandBook(){if(location.hash!=='#brand'||!me){book?.close();return}
-  try{book=await import('./brand.js')}catch{toast('The brand book could not be loaded. Try again.');history.replaceState(null,'',location.pathname);return}
-  if(location.hash!=='#brand'||!me)return;
-  book.open({settings:async()=>{await readSettings();return setting},ready:async()=>{if(!marksIn)await readMarks();if(!data)await fetchNumbers()},
-    numbers:()=>{if(!data||!marksIn)return null;const l=data[3].filter(f=>f[1]==='feedback_rating'&&!(gameOf(f[6])&&isTest(gameOf(f[6])))),n=k=>l.filter(f=>f[3]===k).length;return{...sums(-1,Date.now()+DAY),ratings:{loved:n('loved it'),ok:n('ok'),no:n('not for me')}}},
-    back:()=>{book.close();history.replaceState(null,'',location.pathname);$('brand').focus()}})}
-addEventListener('hashchange',brandBook);
+// #brand opens the brand book (brand.js) and #plan the launch plan (plan.js), made fresh each time
+let book=null;const setting={},VIEWS={'#brand':['./brand.js','The brand book'],'#plan':['./plan.js','The launch plan']};
+async function openView(){const at=location.hash,view=me&&VIEWS[at];if(!view){book?.close();book=null;return}
+  let v;try{v=await import(view[0])}catch{if(location.hash===at){toast(view[1]+' could not be loaded. Try again.');history.replaceState(null,'',location.pathname);book?.close();book=null}return}
+  if(location.hash!==at||!me)return;
+  if(book!==v)book?.close();book=v;
+  v.open({settings:async()=>{await readSettings();return setting},ready:async()=>{if(!marksIn)await readMarks();if(!data)await fetchNumbers()},numbers:at==='#plan'?planNumbers:bookNumbers,
+    back:()=>{v.close();book=null;history.replaceState(null,'',location.pathname);$(at.slice(1)).focus()}})}
+function bookNumbers(){if(!data||!marksIn)return null;const l=data[3].filter(f=>f[1]==='feedback_rating'&&!(gameOf(f[6])&&isTest(gameOf(f[6])))),n=k=>l.filter(f=>f[3]===k).length;return{...sums(-1,Date.now()+DAY),ratings:{loved:n('loved it'),ok:n('ok'),no:n('not for me')}}}
+// a Bucket is completed when every song in one of its rounds was played. Only the owner's mark says that someone else hosted
+function planNumbers(){if(!data||!marksIn)return null;
+  const of=l=>({games:l.length,done:l.filter(g=>g.rounds.some(r=>r.played>=r.songs)).length,players:l.length?l.reduce((n,g)=>n+g.people,0)/l.length:0}),real=games.filter(counts);
+  return{all:of(real),others:of(real.filter(g=>marks[g.id]==='friends')),waiting:games.filter(g=>g.over&&!kindOf(g)).length}}
+addEventListener('hashchange',openView);
 async function readSettings(){for(const x of await rest('settings?select=*'))setting[x.key]=x.value}
-function signedOut(){keepMe(null);book?.close();document.body.classList.add('out');if($('dlg').open)$('dlg').close();if($('gdlg').open)$('gdlg').close();tasks=[];loaded=false;data=null;games=[];marks={};notes={};marksIn=false;$('login').hidden=false}
+function signedOut(){keepMe(null);book?.close();book=null;document.body.classList.add('out');if($('dlg').open)$('dlg').close();if($('gdlg').open)$('gdlg').close();tasks=[];loaded=false;data=null;games=[];marks={};notes={};marksIn=false;$('login').hidden=false}
 async function readAll(){try{await Promise.all([readTasks(),readMarks()]);$('dbmsg').hidden=true}catch(e){if(me){$('dbmsg').hidden=false;$('dbmsg').textContent='The tasks could not be loaded. This page keeps trying.'}}}
 async function start(){$('login').hidden=true;document.body.classList.remove('out');board();numbers();fromLink();
   try{await readSettings();PROJECT=setting.project||'';OWNER=setting.owner||''}catch{}
-  if(!me)return;brandBook();await readAll();fetchNumbers()}
+  if(!me)return;openView();await readAll();fetchNumbers()}
 $('login').onsubmit=async e=>{e.preventDefault();const b=$('login').querySelector('button');b.disabled=true;$('l-msg').hidden=true;
   try{await auth('password',{email:$('l-mail').value.trim(),password:$('l-pass').value});$('l-pass').value='';start()}
   catch(x){$('l-msg').hidden=false;$('l-msg').textContent=x?.code==='login'?'Wrong email or password.':'Could not reach the server. Try again.'}b.disabled=false};
