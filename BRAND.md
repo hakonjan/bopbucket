@@ -58,7 +58,7 @@ A neon nightclub, a Spotify or Kahoot copy, a children's quiz, a startup landing
 
 Always written **Bopify**, with one capital letter. It was called Bop Bucket until 28 December 2026, so older pictures and links may still say that. The shared pile of songs is called the **Bucket**, and people **drop** songs into it.
 
-On the start screen the name has a second word: **Bopify Party**, with "Party" on a small tilted orange card beside the name. It says at first glance what the game is for. Use it where people meet the game for the first time, and plain **Bopify** everywhere else.
+On the start screen the name has a second word: **Bopify Party**, with "Party" written across the end of the name in orange brush lettering, by hand and a little messy. It writes itself when the page opens. It says at first glance what the game is for. Use it where people meet the game for the first time, and plain **Bopify** everywhere else.
 
 ## The game
 
@@ -137,7 +137,7 @@ Text on a card color, on cream or on light purple is always ink. Text on the roo
 
 {{logo}}
 
-There is no separate logo. The name is written in the heading type, on one line. The icon is a round purple record. Never tilt, recolor or outline it. In "Bopify Party" only the card with "Party" is tilted. Never make the name look like Spotify's: no green name, no sound waves in a circle.
+There is no separate logo. The name is written in the heading type, on one line. The icon is a round purple record. Never tilt, recolor or outline it. In "Bopify Party" only the handwritten "Party" is tilted. Never make the name look like Spotify's: no green name, no sound waves in a circle.
 
 ### Rules
 
