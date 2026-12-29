@@ -82,6 +82,12 @@ header>.disc{width:52px}header>div{flex:1 1 260px}header p{margin-top:4px}
 @media(hover:hover){#says .from:hover{text-decoration-thickness:3px}}
 #gsaid li{padding:10px 0;border-top:2px solid var(--lift)}#gsaid ul{margin-top:10px}#gsaid p{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}#gsaid p.soft{font-weight:500}
 
+/* beta testers */
+#testers{padding-top:clamp(40px,6vw,72px)}#teL{margin-top:12px;max-width:820px}
+#teL li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:14px 0;border-top:2px solid var(--lift)}
+#teL b{font-weight:750;font-size:17px;overflow-wrap:anywhere}#teL i{font-style:normal;font-weight:850;font-variant-numeric:tabular-nums}#teL small{font-size:15px;color:var(--soft)}
+#teL p{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:0 18px}#teL a{color:inherit;display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere;text-underline-offset:4px}
+
 /* numbers */
 #numbers{padding-block:clamp(40px,6vw,72px) 56px}
 .head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
@@ -160,6 +166,10 @@ body.out>header,body.out>main{display:none}
 <section id="feedback">
  <div class="head"><h2>What players say</h2><p class="soft" id="fsum"></p></div>
  <ul id="says"></ul>
+</section>
+<section id="testers" aria-labelledby="teT" hidden>
+ <div class="head"><h2 id="teT">Beta testers</h2><p class="soft" id="teS"></p></div>
+ <ul id="teL"></ul>
 </section>
 <section id="numbers">
  <div class="head"><h2>How the game is doing</h2><div class="seg" id="range" role="group" aria-label="Period"></div></div>
@@ -420,7 +430,13 @@ function glance(){
   if(loaded||w)$('glance').textContent=[loaded?`In progress: ${mine} of yours, ${its} of Claude's.`:'',w?`${many(w.games,'game')} and ${many(w.players,'player')} in the last 7 days.`:''].filter(Boolean).join(' ');
 }
 let busy=null;const fetchNumbers=()=>busy??=getNumbers().finally(()=>busy=null);
+// hosts in Iceland who left their name, and the number each got when their first game was played (backend/schema.sql, beta_testers)
+async function readTesters(){let l;try{l=await rest('beta_testers?select=*&order=at.desc')}catch{return}
+  const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),known=l.filter(t=>t.name),n=l.filter(t=>t.n).length;$('testers').hidden=!l.length;
+  $('teS').textContent=`${many(n,'host')} played. ${known.length} left a name.`;
+  $('teL').replaceChildren(...known.map(t=>el('li',{},el('i',{textContent:t.n||'–'}),el('b',{textContent:t.name}),el('small',{textContent:t.played?'Played '+day(t.played):'Not played yet'}),el('p',{},el('a',{href:'mailto:'+encodeURIComponent(t.email).replace('%40','@'),textContent:t.email}),el('a',{href:'tel:'+t.phone,textContent:t.phone.replace(/^\+354(\d{3})(\d{4})$/,'$1 $2')})))))}
 async function getNumbers(){
+  readTesters();
   $('refresh').textContent='Refreshing';
   try{data=await rest('rpc/overview',{method:'POST',body:{}});storedAt=Date.now();$('nummsg').hidden=true;numbers()}
   catch(e){$('nummsg').hidden=false;$('nummsg').textContent='The numbers could not be loaded just now.'+(data?' These are from '+ago(storedAt)+'.':'')}
@@ -443,7 +459,7 @@ function planNumbers(){if(!data||!marksIn)return null;
   return{all:of(real),others:of(real.filter(g=>marks[g.id]==='friends')),waiting:games.filter(g=>g.over&&!kindOf(g)).length}}
 addEventListener('hashchange',openView);
 async function readSettings(){for(const x of await rest('settings?select=*'))setting[x.key]=x.value}
-function signedOut(){keepMe(null);book?.close();book=null;document.body.classList.add('out');if($('dlg').open)$('dlg').close();if($('gdlg').open)$('gdlg').close();tasks=[];loaded=false;data=null;games=[];marks={};notes={};marksIn=false;$('login').hidden=false}
+function signedOut(){keepMe(null);book?.close();book=null;document.body.classList.add('out');if($('dlg').open)$('dlg').close();if($('gdlg').open)$('gdlg').close();tasks=[];$('testers').hidden=true;$('teL').replaceChildren();loaded=false;data=null;games=[];marks={};notes={};marksIn=false;$('login').hidden=false}
 async function readAll(){try{await Promise.all([readTasks(),readMarks()]);$('dbmsg').hidden=true}catch(e){if(me){$('dbmsg').hidden=false;$('dbmsg').textContent='The tasks could not be loaded. This page keeps trying.'}}}
 async function start(){$('login').hidden=true;document.body.classList.remove('out');board();numbers();fromLink();
   try{await readSettings();PROJECT=setting.project||'';OWNER=setting.owner||''}catch{}
