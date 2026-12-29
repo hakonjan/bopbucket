@@ -87,6 +87,7 @@ header>.disc{width:52px}header>div{flex:1 1 260px}header p{margin-top:4px}
 #teL li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:14px 0;border-top:2px solid var(--lift)}
 #teL b{font-weight:750;font-size:17px;overflow-wrap:anywhere}#teL i{font-style:normal;font-weight:850;font-variant-numeric:tabular-nums}#teL small{font-size:15px;color:var(--soft)}
 #teL p{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:0 18px}#teL a{color:inherit;display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere;text-underline-offset:4px}
+#teL details{grid-column:2/-1}#teL summary{cursor:pointer;min-height:44px;display:list-item;line-height:44px;font-weight:700}#teL summary:focus-visible{outline:3px solid var(--cream);outline-offset:3px;border-radius:8px}#teL dl{display:grid;gap:2px;padding-bottom:6px}#teL dt{font-size:15px;color:var(--soft)}#teL dd{margin:0 0 10px;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
 
 /* numbers */
 #numbers{padding-block:clamp(40px,6vw,72px) 56px}
@@ -432,9 +433,12 @@ function glance(){
 let busy=null;const fetchNumbers=()=>busy??=getNumbers().finally(()=>busy=null);
 // hosts in Iceland who left their name, and the number each got when their first game was played (backend/schema.sql, beta_testers)
 async function readTesters(){let l;try{l=await rest('beta_testers?select=*&order=at.desc')}catch{return}
-  const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),known=l.filter(t=>t.name),n=l.filter(t=>t.n).length;$('testers').hidden=!l.length;
-  $('teS').textContent=`${many(n,'host')} played. ${known.length} left a name.`;
-  $('teL').replaceChildren(...known.map(t=>el('li',{},el('i',{textContent:t.n||'–'}),el('b',{textContent:t.name}),el('small',{textContent:t.played?'Played '+day(t.played):'Not played yet'}),el('p',{},el('a',{href:'mailto:'+encodeURIComponent(t.email).replace('%40','@'),textContent:t.email}),el('a',{href:'tel:'+t.phone,textContent:t.phone.replace(/^\+354(\d{3})(\d{4})$/,'$1 $2')})))))}
+  const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),known=l.filter(t=>t.name||t.answers),n=l.filter(t=>t.n).length;$('testers').hidden=!l.length;
+  $('teS').textContent=`${many(n,'host')} played. ${l.filter(t=>t.name).length} left a name. ${l.filter(t=>t.answers).length} answered.`;
+  $('teL').replaceChildren(...known.map(t=>el('li',{},el('i',{textContent:t.n||'–'}),el('b',{textContent:t.name||'No name'}),el('small',{textContent:t.played?'Played '+day(t.played):'Not played yet'}),t.name&&el('p',{},el('a',{href:'mailto:'+encodeURIComponent(t.email).replace('%40','@'),textContent:t.email}),el('a',{href:'tel:'+t.phone,textContent:t.phone.replace(/^\+354(\d{3})(\d{4})$/,'$1 $2')})),t.answers&&said2(t))))}
+// their answers after the first game, in the order they were asked. A list that was open stays open when the numbers are read again
+const SAID={fun:'Was it fun',funwhy:'About that',who:'Played with',where:'Where',best:'Best part',again:'Play again',tech:'Technical trouble',better:'Could be better',money:'Would pay',other:'Anything else'},openT=new Set;
+function said2(t){const d=el('details',{open:openT.has(t.id)},el('summary',{textContent:'How it went'}),el('dl',{},...Object.entries(SAID).filter(([k])=>t.answers[k]).flatMap(([k,q])=>[el('dt',{textContent:q}),el('dd',{textContent:t.answers[k]})])));d.ontoggle=()=>d.open?openT.add(t.id):openT.delete(t.id);return d}
 async function getNumbers(){
   readTesters();
   $('refresh').textContent='Refreshing';

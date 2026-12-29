@@ -143,7 +143,9 @@ create table public.beta_testers (
   email text check (length(email) between 5 and 120),
   phone text check (phone ~ '^\+[0-9]{7,15}$'),
   at timestamptz not null default now(),
-  played timestamptz
+  played timestamptz,
+  answers jsonb check (answers is null or jsonb_typeof(answers) = 'object'),
+  answered timestamptz
 );
 alter table public.beta_testers enable row level security;
 revoke all on public.beta_testers from anon, authenticated;
@@ -177,6 +179,21 @@ begin
   on conflict (id) do update set n = excluded.n, played = excluded.played where t.n is null;
 end $$;
 
+-- The number a device got.
+create function public.beta_number(tester uuid) returns integer language sql stable security definer set search_path = '' as $$
+  select t.n from public.beta_testers t where t.id = tester
+$$;
+-- What a host said after the first game. The game sends all answers each time. Only a host who has played can answer.
+create function public.beta_answer(tester uuid, answers jsonb) returns void language plpgsql security definer set search_path = '' as $$
+#variable_conflict use_column
+begin
+  if jsonb_typeof(beta_answer.answers) is distinct from 'object' then raise exception 'bad answers'; end if;
+  update public.beta_testers t set answered = now(), answers = (
+    select coalesce(jsonb_object_agg(e.key, left(e.value, 2000)), '{}') from jsonb_each_text(beta_answer.answers) e
+    where e.key in ('fun', 'funwhy', 'who', 'where', 'best', 'again', 'tech', 'better', 'money', 'other') and e.value <> '')
+  where t.id = tester and t.n is not null;
+end $$;
+
 grant usage on schema private to authenticated;
 revoke all on private.admins from anon, authenticated;
 revoke execute on all functions in schema private from public;
@@ -184,5 +201,5 @@ grant execute on function private.is_admin(), private.num(text), private.secs(ti
 revoke execute on function public.overview(), public.game_songs(text), public.log_events(jsonb) from public, anon, authenticated;
 grant execute on function public.overview(), public.game_songs(text) to authenticated;
 grant execute on function public.log_events(jsonb) to anon, authenticated;
-revoke execute on function public.beta_host(boolean), public.beta_join(uuid, text, text, text), public.beta_played(uuid) from public;
-grant execute on function public.beta_host(boolean), public.beta_join(uuid, text, text, text), public.beta_played(uuid) to anon, authenticated;
+revoke execute on function public.beta_host(boolean), public.beta_join(uuid, text, text, text), public.beta_played(uuid), public.beta_number(uuid), public.beta_answer(uuid, jsonb) from public;
+grant execute on function public.beta_host(boolean), public.beta_join(uuid, text, text, text), public.beta_played(uuid), public.beta_number(uuid), public.beta_answer(uuid, jsonb) to anon, authenticated;
