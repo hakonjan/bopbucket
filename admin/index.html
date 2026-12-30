@@ -74,7 +74,7 @@ header>.disc{width:52px}header>div{flex:1 1 260px}header p{margin-top:4px}
 
 /* feedback */
 #feedback{padding-top:clamp(40px,6vw,72px)}
-#says{margin-top:12px;max-width:820px}#says li{padding:14px 0;border-top:2px solid var(--lift)}
+#linkS span{display:block}#says{margin-top:12px;max-width:820px}#says li{padding:14px 0;border-top:2px solid var(--lift)}
 #says p{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600;font-size:17px}#says p+p{font-weight:500;margin-top:4px}
 #says button,#gsaid button{margin-top:6px}
 #says .from{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
@@ -329,12 +329,13 @@ const who=f=>[f[4]==='host'?'Host':f[4]==='guest'?'Player':'Visitor',f[5],said1(
 let noSongs=new Map;const gameOf=id=>id?games.find(g=>g.id===id)||noSongs.get(id):null;
 const when=(f,g)=>f[8]?'sent after leaving':!g.rounds.length||f[0]<g.start?'before the first song':g.over&&f[0]>=g.last?'at the end':'during the game';
 const arrow='<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-// "Would you play again?" at the end of a game: how many of those who saw it copied the link, and how fast. Tests are left out, like above
+// "Would you play again?" and "Get free access", which guests get at the end of a game: how many of those who saw them copied the link, and how fast. Tests are left out, like above
 let linkE=[];
 async function readLink(){try{linkE=await rest('events?select=event,bucket,props&event=in.(again_shown,link_copied,again_closed)&order=at.desc&limit=1000')}catch{return}linkSays()}
-function linkSays(){const C=new Map;for(const{event,bucket,props:p}of linkE){const g=gameOf(bucket);if(!p?.card||g&&isTest(g))continue;const c=C.get(p.card)||C.set(p.card,{}).get(p.card);if(event==='again_shown')c.role=p.role;else if(event==='link_copied')c.copy=Math.min(c.copy??1/0,+p.seconds||0);else c.shut=+p.seconds||0}
-  const l=[...C.values()].filter(c=>c.role),half=a=>{a.sort((x,y)=>x-y);const n=a.length,m=n>>1;return Math.round(n%2?a[m]:(a[m-1]+a[m])/2)},cp=l.filter(c=>c.copy!=null),no=l.filter(c=>c.copy==null&&c.shut!=null),of=r=>{const a=l.filter(c=>c.role===r);return a.filter(c=>c.copy!=null).length+' of '+many(a.length,r==='host'?'host':'player')};
-  $('linkS').hidden=!l.length;$('linkS').textContent=l.length?[`Would you play again? ${cp.length} of ${l.length} copied the link (${Math.round(100*cp.length/l.length)}%): ${of('host')} and ${of('guest')}.`,cp.length&&`Half of them copied within ${many(half(cp.map(c=>c.copy)),'second')}.`,no.length&&`Half of those who closed it without copying did so within ${many(half(no.map(c=>c.shut)),'second')}.`].filter(Boolean).join(' '):''}
+function linkSays(){const C=new Map;for(const{event,bucket,props:p}of linkE){const g=gameOf(bucket);if(!p?.card||g&&isTest(g))continue;const c=C.get(p.card)||C.set(p.card,{}).get(p.card);c.about=p.about||'play again';if(event==='again_shown')c.seen=p.role==='guest';else if(event==='link_copied')c.copy=Math.min(c.copy??1/0,+p.seconds||0);else c.shut=+p.seconds||0}
+  const half=a=>{a.sort((x,y)=>x-y);const n=a.length,m=n>>1;return Math.round(n%2?a[m]:(a[m-1]+a[m])/2)},all=[...C.values()].filter(c=>c.seen);
+  $('linkS').replaceChildren(...[['play again','Would you play again?'],['free access','Get free access:']].flatMap(([k,t])=>{const l=all.filter(c=>c.about===k),cp=l.filter(c=>c.copy!=null),no=l.filter(c=>c.copy==null&&c.shut!=null);
+    return l.length?[el('span',{textContent:[`${t} ${cp.length} of ${many(l.length,'guest')} copied the link (${Math.round(100*cp.length/l.length)}%).`,cp.length&&`Half of them copied within ${many(half(cp.map(c=>c.copy)),'second')}.`,no.length&&`Half of those who closed it without copying did so within ${many(half(no.map(c=>c.shut)),'second')}.`].filter(Boolean).join(' ')})]:[]}));$('linkS').hidden=!$('linkS').firstChild}
 function says(){linkSays();const l=data?.[3]||[],w=l.filter(said1),r=l.filter(f=>f[1]==='feedback_rating'&&!(gameOf(f[6])&&isTest(gameOf(f[6])))),n=k=>r.filter(f=>f[3]===k).length;
   $('fsum').textContent=r.length?`${n('loved it')} loved it, ${n('ok')} said OK, ${n('not for me')} said not for me.`:'';
   const cut=allSays?w:w.slice(0,8);

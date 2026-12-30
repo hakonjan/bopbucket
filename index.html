@@ -569,7 +569,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 <dialog id="rate" aria-labelledby="rateT"><p id="rateOk" role="status" hidden>Got it, thank you!</p><h2 tabindex="-1" id="rateT"></h2><button class="icon" id="rateX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button>
   <div id="rateA"><button data-rate="loved it"><svg class="i"><use href="#glad-i"/></svg>Loved it</button><button data-rate="ok"><svg class="i"><use href="#ok-i"/></svg>It was OK</button><button data-rate="not for me"><svg class="i"><use href="#sad-i"/></svg>Not for me</button></div>
   <form id="rateF"><div id="rateP" role="group" aria-labelledby="rateT"></div><textarea id="rateText" rows="2" maxlength="1000" aria-label="In your own words" placeholder="Or in your own words"></textarea><p class="note">It goes to the person who makes the game. Leave out names and anything private.</p><p class="msg" id="rateM" role="status" hidden></p><button class="hot" id="rateGo">Send</button></form>
-  <div id="rateD"><p>Save the link for your next pre-⁠game, board game night, or dinner party so you can easily find it again.</p><button class="hot" id="rateL"><svg class="i"><use href="#link-i"/></svg><span aria-live="polite">Copy link</span></button><p class="msg" id="rateU" role="status" hidden></p><div class="pair"><button id="rateS">Share your card</button><button id="rateC">Done</button></div></div></dialog>
+  <div id="rateD"><p></p><button class="hot" id="rateL"><svg class="i"><use href="#link-i"/></svg><span aria-live="polite">Copy link</span></button><p class="msg" id="rateU" role="status" hidden></p><div class="pair"><button id="rateS">Share your card</button><button id="rateC">Done</button></div></div></dialog>
 <dialog id="shareD" aria-label="Your card to share"><button class="icon" id="shareX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button><img id="shareI" alt=""><button class="hot" id="shareGo"></button><p class="note" id="shareN"></p><p class="msg" id="shareM" role="status" hidden></p><div class="pair"><button id="shareL">New card</button><button id="shareS">Save</button><button id="shareC">Copy link</button></div></dialog>
 <dialog id="invite" aria-labelledby="inviteH"><div class="ticket"><h2 id="inviteH">Scan to join</h2><div id="qr2"></div><div class="or"><span>OR</span></div><div class="pin"><p>Enter the pin at</p><b id="site2"></b><strong id="pin2" aria-label="Pin to join"></strong></div><div class="pair"><button class="copy" type="button"><svg class="i"><use href="#link-i"/></svg><span aria-live="polite">Copy invite</span></button><button id="inviteX">Close</button></div></div></dialog>
 <dialog id="menu" aria-labelledby="menuT"><div class="sheet">
@@ -900,42 +900,45 @@ $('fbForm').onsubmit=async e=>{e.preventDefault();const b=$('fbGo'),text=$('fbTe
   catch{say('fbMsg',NOT_SENT)}
   finally{b.disabled=$('fbText').readOnly=false;b.textContent='Send feedback'}};
 $('fbClose').onclick=()=>$('menu').close();$('fbMore').onclick=()=>{fbOpen();$('fbText').focus()};
-// asked once per game, and only after a real one: at least three songs. A game that was answered or closed is not asked about again, but every round ends with the link for next time.
+// asked once per game, and only after a real one: at least three songs. A game that was answered or closed is not asked about again, but every round ends with the link for next time on the guests' phones. Hosts have it already (the owner, 2026-12-30).
 // It waits for the winners, for an open card to share, and for someone who is looking at another app
-// "linked" is the last round that ended with "Would you play again?"
-const roundKey=g=>g?g.room+':'+load('rd:'+g.room,0):'';
-function askRate(ms){clearTimeout(rateT);const g=gameNow();if(!g||load('linked','')===roundKey(g))return;const few=room&&step!=='gone'&&(isHost?played.length:info.at)<3,quiet=few||load('rated','')===g.room;let left=ms;
+// "linked" is the last round that ended with "Would you play again?", on a guest's phone
+const roundOfGame=g=>g.round||load('rd:'+g.room,0)+1,roundKey=g=>g?g.room+':'+roundOfGame(g):'';
+function askRate(ms){clearTimeout(rateT);const g=gameNow();if(!g||load('linked','')===roundKey(g))return;const guest=g.role==='guest',few=room&&step!=='gone'&&(isHost?played.length:info.at)<3,quiet=few||load('rated','')===g.room;if(quiet&&!guest)return;let left=ms;
   const wait=()=>{left=showing?ms:document.hidden||document.querySelector('dialog[open]')?Math.max(left,2500):left-500;if(left>0)return rateT=setTimeout(wait,500);
-    ratedGame=g;if(!quiet&&byeDue(g)){save('rated',g.room);return byeOpen()}rating='';if(quiet)rateEnd(false,'nothing');else rateStep('A','How was the game?');rateUp(isHost&&!!room&&wideScreen.matches);if(!quiet)track('rating_asked')};rateT=setTimeout(wait,500)}
+    g.round=roundOfGame(g);ratedGame=g;if(!quiet&&byeDue(g)){save('rated',g.room);return byeOpen()}rating='';if(quiet)rateLink('link','nothing');else rateStep('A','How was the game?');rateUp(isHost&&!!room&&wideScreen.matches);if(!quiet)track('rating_asked')};rateT=setTimeout(wait,500)}
 function rateUp(corner){const d=$('rate'),was=document.activeElement;d.classList.toggle('corner',corner);rateAt=Date.now();
     d.style.zoom='';if(corner){onTicket();d.show();was?.focus({preventScroll:true})}else{d.showModal();$('rateT').focus({preventScroll:true})}}
-// the link on its own, in the middle of the beta cards. then: what comes after it
-let rateThen=null;
-function linkCard(after,then=null){rating='';rateEnd(false,after);rateUp(false);rateThen=then}
 // on a laptop it lies on the lower part of the card with the QR code, just as wide
 function onTicket(){const d=$('rate'),t=document.querySelector('.ticket').getBoundingClientRect(),z=+getComputedStyle($('host')).zoom||1;d.style.zoom=z;for(const[k,v]of[['l',t.left],['b',innerHeight-t.bottom],['w',t.width]])d.style.setProperty('--'+k,Math.round(v/z)+'px')}
 addEventListener('resize',()=>{if($('rate').open&&$('rate').classList.contains('corner'))onTicket()});
-// one step at a time: A the three faces, F what was good or bad, D the link to the game for next time, and thanks if they wrote. D comes at the end of every round, also when A and F don't
+// one step at a time: A the three faces, F what was good or bad, D the last cards: for guests the link to the game and the offer of free access, for a host who wrote only thanks. Guests get D at the end of every round, also when A and F don't come
 function rateStep(k,title){for(const x of'AFD')$('rate'+x).hidden=x!==k;$('rateT').textContent=title;$('rateOk').hidden=true}
-/* What people do with "Would you play again?": again_shown, link_copied and again_closed share a random id (card), so it can be worked out how many copied the link and after how many seconds.
+/* What guests do with "Would you play again?" and "Get free access" (props.about says which): again_shown, link_copied and again_closed share a random id (card), so it can be worked out how many copied the link and after how many seconds.
 after: what came before it (sent, closed, nothing, beta questions). Someone who closes the whole page leaves an again_shown without an again_closed */
 let again=null;
 // for what belongs to a game, also after it is closed
-function trackFor(g,event,m){if(!g)return track(event,m);const o={...m,role:g.role,round:g.round||load('rd:'+g.room,0)+1};numberOf(g.room).then(bucket=>track(event,{...o,bucket})).catch(()=>track(event,o))}
+function trackFor(g,event,m){if(!g)return track(event,m);const o={...m,role:g.role,round:roundOfGame(g)};numberOf(g.room).then(bucket=>track(event,{...o,bucket})).catch(()=>track(event,o))}
 const againTrack=(event,more={})=>trackFor(again.g&&{...again.g,round:again.round},event,{...again.more,...more});
-function againOn(after){againOff('next card');const g=ratedGame;again={at:Date.now(),copied:0,g,round:g?load('rd:'+g.room,0)+1:0,more:{card:rid(10),after,beta_host:!!load('betaIn',0)}};againTrack('again_shown')}
+function againOn(about,after){againOff('next card');const g=ratedGame;again={at:Date.now(),copied:0,g,round:g?roundOfGame(g):0,more:{card:rid(10),about,after,beta_host:!!load('betaIn',0)}};againTrack('again_shown')}
 function againCopied(ok){if(!again)return;if(ok)again.copied++;againTrack(ok?'link_copied':'link_copy_failed',{from:'end',seconds:secs(again.at),times:again.copied})}
 function againOff(how){if(!again)return;againTrack('again_closed',{how,copied:!!again.copied,seconds:secs(again.at)});again=null}
 let rateHow='';
-function rateEnd(sent,after=sent?'sent':'closed'){const card=!cardSeen&&(isHost?!!room&&mySelf()&&overNow():endCard);$('rateText').value='';$('rateS').hidden=!card;$('rateL').querySelector('span').textContent='Copy link';say('rateU','');rateStep('D','Would you play again?');$('rateOk').hidden=!sent;rateAt=Date.now();save('linked',roundKey(ratedGame));againOn(after);$('rateT').focus({preventScroll:true})}
-// the X on a question leads to the link, which everyone gets (the owner, 2026-12-30). There it closes
-function rateX(how){if(Date.now()-rateAt<300)return;if(!$('rateD').hidden){rateHow=how;return $('rate').close()}track('rating_closed',{step:rating?2:1});save('rated',ratedGame?.room||'');rateE=null;rateEnd(false)}
+// free access is only promised while the beta is open, and not to someone who has hosted already
+const LASTLY={link:['Would you play again?','Save the link for your next pre-⁠game, board game night, or dinner party so you can easily find it again.'],free:['Get free access','Host a game before January 31st to become a “beta” tester and get free access when Bopify is released.'],thanks:['Got it, thank you!','']},freeNext=()=>betaOpen()&&!load('betaIn',0);
+let lastAt='';
+function rateLast(k){const[title,text]=LASTLY[k],last=k!=='link'||!freeNext(),card=last&&!cardSeen&&(isHost?!!room&&mySelf()&&overNow():endCard),p=$('rateD').firstChild;lastAt=k;$('rateText').value='';p.textContent=text;p.hidden=$('rateL').hidden=k==='thanks';$('rateS').hidden=!card;$('rateS').className=k==='thanks'?'hot':'';$('rateC').className=k==='thanks'&&!card?'hot':'';$('rateC').textContent=last?'Done':'Next';
+  $('rateL').querySelector('span').textContent='Copy link';say('rateU','');rateStep('D',title);rateAt=Date.now();$('rateT').focus({preventScroll:true})}
+function rateLink(k,after,sent=false){rateLast(k);$('rateOk').hidden=!sent;save('linked',roundKey(ratedGame));againOn(k==='link'?'play again':'free access',after)}
+// the X on a question leads guests to the link, and from there to the free access. For a host it closes
+function rateX(how){if(Date.now()-rateAt<300)return;if(!$('rateD').hidden){if(lastAt==='link'&&freeNext()){againOff(how);return rateLink('free','play again')}rateHow=how;return $('rate').close()}
+  if(ratedGame?.role!=='guest')return $('rate').close();track('rating_closed',{step:rating?2:1});save('rated',ratedGame?.room||'');rateE=null;rateLink('link','closed')}
 // the start page of the game, never the link to a game that is over
 const gameUrl=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 $('rateL').onclick=async()=>{const u=gameUrl();if(await copyText(u,$('rate'))){$('rateL').querySelector('span').textContent='Copied!';againCopied(true)}else{againCopied(false);say('rateU',u.replace(/^https?:\/\/|\/$/g,''))}};
 // a new round or a closed Bucket doesn't take the question away from someone who is answering it. On the host's laptop it does, unless they have written something: the QR code is under it
 function hideRate(){clearTimeout(rateT);if(!$('rate').open||(isHost?rating&&$('rateText').value:rating||!$('rateD').hidden))return;rateOff=true;$('rate').close()}
-$('rate').onclose=()=>{const then=!rateOff&&rateHow!=='share'&&rateThen;rateThen=null;if(then)setTimeout(then);againOff(rateOff?'game went on':rateHow||'x');rateHow='';if(!rateOff&&$('rateD').hidden){track('rating_closed',{step:rating?2:1});save('rated',ratedGame?.room||'')}rateOff=false;rating='';rateE=null;$('rateText').value=''};
+$('rate').onclose=()=>{againOff(rateOff?'game went on':rateHow||'x');rateHow='';if(!rateOff&&$('rateD').hidden){track('rating_closed',{step:rating?2:1});save('rated',ratedGame?.room||'')}rateOff=false;rating='';rateE=null;$('rateText').value=''};
 $('rateX').onclick=()=>rateX('x');$('rateC').onclick=()=>rateX('done');$('rate').addEventListener('cancel',e=>{e.preventDefault();rateX('escape')});
 $('rate').onclick=e=>{if(e.target===$('rate')&&!$('rate').classList.contains('corner')&&Date.now()-rateAt>600){const b=$('rate').getBoundingClientRect();if(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right)rateX('outside')}};
 // it can come up under a thumb that was on its way to another button, so the first moment doesn't count
@@ -948,7 +951,7 @@ $('rateText').oninput=()=>{rateE=null;say('rateM','')};
 $('rateF').onsubmit=async e=>{e.preventDefault();const b=$('rateGo'),text=$('rateText').value.trim(),about=[...$('rateP').querySelectorAll('[aria-pressed=true]')].map(c=>c.value),mineNow=rateAt;if(b.disabled)return;if(!text&&!about.length)return (say('rateM',$('rateP').hidden?'Write a few words first.':'Tap an answer or write a few words first.'),b.scrollIntoView({block:'nearest'}));
   b.disabled=$('rateText').readOnly=true;b.textContent='Sending';say('rateM','');
   try{rateE||=await fbMake('feedback',{text,about,rating});await post(rateE);if(!$('rate').open||rateAt!==mineNow)return;
-    rateE=null;rateEnd(true)}
+    rateE=null;ratedGame?.role==='guest'?rateLink('link','sent',true):rateLast('thanks')}
   catch{say('rateM',NOT_SENT);b.scrollIntoView({block:'nearest'})}
   finally{b.disabled=$('rateText').readOnly=false;b.textContent='Send'}};
 $('rateS').onclick=()=>{rateHow='share';$('rate').close();isHost?shareMine():openShare(endCard)};
@@ -2432,15 +2435,15 @@ function byePick(){for(const b of $('byeO').children){const on=b.textContent===b
 $('byeO').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key],l=[...$('byeO').children],i=l.indexOf(e.target);if(!d||i<0)return;e.preventDefault();const b=l[(i+d+l.length)%l.length];b.click();b.focus()});
 function byeKeep(at,how='next'){const q=BYE[byeAt];if(q){betaLeft(how,!!$('byeW').value.trim());const k=byeAt?q[0]:'funwhy',t=$('byeW').value.trim();if(t)byeA[k]=t;else delete byeA[k]}if(!load('betaDone',0))save('betaA',{at,a:byeA})}
 const byeSend=()=>COUNTING&&Object.keys(byeA).length?betaCall('beta_answer',{tester:tester(),answers:byeA}):Promise.resolve();
-async function byeNext(){if(byeBusy||Date.now()-byeT0<300)return;if(byeAt===END)return byeAgain();if(byeAt===DEED){betaLeft('next');$('bye').close();return linkCard('beta questions',()=>byeStep(END))}
+async function byeNext(){if(byeBusy||Date.now()-byeT0<300)return;if(byeAt===END)return byeAgain();if(byeAt===DEED)return byeStep(END);
   const last=byeAt===DEED-1;byeKeep(last?byeAt:byeAt+1);if(!last){byeSend().catch(()=>{});return byeStep(byeAt+1)}
   // the last question waits until everything is saved
   byeBusy=true;$('byeG').disabled=true;try{await byeSend()}catch{say('byeM',tr('Þetta vistaðist ekki. Prófaðu aftur.',"That wasn't saved. Try again."));return}finally{byeBusy=false;$('byeG').disabled=false}
   if(load('betaMe',0))return byeDone();$('bye').close();byeAsk=true;hello(AT.pay)}
 function byeDone(){save('betaDone',1);save('betaA',null);byeStep(DEED)}
 function byeBack(){if(byeBusy)return;if(!byeAt||byeAt===END)return byeClose();if(BYE[byeAt])byeKeep(byeAt-1,'back');else betaLeft('back');byeStep(byeAt-1)}
-// the X on a question or the good deed leads to the link for next time, like in rateX. The questions go on after the next game
-function byeClose(){if(byeBusy)return;if(BYE[byeAt]){byeKeep(byeAt,'closed');byeSend().catch(()=>{})}betaLeft('closed');$('bye').close();if(byeAt<END)linkCard('beta questions')}
+// closed early: the questions go on after the next game
+function byeClose(){if(byeBusy)return;if(BYE[byeAt]){byeKeep(byeAt,'closed');byeSend().catch(()=>{})}betaLeft('closed');$('bye').close()}
 function byeAgain(){betaLeft('new game');$('bye').close();if(byeRoom&&room&&isHost)remaining().length?onward():nextGame();else if(!room)$('begin').click()}
 $('byeG').onclick=byeNext;$('byeB').onclick=byeBack;$('byeX').onclick=byeClose;$('byeF').onsubmit=e=>e.preventDefault();$('bye').addEventListener('cancel',e=>{e.preventDefault();byeBack()});
 $('byeS').onclick=()=>{betaLeft('share');$('bye').close();shareMine()};
