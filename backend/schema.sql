@@ -213,7 +213,7 @@ begin
   where t.id = tester and t.n is not null;
 end $$;
 
--- The weekly backup. PostHog keeps its copy of the events for one year only, so they are in it too.
+-- For a weekly backup, which is off until the owner has chosen a place for it. PostHog keeps its copy of the events for one year only, so they are in it too.
 -- A key opens it once, for 10 minutes. Only its SHA-256 is written here, by whoever makes the backup, signed in to the database:
 -- insert into private.backup_keys values ('<sha256 of the key, hex>', now() + interval '10 minutes')
 create table private.backup_keys (hash text primary key check (hash ~ '^[0-9a-f]{64}$'), until timestamptz not null);
