@@ -371,11 +371,11 @@ Often on the big screen while guests watch, so it also has to tell them what the
 
 - **One line explains the game** before anything is asked: "Players add songs, then guess what plays and who added it." Without it, "Songs per player" and "The player who added it" mean nothing to someone new.
 - **It says game, not Bucket,** from "Host a game" until the game exists: headings, buttons, notes, errors and the name the field suggests ("Leo's game"). A new host doesn't know yet what a Bucket is (the owner, 2026-12-30). How it works says game there too.
-- **The order:** "Create a game" and the line about it above everything. On a phone then the name ("Name your game"), "What to guess" and the rest; sideways the name stands beside the heading. On a laptop the heading goes across the whole width, "What to guess" is the left column, and the name is first in the right one. After the name come songs per player, theme, points, with points the game mode, and the buttons.
+- **The order:** "Create a game" and the line about it above everything. On a phone then the name ("Name your game"), "What to guess" and the rest; sideways the name stands beside the heading. On a laptop the heading goes across the whole width, "What to guess" is the left column, and the name is first in the right one. After the name come songs per player, theme, game mode, and the buttons.
 - **No line under the name field.** The Privacy page says that the name is saved. The owner took that line out, don't put it back.
-- **Points or not** says who counts: "Shout it out, or keep track yourselves" against "Guess on your phone, and the game counts".
+- **No choice between points and no points.** Every new game has points (the owner, 2026-12-30). See [Points](#points-beta).
 - **"Better too many: you can shorten the game later."** stands in the same box, because a host can take songs away at Start but never add more.
-- **How long it takes** is one small line under "Songs per player": "4 songs take 3 minutes" with points, "5 songs take 6 minutes" without. It changes with the points switch. No table of lengths: the owner found it hard to read.
+- **How long it takes** is one small line under "Songs per player": "4 songs take 3 minutes". No table of lengths: the owner found it hard to read.
 - **Theme** limits which songs can be added. It is called theme, never constraint, limit, filter or rule. One row, "Any song" from the start: Any song, Category, Years, Artist. Category has nine to tap: Movies, Kids, Pop, Rock, Hip-hop, R&B and soul, Dance, Country and Icelandic. Phones then only let songs from it be picked. Only the chosen one opens its fields. Years has the decades to tap and From and to for any other years, or a single one. Artist has to be tapped in the list, so the phones know exactly who is meant. No theme in the host's own words: nothing can check it, so the owner took it out. Buckets made with one before still show it.
 - **What a theme makes pointless goes dark** in What to guess and says why: "Always ABBA", "Always 1990s". Years off can't get so high that one guess is always right.
 - **What to guess is always open.** Each question is a strip in its card color with ink text and an ink tick. Taken out, the strip goes dark and only the edge of its box keeps the color, like a card turned over. Never a small dot of color on a purple row. No summary of what is chosen, the colors say it.
@@ -392,7 +392,7 @@ Lime, and the only question without a color on the printed bingo card the game b
 
 ### Points (beta)
 
-A choice when a Bucket is created: "Points" (the default) with a small "Beta" pill, or "No points". The pill stays until the owner says it is ready. A Bucket without points looks and works as if points didn't exist. Picture: [design/points.png](design/points.png).
+Every new game has points. "No points" is no longer offered, and no text in the game mentions it (the owner, 2026-12-30). The code for it stays: the choice (`ptsPick`) is only hidden on the create screen, and a Bucket made without points before that still works as if points didn't exist. What this document says about games without points is about those. The small "Beta" pill stands at "Points" in How it works until the owner says it is ready. Picture: [design/points.png](design/points.png).
 
 **The rules in Classic,** the mode that is on from the start: a right guess is 1000 points at the start of the song and sinks evenly to 500 when the time is up (the owner's wish, 2026-12-28: a number up to 1000 by speed, so that the winners always come as third, second and first). Never under 500, so knowing beats guessing fast. A wrong one is always 0. The time is read from the countdown on the player's own phone, so a slow connection costs nobody anything, and changing the answer counts from the new tap. After the time is up it stays 500, also if the clip plays again. **Every place has one person:** with equal points, in every mode, whoever was faster with the right guesses is ahead. The other [game modes](#game-modes) count the same right and wrong guesses in another way. Whoever added the song guesses like everyone else and gets the point too, so it pays to add songs you know. Any album Apple lists the song on counts, and a year can be as many years off as the host allows. The host is the referee and can change any point.
 
@@ -427,7 +427,7 @@ A choice when a Bucket is created: "Points" (the default) with a small "Beta" pi
 
 ### Game modes
 
-With points, the host picks one of four: Classic, Bingo, Streak or Halve it. The choice only shows once "Points" is picked, and one line under it says how that mode counts. Picture: [design/game-modes.png](design/game-modes.png).
+The host picks one of four: Classic, Bingo, Streak or Halve it. One line under them says how that mode counts. Picture: [design/game-modes.png](design/game-modes.png).
 
 | Mode | How it counts |
 | --- | --- |
@@ -519,7 +519,7 @@ Picture: [design/categories.png](design/categories.png). Under the search while 
 
 Picture: [design/game-length.png](design/game-length.png). The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from three real games: 45 seconds per song with points (a real game took 43), 70 without. The two games without points took 78 and 79, but before cards turned by themselves, so 70 is an estimate until there is a newer one. Under 10 minutes it is to the minute, above that to five. It always says "about".
 
-- **When choosing "Songs per player"** one line says "4 songs take 3 minutes" with points, or "5 songs take 6 minutes" without. The real length comes at Start, when it is known how many are playing.
+- **When choosing "Songs per player"** one line says "4 songs take 3 minutes". The real length comes at Start, when it is known how many are playing.
 - **"Play first song" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a field, "Too long? Set the minutes", with a minus and a plus that go 5 minutes at a time (1 in a short game). While the host types, the time and the songs per player change with it: "Now 7 or 8 songs per player. 40 songs stay out, the last ones of each player."
 - **What stays out** is as even as possible: always one from whoever has the most, and of theirs the one they added last. Never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who added what.
 - **Every player's phone** says "7 or 8 songs each" under the Bucket's name.
@@ -744,4 +744,4 @@ Answer each with yes before you deliver. If one is no, fix it first.
 6. Game screen: Apple's badge on every back, unedited and still, nowhere else, and no link to the song on a front, one main button, 44px touch targets, visible focus, still usable with reduced motion, no sideways scrolling on a phone?
 7. Ad: no real covers, songs, artists, players or logos, only true claims, and the text inside the safe area?
 8. Did you look at the finished picture yourself, not only at the code?
-9. Game: did you go through every flow it can touch, from making a Bucket to the end, as host and as player, with and without points? On a phone (390 x 844, 360 x 640 and held sideways), a laptop window (1366 x 650 and 1440 x 900), full screen (1920 x 1080) and a TV (2560 x 1440), with all five questions and long names, and nothing cut off or covered?
+9. Game: did you go through every flow it can touch, from making a Bucket to the end, as host and as player, and once in a Bucket without points, because old ones still have to work? On a phone (390 x 844, 360 x 640 and held sideways), a laptop window (1366 x 650 and 1440 x 900), full screen (1920 x 1080) and a TV (2560 x 1440), with all five questions and long names, and nothing cut off or covered?
