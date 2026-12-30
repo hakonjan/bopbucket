@@ -20,7 +20,7 @@ The music quiz where you pick the songs. They come from the people in the room, 
 
 ## Operating Context
 
-1. The host creates a Bucket, names it and chooses how many songs each player adds (1 to 20, 5 to start with), what to guess (everything to start with) and how many years off still counts (0 to 10, 2 to start with). A DJ set plays on the host's device from the start screen until the first song.
+1. The host creates a game, names it and chooses how many songs each player adds (1 to 20, 5 to start with), what to guess (everything to start with) and how many years off still counts (0 to 10, 2 to start with). A DJ set plays on the host's device from the start screen until the first song.
 2. Friends scan the QR or enter the 6-digit pin, choose a name, a photo if they like, and as many songs as the host asked for.
 3. The host presses play. The card's color and words say what to guess: song name, artist, album, decade, year, or who added it.
 4. Everyone shouts, or in a game with points taps one of four answers on their phone (the year is picked on a roll). When all answers are in, or the time is up, the card turns by itself, or the host taps it to reveal sooner.
@@ -37,7 +37,7 @@ The room is dim and loud. A big screen is nice but never needed: the host may ha
 - While choosing, every player can search, or open a category (party, movies, kids, decades, kinds of music, Icelandic) and gets songs from it, different ones on each phone. Once something is picked there are also songs like it. They come from a list in the game (`vendor/songs.json`), not from AI and not from what anyone did before.
 - Everyone adds the same number of songs. They go in one at a time and can't be taken out again, and a player can only enter with exactly that many. The host sees how long that takes, and can shorten the game when starting it: as evenly as possible, and the songs each player added last stay out.
 - Friends can still come after the start. They ask to join, and the host lets them in with a longer game, with the same length, or not at all.
-- Points are on unless the host turns them off when creating a Bucket, and marked as beta. Then everyone guesses on their own phone and gets points for every right answer, more for a fast one, also on their own songs. The game checks and counts, and at the end the host reveals the three best one by one, each with a song they added. The host picks how the points count: Classic, Bingo (a card with colored squares on every phone), Streak or Halve it. Without points, people keep score themselves, or don't. Both end with a card to share: the result, or the music taste of the person who shares it.
+- Points are on unless the host turns them off when creating a game, and marked as beta. Then everyone guesses on their own phone and gets points for every right answer, more for a fast one, also on their own songs. The game checks and counts, and at the end the host reveals the three best one by one, each with a song they added. The host picks how the points count: Classic, Bingo (a card with colored squares on every phone), Streak or Halve it. Without points, people keep score themselves, or don't. Both end with a card to share: the result, or the music taste of the person who shares it.
 - The host can give a Bucket a theme: songs from a category (movies, kids, rock and so on), songs from certain years, or songs by one artist. Phones only let players pick songs that fit. Nothing enforces the ideas under Game ideas.
 - Songs, clips and covers come only from Apple's search. Clips are 30 seconds. There are no full songs, but the back of each card links to the song on Apple Music. Apple is not a partner and has not approved the game: never suggest it.
 - No accounts for players, no installation, no cookies, no ads. The game counts how it is used, as described on its Privacy page. Don't call it anonymous or untracked. During the beta, hosts in Iceland can leave their name, email and phone to get the game free later. After their first game they get the owner's questions. That is a choice, never needed to play. The offer ends on 31 January 2027.
@@ -46,7 +46,7 @@ The room is dim and loud. A big screen is nice but never needed: the host may ha
 ## Brand Commitments
 
 - Name: Bopify (Bop Bucket until 28 December 2026). The shared pile of songs is still called the Bucket. Tagline: "The music quiz where you pick the songs", with no dot at the end.
-- Words: "Bucket", "add", "pin". Voice: short, casual, playful. See DESIGN.md.
+- Words: "Bucket" (but "game" until the host has created it), "add", "pin". Voice: short, casual, playful. See DESIGN.md.
 - Address: https://hakonjan.github.io/bopify/ (add `?test` when testing, so the visit isn't counted). The old address, /bopbucket/, forwards there from the repository hakonjan/hakonjan.github.io. Never create a repository called bopbucket again: that would break it.
 
 ## Evidence on Hand
