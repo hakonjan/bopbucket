@@ -28,7 +28,7 @@ to save as PDF (admin/brand.js). It is written for people outside the project, n
 | Who it is for | Friends aged about 18 to 35, together in one room |
 | What makes it different | The songs come from the people in the room, not from a ready-made deck |
 | Price | Free, without ads |
-| Where it comes from | Iceland. The game is in English |
+| Where it comes from | Iceland. The game is in English. Only the beta hello and its questions are also in Icelandic, for hosts in Iceland |
 | Address | [hakonjan.github.io/bopify](https://hakonjan.github.io/bopify/) |
 
 {{ask}}
@@ -82,7 +82,7 @@ On the start screen the name has a second word: **Bopify Party**, with "Party" w
 - **Help with picking.** Players search for any song in Apple's catalog, or browse categories such as party, 80s or Icelandic.
 - **A link to every song.** The revealed side of each card has Apple's own "Listen on Apple Music" badge, which opens that song. It is nowhere else in the game, and Apple is not a partner.
 - **Game length.** The host sees how long a game will take and can shorten it. Friends can still join after the start.
-- **Private by design.** No accounts and no cookies. Names, photos and who added what are never recorded by the game's own statistics. While the game is in beta, hosts in Iceland are asked if they want to leave their name, email and phone number to get it free later. After their first game they are asked how it went. Hosts who play and answer before 31 January 2027 are promised free access when the game comes out. They can say no and play anyway.
+- **Private by design.** No accounts and no cookies. Names, photos and who added what are never recorded by the game's own statistics. While the game is in beta, hosts are asked if they want to leave their name, email and phone number to get it free later. After their first game they are asked how it went. Hosts who play and answer before 31 January 2027 are promised free access when the game comes out. They can say no and play anyway.
 
 ### Game modes
 

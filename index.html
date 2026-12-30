@@ -588,7 +588,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="p-privacy"><p>No accounts, cookies or ads. Everything in a Bucket is encrypted on its way between phones, and only people in it can see names, photos and who added what. They are deleted with the Bucket. If you press Exit, or the host removes you, your photo and songs go before that.</p>
   <p>The encrypted copy passes through two public relays, HiveMQ and EMQX, which may keep it until the host deletes the Bucket.</p>
   <p>The game counts how it is used, like when a game starts and ends, which buttons are tapped, which songs are in a Bucket and how many people guessed right. It goes to PostHog and to the game's own database at Supabase, both in the EU. What you call your Bucket and the category, years or artist you pick as its theme are saved too, exactly as you typed it, so leave your name out if you don't want it there. It stays saved after the Bucket is deleted. Players' names, photos, searches, pins, what you guessed and who added which song are never part of it.</p>
-  <p>Hosts in Iceland can leave their name, email and phone number to get the game for free later. Only the person who makes the game sees them, and may get in touch about the game. They are saved in the game's own database at Supabase, in the EU, with the day you left them and the day you first played, and a random number that your browser keeps. After that game they are asked how it went, and the answers are saved in the same place, whether or not there is a name with them. All of it is optional and never part of the counting above. Ask through Feedback to have it deleted.</p>
+  <p>While the game is in beta, hosts can leave their name, email and phone number to get the game for free later. Only the person who makes the game sees them, and may get in touch about the game. They are saved in the game's own database at Supabase, in the EU, with the day you left them and the day you first played, and a random number that your browser keeps. After that game they are asked how it went, and the answers are saved in the same place, whether or not there is a name with them. All of it is optional and never part of the counting above. Ask through Feedback to have it deleted.</p>
   <p>Everyone in the Bucket sees the guesses and the scores.</p>
   <p>At the end of a game you can share a picture with your own name, photo and result, or a line about the songs you added. It also shows the cover of one of your songs. It is made on your phone and goes nowhere until you share it. The host can share one with the names and points of the top three, or with numbers about all the songs, without photos.</p>
   <p>Feedback is only sent when you press Send, or tap a face under "How was the game?". It goes to the same two places, together with the kind of phone or computer you use and a number for the game you were in. The person who makes the game reads it, with help from AI. Please leave out names and anything private.</p>
@@ -1442,7 +1442,7 @@ function themeOk(){if(themeK==='any'||wantTheme())return true;say('thM',$('thHit
 drawTheme();
 // how many songs each player adds in this Bucket. 0 is a Bucket from before 2026-12-28, where everyone could add what they liked
 const needN=()=>isHost?setNow():info.set||load('each:'+room,0);
-function creating(){pickPts(wantPts);pickEach(wantEach);const me=load('name','');if(!$('bname').value){const v=(me.split(' ')[0]||'')+(/s$/i.test(me.split(' ')[0])?"' game":"'s game");$('bname').value=!me?'':v.length>24?'My game':v};say('cmsg','');show('create');if(!load('hello',0)&&inIceland()&&betaOpen())hello();else firstNote()}
+function creating(){pickPts(wantPts);pickEach(wantEach);const me=load('name','');if(!$('bname').value){const v=(me.split(' ')[0]||'')+(/s$/i.test(me.split(' ')[0])?"' game":"'s game");$('bname').value=!me?'':v.length>24?'My game':v};say('cmsg','');show('create');if(!load('hello',0)&&betaOpen())hello();else firstNote()}
 const firstNote=()=>load('tour',0)?nameIt():tour(1);
 const nameIt=()=>{if($('create').hidden)return;scrollTo(0,0);if(matchMedia('(pointer:fine)').matches){$('bname').focus({preventScroll:true});$('bname').select()}}; // on a phone the keyboard would cover the rest, which nobody has seen yet
 const bucketNamed=()=>{const n=$('bname').value.trim();if(!n){say('cmsg','Give your game a name first.');$('bname').focus()}return n};
@@ -2289,18 +2289,19 @@ $('mixDone').onclick=async()=>{await launch(mix.songs.map(({fresh,i,...s})=>s));
 for(const d of['menu','sure','shareD','lenD','askD'])$(d).addEventListener('click',e=>{if(e.target===$(d))$(d).close()});
 
 /* ---------- hello to beta testers ----------
-The owner's own words, in Icelandic, so only for people in Iceland. The first thing somebody sees after "Host a game", once per device: small cards with one thought each (AT says where), a note at the feedback button after the third, an offer to leave name, email and phone, and a goodbye. The ordinary notes follow.
+The owner's own words, in Icelandic for people in Iceland and in English for everyone else: tr(icelandic, english) picks, and nobody is asked. The Icelandic of the hello stands in the page itself, and betaEnglish() puts the English in its place. Change both languages together. The first thing somebody sees after "Host a game", once per device: small cards with one thought each (AT says where), a note at the feedback button after the third, an offer to leave name, email and phone, and a goodbye. The ordinary notes follow.
 The database says which number is next and keeps the owner's phone number, because this file is public. If it doesn't answer, both are left out. A number is only used up when a game is really played (betaPlayed).
 What people type goes only to the table beta_testers, never into track(). With ?test nothing is saved. "hello" = 1 once all is read, "tester" = this device's random id, "betaIn" = its number, once it has one, "betaMe" = 1 if name and contacts are saved.
 After the first game that counts come the owner's questions (bye), instead of "How was the game?", and also only once. The promise and all of it end on 31 January 2027 */
+const ice=inIceland(),tr=(is,en)=>ice?is:en;
 const betaOpen=()=>Date.now()<Date.UTC(2027,1,1);
 const betaCall=(f,o)=>fetch(COUNT.db?.url.replace('log_events',f),{method:'POST',headers:{apikey:COUNT.db?.key,'Content-Type':'application/json'},body:JSON.stringify(o),credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout?.(8000)}).then(async r=>{if(!r.ok)throw r.status;const t=await r.text();return t?JSON.parse(t):null});
 const tester=()=>{let i=load('tester','');if(!i){i=newId();save('tester',i)}return i};
 let greet=null,nextN=0,betaAt=1,betaIs=null,betaBusy=0; // betaIs: what is saved now, or null
 const AT={note:3,sms:4,pay:5,form:7,bye:8};let smsOk=false,betaT0=0;
 function hello(at=1){const b=$('beta');betaStep(at);if(!b.open)b.showModal();b.scrollTop=0;if(at===AT.form)focusForm();else $('betaGo').focus({preventScroll:true});if(greet)return;
-  greet=betaCall('beta_host',{counts:false}).catch(()=>null).then(o=>{if(!o)greet=null;const n=nextN=+o?.n||0,t=str(o?.sms,20).replace(/[^\d+ ]/g,''),to=t.startsWith('+')?t.replace(/ /g,''):'+354'+t.replace(/\D/g,'');$('betaN').hidden=!n;$('betaN').querySelector('b').textContent=n;smsOk=!!t;betaBar();$('betaS').querySelector('b').textContent=phoneAs(t);const[a,c]=$('betaS').querySelectorAll('a');a.href='sms:'+to;c.href='tel:'+to})}
-function betaStep(at){betaAt=at;betaT0=Date.now();for(const x of $('beta').querySelectorAll('section'))x.hidden=+x.dataset.at!==at;$('beta').classList.toggle('ask',at===AT.form);$('betaGo').hidden=at===AT.form;$('beta').setAttribute('aria-labelledby',at===AT.bye?'betaH':'betaT');if(at===AT.bye)$('betaH').textContent=betaIs?'Frábært!':'Allt í lagi, þú um það!';betaBar()}
+  greet=betaCall('beta_host',{counts:false}).catch(()=>null).then(o=>{if(!o)greet=null;const n=nextN=+o?.n||0,t=str(o?.sms,20).replace(/[^\d+ ]/g,''),to=t.startsWith('+')?t.replace(/ /g,''):'+354'+t.replace(/\D/g,'');$('betaN').hidden=!n;$('betaN').querySelector('b').textContent=n;smsOk=!!t;betaBar();$('betaS').querySelector('b').textContent=phoneAs(tr(t,to));const[a,c]=$('betaS').querySelectorAll('a');a.href='sms:'+to;c.href='tel:'+to})}
+function betaStep(at){betaAt=at;betaT0=Date.now();for(const x of $('beta').querySelectorAll('section'))x.hidden=+x.dataset.at!==at;$('beta').classList.toggle('ask',at===AT.form);$('betaGo').hidden=at===AT.form;$('beta').setAttribute('aria-labelledby',at===AT.bye?'betaH':'betaT');if(at===AT.bye)$('betaH').textContent=betaIs?tr('Frábært!','Awesome!'):tr('Allt í lagi, þú um það!','All right, suit yourself!');betaBar()}
 // how far along, so people see that it ends. After a game only the end of it is shown, so there is nothing to count
 function betaBar(){const l=[1,2,3,...(smsOk||betaAt===AT.sms?[4]:[]),5,6,7,8];$('betaK').style.visibility=byeAsk?'hidden':'';$('betaK').replaceChildren(...l.map(n=>el('li',{className:n<=betaAt?'on':''})))}
 // the keyboard only comes up by itself where there is a real one
@@ -2310,28 +2311,30 @@ function betaBack(){if(betaBusy)return;const b=$('beta');if(betaAt===1){b.close(
 $('betaBack').onclick=betaBack;$('beta').addEventListener('cancel',e=>{e.preventDefault();betaBack()});
 // a second tap right after the first was meant for the card before
 $('betaGo').onclick=()=>{if(Date.now()-betaT0<250)return;if(betaAt===AT.note){$('beta').close();return tour(HERE)}if(betaAt===AT.bye){$('beta').close();save('hello',1);return firstNote()}hello(betaAt+1)};
-/* Phone numbers are spaced while they are typed: Icelandic without a country code (555 0000), others after + the way that country writes them. PHONE: country code, then its groups. A country that isn't there gets groups of three */
+/* Phone numbers are spaced while they are typed: Icelandic without a country code (555 0000), others after +, which everyone outside Iceland has to type, the way that country writes them. PHONE: country code, then its groups. A country that isn't there gets groups of three */
 const PHONE={1:[3,3,4],7:[3,3,2,2],30:[3,3,4],31:[1,2,2,2,2],32:[3,2,2,2],33:[1,2,2,2,2],34:[3,3,3],39:[3,3,4],41:[2,3,2,2],44:[4,6],45:[2,2,2,2],46:[2,3,2,2],47:[3,2,3],48:[3,3,3],49:[3,4,4],298:[2,2,2],299:[2,2,2],351:[3,3,3],353:[2,3,4],354:[3,4],358:[2,3,4]},
   TWO=/^(2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58])/;
 function phoneParts(v){let d=v.replace(/\D/g,''),plus=/^\s*\+/.test(v);if(!plus&&d.startsWith('00')){d=d.slice(2);plus=true}if(!plus&&d.length>7&&d.startsWith('354'))plus=true;
-  if(!plus)return{cc:'',d};const n=/^[17]/.test(d)?1:TWO.test(d)?2:3;return{cc:d.slice(0,n),d:d.slice(n,15),plus:true}}
-function phoneAs(v){const{cc,d,plus}=phoneParts(v),g=plus?PHONE[cc]:PHONE[354],out=[];let i=0;for(const n of g||[]){if(i<d.length)out.push(d.slice(i,i+=n))}
+  if(!plus)return{cc:'',d};const n=/^[17]/.test(d)?1:TWO.test(d)?2:3,cc=d.slice(0,n);
+  // +44 07700 is a common slip: the 0 is only for calls inside a country. Italy keeps it
+  return{cc,d:d.slice(n,15).replace(PHONE[cc]&&cc!=='39'?/^0/:/^$/,''),plus:true}}
+function phoneAs(v){const{cc,d,plus}=phoneParts(v),g=plus?PHONE[cc]:ice&&PHONE[354],out=[];let i=0;for(const n of g||[]){if(i<d.length)out.push(d.slice(i,i+=n))}
   if(g&&i<d.length)out[out.length-1]+=d.slice(i);else for(;i<d.length;i+=3)out.push(d.slice(i,i+3));return(plus?'+'+cc+(out.length?' ':''):'')+out.join(' ')}
 // the number as it is saved, +3545550000, or nothing if it can't be right
-function phoneOf(v){const{cc,d,plus}=phoneParts(v),c=plus?cc:'354',exact={1:10,45:8,47:8,354:7}[c];return(exact?d.length===exact:d.length>=6&&d.length<=12)&&(c.length+d.length<=15)&&(plus||!/^0/.test(d))?'+'+c+d:''}
+function phoneOf(v){const{cc,d,plus}=phoneParts(v),c=plus?cc:'354',exact={1:10,45:8,47:8,354:7}[c];return(exact?d.length===exact:d.length>=6&&d.length<=12)&&(c.length+d.length<=15)&&(plus||ice&&!/^0/.test(d))?'+'+c+d:''}
 let phoneWas='';
 $('betaP').addEventListener('input',e=>{const i=$('betaP');let v=i.value,at=i.selectionStart??v.length;const dig=x=>x.replace(/[^\d+]/g,'');
   // backspace on a space takes the digit before it
   if(e.inputType==='deleteContentBackward'&&dig(v)===dig(phoneWas)&&v.length<phoneWas.length){const cut=v.slice(0,at).replace(/[\d+]\s*$/,'');v=cut+v.slice(at);at=cut.length}
   const left=dig(v.slice(0,at)).length,end=at>=v.length,out=phoneAs(v);i.value=phoneWas=out;let p=out.length;if(!end){p=0;for(let k=0;k<left&&p<out.length;p++)if(/[\d+]/.test(out[p]))k++}if(document.activeElement===i)i.setSelectionRange(p,p)});
-const BETA=[['betaNm',v=>v.trim(),'Hvað heitirðu?'],['betaM',v=>/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v.trim())?v.trim():'','Þetta netfang virkar ekki. Vantar eitthvað?'],['betaP',phoneOf,'Þetta númer passar ekki. Byrjaðu á + ef það er erlent.']];
+const BETA=[['betaNm',v=>v.trim(),tr('Hvað heitirðu?',"What's your name?")],['betaM',v=>/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v.trim())?v.trim():'',tr('Þetta netfang virkar ekki. Vantar eitthvað?',"That email doesn't work. Is something missing?")],['betaP',phoneOf,tr('Þetta númer passar ekki. Byrjaðu á + ef það er erlent.',"That number doesn't work. Start with + and your country code.")]];
 const betaRead=()=>BETA.map(([i,f])=>f($(i).value));
 const betaCheck=()=>{$('betaOk').disabled=!!betaBusy||betaRead().some(v=>!v)};
 $('betaF').addEventListener('input',()=>{say('betaE','');for(const[i]of BETA)$(i).removeAttribute('aria-invalid');betaCheck()});
 // the button waits for all three, so a field that is filled in wrong says so when it is left
 for(const[i,f,why]of BETA)$(i).addEventListener('change',()=>{const bad=$(i).value.trim()&&!f($(i).value);if(bad){$(i).setAttribute('aria-invalid','true');say('betaE',why)}});
 async function betaSend(o){const next=o&&JSON.stringify(o);if(next===betaIs||!COUNTING){betaIs=next;save('betaMe',next?1:0);return true}
-  betaBusy=1;betaCheck();try{await betaCall('beta_join',{tester:tester(),name:'',email:'',phone:'',...o});betaIs=next;save('betaMe',next?1:0);return true}catch{say('betaE','Þetta vistaðist ekki. Prófaðu aftur.');return false}finally{betaBusy=0;betaCheck()}}
+  betaBusy=1;betaCheck();try{await betaCall('beta_join',{tester:tester(),name:'',email:'',phone:'',...o});betaIs=next;save('betaMe',next?1:0);return true}catch{say('betaE',tr('Þetta vistaðist ekki. Prófaðu aftur.',"That wasn't saved. Try again."));return false}finally{betaBusy=0;betaCheck()}}
 $('betaF').onsubmit=async e=>{e.preventDefault();const[name,email,phone]=betaRead();if(betaBusy||!name||!email||!phone)return;if(await betaSend({name,email,phone}))betaOn()};
 $('betaNo').onclick=async()=>{if(!betaBusy&&await betaSend(null))betaOn()};
 function betaOn(){if(!byeAsk)return hello(AT.bye);$('beta').close();byeDone()}
@@ -2340,10 +2343,24 @@ function betaPlayed(){if(!load('hello',0)||load('betaIn',0)||!betaOpen()||played
   if(!COUNTING)return save('betaIn',nextN||1);
   betaCall('beta_played',{tester:tester()}).then(()=>betaCall('beta_number',{tester:tester()})).then(n=>{if(n>0)save('betaIn',+n)}).catch(()=>{})}
 
+if(!ice)betaEnglish();
+function betaEnglish(){const at=n=>$('beta').querySelector('[data-at="'+n+'"]'),name=(id,t)=>$(id).setAttribute('aria-label',t);for(const d of['beta','bye'])$(d).lang='en';
+  $('betaT').textContent='Hi!';$('betaN').firstChild.data=' no. ';const hi=at(1).querySelector('p');hi.firstChild.data="Thanks for trying my game! You're “beta” user";
+  at(2).innerHTML='<p>As a “beta” user you get <b>free</b> access to Bopify when it comes out, just for finishing the game and telling me how it went!</p><p class="sub">You can be a “beta” user until <b>31&nbsp;January 2027</b>.</p>';
+  at(3).innerHTML="<p>If something (mid-game) is confusing or doesn't work, or if you just have a good idea, let me know:</p><p>Feedback button up in the right corner.</p>";
+  at(4).innerHTML="<p>You can also just <a>text</a> or <a>call</a> me if that's easier! <b></b></p>";
+  at(5).innerHTML='<p>If I end up opening Bopify to the public, people will have to pay for it, to pay for hosting, a domain, databases, API keys etc. (tech stuff) and royalties (music stuff).</p>';
+  at(6).innerHTML='<p>But I really want to give it to you for <b>free</b> for being a “beta” user, because it helps me so much to make the game better and more fun.</p>';
+  at(7).querySelector('p').textContent='For that I need to know who you are.';for(const[id,t]of[['betaNm','Name'],['betaM','Email'],['betaP','Phone number with country code']])$(id).parentNode.firstChild.data=t;
+  at(8).querySelector('p').textContent="Can't wait to hear what you think, and have fun!";
+  for(const id of['betaOk','betaGo'])$(id).textContent='Next';$('betaNo').textContent='No thanks';$('byeS').textContent='Share';
+  $('byeD').querySelector('p').textContent="Note that getting the link isn't enough: they also have to host a game to get “beta” access.";
+  for(const id of['betaBack','byeB','tourB'])name(id,'Back');name('byeX','Close')}
+
 /* ---------- the owner's questions after the first "beta" game ----------
 One question on each card, always with a text field. Only the first needs an answer. The answers are sent as they come, all of them each time, to the table beta_testers and nowhere else. "betaA" keeps them on this device until the last one is saved: whoever closes the cards goes on where they were after their next game.
 A host who left no name is asked once more, because the free access needs one. Then the link for friends, and the end. "betaDone" = 1 from there on */
-const FUN=['Já! Nýi go-to partíleikurinn','Myndi vera með ef annar stingur upp á því','Ekki fyrir mig'],BYE=[
+const FUN=tr(['Já! Nýi go-to partíleikurinn','Myndi vera með ef annar stingur upp á því','Ekki fyrir mig'],['Yes! My new go-to party game',"I'd join if someone else suggests it",'Not for me']),BYE=tr([
   ['fun',()=>'„Beta“ prufuleikur nr. '+load('betaIn',0)+' búinn!','Var gaman?'],
   ['who','Með hverjum spilaðirðu?','Fjölskyldu? Vinum? Samstarfsfólki?'],
   ['where','Hvar spilaðirðu?','Spilakvöld? Afmæli? Áramótapartí? Fjölskylduboð? Roadtrip?'],
@@ -2352,16 +2369,25 @@ const FUN=['Já! Nýi go-to partíleikurinn','Myndi vera með ef annar stingur u
   ['tech','Tæknilegir örðugleikar?','Var tæknin að stríða okkur? Var eitthvað sem kom upp á eða virkaði ekki?'],
   ['better','Hvað gæti verið betra?','Engir silkihanskar: ekki vera feimin við að gagnrýna! Það hjálpar mér að gera leikinn betri.'],
   ['money','Show me the money','Hvað myndirðu borga fyrir að spila? Myndirðu vilja borga fyrir hvern leik, hvert kvöld, mánaðaráskrift eða eitthvað annað? Hversu mikið? (Ef þú værir ekki „beta“ notandi hehe)'],
-  ['other','Eitthvað annað?','Eitthvað meira sem ég ætti að vita? Eitthvað sem þú vilt bæta við?']],DEED=BYE.length,END=DEED+1;
+  ['other','Eitthvað annað?','Eitthvað meira sem ég ætti að vita? Eitthvað sem þú vilt bæta við?']],[
+  ['fun',()=>'“Beta” test game no. '+load('betaIn',0)+' done!','Was it fun?'],
+  ['who','Who did you play with?','Family? Friends? Coworkers?'],
+  ['where','Where did you play?',"Game night? Birthday? New Year's party? Family dinner? Road trip?"],
+  ['best','What was the most fun part of the game, from start to finish?','Something that happened or something you did. A fun moment, or anything else.'],
+  ['again','Would you play again?','Why would you go back to Bopify, and why that over any other party game?'],
+  ['tech','Technical difficulties?',"Was the tech messing with us? Did anything come up or not work?"],
+  ['better','What could be better?',"No kid gloves: don't be shy about criticizing! It helps me make the game better."],
+  ['money','Show me the money',"What would you pay to play? Would you want to pay per game, per night, a monthly subscription or something else? How much? (If you weren't a “beta” user hehe)"],
+  ['other','Anything else?','Anything more I should know? Anything you want to add?']]),DEED=BYE.length,END=DEED+1;
 let byeAt=0,byeA={},byeAsk=false,byeRoom=false,byeBusy=false,byeT0=0; // byeAsk: the form for name and contacts is up in between
 const byeDue=g=>g.role==='host'&&betaOpen()&&!!load('betaIn',0)&&!load('betaDone',0);
 function byeOpen(){const o=load('betaA',null);byeA=o?.a&&typeof o.a==='object'?o.a:{};byeRoom=!!room;byeStep(Math.min(Math.max(+o?.at||0,0),DEED-1))}
 function byeStep(i){const d=$('bye'),q=BYE[i],put=(id,on)=>$(id).hidden=!on;byeAsk=false;byeAt=i;byeT0=Date.now();say('byeM','');
-  const t=q?q[1]:i===DEED?'Gerðu góðverk!':'Takk fyrir þig!',T=typeof t==='string'?t:t();$('byeT').textContent=T;$('byeT').classList.toggle('much',T.length>32);
-  $('byeP').replaceChildren(...(q?[q[2]]:i===DEED?['Ef þú þekkir einhvern annan sem fyndist þetta líka gaman og myndi líka vilja frían aðgang í framtíðinni, geturðu sent þennan link á þau og leyft þeim líka að vera „beta“ notendur á meðan ég er ennþá að þróa leikinn. Þau hafa til ',el('b',{textContent:'31. janúar 2027'}),'.']:['Takk fyrir hjálpina. Njóttu dagsins'+(load('betaMe',0)?' og „beta“ aðgangsins':'')+'. Þú getur núna byrjað annan leik eða farið að gera eitthvað annað.']));
-  $('byeC').textContent=q?i+1+' af '+DEED:'';$('byeB').style.visibility=i&&i<END?'':'hidden';put('byeF',q);put('byeO',!i);put('byeD',i===DEED);put('byeS',i===END&&byeRoom&&isHost);
+  const t=q?q[1]:i===DEED?tr('Gerðu góðverk!','Do a good deed!'):tr('Takk fyrir þig!','Thank you!'),T=typeof t==='string'?t:t();$('byeT').textContent=T;$('byeT').classList.toggle('much',T.length>32);
+  $('byeP').replaceChildren(...(q?[q[2]]:i===DEED?[tr('Ef þú þekkir einhvern annan sem fyndist þetta líka gaman og myndi líka vilja frían aðgang í framtíðinni, geturðu sent þennan link á þau og leyft þeim líka að vera „beta“ notendur á meðan ég er ennþá að þróa leikinn. Þau hafa til ',"If you know someone else who'd enjoy this and would like free access in the future too, you can send them this link and let them be “beta” users too while I'm still developing the game. They have until "),el('b',{textContent:tr('31. janúar 2027','31 January 2027')}),'.']:[tr('Takk fyrir hjálpina. Njóttu dagsins'+(load('betaMe',0)?' og „beta“ aðgangsins':'')+'. Þú getur núna byrjað annan leik eða farið að gera eitthvað annað.','Thanks for the help. Enjoy your day'+(load('betaMe',0)?' and your “beta” access':'')+'. You can start another game now, or go do something else.')]));
+  $('byeC').textContent=q?i+1+tr(' af ',' of ')+DEED:'';$('byeB').style.visibility=i&&i<END?'':'hidden';put('byeF',q);put('byeO',!i);put('byeD',i===DEED);put('byeS',i===END&&byeRoom&&isHost);
   $('byeW').value=q?str(byeA[i?q[0]:'funwhy'],2000):'';if(!i)$('byeO').replaceChildren(...FUN.map((t,k)=>{const b=el('button',{type:'button',id:'byeO'+k,textContent:t});b.setAttribute('role','radio');b.onclick=()=>{byeA.fun=t;byePick()};return b}));byePick();
-  $('byeL').querySelector('span').textContent='Afrita link';$('byeG').className=i===DEED?'':'hot';$('byeG').textContent=i===END?'Byrja annan leik':'Áfram';if(!d.open)d.showModal();d.scrollTop=0;
+  $('byeL').querySelector('span').textContent=tr('Afrita link','Copy link');$('byeG').className=i===DEED?'':'hot';$('byeG').textContent=i===END?tr('Byrja annan leik','Start another game'):tr('Áfram','Next');if(!d.open)d.showModal();d.scrollTop=0;
   (q&&i&&!matchMedia('(pointer:coarse)').matches?$('byeW'):$('byeT')).focus({preventScroll:true})}
 function byePick(){for(const b of $('byeO').children){const on=b.textContent===byeA.fun;b.setAttribute('aria-checked',on);b.tabIndex=on||!byeA.fun&&b===$('byeO').firstChild?0:-1}$('byeG').disabled=!byeAt&&!byeA.fun}
 $('byeO').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key],l=[...$('byeO').children],i=l.indexOf(e.target);if(!d||i<0)return;e.preventDefault();const b=l[(i+d+l.length)%l.length];b.click();b.focus()});
@@ -2370,7 +2396,7 @@ const byeSend=()=>COUNTING&&Object.keys(byeA).length?betaCall('beta_answer',{tes
 async function byeNext(){if(byeBusy||Date.now()-byeT0<300)return;if(byeAt===END)return byeAgain();if(byeAt===DEED)return byeStep(END);
   const last=byeAt===DEED-1;byeKeep(last?byeAt:byeAt+1);if(!last){byeSend().catch(()=>{});return byeStep(byeAt+1)}
   // the last question waits until everything is saved
-  byeBusy=true;$('byeG').disabled=true;try{await byeSend()}catch{say('byeM','Þetta vistaðist ekki. Prófaðu aftur.');return}finally{byeBusy=false;$('byeG').disabled=false}
+  byeBusy=true;$('byeG').disabled=true;try{await byeSend()}catch{say('byeM',tr('Þetta vistaðist ekki. Prófaðu aftur.',"That wasn't saved. Try again."));return}finally{byeBusy=false;$('byeG').disabled=false}
   if(load('betaMe',0))return byeDone();$('bye').close();byeAsk=true;hello(AT.pay)}
 function byeDone(){save('betaDone',1);save('betaA',null);byeStep(DEED)}
 function byeBack(){if(byeBusy)return;if(!byeAt||byeAt===END)return byeClose();byeKeep(byeAt-1);byeStep(byeAt-1)}
@@ -2378,7 +2404,7 @@ function byeClose(){if(byeBusy)return;if(BYE[byeAt]){byeKeep(byeAt);byeSend().ca
 function byeAgain(){$('bye').close();if(byeRoom&&room&&isHost)remaining().length?onward():nextGame();else if(!room)$('begin').click()}
 $('byeG').onclick=byeNext;$('byeB').onclick=byeBack;$('byeX').onclick=byeClose;$('byeF').onsubmit=e=>e.preventDefault();$('bye').addEventListener('cancel',e=>{e.preventDefault();byeBack()});
 $('byeS').onclick=()=>{$('bye').close();shareMine()};
-$('byeL').onclick=async()=>{const u=location.origin+location.pathname.replace(/index\.html$/,''),ok=await copyText(u,$('bye'));if(ok)$('byeL').querySelector('span').textContent='Afritað!';else say('byeM',u.replace(/^https?:\/\/|\/$/g,''))};
+$('byeL').onclick=async()=>{const u=location.origin+location.pathname.replace(/index\.html$/,''),ok=await copyText(u,$('bye'));if(ok)$('byeL').querySelector('span').textContent=tr('Afritað!','Copied!');else say('byeM',u.replace(/^https?:\/\/|\/$/g,''))};
 
 /* ---------- the first Bucket on this device: short notes, each at the moment it is needed ----------
 The host gets three while making the Bucket, one with the QR, one when the first player is in, one while people guess and one when the card is turned. A guest gets one, while waiting for the first song: what happens before that stands on the invite.
@@ -2394,7 +2420,7 @@ const TOUR=[
   [()=>pts?'Tap your answers!':'Shout it out!',()=>(pts?'Everyone guesses on their own phone. The card turns when all answers are in, or when the time is up.':'The card says what to guess. It turns when the time is up. Tap it to reveal sooner.')],
   [()=>droppers()+' added that?',()=>"Didn't know "+(cur?.names.length>1?'they':who()==='The AI'?'robots':who())+' had such good taste! Press Next song until the Bucket is empty.'],
   ["That's it for now",()=>'Keep this page open. When the host starts, a card here says what to guess. '+(info.pt?'You have 30 seconds to tap your answer.':'After 30 seconds it turns and shows the answer.')],
-  ['Þessi takki :P','',()=>document.querySelector('#create [data-page=feedback]')]];
+  [tr('Þessi takki :P','This one :P'),'',()=>document.querySelector('#create [data-page=feedback]')]];
 const who=()=>(cur?.names||[]).map(n=>n==='AI'?'The AI':n).join(' and ')||'Who',droppers=()=>{const l=cur?.names||[],w=who();return l.length>1&&w.length>26?l.length+' of you':w};
 let tourAtT=0;function tour(n,solo=false){const more=n>1&&n<INVITE;tourN=n;tourSolo=solo;tourOff=false;tourAtT=Date.now();$('spot').classList.toggle('move',n>2&&more);if(!more)tourT0=Date.now();track(n===1?'tour_started':'tour_step',{step:n});if(n===GUESS)save('tour',GUESS);
   if(n<INVITE)TOUR[n-1][2]?.().scrollIntoView({block:'center'});
@@ -2410,7 +2436,7 @@ function tourDue(){if(tourN||cur)return;if(!isHost){if(step==='in'&&!load('waite
 function tourAt(){const H0=$('host'),wait=tourN===WAIT,here=tourN===HERE,card=tourN>=GUESS&&!here,lobbyUp=!H0.hidden&&H0.dataset.view==='qr',on=tourN&&!tourOff&&(tourN<INVITE||here?!$('create').hidden:wait?!$('guest').hidden&&step==='in'&&!info.at:card?!H0.hidden&&!!$('card').offsetWidth:lobbyUp);
   const[t,p,at]=TOUR[tourN-1]||[];$('tour').hidden=!on;$('spot').hidden=!on||card;H0.toggleAttribute('data-tour1',on&&tourN===INVITE);H0.toggleAttribute('data-note',on&&card&&!wait);$('tour').toggleAttribute('data-card',card);if(!on)return;
   const b=$('tour'),say=v=>typeof v==='string'?v:v(),making=tourN<INVITE;
-  $('tourT').textContent=say(t);const list=Array.isArray(say(p));$('tourP').hidden=list||!say(p);b.lang=here?'is':'en';$('tourL').hidden=!list;b.toggleAttribute('data-list',list);if(list)$('tourL').replaceChildren(...say(p).map(([a,c])=>el('li',{},el('div',{},el('b',{textContent:a}),el('span',{textContent:c})))));else $('tourP').textContent=say(p);$('tourN').textContent=making?tourN+' of '+MAKING:'';$('tourGo').textContent=here?'Áfram':tourN<MAKING?'Next':'Got it';$('tourB').hidden=!here;$('tourX').hidden=tourN>=MAKING;
+  $('tourT').textContent=say(t);const list=Array.isArray(say(p));$('tourP').hidden=list||!say(p);b.lang=here&&ice?'is':'en';$('tourL').hidden=!list;b.toggleAttribute('data-list',list);if(list)$('tourL').replaceChildren(...say(p).map(([a,c])=>el('li',{},el('div',{},el('b',{textContent:a}),el('span',{textContent:c})))));else $('tourP').textContent=say(p);$('tourN').textContent=making?tourN+' of '+MAKING:'';$('tourGo').textContent=here?tr('Áfram','Next'):tourN<MAKING?'Next':'Got it';$('tourB').hidden=!here;$('tourX').hidden=tourN>=MAKING;
   // sideways the note stays beside the card, so it never covers the question or the answer
   const slim=tourN===INVITE&&innerWidth>innerHeight&&innerHeight<=500;b.toggleAttribute('data-slim',slim);
   b.style.maxWidth=slim?Math.max(190,innerWidth-at().getBoundingClientRect().right-30)+'px':card&&innerWidth>innerHeight&&!document.querySelector('.ticket').offsetWidth?Math.max(190,innerWidth-$('card').getBoundingClientRect().right-30)+'px':'';
