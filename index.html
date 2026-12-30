@@ -173,7 +173,8 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 #rate{padding:20px 18px calc(18px + env(safe-area-inset-bottom));margin:auto auto var(--kb,0px);width:100%;max-width:520px;max-height:calc(100dvh - 24px - var(--kb,0px));border-radius:26px 26px 0 0;animation:sheet .42s var(--ease)}@keyframes sheet{from{transform:translateY(100%)}}
 #rate h2{margin:0 0 16px;padding-right:44px;min-height:32px;display:grid;align-items:center;font-size:24px;line-height:1.15}#rate>.icon{position:absolute;top:14px;right:12px;width:44px;height:44px;margin:0;background:none}
 #rateA{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#rateA button{display:grid;justify-items:center;align-content:center;gap:8px;min-height:104px;padding:0 4px;font-size:16px;border-radius:20px}#rateA svg{width:40px;height:40px;stroke-width:1.6}
-#rateF{display:grid;gap:12px}#rateP{display:flex;flex-wrap:wrap;gap:8px}#rateP button{min-height:46px;padding:0 16px;border-radius:99px;font-size:16px}#rateP [aria-pressed=true]{background:var(--cream);color:var(--ink)}#rateF .hot,#rateF p{margin:0}#rateD{display:grid;gap:8px}#rateD .hot{margin:0}
+#rateF{display:grid;gap:12px}#rateP{display:flex;flex-wrap:wrap;gap:8px}#rateP button{min-height:46px;padding:0 16px;border-radius:99px;font-size:16px}#rateP [aria-pressed=true]{background:var(--cream);color:var(--ink)}#rateF .hot,#rateF p{margin:0}#rateD{display:grid;gap:8px}#rateD :is(.hot,.pair,.pair button){margin:0}#rateD>p{margin:0}#rateD>p:first-child{margin:-6px 0 8px;font-size:17px;line-height:1.35}#rateOk{margin:0 44px 2px 0;font-size:15px;font-weight:600;color:var(--soft)}
+@media(max-height:500px) and (min-width:560px){#rateD:not(:has(#rateS[hidden])){grid-template-columns:1fr 1.4fr}#rateD>p{grid-column:1/-1}}
 @media(hover:hover){#rate :is(#rateA button,#rateP button:not([aria-pressed=true]),.icon,#rateC:not(.hot)):hover{background:#fff}#rate :is(.hot,[aria-pressed=true]):hover{background:#451535}}
 @media(min-width:860px) and (min-height:501px){#rate{margin:auto;max-width:420px;border-radius:26px;padding:22px;animation-name:pop}#rate.corner{position:fixed;inset:auto auto var(--b) var(--l);z-index:5;margin:0;width:var(--w);max-width:none;box-shadow:0 12px 34px #12030d80;animation-name:dealA}}
 /* the card. It swings outside its place while it turns, and that must never make the page scroll or push the rest aside */
@@ -561,14 +562,14 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 <dialog id="bye" class="box" lang="is" aria-labelledby="byeT" aria-describedby="byeP"><div class="bar"><button type="button" class="icon" id="byeB" aria-label="Til baka"><svg class="i"><use href="#back-i"/></svg></button><span id="byeC"></span><button type="button" class="icon" id="byeX" aria-label="Loka"><svg class="i"><use href="#x-i"/></svg></button></div>
 <h2 class="long" id="byeT" tabindex="-1"></h2><p id="byeP"></p>
 <form id="byeF"><div id="byeO" role="radiogroup" aria-labelledby="byeT"></div><textarea id="byeW" rows="3" maxlength="2000" aria-labelledby="byeT"></textarea></form>
-<div id="byeD"><p>Ath. að það er ekki nóg að fá linkinn sendan, heldur verða þau líka að halda leik til að fá „beta“ aðgang.</p><button type="button" class="hot" id="byeL"><svg class="i"><use href="#link-i"/></svg><span></span></button></div>
+<div id="byeD"><p></p><button type="button" class="hot" id="byeL"><svg class="i"><use href="#link-i"/></svg><span></span></button></div>
 <p class="msg" id="byeM" role="status" hidden></p><button type="button" class="hot" id="byeG"></button><button type="button" id="byeS">Deila</button></dialog>
 <dialog id="lenD" class="box" aria-labelledby="lenT" aria-describedby="lenN"><h2 class="long" id="lenT" aria-live="polite"></h2><p id="lenN"></p><div id="lenCut"><label for="lenM">Too long? Set the minutes</label><div class="mins"><button type="button" class="icon" id="lenLess" aria-label="Shorter"><svg class="i"><use href="#minus-i"/></svg></button><span><input id="lenM" inputmode="numeric" autocomplete="off" maxlength="4" enterkeyhint="done" aria-describedby="lenE">min</span><button type="button" class="icon" id="lenMore" aria-label="Longer"><svg class="i"><use href="#plus-i"/></svg></button></div><p class="even" id="lenE" role="status"></p></div><p id="lenW"></p><button class="hot" id="lenGo" autofocus>Play first song<svg class="i"><use href="#play-i"/></svg></button><button id="lenNo">Not yet</button></dialog>
 <dialog id="askD" class="box" aria-labelledby="askT"><div class="top"><div id="askF"></div><div><h2 id="askT"></h2><p id="askP"></p></div></div><button class="hot" id="askYes"></button><button id="askTrim">Let them in, same length<span id="askS"></span></button><button id="askNo">Not this time</button></dialog>
-<dialog id="rate" aria-labelledby="rateT"><h2 tabindex="-1" id="rateT"></h2><button class="icon" id="rateX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button>
+<dialog id="rate" aria-labelledby="rateT"><p id="rateOk" role="status" hidden>Got it, thank you!</p><h2 tabindex="-1" id="rateT"></h2><button class="icon" id="rateX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button>
   <div id="rateA"><button data-rate="loved it"><svg class="i"><use href="#glad-i"/></svg>Loved it</button><button data-rate="ok"><svg class="i"><use href="#ok-i"/></svg>It was OK</button><button data-rate="not for me"><svg class="i"><use href="#sad-i"/></svg>Not for me</button></div>
   <form id="rateF"><div id="rateP" role="group" aria-labelledby="rateT"></div><textarea id="rateText" rows="2" maxlength="1000" aria-label="In your own words" placeholder="Or in your own words"></textarea><p class="note">It goes to the person who makes the game. Leave out names and anything private.</p><p class="msg" id="rateM" role="status" hidden></p><button class="hot" id="rateGo">Send</button></form>
-  <div id="rateD"><button class="hot" id="rateS">Share your card</button><button id="rateC">Done</button></div></dialog>
+  <div id="rateD"><p>Save the link for your next pre-⁠game, board game night, or dinner party so you can easily find it again.</p><button class="hot" id="rateL"><svg class="i"><use href="#link-i"/></svg><span aria-live="polite">Copy link</span></button><p class="msg" id="rateU" role="status" hidden></p><div class="pair"><button id="rateS">Share your card</button><button id="rateC">Done</button></div></div></dialog>
 <dialog id="shareD" aria-label="Your card to share"><button class="icon" id="shareX" aria-label="Close"><svg class="i"><use href="#x-i"/></svg></button><img id="shareI" alt=""><button class="hot" id="shareGo"></button><p class="note" id="shareN"></p><p class="msg" id="shareM" role="status" hidden></p><div class="pair"><button id="shareL">New card</button><button id="shareS">Save</button><button id="shareC">Copy link</button></div></dialog>
 <dialog id="invite" aria-labelledby="inviteH"><div class="ticket"><h2 id="inviteH">Scan to join</h2><div id="qr2"></div><div class="or"><span>OR</span></div><div class="pin"><p>Enter the pin at</p><b id="site2"></b><strong id="pin2" aria-label="Pin to join"></strong></div><div class="pair"><button class="copy" type="button"><svg class="i"><use href="#link-i"/></svg><span aria-live="polite">Copy invite</span></button><button id="inviteX">Close</button></div></div></dialog>
 <dialog id="menu" aria-labelledby="menuT"><div class="sheet">
@@ -899,22 +900,38 @@ $('fbForm').onsubmit=async e=>{e.preventDefault();const b=$('fbGo'),text=$('fbTe
   catch{say('fbMsg',NOT_SENT)}
   finally{b.disabled=$('fbText').readOnly=false;b.textContent='Send feedback'}};
 $('fbClose').onclick=()=>$('menu').close();$('fbMore').onclick=()=>{fbOpen();$('fbText').focus()};
-// asked once per game, and only after a real one: at least three songs. A game that was answered or closed is not asked about again.
+// asked once per game, and only after a real one: at least three songs. A game that was answered or closed is not asked about again, but every round ends with the link for next time.
 // It waits for the winners, for an open card to share, and for someone who is looking at another app
-function askRate(ms){clearTimeout(rateT);const g=gameNow();if(!g||load('rated','')===g.room)return;let left=ms;
+// "linked" is the last round that ended with "Would you play again?"
+const roundKey=g=>g?g.room+':'+load('rd:'+g.room,0):'';
+function askRate(ms){clearTimeout(rateT);const g=gameNow();if(!g||load('linked','')===roundKey(g))return;const few=room&&step!=='gone'&&(isHost?played.length:info.at)<3,quiet=few||load('rated','')===g.room;let left=ms;
   const wait=()=>{left=showing?ms:document.hidden||document.querySelector('dialog[open]')?Math.max(left,2500):left-500;if(left>0)return rateT=setTimeout(wait,500);
-    ratedGame=g;if(byeDue(g)){save('rated',g.room);return byeOpen()}rating='';rateStep('A','How was the game?');const d=$('rate'),was=document.activeElement,corner=isHost&&!!room&&wideScreen.matches;d.classList.toggle('corner',corner);rateAt=Date.now();
-    d.style.zoom='';if(corner){onTicket();d.show();was?.focus({preventScroll:true})}else{d.showModal();$('rateT').focus({preventScroll:true})}track('rating_asked')};rateT=setTimeout(wait,500)}
+    ratedGame=g;if(!quiet&&byeDue(g)){save('rated',g.room);return byeOpen()}rating='';if(quiet)rateEnd(false,'nothing');else rateStep('A','How was the game?');const d=$('rate'),was=document.activeElement,corner=isHost&&!!room&&wideScreen.matches;d.classList.toggle('corner',corner);rateAt=Date.now();
+    d.style.zoom='';if(corner){onTicket();d.show();was?.focus({preventScroll:true})}else{d.showModal();$('rateT').focus({preventScroll:true})}if(!quiet)track('rating_asked')};rateT=setTimeout(wait,500)}
 // on a laptop it lies on the lower part of the card with the QR code, just as wide
 function onTicket(){const d=$('rate'),t=document.querySelector('.ticket').getBoundingClientRect(),z=+getComputedStyle($('host')).zoom||1;d.style.zoom=z;for(const[k,v]of[['l',t.left],['b',innerHeight-t.bottom],['w',t.width]])d.style.setProperty('--'+k,Math.round(v/z)+'px')}
 addEventListener('resize',()=>{if($('rate').open&&$('rate').classList.contains('corner'))onTicket()});
-// one step at a time: A the three faces, F what was good or bad, D thanks
-function rateStep(k,title){for(const x of'AFD')$('rate'+x).hidden=x!==k;$('rateT').textContent=title}
+// one step at a time: A the three faces, F what was good or bad, D the link to the game for next time, and thanks if they wrote. D comes at the end of every round, also when A and F don't
+function rateStep(k,title){for(const x of'AFD')$('rate'+x).hidden=x!==k;$('rateT').textContent=title;$('rateOk').hidden=true}
+/* What people do with "Would you play again?": again_shown, link_copied and again_closed share a random id (card), so it can be worked out how many copied the link and after how many seconds.
+after: what came before it (sent, closed, nothing, beta questions). Someone who closes the whole page leaves an again_shown without an again_closed */
+let again=null;
+function againTrack(event,more={}){const g=again.g,m={...again.more,...more};if(!g)return track(event,m);numberOf(g.room).then(bucket=>track(event,{...m,bucket})).catch(()=>track(event,m))}
+function againOn(after){againOff('next card');const g=ratedGame;again={at:Date.now(),copied:0,g,more:{card:rid(10),after,role:g?.role,round:g?load('rd:'+g.room,0)+1:undefined,beta_host:!!load('betaIn',0),language:after==='beta questions'&&ice?'is':'en'}};againTrack('again_shown')}
+function againCopied(ok){if(!again)return;if(ok)again.copied++;againTrack(ok?'link_copied':'link_copy_failed',{from:'end',seconds:secs(again.at),times:again.copied})}
+function againOff(how){if(!again)return;againTrack('again_closed',{how,copied:!!again.copied,seconds:secs(again.at)});again=null}
+let rateHow='';
+function rateEnd(sent,after=sent?'sent':'closed'){const card=!cardSeen&&(isHost?!!room&&mySelf()&&overNow():endCard);$('rateText').value='';$('rateS').hidden=!card;$('rateL').querySelector('span').textContent='Copy link';say('rateU','');rateStep('D','Would you play again?');$('rateOk').hidden=!sent;rateAt=Date.now();save('linked',roundKey(ratedGame));againOn(after);$('rateT').focus({preventScroll:true})}
+// the X on a question leads to the link, which everyone gets (the owner, 2026-12-30). There it closes
+function rateX(how){if(Date.now()-rateAt<300)return;if(!$('rateD').hidden){rateHow=how;return $('rate').close()}track('rating_closed',{step:rating?2:1});save('rated',ratedGame?.room||'');rateE=null;rateEnd(false)}
+// the start page of the game, never the link to a game that is over
+const gameUrl=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+$('rateL').onclick=async()=>{const u=gameUrl();if(await copyText(u,$('rate'))){$('rateL').querySelector('span').textContent='Copied!';againCopied(true)}else{againCopied(false);say('rateU',u.replace(/^https?:\/\/|\/$/g,''))}};
 // a new round or a closed Bucket doesn't take the question away from someone who is answering it. On the host's laptop it does, unless they have written something: the QR code is under it
-function hideRate(){clearTimeout(rateT);if(!$('rate').open||rating&&(!isHost||$('rateText').value))return;rateOff=true;$('rate').close()}
-$('rate').onclose=()=>{if(!rateOff&&$('rateD').hidden)track('rating_closed',{step:rating?2:1});if(!rateOff)save('rated',ratedGame?.room||'');rateOff=false;rating='';rateE=null;$('rateText').value=''};
-$('rateX').onclick=$('rateC').onclick=()=>$('rate').close();
-$('rate').onclick=e=>{if(e.target===$('rate')&&!$('rate').classList.contains('corner')&&Date.now()-rateAt>600){const b=$('rate').getBoundingClientRect();if(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right)$('rate').close()}};
+function hideRate(){clearTimeout(rateT);if(!$('rate').open||(isHost?rating&&$('rateText').value:rating||!$('rateD').hidden))return;rateOff=true;$('rate').close()}
+$('rate').onclose=()=>{againOff(rateOff?'game went on':rateHow||'x');rateHow='';if(!rateOff&&$('rateD').hidden){track('rating_closed',{step:rating?2:1});save('rated',ratedGame?.room||'')}rateOff=false;rating='';rateE=null;$('rateText').value=''};
+$('rateX').onclick=()=>rateX('x');$('rateC').onclick=()=>rateX('done');$('rate').addEventListener('cancel',e=>{e.preventDefault();rateX('escape')});
+$('rate').onclick=e=>{if(e.target===$('rate')&&!$('rate').classList.contains('corner')&&Date.now()-rateAt>600){const b=$('rate').getBoundingClientRect();if(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right)rateX('outside')}};
 // it can come up under a thumb that was on its way to another button, so the first moment doesn't count
 for(const b of document.querySelectorAll('[data-rate]'))b.onclick=async()=>{if(Date.now()-rateAt<600)return;rating=b.dataset.rate;save('rated',ratedGame?.room||'');say('rateM','');
   const[title,chips,one='']=whyOf(),own=chips.length?'Or in your own words':'In your own words';$('rateText').placeholder=own;$('rateP').hidden=!chips.length;
@@ -925,10 +942,10 @@ $('rateText').oninput=()=>{rateE=null;say('rateM','')};
 $('rateF').onsubmit=async e=>{e.preventDefault();const b=$('rateGo'),text=$('rateText').value.trim(),about=[...$('rateP').querySelectorAll('[aria-pressed=true]')].map(c=>c.value),mineNow=rateAt;if(b.disabled)return;if(!text&&!about.length)return (say('rateM',$('rateP').hidden?'Write a few words first.':'Tap an answer or write a few words first.'),b.scrollIntoView({block:'nearest'}));
   b.disabled=$('rateText').readOnly=true;b.textContent='Sending';say('rateM','');
   try{rateE||=await fbMake('feedback',{text,about,rating});await post(rateE);if(!$('rate').open||rateAt!==mineNow)return;
-    const card=!cardSeen&&(isHost?!!room&&mySelf()&&overNow():endCard);rateE=null;$('rateText').value='';$('rateS').hidden=!card;$('rateC').className=card?'':'hot';rateStep('D','Got it, thank you!');$('rateT').focus({preventScroll:true})}
+    rateE=null;rateEnd(true)}
   catch{say('rateM',NOT_SENT);b.scrollIntoView({block:'nearest'})}
   finally{b.disabled=$('rateText').readOnly=false;b.textContent='Send'}};
-$('rateS').onclick=()=>{$('rate').close();isHost?shareMine():openShare(endCard)};
+$('rateS').onclick=()=>{rateHow='share';$('rate').close();isHost?shareMine():openShare(endCard)};
 // the sheet stays above the keyboard on phones that lay the keyboard over the page
 if(window.visualViewport){const lift=()=>$('rate').style.setProperty('--kb',Math.max(0,Math.round(innerHeight-visualViewport.height-visualViewport.offsetTop))+'px');for(const e of['resize','scroll'])visualViewport.addEventListener(e,lift)}
 // the whole name must be readable: shrink the text until it fits the space it has
@@ -1332,7 +1349,7 @@ $('play').onclick=toggle;
 // a second tap right after a new song came in, or right as its music starts, would give it away, so it doesn't count
 function turnCard(auto){auto=auto===true;const on=!shown,first=on&&!revealed;if(dealing||first&&Date.now()-musicT<600||!on&&justTurned())return;if(opening)return playNow();clearTimeout(autoT);flip(on);swish();
   if(first){revealed=Date.now();closeRound();drawPts()}track(on?'card_revealed':'card_hidden',{...songNow(),...(first?{by_itself:auto,time_up:audio.ended}:{})});hostShows=on;if(first)clock();fresh();tell(0);if(on){save('turned',1);nudge(false);tourReveal()}buttons();
-  if(first&&!scored()&&!remaining().length&&played.length>2)askRate(12000)}
+  if(first&&!scored()&&!remaining().length&&played.length)askRate(12000)}
 $('flip').onclick=$('show').onclick=()=>cur?turnCard():draw(); // before the first song the big card starts the game too
 // after the last song the big button is Share. A second tap on Reveal must not open it
 const overNow=()=>!!cur&&!stage&&shown&&!scored()&&!remaining().length;
@@ -1536,7 +1553,7 @@ function drawLive(){const L=info.live,on=!!info.at;$('guest').toggleAttribute('d
   if(q!==liveQ){const first=liveQ===null;liveQ=q;came(L?.c);cur=null;deal(null,()=>{bopNo();$('title').textContent='';paintKind(L?.c)},first?'':'x').then(()=>{if(q===liveQ)turnLive(q)})}
   else{bopNo();turnLive(q)}
   endBits();
-  if(info.pt?stage==='end':back&&info.at>2&&info.at>=info.n){if(rateQ!==q){rateQ=q;askRate(info.pt?8000:12000)}}else{rateQ=null;hideRate()}
+  if(info.pt?stage==='end':back&&info.at>0&&info.at>=info.n){if(rateQ!==q){rateQ=q;askRate(info.pt?8000:12000)}}else{rateQ=null;hideRate()}
   spinLive(L);if(!back)return;fetchFaces(back)}
 function turnLive(q){const r=info.live?.r;if(dealing||q!==liveQ)return;if(!r){if(shown)flip(false);return}if(shown&&cur)return;
   const s=cur={t:str(r.t,200),a:str(r.a,200),al:str(r.al,200),y:str(r.y,4),art:okUrl(r.art),u:okStore(r.u),names:(Array.isArray(r.names)?r.names:[]).slice(0,9).map(x=>str(x,24)),pids:(Array.isArray(r.pids)?r.pids:[]).slice(0,3).map(x=>str(x,20))};
@@ -1995,7 +2012,7 @@ function resultOf(e,l){const p=e.p,mine=rounds.filter(r=>r.here.includes(p)).map
 function setStage(v){if(v===stage)return;stage=v;stageAt=Date.now();clearInterval(stageT);if(!v){stopShow();showS=null;drawBoard();return}
   if(v==='board')left5=remaining().length?8:0;if(left5&&v==='board'){stageT=setInterval(()=>{if(document.hidden)return;if(--left5<1){clearInterval(stageT);onward()}else buttons()},1000)}
   shownAll=0;if(v==='end'){pod=podSongs();track('podium',{people:standings().length,songs:rounds.length})}
-  const keys=[$('next'),$('next2')].includes(document.activeElement);drawBoard();drawHost();tell(0);if(v==='end'&&!showing&&played.length>2)askRate(8000);if(keys)$(showing?'skip':!wideScreen.matches?'next':v==='end'?'shareB':'onB').focus({preventScroll:true})}
+  const keys=[$('next'),$('next2')].includes(document.activeElement);drawBoard();drawHost();tell(0);if(v==='end'&&!showing&&played.length)askRate(8000);if(keys)$(showing?'skip':!wideScreen.matches?'next':v==='end'?'shareB':'onB').focus({preventScroll:true})}
 const wideScreen=matchMedia('(min-width:860px) and (min-height:501px)');
 const onText=()=>remaining().length?'Next song'+(left5?' in '+left5:''):'See the results',shareText=()=>mySelf()?'Share your card':'Share the result';
 // when the game is over there are two big buttons: Share and a new round. On a laptop both are on the card. On a phone Share is where the big button always is, and the new round comes under it
@@ -2136,7 +2153,7 @@ function toss(box){const L=el('div',{className:'air'});L.setAttribute('aria-hidd
 function endShow(){if(!showing)return;const own=isHost&&pod.find(x=>x.n===1)?.s;stopShow();stageAt=Date.now();
   if(own){if(loaded!==own){loaded=showS=own;audio.src=own.p;if(sound)turnTo(volume(own),0);fading=false;wanted=true;if(sound)fade(0,1,.3);audio.play().catch(()=>{})}else if(sound&&!audio.paused)fade(null,1,.2)}else if(isHost&&loaded){wanted=false;audio.pause()}
   const pt=nowPt();if(!pt)return;shownAll=1;drawBoard();
-  if(isHost){tell(0);buttons();if(showK&&(document.activeElement===document.body||document.activeElement===$('skip')))$(wideScreen.matches?'shareB':'next').focus({preventScroll:true});if(played.length>2)askRate(8000)}drawPts()}
+  if(isHost){tell(0);buttons();if(showK&&(document.activeElement===document.body||document.activeElement===$('skip')))$(wideScreen.matches?'shareB':'next').focus({preventScroll:true});if(played.length)askRate(8000)}drawPts()}
 function podium(l,first){const by=n=>l.filter(e=>e.s>0&&placeOf(e,l)===n),order=[2,1,3].filter(n=>by(n).length),k=JSON.stringify([l.map(e=>[e.p,e.s,!!photos[e.p]]),stageAt]),move=$('podium').dataset.at!==String(stageAt)&&!still.matches;
   if($('podium').dataset.k===k&&$('podium').firstChild)return;$('podium').dataset.k=k;$('podium').dataset.at=stageAt;$('boardT').textContent=listOf(first)+(first.length>1?' win':' wins');
   const s=(isHost?pod.map(x=>({n:x.n,...x.s,u:storeOf(x.s)})):nowPt()?.pod||[]).find(x=>x.n===1);$('nowOn').hidden=!s;if(s)$('nowOn').replaceChildren(...credit(s).childNodes);
@@ -2217,7 +2234,7 @@ function saveShare(){const a=el('a',{href:$('shareI').src,download:'bopify.png'}
 $('shareGo').onclick=async()=>{if(!shareF)return;if(!canShare(shareF))return saveShare();try{await navigator.share({files:[shareF]});track('card_shared',{of:shareC.e||shareC.face?'player':'game',points:!shareC.name})}catch(e){if(e.name!=='AbortError')say('shareM','That did not open. Hold the picture to save it instead.')}};
 $('shareS').onclick=saveShare;
 // a web page can't put a link on an Instagram story. The person can, with Instagram's link sticker, so the address is one tap away
-$('shareC').onclick=async()=>{const u=location.origin+location.pathname.replace(/index\.html$/,'');try{await navigator.clipboard.writeText(u);track('link_copied');say('shareM',handheld()?'Copied. Paste it into a link sticker on your story.':'Copied. Paste it anywhere.')}catch{say('shareM','The address is '+u.replace(/^https?:\/\/|\/$/g,''))}};// a new card is dealt like a song card: the old one goes out to the left, and the new one comes in with another song, line and background
+$('shareC').onclick=async()=>{const u=gameUrl();try{await navigator.clipboard.writeText(u);track('link_copied',{from:'share'});say('shareM',handheld()?'Copied. Paste it into a link sticker on your story.':'Copied. Paste it anywhere.')}catch{say('shareM','The address is '+u.replace(/^https?:\/\/|\/$/g,''))}};// a new card is dealt like a song card: the old one goes out to the left, and the new one comes in with another song, line and background
 $('shareL').onclick=async()=>{const i=$('shareI');shareAt++;$('shareL').disabled=true;const out=still.matches?null:i.animate([slide(0,0),slide(-130,-9)],{duration:170,easing:'cubic-bezier(.4,0,1,.6)',fill:'forwards'});track('card_changed');await Promise.all([makeShare(),out?.finished]);await i.decode().catch(()=>{});out?.cancel();if(out)i.animate([slide(130,9),slide(0,0)],{duration:380,easing:'cubic-bezier(.16,1,.3,1)'});$('shareL').disabled=false};$('shareX').onclick=()=>$('shareD').close();
 function shareMine(){const l=standings(),e=mySelf()&&l.find(e=>e.p===pid);openShare(!scored()?mySelf()?tasteCard():gameCard():e?{e,l,...resultOf(e,l)}:{l})}
 $('shareB').onclick=()=>Date.now()-stageAt>600&&shareMine();$('endShare').onclick=()=>openShare(endCard);$('goneShare').onclick=()=>openShare(endCard);
@@ -2366,7 +2383,6 @@ function betaEnglish(){const at=n=>$('beta').querySelector('[data-at="'+n+'"]'),
   at(6).querySelector('p').textContent='For that I need to know who you are.';for(const[id,t]of[['betaNm','Name'],['betaM','Email'],['betaP','Phone number with country code']])$(id).parentNode.firstChild.data=t;
   at(7).querySelector('p').textContent="Can't wait to hear what you think. Have fun!";
   for(const id of['betaOk','betaGo'])$(id).textContent='Next';$('betaNo').textContent='No thanks';$('byeS').textContent='Share';
-  $('byeD').querySelector('p').textContent="Note that getting the link isn't enough: they also have to host a game to get “beta” access.";
   for(const id of['betaBack','byeB','tourB'])name(id,'Back');name('byeX','Close')}
 
 /* ---------- the owner's questions after the first "beta" game ----------
@@ -2390,33 +2406,34 @@ const FUN=tr(['Já! Nýi go-to partíleikurinn','Myndi vera með ef annar stingu
   ['tech','Technical difficulties?',"Was the tech messing with us? Did anything come up or not work?"],
   ['better','What could be better?',"No kid gloves: don't be shy about criticizing! It helps me make the game better."],
   ['money','Show me the money',"What would you pay to play? Would you want to pay per game, per night, a monthly subscription or something else? How much? (If you weren't a “beta” user hehe)"],
-  ['other','Anything else?','Anything more I should know? Anything you want to add?']]),DEED=BYE.length,END=DEED+1;
+  ['other','Anything else?','Anything more I should know? Anything you want to add?']]),DEED=BYE.length,LINK=DEED+1,END=LINK+1;
 let byeAt=0,byeA={},byeAsk=false,byeRoom=false,byeBusy=false,byeT0=0; // byeAsk: the form for name and contacts is up in between
 const byeDue=g=>g.role==='host'&&betaOpen()&&!!load('betaIn',0)&&!load('betaDone',0);
 function byeOpen(){const o=load('betaA',null);byeA=o?.a&&typeof o.a==='object'?o.a:{};byeRoom=!!room;byeStep(Math.min(Math.max(+o?.at||0,0),DEED-1))}
-function byeStep(i){const d=$('bye'),q=BYE[i],put=(id,on)=>$(id).hidden=!on;byeAsk=false;byeAt=i;byeT0=Date.now();say('byeM','');
-  const t=q?q[1]:i===DEED?tr('Gerðu góðverk!','Do a good deed!'):tr('Takk fyrir þig!','Thank you!'),T=typeof t==='string'?t:t();$('byeT').textContent=T;$('byeT').classList.toggle('much',T.length>32);
-  $('byeP').replaceChildren(...(q?[q[2]]:i===DEED?[tr('Ef þú þekkir einhvern annan sem fyndist þetta líka gaman og myndi líka vilja frían aðgang í framtíðinni, geturðu sent þennan link á þau og leyft þeim líka að vera „beta“ notendur á meðan ég er ennþá að þróa leikinn. Þau hafa til ',"If you know someone else who'd enjoy this and would like free access in the future too, you can send them this link and let them be “beta” users too while I'm still developing the game. They have until "),el('b',{textContent:tr('31. janúar 2027','31 January 2027')}),'.']:[tr('Takk fyrir hjálpina. Njóttu dagsins'+(load('betaMe',0)?' og „beta“ aðgangsins':'')+'. Þú getur núna byrjað annan leik eða farið að gera eitthvað annað.','Thanks for the help. Enjoy your day'+(load('betaMe',0)?' and your “beta” access':'')+'. You can start another game now, or go do something else.')]));
-  $('byeC').textContent=q?i+1+tr(' af ',' of ')+DEED:'';$('byeB').style.visibility=i&&i<END?'':'hidden';put('byeF',q);put('byeO',!i);put('byeD',i===DEED);put('byeS',i===END&&byeRoom&&isHost);
+function byeStep(i){const d=$('bye'),q=BYE[i],link=i===DEED||i===LINK,put=(id,on)=>$(id).hidden=!on;byeAsk=false;byeAt=i;byeT0=Date.now();say('byeM','');
+  const t=q?q[1]:i===DEED?tr('Gerðu góðverk!','Do a good deed!'):i===LINK?tr('Myndirðu spila aftur?','Would you play again?'):tr('Takk fyrir þig!','Thank you!'),T=typeof t==='string'?t:t();$('byeT').textContent=T;$('byeT').classList.toggle('much',T.length>32);
+  $('byeP').replaceChildren(...(q?[q[2]]:i===DEED?[tr('Ef þú þekkir einhvern annan sem fyndist þetta líka gaman og myndi líka vilja frían aðgang í framtíðinni, geturðu sent þennan link á þau og leyft þeim líka að vera „beta“ notendur á meðan ég er ennþá að þróa leikinn. Þau hafa til ',"If you know someone else who'd enjoy this and would like free access in the future too, you can send them this link and let them be “beta” users too while I'm still developing the game. They have until "),el('b',{textContent:tr('31. janúar 2027','31 January 2027')}),'.']:i===LINK?[tr('Geymdu linkinn fyrir næsta fyrirpartí, spilakvöld eða matarboð svo þú finnir hann auðveldlega aftur.','Save the link for your next pre-⁠game, board game night, or dinner party so you can easily find it again.')]:[tr('Takk fyrir hjálpina. Njóttu dagsins'+(load('betaMe',0)?' og „beta“ aðgangsins':'')+'. Þú getur núna byrjað annan leik eða farið að gera eitthvað annað.','Thanks for the help. Enjoy your day'+(load('betaMe',0)?' and your “beta” access':'')+'. You can start another game now, or go do something else.')]));
+  $('byeC').textContent=q?i+1+tr(' af ',' of ')+DEED:'';$('byeB').style.visibility=i&&i<END&&!(i===LINK&&!load('betaDone',0))?'':'hidden';put('byeF',q);put('byeO',!i);put('byeD',link);if(i===LINK){save('linked',roundKey(ratedGame));againOn('beta questions')}else againOff('next card');$('byeD').querySelector('p').hidden=i===LINK;$('byeD').querySelector('p').textContent=tr('Ath. að það er ekki nóg að fá linkinn sendan, heldur verða þau líka að halda leik til að fá „beta“ aðgang.',"Note that getting the link isn't enough: they also have to host a game to get “beta” access.");put('byeS',i===END&&byeRoom&&isHost);
   $('byeW').value=q?str(byeA[i?q[0]:'funwhy'],2000):'';if(!i)$('byeO').replaceChildren(...FUN.map((t,k)=>{const b=el('button',{type:'button',id:'byeO'+k,textContent:t});b.setAttribute('role','radio');b.onclick=()=>{byeA.fun=t;byePick()};return b}));byePick();
-  $('byeL').querySelector('span').textContent=tr('Afrita link','Copy link');$('byeG').className=i===DEED?'':'hot';$('byeG').textContent=i===END?tr('Byrja annan leik','Start another game'):tr('Áfram','Next');if(!d.open)d.showModal();d.scrollTop=0;
+  $('byeL').querySelector('span').textContent=tr('Afrita link','Copy link');$('byeG').className=link?'':'hot';$('byeG').textContent=i===END?tr('Byrja annan leik','Start another game'):i===LINK&&!load('betaDone',0)?tr('Loka','Done'):tr('Áfram','Next');if(!d.open)d.showModal();d.scrollTop=0;
   (q&&i&&!matchMedia('(pointer:coarse)').matches?$('byeW'):$('byeT')).focus({preventScroll:true})}
 function byePick(){for(const b of $('byeO').children){const on=b.textContent===byeA.fun;b.setAttribute('aria-checked',on);b.tabIndex=on||!byeA.fun&&b===$('byeO').firstChild?0:-1}$('byeG').disabled=!byeAt&&!byeA.fun}
 $('byeO').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key],l=[...$('byeO').children],i=l.indexOf(e.target);if(!d||i<0)return;e.preventDefault();const b=l[(i+d+l.length)%l.length];b.click();b.focus()});
 function byeKeep(at){const q=BYE[byeAt];if(q){const k=byeAt?q[0]:'funwhy',t=$('byeW').value.trim();if(t)byeA[k]=t;else delete byeA[k]}if(!load('betaDone',0))save('betaA',{at,a:byeA})}
 const byeSend=()=>COUNTING&&Object.keys(byeA).length?betaCall('beta_answer',{tester:tester(),answers:byeA}):Promise.resolve();
-async function byeNext(){if(byeBusy||Date.now()-byeT0<300)return;if(byeAt===END)return byeAgain();if(byeAt===DEED)return byeStep(END);
+async function byeNext(){if(byeBusy||Date.now()-byeT0<300)return;if(byeAt===END)return byeAgain();if(byeAt===DEED)return byeStep(LINK);if(byeAt===LINK)return load('betaDone',0)?byeStep(END):(againOff('done'),byeClose());
   const last=byeAt===DEED-1;byeKeep(last?byeAt:byeAt+1);if(!last){byeSend().catch(()=>{});return byeStep(byeAt+1)}
   // the last question waits until everything is saved
   byeBusy=true;$('byeG').disabled=true;try{await byeSend()}catch{say('byeM',tr('Þetta vistaðist ekki. Prófaðu aftur.',"That wasn't saved. Try again."));return}finally{byeBusy=false;$('byeG').disabled=false}
   if(load('betaMe',0))return byeDone();$('bye').close();byeAsk=true;hello(AT.pay)}
 function byeDone(){save('betaDone',1);save('betaA',null);byeStep(DEED)}
-function byeBack(){if(byeBusy)return;if(!byeAt||byeAt===END)return byeClose();byeKeep(byeAt-1);byeStep(byeAt-1)}
-function byeClose(){if(byeBusy)return;if(BYE[byeAt]){byeKeep(byeAt);byeSend().catch(()=>{})}$('bye').close()}
+function byeBack(){if(byeBusy)return;if(!byeAt||byeAt===END||byeAt===LINK&&!load('betaDone',0))return byeClose();byeKeep(byeAt-1);byeStep(byeAt-1)}
+// the X on a question or the good deed leads to the link for next time, like in rateX. There it closes, and the questions go on after the next game
+function byeClose(){if(byeBusy)return;if(BYE[byeAt]){byeKeep(byeAt);byeSend().catch(()=>{})}if(byeAt<LINK)return byeStep(LINK);$('bye').close()}
 function byeAgain(){$('bye').close();if(byeRoom&&room&&isHost)remaining().length?onward():nextGame();else if(!room)$('begin').click()}
 $('byeG').onclick=byeNext;$('byeB').onclick=byeBack;$('byeX').onclick=byeClose;$('byeF').onsubmit=e=>e.preventDefault();$('bye').addEventListener('cancel',e=>{e.preventDefault();byeBack()});
-$('byeS').onclick=()=>{$('bye').close();shareMine()};
-$('byeL').onclick=async()=>{const u=location.origin+location.pathname.replace(/index\.html$/,''),ok=await copyText(u,$('bye'));if(ok)$('byeL').querySelector('span').textContent=tr('Afritað!','Copied!');else say('byeM',u.replace(/^https?:\/\/|\/$/g,''))};
+$('bye').addEventListener('close',()=>againOff('x'));$('byeS').onclick=()=>{$('bye').close();shareMine()};
+$('byeL').onclick=async()=>{const u=gameUrl(),ok=await copyText(u,$('bye'));if(byeAt===LINK)againCopied(ok);else if(ok)track('link_copied',{from:'good deed'});if(ok)$('byeL').querySelector('span').textContent=tr('Afritað!','Copied!');else say('byeM',u.replace(/^https?:\/\/|\/$/g,''))};
 
 /* ---------- the first Bucket on this device: short notes, each at the moment it is needed ----------
 The host gets three while making the Bucket, one with the QR, one when the first player is in, one while people guess and one when the card is turned. A guest gets one, while waiting for the first song: what happens before that stands on the invite.

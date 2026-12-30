@@ -166,6 +166,7 @@ body.out>header,body.out>main{display:none}
 <div id="board"></div>
 <section id="feedback">
  <div class="head"><h2>What players say</h2><p class="soft" id="fsum"></p></div>
+ <p class="soft" id="linkS" hidden></p>
  <ul id="says"></ul>
 </section>
 <section id="testers" aria-labelledby="teT" hidden>
@@ -328,7 +329,13 @@ const who=f=>[f[4]==='host'?'Host':f[4]==='guest'?'Player':'Visitor',f[5],said1(
 let noSongs=new Map;const gameOf=id=>id?games.find(g=>g.id===id)||noSongs.get(id):null;
 const when=(f,g)=>f[8]?'sent after leaving':!g.rounds.length||f[0]<g.start?'before the first song':g.over&&f[0]>=g.last?'at the end':'during the game';
 const arrow='<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
-function says(){const l=data?.[3]||[],w=l.filter(said1),r=l.filter(f=>f[1]==='feedback_rating'&&!(gameOf(f[6])&&isTest(gameOf(f[6])))),n=k=>r.filter(f=>f[3]===k).length;
+// "Would you play again?" at the end of a game: how many of those who saw it copied the link, and how fast. Tests are left out, like above
+let linkE=[];
+async function readLink(){try{linkE=await rest('events?select=event,bucket,props&event=in.(again_shown,link_copied,again_closed)&order=at.desc&limit=1000')}catch{return}linkSays()}
+function linkSays(){const C=new Map;for(const{event,bucket,props:p}of linkE){const g=gameOf(bucket);if(!p?.card||g&&isTest(g))continue;const c=C.get(p.card)||C.set(p.card,{}).get(p.card);if(event==='again_shown')c.role=p.role;else if(event==='link_copied')c.copy=Math.min(c.copy??1/0,+p.seconds||0);else c.shut=+p.seconds||0}
+  const l=[...C.values()].filter(c=>c.role),half=a=>{a.sort((x,y)=>x-y);const n=a.length,m=n>>1;return Math.round(n%2?a[m]:(a[m-1]+a[m])/2)},cp=l.filter(c=>c.copy!=null),no=l.filter(c=>c.copy==null&&c.shut!=null),of=r=>{const a=l.filter(c=>c.role===r);return a.filter(c=>c.copy!=null).length+' of '+many(a.length,r==='host'?'host':'player')};
+  $('linkS').hidden=!l.length;$('linkS').textContent=l.length?[`Would you play again? ${cp.length} of ${l.length} copied the link (${Math.round(100*cp.length/l.length)}%): ${of('host')} and ${of('guest')}.`,cp.length&&`Half of them copied within ${many(half(cp.map(c=>c.copy)),'second')}.`,no.length&&`Half of those who closed it without copying did so within ${many(half(no.map(c=>c.shut)),'second')}.`].filter(Boolean).join(' '):''}
+function says(){linkSays();const l=data?.[3]||[],w=l.filter(said1),r=l.filter(f=>f[1]==='feedback_rating'&&!(gameOf(f[6])&&isTest(gameOf(f[6])))),n=k=>r.filter(f=>f[3]===k).length;
   $('fsum').textContent=r.length?`${n('loved it')} loved it, ${n('ok')} said OK, ${n('not for me')} said not for me.`:'';
   const cut=allSays?w:w.slice(0,8);
   $('says').replaceChildren(...(w.length?cut.map((f,i)=>{const g=gameOf(f[6]),b=g&&el('button',{type:'button',className:'from',id:'s-'+f[0]+'-'+i},el('span',{textContent:`${titleOf(g)}, ${when(f,g)}${isTest(g)?' (test)':''}`}));
@@ -440,7 +447,7 @@ async function readTesters(){let l;try{l=await rest('beta_testers?select=*&order
 const SAID={fun:'Was it fun',funwhy:'About that',who:'Played with',where:'Where',best:'Best part',again:'Play again',tech:'Technical trouble',better:'Could be better',money:'Would pay',other:'Anything else'},openT=new Set;
 function said2(t){const d=el('details',{open:openT.has(t.id)},el('summary',{textContent:'How it went'}),el('dl',{},...Object.entries(SAID).filter(([k])=>t.answers[k]).flatMap(([k,q])=>[el('dt',{textContent:q}),el('dd',{textContent:t.answers[k]})])));d.ontoggle=()=>d.open?openT.add(t.id):openT.delete(t.id);return d}
 async function getNumbers(){
-  readTesters();
+  readTesters();readLink();
   $('refresh').textContent='Refreshing';
   try{data=await rest('rpc/overview',{method:'POST',body:{}});storedAt=Date.now();$('nummsg').hidden=true;numbers()}
   catch(e){$('nummsg').hidden=false;$('nummsg').textContent='The numbers could not be loaded just now.'+(data?' These are from '+ago(storedAt)+'.':'')}
