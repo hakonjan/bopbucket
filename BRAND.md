@@ -66,7 +66,7 @@ On the start screen the name has a second word: **Bopify Party**, with "Party" w
 
 ### How a game goes
 
-1. **Create.** The host makes a Bucket on a laptop, TV or phone, and picks what to guess and how many songs each player adds.
+1. **Create.** The host creates a game on a laptop, TV or phone, and picks what to guess and how many songs each player adds.
 2. **Add.** Friends scan a QR code or type a pin, choose a name and a photo if they like, and add their songs one at a time. There is no taking back.
 3. **Guess.** The host's device plays 30-second clips in random order. The card's color says what to guess: the song name, artist, album, year, decade, or who added it.
 4. **Reveal.** The card turns and shows the song, and the face of whoever added it.

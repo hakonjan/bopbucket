@@ -365,12 +365,13 @@ Everything is heard on the host's device only. Players' phones are silent. The g
 
 **The card turns by itself** about a second after the bell, so the bell leads straight into the turn. With points it waits up to 3 seconds, or until every guess is in, because a phone can be a second behind and people are still choosing. When all guesses are in earlier, it turns then, see [Points](#points-beta). Playing the clip again calls it off until that is over. A tap on the big button within a second of the turn doesn't count, because it was meant as Reveal and the button already says Next song.
 
-### Creating a Bucket
+### Creating a game
 
 Often on the big screen while guests watch, so it also has to tell them what the game is. Picture: [design/what-to-guess.png](design/what-to-guess.png).
 
-- **One line explains the game** before anything is asked: "Players add songs to the Bucket, then guess what plays and who added it." Without it, "Songs per player" and "The player who added it" mean nothing to someone new.
-- **The order is the order people think in:** "Create a Bucket" and the line about the game above everything, across the whole width. Then "What to guess", the most colorful part and so what everyone reads first. Then the name, songs per player, theme, points, with points the game mode, and the buttons.
+- **One line explains the game** before anything is asked: "Players add songs, then guess what plays and who added it." Without it, "Songs per player" and "The player who added it" mean nothing to someone new.
+- **It says game, not Bucket,** from "Host a game" until the game exists: headings, buttons, notes, errors and the name the field suggests ("Leo's game"). A new host doesn't know yet what a Bucket is (the owner, 2026-12-30). How it works says game there too.
+- **The order:** "Create a game" and the line about it above everything. On a phone then the name ("Name your game"), "What to guess" and the rest; sideways the name stands beside the heading. On a laptop the heading goes across the whole width, "What to guess" is the left column, and the name is first in the right one. After the name come songs per player, theme, points, with points the game mode, and the buttons.
 - **No line under the name field.** The Privacy page says that the name is saved. The owner took that line out, don't put it back.
 - **Points or not** says who counts: "Shout it out, or keep track yourselves" against "Guess on your phone, and the game counts".
 - **"Better too many: you can shorten the game later."** stands in the same box, because a host can take songs away at Start but never add more.
@@ -457,7 +458,7 @@ Two cards side by side, the way they look on the start screen: a front to the le
 
 ### Inputs
 
-Typing never takes anyone anywhere: the player presses the button. When all six digits of the pin are in, Join turns into the main button and "Start game" into a second one.
+Typing never takes anyone anywhere: the player presses the button. When all six digits of the pin are in, Join turns into the main button and "Host a game" into a second one.
 
 Filled with lift, 16px corners, 54px high (64px and centered when it is the only thing on the screen). A cream border when focused. The placeholder is a real example ("Friday party", "80s rock for a party"). One input per screen.
 
@@ -469,7 +470,7 @@ The bar: somebody who has never heard of the game opens the site in a room full 
 
 | When | Note |
 |---|---|
-| Making the Bucket, "1 of 3" to "3 of 3" | How it works / Choose what to guess / How long will it take? |
+| Creating the game, "1 of 3" to "3 of 3" | How it works / Choose what to guess / How long will it take? |
 | The QR is there | Get everyone in |
 | The first player is in | Start when everyone's in |
 | The first song plays | Shout it out! (with points: Tap your answers!) |
@@ -589,7 +590,7 @@ Like a friend explaining the game over the music: short, plain, a bit cheeky. Se
 
 - **Every text needs a reason.** Before you add a line, say what someone would get wrong without it. If the answer is nothing, or the screen already shows it, leave it out. The owner's rule.
 - **Length:** a heading is at most 6 words, a sentence at most about 15.
-- **Buttons** say what happens: "Start game" (only on the start screen, where it leads to "Create a Bucket"; what starts the music is "Play first song"), "Add 3 more", "Join without songs".
+- **Buttons** say what happens: "Host a game" (on the start screen: it tells people that they set it up and others join), "Play first song", "Add 3 more", "Join without songs".
 - **Errors** say what to do: "No songs found. Try the artist and title together." / "Lots of searching right now. Hang on, trying again..."
 - **Jokes** go in the calm moments (themes, the first reveal), never in errors or warnings.
 - **Real lines to match:** "Steal one from Game ideas, or go completely rogue." / "Didn't know Leo had such good taste!" / "Add the red-flag tracks you love, but that would instantly get you kicked off the aux in public."
@@ -599,14 +600,14 @@ Like a friend explaining the game over the music: short, plain, a bit cheeky. Se
 | Write | Not |
 |---|---|
 | Bopify | BOPIFY, bopify, BopIfy, Bop Bucket (the old name) |
-| Bucket (capital B) | room, lobby, playlist, game session |
+| Bucket (capital B): the shared pile of songs. While a host creates it: game | room, lobby, playlist, game session |
 | add a song to the Bucket | drop (the old word, until 2026-12-30), upload, submit |
 | pin | code, game code |
 | host, player, friends | admin, users, participants |
 | reveal, tap the card | flip, show answer |
 | Bop #2 of 14 | Track 2/14, Round 2 |
 
-The code and the statistics still say drop in places (`dropPicks`, `songs_dropped`, `dropped_by`), so numbers from older games stay comparable. Some pictures in `design/` are from before the change and show "Drop", "Dropped by" and "Start the game". The words here win.
+The code and the statistics still say drop in places (`dropPicks`, `songs_dropped`, `dropped_by`), so numbers from older games stay comparable. Some pictures in `design/` are from before the change and show "Drop", "Dropped by", "Create a Bucket" and "Start the game". The words here win.
 
 **The tagline** is exactly: The music quiz where you pick the songs. In a design it stands **without a full stop at the end**. On the start screen "you" is a little bolder (850 against 650), in the same font, size and color. Everywhere else the line is plain. (Until 2026-12-30: The music party game to uncover your friends' real music taste.)
 
