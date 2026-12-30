@@ -50,10 +50,25 @@ create policy owner on public.game_marks for all to authenticated using ((select
 create policy owner on public.settings for select to authenticated using ((select private.is_admin()));
 create policy owner on public.events for select to authenticated using ((select private.is_admin()));
 
+-- How much the game sent, per hour. Nothing about who. Only for the flood limit below.
+create table private.traffic (hour timestamptz primary key, events integer not null, bytes bigint not null);
+
 -- The only door for the game: it can add events, up to 100 at a time, and never read them.
+-- Flood limit: 20,000 events and 20 MB an hour, 60 MB a day, and nothing more once the table is 350 MB (the free plan stops at 500 MB for everything).
+-- The busiest real hour until 2026-12-30 was 1,875 events and 1.1 MB. What is over the limit is dropped without an error, so a game never notices.
 create function public.log_events(batch jsonb) returns void language plpgsql security definer set search_path = '' as $$
+declare
+  n integer; size bigint := length(batch::text); this_hour timestamptz := date_trunc('hour', now());
 begin
-  if jsonb_typeof(batch) <> 'array' or jsonb_array_length(batch) > 100 then raise exception 'bad batch'; end if;
+  if jsonb_typeof(batch) is distinct from 'array' then raise exception 'bad batch'; end if;
+  n := jsonb_array_length(batch);
+  if n > 100 then raise exception 'bad batch'; end if;
+  if n = 0 or size > 620000 or pg_total_relation_size('public.events') > 350 * 1024 * 1024::bigint or (
+    select coalesce(sum(t.events) filter (where t.hour = this_hour), 0) + n > 20000 or coalesce(sum(t.bytes) filter (where t.hour = this_hour), 0) + size > 20000000
+      or coalesce(sum(t.bytes), 0) + size > 60000000
+    from private.traffic t where t.hour > now() - interval '24 hours') then return; end if;
+  insert into private.traffic as t (hour, events, bytes) values (this_hour, n, size)
+  on conflict (hour) do update set events = t.events + excluded.events, bytes = t.bytes + excluded.bytes;
   insert into public.events (id, at, event, bucket, props)
   select (e->>'id')::uuid,
     case when (e->>'at')::timestamptz between now() - interval '1 day' and now() + interval '5 minutes' then (e->>'at')::timestamptz else now() end,
@@ -156,6 +171,7 @@ create policy owner on public.beta_testers for select to authenticated using ((s
 create function public.beta_host(counts boolean) returns jsonb language sql stable security definer set search_path = '' as $$
   select jsonb_build_object('n', (select coalesce(max(n), 0) + 1 from public.beta_testers), 'sms', (select value from public.settings where key = 'beta_sms'))
 $$;
+-- The table can't grow over 50 MB, so a flood can't fill the database. Withdrawing always works.
 -- Saves what a host typed. Sent again it replaces the old answer, and with an empty name it takes the answer back.
 create function public.beta_join(tester uuid, name text, email text, phone text) returns void language plpgsql security definer set search_path = '' as $$
 #variable_conflict use_column
@@ -167,6 +183,7 @@ begin
   if not exists (select 1 from public.beta_testers t where t.id = tester) and (select count(*) from public.beta_testers t where t.at > now() - interval '1 hour') >= 200 then
     raise exception 'too many';
   end if;
+  if pg_total_relation_size('public.beta_testers') > 50 * 1024 * 1024 then raise exception 'too many'; end if;
   insert into public.beta_testers as t (id, name, email, phone) values (tester, trim(beta_join.name), trim(beta_join.email), beta_join.phone)
   on conflict (id) do update set name = excluded.name, email = excluded.email, phone = excluded.phone;
 end $$;
@@ -175,6 +192,7 @@ create function public.beta_played(tester uuid) returns void language plpgsql se
 begin
   perform pg_advisory_xact_lock(7102);
   if (select count(*) from public.beta_testers t where t.played > now() - interval '1 hour') >= 200 then raise exception 'too many'; end if;
+  if pg_total_relation_size('public.beta_testers') > 50 * 1024 * 1024 then raise exception 'too many'; end if;
   insert into public.beta_testers as t (id, n, played) values (tester, (select coalesce(max(b.n), 0) + 1 from public.beta_testers b), now())
   on conflict (id) do update set n = excluded.n, played = excluded.played where t.n is null;
 end $$;
@@ -188,14 +206,30 @@ create function public.beta_answer(tester uuid, answers jsonb) returns void lang
 #variable_conflict use_column
 begin
   if jsonb_typeof(beta_answer.answers) is distinct from 'object' then raise exception 'bad answers'; end if;
+  if pg_total_relation_size('public.beta_testers') > 50 * 1024 * 1024 then raise exception 'too many'; end if;
   update public.beta_testers t set answered = now(), answers = (
     select coalesce(jsonb_object_agg(e.key, left(e.value, 2000)), '{}') from jsonb_each_text(beta_answer.answers) e
     where e.key in ('fun', 'funwhy', 'who', 'where', 'best', 'again', 'tech', 'better', 'money', 'other') and e.value <> '')
   where t.id = tester and t.n is not null;
 end $$;
 
+-- The weekly backup of what can't be made again (the events have a second copy in PostHog).
+-- A key opens it once, for 10 minutes. Only its SHA-256 is written here, by whoever makes the backup, signed in to the database:
+-- insert into private.backup_keys values ('<sha256 of the key, hex>', now() + interval '10 minutes')
+create table private.backup_keys (hash text primary key check (hash ~ '^[0-9a-f]{64}$'), until timestamptz not null);
+create function public.backup(key text) returns jsonb language plpgsql security definer set search_path = '' as $$
+begin
+  delete from private.backup_keys k where k.hash = encode(sha256(convert_to(backup.key, 'UTF8')), 'hex') and k.until > now();
+  if not found then raise exception 'no'; end if;
+  return jsonb_build_object('at', now(),
+    'beta_testers', (select coalesce(jsonb_agg(to_jsonb(t) order by t.at), '[]') from public.beta_testers t),
+    'tasks', (select coalesce(jsonb_agg(to_jsonb(t) order by t.created), '[]') from public.tasks t),
+    'game_marks', (select coalesce(jsonb_agg(to_jsonb(t) order by t.id), '[]') from public.game_marks t),
+    'settings', (select coalesce(jsonb_agg(to_jsonb(t) order by t.key), '[]') from public.settings t));
+end $$;
+
 grant usage on schema private to authenticated;
-revoke all on private.admins from anon, authenticated;
+revoke all on private.admins, private.traffic, private.backup_keys from anon, authenticated;
 revoke execute on all functions in schema private from public;
 grant execute on function private.is_admin(), private.num(text), private.secs(timestamptz) to authenticated;
 revoke execute on function public.overview(), public.game_songs(text), public.log_events(jsonb) from public, anon, authenticated;
@@ -203,3 +237,5 @@ grant execute on function public.overview(), public.game_songs(text) to authenti
 grant execute on function public.log_events(jsonb) to anon, authenticated;
 revoke execute on function public.beta_host(boolean), public.beta_join(uuid, text, text, text), public.beta_played(uuid), public.beta_number(uuid), public.beta_answer(uuid, jsonb) from public;
 grant execute on function public.beta_host(boolean), public.beta_join(uuid, text, text, text), public.beta_played(uuid), public.beta_number(uuid), public.beta_answer(uuid, jsonb) to anon, authenticated;
+revoke execute on function public.backup(text) from public, authenticated;
+grant execute on function public.backup(text) to anon;
