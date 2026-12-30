@@ -213,7 +213,7 @@ begin
   where t.id = tester and t.n is not null;
 end $$;
 
--- The weekly backup of what can't be made again (the events have a second copy in PostHog).
+-- The weekly backup. PostHog keeps its copy of the events for one year only, so they are in it too.
 -- A key opens it once, for 10 minutes. Only its SHA-256 is written here, by whoever makes the backup, signed in to the database:
 -- insert into private.backup_keys values ('<sha256 of the key, hex>', now() + interval '10 minutes')
 create table private.backup_keys (hash text primary key check (hash ~ '^[0-9a-f]{64}$'), until timestamptz not null);
@@ -228,6 +228,26 @@ begin
     'settings', (select coalesce(jsonb_agg(to_jsonb(t) order by t.key), '[]') from public.settings t));
 end $$;
 
+-- The events for the same backup, 5,000 at a time, oldest first. The same key opens it, and still works afterwards, so read the events before calling backup().
+create function public.backup_events(key text, after_at timestamptz default '-infinity', after_id uuid default '00000000-0000-0000-0000-000000000000') returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not exists (select 1 from private.backup_keys k where k.hash = encode(sha256(convert_to(backup_events.key, 'UTF8')), 'hex') and k.until > now()) then raise exception 'no'; end if;
+  return (select coalesce(jsonb_agg(to_jsonb(p) order by p.at, p.id), '[]') from (
+    select e.* from public.events e where e.at >= after_at and (e.at, e.id) > (after_at, after_id) order by e.at, e.id limit 5000) p);
+end $$;
+
+-- What the Privacy page promises: events, and answers without a name, are deleted after five years. The newest beta number stays, so none is given twice.
+create function private.tidy() returns void language sql set search_path = '' as $$
+  delete from public.events where at < now() - interval '5 years';
+  delete from public.beta_testers where name is null and greatest(at, played, answered) < now() - interval '5 years'
+    and (n is null or n < (select max(b.n) from public.beta_testers b));
+  delete from private.traffic where hour < now() - interval '60 days';
+  delete from private.backup_keys where until < now();
+$$;
+create extension if not exists pg_cron;
+select cron.schedule('tidy', '17 4 * * *', 'select private.tidy()');
+
 grant usage on schema private to authenticated;
 revoke all on private.admins, private.traffic, private.backup_keys from anon, authenticated;
 revoke execute on all functions in schema private from public;
@@ -237,5 +257,5 @@ grant execute on function public.overview(), public.game_songs(text) to authenti
 grant execute on function public.log_events(jsonb) to anon, authenticated;
 revoke execute on function public.beta_host(boolean), public.beta_join(uuid, text, text, text), public.beta_played(uuid), public.beta_number(uuid), public.beta_answer(uuid, jsonb) from public;
 grant execute on function public.beta_host(boolean), public.beta_join(uuid, text, text, text), public.beta_played(uuid), public.beta_number(uuid), public.beta_answer(uuid, jsonb) to anon, authenticated;
-revoke execute on function public.backup(text) from public, authenticated;
-grant execute on function public.backup(text) to anon;
+revoke execute on function public.backup(text), public.backup_events(text, timestamptz, uuid) from public, authenticated;
+grant execute on function public.backup(text), public.backup_events(text, timestamptz, uuid) to anon;
