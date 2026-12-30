@@ -18,12 +18,12 @@ to save as PDF (admin/brand.js). It is written for people outside the project, n
 
 ## In short
 
-**Bopify is a free music party game in the browser. Everyone drops songs from their phone into a shared Bucket, one device plays them in random order, and the room guesses what is playing and who dropped it.**
+**Bopify is a free music party game in the browser. Everyone adds songs from their phone to a shared Bucket, one device plays them in random order, and the room guesses what is playing and who added it.**
 
 | | |
 |---|---|
 | Name | Bopify |
-| Tagline | The music party game to uncover your friends' real music taste |
+| Tagline | The music quiz where you pick the songs |
 | What it is | A party game that runs in the phone's browser. Nothing to install, no account |
 | Who it is for | Friends aged about 18 to 35, together in one room |
 | What makes it different | The songs come from the people in the room, not from a ready-made deck |
@@ -41,7 +41,7 @@ Everybody has songs they love and would never admit to. Bopify puts them on the 
 
 ### Position
 
-**For** friends who are already together and in a party mood, **Bopify is** the music party game **that** uncovers their real music taste, **because** they drop the songs themselves. Every game is about the people in the room.
+**For** friends who are already together and in a party mood, **Bopify is** the music party game **that** uncovers their real music taste, **because** they add the songs themselves. Every game is about the people in the room.
 
 ### Personality
 
@@ -56,7 +56,7 @@ A neon nightclub, a Spotify or Kahoot copy, a children's quiz, a startup landing
 
 ### The name
 
-Always written **Bopify**, with one capital letter. It was called Bop Bucket until 28 December 2026, so older pictures and links may still say that. The shared pile of songs is called the **Bucket**, and people **drop** songs into it.
+Always written **Bopify**, with one capital letter. It was called Bop Bucket until 28 December 2026, so older pictures and links may still say that. The shared pile of songs is called the **Bucket**, and people **add** songs to it.
 
 On the start screen the name has a second word: **Bopify Party**, with "Party" written across the end of the name in orange brush lettering, by hand and a little messy. It writes itself when the page opens. It says at first glance what the game is for. Use it where people meet the game for the first time, and plain **Bopify** everywhere else.
 
@@ -66,13 +66,13 @@ On the start screen the name has a second word: **Bopify Party**, with "Party" w
 
 ### How a game goes
 
-1. **Create.** The host makes a Bucket on a laptop, TV or phone, and picks what to guess and how many songs each player drops.
-2. **Drop.** Friends scan a QR code or type a pin, choose a name and a photo if they like, and drop their songs one at a time. There is no taking back.
-3. **Guess.** The host's device plays 30-second clips in random order. The card's color says what to guess: the song name, artist, album, year, decade, or who dropped it.
-4. **Reveal.** The card turns and shows the song, and the face of whoever dropped it.
+1. **Create.** The host makes a Bucket on a laptop, TV or phone, and picks what to guess and how many songs each player adds.
+2. **Add.** Friends scan a QR code or type a pin, choose a name and a photo if they like, and add their songs one at a time. There is no taking back.
+3. **Guess.** The host's device plays 30-second clips in random order. The card's color says what to guess: the song name, artist, album, year, decade, or who added it.
+4. **Reveal.** The card turns and shows the song, and the face of whoever added it.
 5. **Win and share.** The best three are revealed one at a time, and everyone gets a card to share. Then a new round, with new songs.
 
-{{pictures: pick | Drop your songs ; guess | Guess on your phone ; reveal | The card turns ; scores | Who is in the lead }}
+{{pictures: pick | Add your songs ; guess | Guess on your phone ; reveal | The card turns ; scores | Who is in the lead }}
 
 ### What it can do
 
@@ -82,7 +82,7 @@ On the start screen the name has a second word: **Bopify Party**, with "Party" w
 - **Help with picking.** Players search for any song in Apple's catalog, or browse categories such as party, 80s or Icelandic.
 - **A link to every song.** The revealed side of each card has Apple's own "Listen on Apple Music" badge, which opens that song. It is nowhere else in the game, and Apple is not a partner.
 - **Game length.** The host sees how long a game will take and can shorten it. Friends can still join after the start.
-- **Private by design.** No accounts and no cookies. Names, photos and who dropped what are never recorded by the game's own statistics. While the game is in beta, hosts in Iceland are asked if they want to leave their name, email and phone number to get it free later. After their first game they are asked how it went. Hosts who play and answer before 31 January 2027 are promised free access when the game comes out. They can say no and play anyway.
+- **Private by design.** No accounts and no cookies. Names, photos and who added what are never recorded by the game's own statistics. While the game is in beta, hosts in Iceland are asked if they want to leave their name, email and phone number to get it free later. After their first game they are asked how it went. Hosts who play and answer before 31 January 2027 are promised free access when the game comes out. They can say no and play anyway.
 
 ### Game modes
 
@@ -154,7 +154,7 @@ Like a friend explaining the game over the music. We say "you", use contractions
 
 ### Real lines from the game
 
-- "Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public."
+- "Add the red-flag tracks you love, but that would instantly get you kicked off the aux in public."
 - "Steal one from Game ideas, or go completely rogue."
 - "Didn't know Leo had such good taste!"
 - "Who's hiding a guilty pleasure?"

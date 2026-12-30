@@ -1,6 +1,6 @@
 ---
 name: Bopify
-description: The music party game to uncover your friends' real music taste
+description: The music quiz where you pick the songs
 colors:
   room: "#2a0c20"
   lift: "#46193a"
@@ -187,7 +187,7 @@ Each color means one thing to guess. The card also says it in words, so nobody h
 | card-artist | #8f5cff deep purple | Artist | Guess the artist |
 | card-album | #76bcff blue | Album | Guess the album |
 | card-year | #ffc83d yellow | Year | Guess the year |
-| card-player | #74d38f green | Player | Guess who dropped it |
+| card-player | #74d38f green | Player | Guess who added it |
 | card-decade | #c8f744 lime | Decade | Guess the decade |
 | card-waiting | #ff6a4d orange | No question: before the first song, the scores and the winners | Who's first? / You're in, Leo / Leo is in the lead |
 
@@ -276,8 +276,8 @@ The whole brand in one object. It has a front (the question) and a back (the ans
 
 - **Front, top to bottom:** count pill "Bop #2 of 14", the question, the record, "Tap the card to reveal". On a laptop the record is on the left, and the count pill sits right above the question on the right.
 - **The count pill** always belongs to the biggest text on the laptop card: right above the question on the front, right above the song name on the back, same column and same size. So it never floats alone and is easy to find after the turn. On a phone it is in the top right corner of the card on the back, mostly beside the cover.
-- **Back, top to bottom:** the whole album cover and a small record with the face of whoever dropped the song on its lower right corner, song name, artist, a thin line, then Album, Year and Dropped by in one size, and last the Apple badge. Always this order.
-- **The face record:** the record from the front comes back small, with the photo of whoever dropped the song as its label. Ink vinyl with two thin groove rings and the soft light wedges, a thin cream rim, then the photo (78% of the record). Never a rim in the card's color: ink outside and cream inside stand out on every cover, light or dark. 42% of the card's width on a phone and 21% on a laptop, hanging slightly over the edge of the cover. Two or three droppers get smaller records that overlap by an eighth, so no face is covered. Without a photo there is only the cover, without a cover the photo takes its place. **Never crop the cover.** On a phone it is a whole square in line with the text, as tall as the text leaves room for, and the record sticks out on its right like from a sleeve; on a laptop it is a whole square beside the text.
+- **Back, top to bottom:** the whole album cover and a small record with the face of whoever added the song on its lower right corner, song name, artist, a thin line, then Album, Year and Added by in one size, and last the Apple badge. Always this order.
+- **The face record:** the record from the front comes back small, with the photo of whoever added the song as its label. Ink vinyl with two thin groove rings and the soft light wedges, a thin cream rim, then the photo (78% of the record). Never a rim in the card's color: ink outside and cream inside stand out on every cover, light or dark. 42% of the card's width on a phone and 21% on a laptop, hanging slightly over the edge of the cover. Two or three people who added the same song get smaller records that overlap by an eighth, so no face is covered. Without a photo there is only the cover, without a cover the photo takes its place. **Never crop the cover.** On a phone it is a whole square in line with the text, as tall as the text leaves room for, and the record sticks out on its right like from a sleeve; on a laptop it is a whole square beside the text.
 - **Only one side is seen at a time.** It turns edge-on, and the other side turns up from there. Never show both sides of one card, except in the fan. In the code both sides are always painted, so the turn has nothing left to draw: don't go back to showing and hiding them with `display`.
 
 ### The Apple badge
@@ -302,22 +302,22 @@ A circle in ink with five thin groove rings, two soft light wedges, and a cream 
 
 The wait has a job: **suspense**. People should suspect each other before the first song plays. The same orange card is on the host's big screen and on the phone of every player who is in.
 
-- **The pile:** one small face-down card per song, with a mini record and a small soft shadow, tossed from the seat of whoever dropped it. More songs make the pile wider and fuller, up to 60 cards. The count pill says "14 songs". The cards have the colors of the questions in this Bucket, in turn, so a Bucket that only asks for song and artist has a pink and purple pile. The order is fixed and never follows the real question of a song, which isn't picked yet.
+- **The pile:** one small face-down card per song, with a mini record and a small soft shadow, tossed from the seat of whoever added it. More songs make the pile wider and fuller, up to 60 cards. The count pill says "14 songs". The cards have the colors of the questions in this Bucket, in turn, so a Bucket that only asks for song and artist has a pink and purple pile. The order is fixed and never follows the real question of a song, which isn't picked yet.
 - **The seats:** a circle per person around the pile, with the photo, or the first letter of the name in cream on ink. Names are under them when there is room. Someone still choosing songs is at 45% opacity and named at the bottom: "Anna is picking songs". There are always at least five seats, and at most 16; the last one then says how many more there are.
-- **The headline** says "Leo is in" for 4 seconds. Otherwise it changes every 8 seconds, and takes turns: first something about this Bucket (a rumor or a question: "Somebody went back to the 60s" / "Two of you dropped the same song" / "Who's hiding a guilty pleasure?"), then a line that is the same in every Bucket. Those are party sayings ("They say the quiet one has the worst taste"), music facts, quotes, and what you can do on Apple Music, in words only. They are the list `LINES` in `index.html`.
+- **The headline** says "Leo is in" for 4 seconds. Otherwise it changes every 8 seconds, and takes turns: first something about this Bucket (a rumor or a question: "Somebody went back to the 60s" / "Two of you added the same song" / "Who's hiding a guilty pleasure?"), then a line that is the same in every Bucket. Those are party sayings ("They say the quiet one has the worst taste"), music facts, quotes, and what you can do on Apple Music, in words only. They are the list `LINES` in `index.html`.
 - **Facts and quotes** are about real people, so each one needs a source with the exact words, noted beside it in the code. No insults of groups, no swearing, nothing about illness, crime or private lives. If you can't find the source, leave it out. The one exception is the Ye line about the bee, which the owner asked for without a source. Never use them in ads.
 - **Apple lines** only promise what Apple Music's own page says. No superlatives, and nothing that sounds like Apple sponsors the game.
 - **Size:** a line of up to 26 characters is full size, up to 32 is 88%, longer ones and quotes are 66%, at most about 55 characters. Who said it stands under the quote at 50%. The box keeps its height, so the pile never jumps.
-- **Never spoil.** A rumor never names a song, an artist, or a person. (Facts and quotes may, because they are the same in every Bucket and say nothing about this one.) It needs five songs from two people, and new songs only count once two more people have dropped theirs, so the timing doesn't give anyone away. Never show how many songs each person dropped.
-- **On a phone that hosts** the join card keeps the screen. One row above "Start the game" shows up to five faces and who is still picking. It opens the People page.
+- **Never spoil.** A rumor never names a song, an artist, or a person. (Facts and quotes may, because they are the same in every Bucket and say nothing about this one.) It needs five songs from two people, and new songs only count once two more people have added theirs, so the timing doesn't give anyone away. Never show how many songs each person added.
+- **On a phone that hosts** the join card keeps the screen. One row above "Play first song" shows up to five faces and who is still picking. It opens the People page.
 
 ### The states of a game
 
 | State | Card | Main button |
 |---|---|---|
-| Start is pressed | the same, dimmed behind the panel with the game's length | "Start the game" on the panel |
+| Start is pressed | the same, dimmed behind the panel with the game's length | "Play first song" on the panel |
 | Nobody yet | orange, "Who's first?", empty seats and two faint cards | "Waiting for songs", disabled |
-| People and songs arrive | orange, the pile with everyone around it, and a rumor | "Start the game" with a play icon, once there is a song |
+| People and songs arrive | orange, the pile with everyone around it, and a rumor | "Play first song" with a play icon, once there is a song |
 | Question first, 2.4 seconds | question color with only the count pill and the question, as big as it fits. No record, no sound | "Play now", for a host who doesn't want to wait |
 | Guessing | question color, front, countdown | "Reveal", with a small "Skip" beside it |
 | Time is up, about a second (up to 3 with points) | the same, "Time's up!". Then the card turns by itself | "Time's up! Reveal", for a host who doesn't want to wait |
@@ -325,9 +325,9 @@ The wait has a job: **suspense**. People should suspect each other before the fi
 | Between songs, only with points | the orange score card | "Next song in 8", counting down |
 | After the last song | the last card stays | Two equal main buttons: "Share your card" (host who plays) or "Share the result" (laptop), and "New round, new songs". On a phone Share is where the big button always is, and the new round comes under it. On a laptop both are on the card. Exit stands in the corner of the phone, quiet and underlined, where the players have theirs, and asks first |
 
-**One button for the whole game.** Start the game, Reveal, Next song, Reveal: always the same button in the same place, so the host never looks for it. On a phone it is the cream button under the card. On a laptop it is an ink button along the bottom of the card itself, on both sides, also before the first song, and the bar keeps only the small Skip and pause. It gets lighter when the mouse is on the button itself, not anywhere on the card. Tapping anywhere else on the card still turns it. A second tap within 0.6 seconds of a new song doesn't count, so nobody gives the answer away by accident.
+**One button for the whole game.** Play first song, Reveal, Next song, Reveal: always the same button in the same place, so the host never looks for it. On a phone it is the cream button under the card. On a laptop it is an ink button along the bottom of the card itself, on both sides, also before the first song, and the bar keeps only the small Skip and pause. It gets lighter when the mouse is on the button itself, not anywhere on the card. Tapping anywhere else on the card still turns it. A second tap within 0.6 seconds of a new song doesn't count, so nobody gives the answer away by accident.
 
-Friends can join and drop songs in every state. A player's phone shows the same card without buttons.
+Friends can join and add songs in every state. A player's phone shows the same card without buttons.
 
 **No big screen needed.** The host may have only a phone and a speaker, so a player must never need to see the host's screen. Whatever a new feature tells the room, it also tells every player's phone, at the same moment. Besides the card, a player's phone says:
 
@@ -339,7 +339,7 @@ Friends can join and drop songs in every state. A player's phone shows the same 
 | Last song revealed | under the card: "That was the last song. What's next is up to the host.", with the main button "Share your card" |
 | After Exit, on the start screen | "Back to Friday party" as the main button, for 12 hours or until the Bucket is deleted |
 
-**A host on a phone plays too.** They have no second phone to join from. "Drop your songs" stands beside "Start the game", quieter and just as big, and in the menu, until they are in. It is the same three steps as for a player, with "Not now" instead of "Exit", and ends on the host's screen. The People page then says "In" or "Picking songs" and not how many songs each person dropped. On a laptop the host stays out of the game.
+**A host on a phone plays too.** They have no second phone to join from. "Add your songs" stands beside "Play first song", quieter and just as big, and in the menu, until they are in. It is the same three steps as for a player, with "Not now" instead of "Exit", and ends on the host's screen. The People page then says "In" or "Picking songs" and not how many songs each person added. On a laptop the host stays out of the game.
 
 Players' screens stay awake while they are in a Bucket. A phone that was locked anyway shows the current card again within about 3 seconds of unlocking.
 
@@ -369,13 +369,13 @@ Everything is heard on the host's device only. Players' phones are silent. The g
 
 Often on the big screen while guests watch, so it also has to tell them what the game is. Picture: [design/what-to-guess.png](design/what-to-guess.png).
 
-- **One line explains the game** before anything is asked: "Players drop songs into the Bucket, then guess what plays and who dropped it." Without it, "Songs per player" and "The player who dropped it" mean nothing to someone new.
+- **One line explains the game** before anything is asked: "Players add songs to the Bucket, then guess what plays and who added it." Without it, "Songs per player" and "The player who added it" mean nothing to someone new.
 - **The order is the order people think in:** "Create a Bucket" and the line about the game above everything, across the whole width. Then "What to guess", the most colorful part and so what everyone reads first. Then the name, songs per player, theme, points, with points the game mode, and the buttons.
 - **No line under the name field.** The Privacy page says that the name is saved. The owner took that line out, don't put it back.
 - **Points or not** says who counts: "Shout it out, or keep track yourselves" against "Guess on your phone, and the game counts".
 - **"Better too many: you can shorten the game later."** stands in the same box, because a host can take songs away at Start but never add more.
 - **How long it takes** is one small line under "Songs per player": "4 songs take 3 minutes" with points, "5 songs take 6 minutes" without. It changes with the points switch. No table of lengths: the owner found it hard to read.
-- **Theme** limits which songs can be dropped. It is called theme, never constraint, limit, filter or rule. One row, "Any song" from the start: Any song, Category, Years, Artist. Category has nine to tap: Movies, Kids, Pop, Rock, Hip-hop, R&B and soul, Dance, Country and Icelandic. Phones then only let songs from it be picked. Only the chosen one opens its fields. Years has the decades to tap and From and to for any other years, or a single one. Artist has to be tapped in the list, so the phones know exactly who is meant. No theme in the host's own words: nothing can check it, so the owner took it out. Buckets made with one before still show it.
+- **Theme** limits which songs can be added. It is called theme, never constraint, limit, filter or rule. One row, "Any song" from the start: Any song, Category, Years, Artist. Category has nine to tap: Movies, Kids, Pop, Rock, Hip-hop, R&B and soul, Dance, Country and Icelandic. Phones then only let songs from it be picked. Only the chosen one opens its fields. Years has the decades to tap and From and to for any other years, or a single one. Artist has to be tapped in the list, so the phones know exactly who is meant. No theme in the host's own words: nothing can check it, so the owner took it out. Buckets made with one before still show it.
 - **What a theme makes pointless goes dark** in What to guess and says why: "Always ABBA", "Always 1990s". Years off can't get so high that one guess is always right.
 - **What to guess is always open.** Each question is a strip in its card color with ink text and an ink tick. Taken out, the strip goes dark and only the edge of its box keeps the color, like a card turned over. Never a small dot of color on a purple row. No summary of what is chosen, the colors say it.
 - **The years stand in the Year strip:** minus, "2 years off", plus. 0 to 10, and 0 says "Exact year". Never call it radius, range or margin. No example under it.
@@ -393,21 +393,21 @@ Lime, and the only question without a color on the printed bingo card the game b
 
 A choice when a Bucket is created: "Points" (the default) with a small "Beta" pill, or "No points". The pill stays until the owner says it is ready. A Bucket without points looks and works as if points didn't exist. Picture: [design/points.png](design/points.png).
 
-**The rules in Classic,** the mode that is on from the start: a right guess is 1000 points at the start of the song and sinks evenly to 500 when the time is up (the owner's wish, 2026-12-28: a number up to 1000 by speed, so that the winners always come as third, second and first). Never under 500, so knowing beats guessing fast. A wrong one is always 0. The time is read from the countdown on the player's own phone, so a slow connection costs nobody anything, and changing the answer counts from the new tap. After the time is up it stays 500, also if the clip plays again. **Every place has one person:** with equal points, in every mode, whoever was faster with the right guesses is ahead. The other [game modes](#game-modes) count the same right and wrong guesses in another way. Whoever dropped the song guesses like everyone else and gets the point too, so it pays to drop songs you know. Any album Apple lists the song on counts, and a year can be as many years off as the host allows. The host is the referee and can change any point.
+**The rules in Classic,** the mode that is on from the start: a right guess is 1000 points at the start of the song and sinks evenly to 500 when the time is up (the owner's wish, 2026-12-28: a number up to 1000 by speed, so that the winners always come as third, second and first). Never under 500, so knowing beats guessing fast. A wrong one is always 0. The time is read from the countdown on the player's own phone, so a slow connection costs nobody anything, and changing the answer counts from the new tap. After the time is up it stays 500, also if the clip plays again. **Every place has one person:** with equal points, in every mode, whoever was faster with the right guesses is ahead. The other [game modes](#game-modes) count the same right and wrong guesses in another way. Whoever added the song guesses like everyone else and gets the point too, so it pays to add songs you know. Any album Apple lists the song on counts, and a year can be as many years off as the host allows. The host is the referee and can change any point.
 
 - **Guessing** sits under the card on every player's phone, the same four answers in the same order for everybody, from the moment the question is there. Pictures: [design/four-answers.png](design/four-answers.png).
   - **Four answers** in two rows of two, at least 68px high. One tap sends, another tap changes it until the reveal. The chosen one is cream with ink text. They are never in the card colors, because those mean what to guess. The laptop's card doesn't show them.
   - **The year is a roll,** never typed. It always starts at 2000, so it gives no hint. The button beside it says what it sends: "Send 1987". A year that was rolled to but not sent counts at the reveal.
-  - **Who dropped it** has faces beside the names. Only whoever dropped the song sees their own name. For the others another one takes its place.
-  - The big button says "Reveal (4 of 6 in)". Whoever dropped the song has the same buttons, with "This one is yours, so it should be easy" under them, so nobody can tell by looking at their hands.
+  - **Who added it** has faces beside the names. Only whoever added the song sees their own name. For the others another one takes its place.
+  - The big button says "Reveal (4 of 6 in)". Whoever added the song has the same buttons, with "This one is yours, so it should be easy" under them, so nobody can tell by looking at their hands.
   - **What it is worth now** stands in the line under the answers: "Tap your answer for **874 points**". The number runs down with the countdown, without any other movement, and screen readers don't read it. After the tap: "Sent for 874 points. You can still change it". Only in Classic, because speed doesn't count in the other modes.
   - **When every answer is in, the card turns by itself,** about two seconds after the last one, so somebody can still change their mind, and never before four seconds of music. Whoever let three songs pass is not waited for.
-- **The wrong answers** have to fit the song as well as the right one, look the same (no "(Remastered)" on one of them), and never be right too. Song: others by the same artist, well-known ones first, then the same album and time. Album: others by the same artist that don't have the song on them, never a "Best of". Artist: the same kind of voice, language, genre and time. Who dropped it: the people whose own songs are most like this one. A song without three good wrong answers gets another question.
+- **The wrong answers** have to fit the song as well as the right one, look the same (no "(Remastered)" on one of them), and never be right too. Song: others by the same artist, well-known ones first, then the same album and time. Album: others by the same artist that don't have the song on them, never a "Best of". Artist: the same kind of voice, language, genre and time. Who added it: the people whose own songs are most like this one. A song without three good wrong answers gets another question.
 - **What a song gave** stands beside the score in a small ink pill: "+874", or "−2" where a mode takes points. On a narrow phone it stands under the score, so names keep their room. From 10,000 on, numbers have a comma.
 - **The score card** comes between two songs, on every screen at once, dealt like a song card. It is orange, because it asks nothing. The best is on top, a darker bar shows how far everyone is, and rows move to their new place. Under each name stands what that person guessed: people laugh about that more than about the score. Your own row is ink. It goes on to the next song by itself after 8 seconds, so it costs no press.
 - **After the last song** there is no score card. The button says "See the results" and goes straight to the winners. A host who opened the page again after that gets the same button.
 - **The winners get a show** on every screen at once, one place at a time. **The host's button brings the next one** (the owner's wish, 2026-12-28), so the room has time to cheer: "Show 2nd place", then "And the winner is...". The button wakes up once the face is out. Every phone follows the host. Pictures: [design/winners.png](design/winners.png). Nothing of what is coming may be seen before its moment, also not at the edge of the card.
-  - **The card goes dark** (ink), and the places come one at a time: 3rd, 2nd, 1st. Each number lands big in orange. Then a song that person dropped starts, and its cover is dealt. For a moment everyone can guess whose it is. Then their face slides out from behind the cover, on the record that was in it, with name and points.
+  - **The card goes dark** (ink), and the places come one at a time: 3rd, 2nd, 1st. Each number lands big in orange. Then a song that person added starts, and its cover is dealt. For a moment everyone can guess whose it is. Then their face slides out from behind the cover, on the record that was in it, with name and points.
   - **First place takes longest:** the music sinks, a drum roll grows, and with the crash small cards in the game's colors fly up behind the winner. Once, and only for first place.
   - **Then the light comes back:** the orange card, with all three on ink steps, and the winner's song goes on.
   - Only songs that were played in this game are used. Someone without a song gets their record alone, in the middle.
@@ -415,14 +415,14 @@ A choice when a Bucket is created: "Points" (the default) with a small "Beta" pi
   - The host can skip with the skip button. There are no buttons but these two, and players don't see their own place, before the show is over. The sounds come only from the host's device.
   - With `prefers-reduced-motion` the same moments come in the same order, but nothing flies, slides or spins.
 - **Then the main button is "Share your card"** for every player. The host has the same two main buttons as in a game without points: Share and "New round, new songs".
-- **The card to share** ([design/share-cards.png](design/share-cards.png)) is a picture, 1080 x 1920, drawn on the phone itself: one tilted card on drawn tiles. On it are the cover of a song this person dropped, their face on a record beside it, the place, their name, one line about something that really happened ("Said Toto. It was ABBA"), the points, and at the bottom the song and the artist. No Apple badge. Its color is what that person was best at, so the color still means something. It never holds another player's name. If the cover can't be loaded, the face gets its place.
+- **The card to share** ([design/share-cards.png](design/share-cards.png)) is a picture, 1080 x 1920, drawn on the phone itself: one tilted card on drawn tiles. On it are the cover of a song this person added, their face on a record beside it, the place, their name, one line about something that really happened ("Said Toto. It was ABBA"), the points, and at the bottom the song and the artist. No Apple badge. Its color is what that person was best at, so the color still means something. It never holds another player's name. If the cover can't be loaded, the face gets its place.
 - **"New card"** deals another one: another song and cover, another line, another background, tilted the other way. The old card goes out to the left and the new one comes in from the right, so nobody misses it. A line about one of the person's own songs comes with that song's cover.
-- **The host's version** has the top three with first letters, never photos or covers, because players were told that only people in the Bucket see who dropped what.
-- **Without points** (`design/end-of-game.png`) the card is about the person's own music taste, made only from the songs on their own phone. It is orange, because there was nothing to be best at. The pill says how many songs, the line is a remark ("Dropped ABBA twice", "Lives in the 80s"), and the facts are Oldest, Newest and Mostly (the genre). A laptop host gets the same about all songs together, with one of the covers and no names or photos.
+- **The host's version** has the top three with first letters, never photos or covers, because players were told that only people in the Bucket see who added what.
+- **Without points** (`design/end-of-game.png`) the card is about the person's own music taste, made only from the songs on their own phone. It is orange, because there was nothing to be best at. The pill says how many songs, the line is a remark ("Added ABBA twice", "Lives in the 80s"), and the facts are Oldest, Newest and Mostly (the genre). A laptop host gets the same about all songs together, with one of the covers and no names or photos.
 - **The share button can't be hit by a double tap on Reveal.** It comes to the same place, so it waits a second.
 - **The share screen** shows the picture, one main button "Share" and under it "Pick Instagram to put it in your story". Then three small ones: "New card", "Save" and "Copy link", for Instagram's link sticker. A web page can't open the story editor with a picture in it, only the phone's own share sheet can, so never promise "Share to Instagram" on a button. Only the picture is shared, without text or a link, because some phones then share the link and drop the picture.
 - **The picture leaves room for Instagram:** name, card and address stay clear of the top 14% and the bottom 20%.
-- **A new round** keeps the Bucket, its name, pin, people and choices, and takes everyone back to picking songs. The players see "New round! You're still in, so just drop new songs." beside the empty bucket, until the first one. The host's QR card says "Everyone's still in" and under it "Only new players scan this", because people asked whether they had to scan again.
+- **A new round** keeps the Bucket, its name, pin, people and choices, and takes everyone back to picking songs. The players see "New round! You're still in, so just add new songs." beside the empty bucket, until the first one. The host's QR card says "Everyone's still in" and under it "Only new players scan this", because people asked whether they had to scan again.
 
 ### Game modes
 
@@ -457,7 +457,7 @@ Two cards side by side, the way they look on the start screen: a front to the le
 
 ### Inputs
 
-Typing never takes anyone anywhere: the player presses the button. When all six digits of the pin are in, Join turns into the main button and "Create a Bucket" into a second one.
+Typing never takes anyone anywhere: the player presses the button. When all six digits of the pin are in, Join turns into the main button and "Start game" into a second one.
 
 Filled with lift, 16px corners, 54px high (64px and centered when it is the only thing on the screen). A cream border when focused. The placeholder is a real example ("Friday party", "80s rock for a party"). One input per screen.
 
@@ -473,31 +473,31 @@ The bar: somebody who has never heard of the game opens the site in a room full 
 | The QR is there | Get everyone in |
 | The first player is in | Start when everyone's in |
 | The first song plays | Shout it out! (with points: Tap your answers!) |
-| The first card is turned | Leo dropped that? |
+| The first card is turned | Leo added that? |
 
 - **Before all of them, beta testers in Iceland get a hello from the owner,** in Icelandic and in the owner's own words. Picture: [design/beta-hello.png](design/beta-hello.png). Four small steps, each with "Áfram" and a back arrow in the top left corner: the hello, with the number they are in the row of hosts and links to text or call; a small note at the Feedback button, "Þessi takki :P"; the offer to get the game free later, with name, email and phone; and a goodbye, which says "Frábært!" to those who left their name and "Allt í lagi, þú um það!" to the others. Then the notes above follow. Once per device, also for hosts who have read the others. It is the only Icelandic text in the game. Take it out when the beta is over.
 - **The form** lights up "Áfram" when all three fields are right. "Nei takk" under it is only a text button. A wrong email or number is explained when the field is left. Phone numbers get their spaces while they are typed: 555 0000, or +45 91 84 03 33 with a country code.
 - **After that host's first real game** come the owner's questions, in the place of "How was the game?" and at the same moment. Picture: [design/beta-questions.png](design/beta-questions.png). Nine cards with one question and a text field each ("2 af 9"). Only the first needs an answer, one of three to tap. Then "Gerðu góðverk!" with a link to copy for friends, and "Takk fyrir þig!" with a new game and Share. Whoever said "Nei takk" to the form is asked once more before that, because the free access needs a name. The X closes it, and it goes on from there after the next game. Once it is done it never comes back. The players get the ordinary question, because only hosts get „beta“ access (the owner's decision, 2026-12-29).
 - **Words:** always „beta“ in quotation marks, and "notandi", never "tester". The badge beside the number is `badge-i`. The hello and the questions stop by themselves after 31 January 2027.
 - **The number only goes up when people really play:** at the third song of a game with two people or more, once per device. Until then a new host sees the next number in line.
-- **The first note tells the whole game** in three steps, like the guest's invite: everyone drops songs, this device plays them, everyone guesses. Nothing about questions, settings or points comes before it, because a new host doesn't know yet that anyone guesses.
+- **The first note tells the whole game** in three steps, like the guest's invite: everyone adds songs, this device plays them, everyone guesses. Nothing about questions, settings or points comes before it, because a new host doesn't know yet that anyone guesses.
 - A tap anywhere or any key goes on, and that press does nothing else: it never starts the game or turns the card. "Skip" ends them all.
 - A note that isn't read yet comes back after a reload. One that is read never comes again on that device.
 - A host who has done all this gets one more note, about points, in their first Bucket with points.
 
-**A guest** gets the whole game in three steps on the invite, before anything is asked: "Drop 5 songs. Keep them secret." / "Hear them all" / "Guess", with the questions of this game as pills in their colors. Under the heading stands "Everyone who plays joins on their own phone.", and under the name field that people who share a phone are a team. While picking, a line under the categories says what everyone is going to guess. Someone who typed the pin sees it too, unless this phone has a name from an earlier game. Once they are in, one note says what happens next, that the page has to stay open, and how long they have. It disappears by itself when the game starts. Nothing covers a guest's phone while a song plays.
+**A guest** gets the whole game in three steps on the invite, before anything is asked: "Add 5 songs. Keep them secret." / "Hear them all" / "Guess", with the questions of this game as pills in their colors. Under the heading stands "Everyone who plays joins on their own phone.", and under the name field that people who share a phone are a team. While picking, a line under the categories says what everyone is going to guess. Someone who typed the pin sees it too, unless this phone has a name from an earlier game. Once they are in, one note says what happens next, that the page has to stay open, and how long they have. It disappears by itself when the game starts. Nothing covers a guest's phone while a song plays.
 
 ### Picking songs
 
-Picture: [design/bucket.png](design/bucket.png). Everyone drops the same number of songs, chosen by the host with the Bucket ("Songs per player", a minus and a plus, 5 to start with). A player can only enter with that number. **The songs are dropped one at a time, and there is no taking back** (the owner's rule, 2026-12-29):
+Picture: [design/bucket.png](design/bucket.png). Everyone adds the same number of songs, chosen by the host with the Bucket ("Songs per player", a minus and a plus, 5 to start with). A player can only enter with that number. **The songs are added one at a time, and there is no taking back** (the owner's rule, 2026-12-29):
 
-- **The heading is the task:** "Drop 5 songs". It stays the same the whole time.
+- **The heading is the task:** "Add 5 songs". It stays the same the whole time.
 - **The bucket** stands above the button, always in view: flat orange, a cream handle, dark inside. Up to six covers stick out, each on a small cream card, tilted, and each stays where it fell.
-- **A tap on the plus drops the song at once.** Its card lifts off the row, flies over in a curve and sinks behind the front of the bucket, which gives a little. The keyboard goes away first, because it covers the bucket.
-- **Beside it** the count, "2 of 5", and one line. Before the first song: "Drop songs you know. No taking back." After that: "Favorites first. The last may be cut." With all songs in: "You can't change your name or photo after this." Short answers ("No taking back", "That's all of yours") take the place of that line for a moment, never a place between the search and the results, where they would push the songs away from under the finger.
-- **The order is a ranking.** The last song dropped is the first to go when the host shortens the game. Nothing is dragged.
-- **The button says what is missing:** "Drop 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Join the game". Nobody is in before they press it, and only then do the songs reach the host.
-- **An empty ring with a plus** can be dropped, **a cream circle with a check** is in the bucket. A tap on the check shakes the bucket. "In your Bucket", which shows while nothing is searched, is the list with titles, and has no buttons.
+- **A tap on the plus adds the song at once.** Its card lifts off the row, flies over in a curve and sinks behind the front of the bucket, which gives a little. The keyboard goes away first, because it covers the bucket.
+- **Beside it** the count, "2 of 5", and one line. Before the first song: "Add songs you know. No taking back." After that: "Favorites first. The last may be cut." With all songs in: "You can't change your name or photo after this." Short answers ("No taking back", "That's all of yours") take the place of that line for a moment, never a place between the search and the results, where they would push the songs away from under the finger.
+- **The order is a ranking.** The last song added is the first to go when the host shortens the game. Nothing is dragged.
+- **The button says what is missing:** "Add 3 more", quiet, and it leads to the search. It never just looks dead. With all songs in it turns into the main button, "Join the game". Nobody is in before they press it, and only then do the songs reach the host.
+- **An empty ring with a plus** can be added, **a cream circle with a check** is in the bucket. A tap on the check shakes the bucket. "In your Bucket", which shows while nothing is searched, is the list with titles, and has no buttons.
 - **After the last one nothing moves.** The search and its results stay, the other rings fade, and only the button lights up.
 - If the host changes the theme for a new round, songs in the bucket that don't fit go by themselves. If the number got smaller, the first ones go in.
 
@@ -519,11 +519,11 @@ Picture: [design/categories.png](design/categories.png). Under the search while 
 Picture: [design/game-length.png](design/game-length.png). The host doesn't care about a number of songs, but about how long the evening gets. So every number of songs is shown as time, from three real games: 45 seconds per song with points (a real game took 43), 70 without. The two games without points took 78 and 79, but before cards turned by themselves, so 70 is an estimate until there is a newer one. Under 10 minutes it is to the minute, above that to five. It always says "about".
 
 - **When choosing "Songs per player"** one line says "4 songs take 3 minutes" with points, or "5 songs take 6 minutes" without. The real length comes at Start, when it is known how many are playing.
-- **"Start the game" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a field, "Too long? Set the minutes", with a minus and a plus that go 5 minutes at a time (1 in a short game). While the host types, the time and the songs per player change with it: "Now 7 or 8 songs per player. 40 songs stay out, the last ones of each player."
-- **What stays out** is as even as possible: always one from whoever has the most, and of theirs the one they dropped last. Never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who dropped what.
+- **"Play first song" asks once,** on a purple panel: "About 1 h 40 min", how many songs from how many players, and a field, "Too long? Set the minutes", with a minus and a plus that go 5 minutes at a time (1 in a short game). While the host types, the time and the songs per player change with it: "Now 7 or 8 songs per player. 40 songs stay out, the last ones of each player."
+- **What stays out** is as even as possible: always one from whoever has the most, and of theirs the one they added last. Never somebody's last song, and the AI's songs first. Nobody is told which songs, also not the host, because that would say who added what.
 - **Every player's phone** says "7 or 8 songs each" under the Bucket's name.
 
-**With a theme** the heading says it: "Drop 5 songs from the 90s", "Drop 5 songs by ABBA", "Drop 5 movie songs". With years, songs from other years stay in the results, dimmed and last, with their year in sight, so nobody thinks the search is broken. A tap on one looks its year up once more, because remasters can have the wrong one, and then either picks it or says "Only the 90s" beside the count. With an artist, all their songs are there before anyone types.
+**With a theme** the heading says it: "Add 5 songs from the 90s", "Add 5 songs by ABBA", "Add 5 movie songs". With years, songs from other years stay in the results, dimmed and last, with their year in sight, so nobody thinks the search is broken. A tap on one looks its year up once more, because remasters can have the wrong one, and then either picks it or says "Only the 90s" beside the count. With an artist, all their songs are there before anyone types.
 
 ### Joining after the start
 
@@ -536,7 +536,7 @@ Picture: [design/game-length.png](design/game-length.png). The host doesn't care
 
 - **Exit takes the songs along,** and says so first: "Your 5 songs leave with you. You can join again any time. Your phone keeps your picks." The same goes for someone the host removes.
 - **Nobody is locked out.** "You were removed" has "Join again" as the main button, and the start screen offers "Back to Friday party". The name, photo and songs are still filled in.
-- **A song that is playing is finished,** also when the person who dropped it leaves. Taking it away would tell everyone whose it was.
+- **A song that is playing is finished,** also when the person who added it leaves. Taking it away would tell everyone whose it was.
 - **The number on the card never jumps back.** It counts what was played and what is still to come.
 - **After the last song** whoever leaves stays on the podium until the next round.
 
@@ -573,7 +573,7 @@ Three bars on top, 6px high: done in orange (#ff6a4d), the rest in lift. Only fo
 | Question to its place | 480ms. Its two lines shrink together; if they end up on one line, the second goes under its place first and then up, so they never cross. The record follows after 180 to 300ms, from 88% of its size |
 | Record | one round in 2.4s, only while music plays |
 | Song into the bucket | 520ms in a curve from its row, up first and then down, 230ms to sink in, and the bucket gives for 260ms |
-| Dropped song | tossed from the seat to the pile in 550ms, 90ms apart, at most 8 at once |
+| Added song | tossed from the seat to the pile in 550ms, 90ms apart, at most 8 at once |
 | New headline before the game | 400ms, up by a third of a line |
 | The winners | number 300ms, cover 560ms, face 680ms (800ms for the winner) with the photo spinning to a stop in 1700ms, steps 700ms and 140ms apart, flying cards up to 3.8s |
 | New card to share | old one out in 170ms, new one in within 380ms |
@@ -589,10 +589,10 @@ Like a friend explaining the game over the music: short, plain, a bit cheeky. Se
 
 - **Every text needs a reason.** Before you add a line, say what someone would get wrong without it. If the answer is nothing, or the screen already shows it, leave it out. The owner's rule.
 - **Length:** a heading is at most 6 words, a sentence at most about 15.
-- **Buttons** say what happens: "Create a Bucket", "Drop 3 more", "Join without songs".
+- **Buttons** say what happens: "Start game" (only on the start screen, where it leads to "Create a Bucket"; what starts the music is "Play first song"), "Add 3 more", "Join without songs".
 - **Errors** say what to do: "No songs found. Try the artist and title together." / "Lots of searching right now. Hang on, trying again..."
 - **Jokes** go in the calm moments (themes, the first reveal), never in errors or warnings.
-- **Real lines to match:** "Steal one from Game ideas, or go completely rogue." / "Didn't know Leo had such good taste!" / "Drop the red-flag tracks you love, but that would instantly get you kicked off the aux in public."
+- **Real lines to match:** "Steal one from Game ideas, or go completely rogue." / "Didn't know Leo had such good taste!" / "Add the red-flag tracks you love, but that would instantly get you kicked off the aux in public."
 
 **Words**
 
@@ -600,13 +600,15 @@ Like a friend explaining the game over the music: short, plain, a bit cheeky. Se
 |---|---|
 | Bopify | BOPIFY, bopify, BopIfy, Bop Bucket (the old name) |
 | Bucket (capital B) | room, lobby, playlist, game session |
-| drop a song into the Bucket | add, upload, submit |
+| add a song to the Bucket | drop (the old word, until 2026-12-30), upload, submit |
 | pin | code, game code |
 | host, player, friends | admin, users, participants |
 | reveal, tap the card | flip, show answer |
 | Bop #2 of 14 | Track 2/14, Round 2 |
 
-**The tagline** is exactly: The music party game to uncover your friends' real music taste. In a design it stands **without a full stop at the end**.
+The code and the statistics still say drop in places (`dropPicks`, `songs_dropped`, `dropped_by`), so numbers from older games stay comparable. Some pictures in `design/` are from before the change and show "Drop", "Dropped by" and "Start the game". The words here win.
+
+**The tagline** is exactly: The music quiz where you pick the songs. In a design it stands **without a full stop at the end**. On the start screen "you" is a little bolder (850 against 650), in the same font, size and color. Everywhere else the line is plain. (Until 2026-12-30: The music party game to uncover your friends' real music taste.)
 
 Never write: "ultimate", "revolutionary", "take your party to the next level", "vibes", exclamation marks in a row, hashtags in the design, emoji.
 
@@ -639,17 +641,17 @@ An ad is one loud card in a dim room, plus one line. Same colors, font, card and
 3. **Background:** room color with the wall of drawn tiles under 75% room color.
 4. **Hero:** one card front, or the fan. In 4:5 and 1:1 it takes about half of the height. In 9:16 it is as big as the safe area allows, so keep the headline to two lines.
 5. **Headline:** display type in cream, at most 7 words, font size 8 to 10% of the picture's width (6% in the wide format).
-6. **Below or beside it:** the name "Bopify" and one short line, font size at least 3% of the picture's width (2.5% in the wide format). Nothing else. What is printed on the card may be smaller, because the card is a picture; if a message depends on it (who dropped it, a funny song), use a single back instead of the fan. No fake button drawn into the picture: the ad platform adds a real one.
+6. **Below or beside it:** the name "Bopify" and one short line, font size at least 3% of the picture's width (2.5% in the wide format). Nothing else. What is printed on the card may be smaller, because the card is a picture; if a message depends on it (who added it, a funny song), use a single back instead of the fan. No fake button drawn into the picture: the ad platform adds a real one.
 
 ### Angles that fit the game
 
 | Angle | Headline examples | Hero |
 |---|---|---|
-| Who dropped it | "Who dropped this?" | green card, "Guess who dropped it" |
+| Who added it | "Who added this?" | green card, "Guess who added it" |
 | Guilty secrets | "Your friends have terrible taste" | the fan, with a silly made-up song on the back |
 | Rivalry | "You don't know your friends' music" | green card |
-| Simple | "Everyone drops songs. Everyone guesses." | the fan |
-| Themes | "Drop the song you'd deny liking" | pink card |
+| Simple | "Everyone adds songs. Everyone guesses." | the fan |
+| Themes | "Add the song you'd deny liking" | pink card |
 
 These lines are drafts, not approved slogans. The only approved line is the tagline.
 
@@ -668,7 +670,7 @@ These lines are drafts, not approved slogans. The only approved line is the tagl
 
 **Made-up content to use:**
 
-| Song | Artist | Album | Year | Dropped by |
+| Song | Artist | Album | Year | Added by |
 |---|---|---|---|---|
 | Glitter on the Bus | The Late Taxis | Night Shift | 1984 | Leo |
 | Two Left Shoes | Mona Vale | Kitchen Disco | 1999 | Anna |
@@ -691,7 +693,7 @@ Checked December 2026 in guides that quote Meta's own. Check again before a camp
 
 - **9:16 safe area:** keep all text, faces and the important part of the card out of the top 14%, the bottom 35% and 6% on each side. On 1440 x 2560 that leaves x 87 to 1353 and y 359 to 1664. The wall fills the rest.
 - **Meta rejects** ads that say or imply something personal about the reader (age, religion, sexuality, health, money, name). Talk about the game and "your friends", not about who the reader is.
-- **Video:** show in this order: a card with the question, the countdown, the flip, the name of who dropped it. The first second must already show the card. It must work without sound. 6 to 15 seconds.
+- **Video:** show in this order: a card with the question, the countdown, the flip, the name of who added it. The first second must already show the card. It must work without sound. 6 to 15 seconds.
 - **Button:** suggest the one closest to "play" in Meta's own list, otherwise "Learn more". It leads to https://hakonjan.github.io/bopify/.
 - **Deliver** PNG or JPG in 4:5 and 9:16, two or three different ideas rather than one idea in different colors, and the main text and headline as plain text beside each one.
 - **Agents make drafts.** Publishing an ad or spending money needs the owner's yes.
