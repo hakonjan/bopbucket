@@ -588,7 +588,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
   <div class="p-privacy"><p>No accounts, cookies or ads. Everything in a Bucket is encrypted on its way between phones, and only people in it can see names, photos and who added what. They are deleted with the Bucket. If you press Exit, or the host removes you, your photo and songs go before that.</p>
   <p>The encrypted copy passes through two public relays, HiveMQ and EMQX, which may keep it until the host deletes the Bucket.</p>
   <p>The game counts how it is used, like when a game starts and ends, which buttons are tapped, which songs are in a Bucket and how many people guessed right. It goes to PostHog and to the game's own database at Supabase, both in the EU. What you call your Bucket and the category, years or artist you pick as its theme are saved too, exactly as you typed it, so leave your name out if you don't want it there. It stays saved after the Bucket is deleted. Players' names, photos, searches, pins, what you guessed and who added which song are never part of it.</p>
-  <p>While the game is in beta, hosts can leave their name, email and phone number to get the game for free later. Only the person who makes the game sees them, and may get in touch about the game. They are saved in the game's own database at Supabase, in the EU, with the day you left them and the day you first played, and a random number that your browser keeps. After that game they are asked how it went, and the answers are saved in the same place, whether or not there is a name with them. All of it is optional and never part of the counting above. Ask through Feedback to have it deleted.</p>
+  <p>While the game is in beta, hosts can leave their name, email and phone number to get the game for free later. Only the person who makes the game sees them, and may get in touch about the game. They are saved in the game's own database at Supabase, in the EU, with the day you left them and the day you first played, and a random number that your browser keeps. After that game they are asked how it went, and the answers are saved in the same place, whether or not there is a name with them. All of it is optional, and what you write is never part of the counting above. That only knows which of these cards were shown, for how long, and whether something was written. Ask through Feedback to have it deleted.</p>
   <p>Everyone in the Bucket sees the guesses and the scores.</p>
   <p>At the end of a game you can share a picture with your own name, photo and result, or a line about the songs you added. It also shows the cover of one of your songs. It is made on your phone and goes nowhere until you share it. The host can share one with the names and points of the top three, or with numbers about all the songs, without photos.</p>
   <p>Feedback is only sent when you press Send, or tap a face under "How was the game?". It goes to the same two places, together with the kind of phone or computer you use and a number for the game you were in. The person who makes the game reads it, with help from AI. Please leave out names and anything private.</p>
@@ -906,8 +906,12 @@ $('fbClose').onclick=()=>$('menu').close();$('fbMore').onclick=()=>{fbOpen();$('
 const roundKey=g=>g?g.room+':'+load('rd:'+g.room,0):'';
 function askRate(ms){clearTimeout(rateT);const g=gameNow();if(!g||load('linked','')===roundKey(g))return;const few=room&&step!=='gone'&&(isHost?played.length:info.at)<3,quiet=few||load('rated','')===g.room;let left=ms;
   const wait=()=>{left=showing?ms:document.hidden||document.querySelector('dialog[open]')?Math.max(left,2500):left-500;if(left>0)return rateT=setTimeout(wait,500);
-    ratedGame=g;if(!quiet&&byeDue(g)){save('rated',g.room);return byeOpen()}rating='';if(quiet)rateEnd(false,'nothing');else rateStep('A','How was the game?');const d=$('rate'),was=document.activeElement,corner=isHost&&!!room&&wideScreen.matches;d.classList.toggle('corner',corner);rateAt=Date.now();
-    d.style.zoom='';if(corner){onTicket();d.show();was?.focus({preventScroll:true})}else{d.showModal();$('rateT').focus({preventScroll:true})}if(!quiet)track('rating_asked')};rateT=setTimeout(wait,500)}
+    ratedGame=g;if(!quiet&&byeDue(g)){save('rated',g.room);return byeOpen()}rating='';if(quiet)rateEnd(false,'nothing');else rateStep('A','How was the game?');rateUp(isHost&&!!room&&wideScreen.matches);if(!quiet)track('rating_asked')};rateT=setTimeout(wait,500)}
+function rateUp(corner){const d=$('rate'),was=document.activeElement;d.classList.toggle('corner',corner);rateAt=Date.now();
+    d.style.zoom='';if(corner){onTicket();d.show();was?.focus({preventScroll:true})}else{d.showModal();$('rateT').focus({preventScroll:true})}}
+// the link on its own, in the middle of the beta cards. then: what comes after it
+let rateThen=null;
+function linkCard(after,then=null){rating='';rateEnd(false,after);rateUp(false);rateThen=then}
 // on a laptop it lies on the lower part of the card with the QR code, just as wide
 function onTicket(){const d=$('rate'),t=document.querySelector('.ticket').getBoundingClientRect(),z=+getComputedStyle($('host')).zoom||1;d.style.zoom=z;for(const[k,v]of[['l',t.left],['b',innerHeight-t.bottom],['w',t.width]])d.style.setProperty('--'+k,Math.round(v/z)+'px')}
 addEventListener('resize',()=>{if($('rate').open&&$('rate').classList.contains('corner'))onTicket()});
@@ -916,8 +920,10 @@ function rateStep(k,title){for(const x of'AFD')$('rate'+x).hidden=x!==k;$('rateT
 /* What people do with "Would you play again?": again_shown, link_copied and again_closed share a random id (card), so it can be worked out how many copied the link and after how many seconds.
 after: what came before it (sent, closed, nothing, beta questions). Someone who closes the whole page leaves an again_shown without an again_closed */
 let again=null;
-function againTrack(event,more={}){const g=again.g,m={...again.more,...more};if(!g)return track(event,m);numberOf(g.room).then(bucket=>track(event,{...m,bucket})).catch(()=>track(event,m))}
-function againOn(after){againOff('next card');const g=ratedGame;again={at:Date.now(),copied:0,g,more:{card:rid(10),after,role:g?.role,round:g?load('rd:'+g.room,0)+1:undefined,beta_host:!!load('betaIn',0),language:after==='beta questions'&&ice?'is':'en'}};againTrack('again_shown')}
+// for what belongs to a game, also after it is closed
+function trackFor(g,event,m){if(!g)return track(event,m);const o={...m,role:g.role,round:g.round||load('rd:'+g.room,0)+1};numberOf(g.room).then(bucket=>track(event,{...o,bucket})).catch(()=>track(event,o))}
+const againTrack=(event,more={})=>trackFor(again.g&&{...again.g,round:again.round},event,{...again.more,...more});
+function againOn(after){againOff('next card');const g=ratedGame;again={at:Date.now(),copied:0,g,round:g?load('rd:'+g.room,0)+1:0,more:{card:rid(10),after,beta_host:!!load('betaIn',0)}};againTrack('again_shown')}
 function againCopied(ok){if(!again)return;if(ok)again.copied++;againTrack(ok?'link_copied':'link_copy_failed',{from:'end',seconds:secs(again.at),times:again.copied})}
 function againOff(how){if(!again)return;againTrack('again_closed',{how,copied:!!again.copied,seconds:secs(again.at)});again=null}
 let rateHow='';
@@ -929,7 +935,7 @@ const gameUrl=()=>location.origin+location.pathname.replace(/index\.html$/,'');
 $('rateL').onclick=async()=>{const u=gameUrl();if(await copyText(u,$('rate'))){$('rateL').querySelector('span').textContent='Copied!';againCopied(true)}else{againCopied(false);say('rateU',u.replace(/^https?:\/\/|\/$/g,''))}};
 // a new round or a closed Bucket doesn't take the question away from someone who is answering it. On the host's laptop it does, unless they have written something: the QR code is under it
 function hideRate(){clearTimeout(rateT);if(!$('rate').open||(isHost?rating&&$('rateText').value:rating||!$('rateD').hidden))return;rateOff=true;$('rate').close()}
-$('rate').onclose=()=>{againOff(rateOff?'game went on':rateHow||'x');rateHow='';if(!rateOff&&$('rateD').hidden){track('rating_closed',{step:rating?2:1});save('rated',ratedGame?.room||'')}rateOff=false;rating='';rateE=null;$('rateText').value=''};
+$('rate').onclose=()=>{const then=!rateOff&&rateHow!=='share'&&rateThen;rateThen=null;if(then)setTimeout(then);againOff(rateOff?'game went on':rateHow||'x');rateHow='';if(!rateOff&&$('rateD').hidden){track('rating_closed',{step:rating?2:1});save('rated',ratedGame?.room||'')}rateOff=false;rating='';rateE=null;$('rateText').value=''};
 $('rateX').onclick=()=>rateX('x');$('rateC').onclick=()=>rateX('done');$('rate').addEventListener('cancel',e=>{e.preventDefault();rateX('escape')});
 $('rate').onclick=e=>{if(e.target===$('rate')&&!$('rate').classList.contains('corner')&&Date.now()-rateAt>600){const b=$('rate').getBoundingClientRect();if(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right)rateX('outside')}};
 // it can come up under a thumb that was on its way to another button, so the first moment doesn't count
@@ -1488,7 +1494,7 @@ function wall(px){if(navigator.connection?.saveData)return;[...document.querySel
   for(const src of[...l,...l]){const m=el('img',{alt:'',decoding:'async',src});m.onerror=()=>row.querySelectorAll('img').forEach(x=>x.src===src&&x.remove());row.append(m)}})}
 // a player who pressed Exit, or closed the page, gets back in without the QR. After a night it is not offered any more
 const lastIn=()=>{const i=load('in',null);return i&&/^[a-z0-9]{8,24}$/.test(i.r)&&Date.now()-i.z<432e5?i:null};
-function landing(){for(const d of['beta','bye'])if($(d).open)$(d).close();byeAsk=false;hideRate();tourN=0;tourAt();nudge(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wall(400);const o=load('host',null),i=o?null:lastIn();$('resume').hidden=!o&&!i;if(o)$('resume').textContent='Continue '+nameOf(o);else if(i)$('resume').textContent='Back to '+(i.b||'the Bucket');$('begin').className=o||i?'':'hot';$('begin').textContent=o?'Host a new game':'Host a game';pinReady();if(!TOUCH&&!i)ours=true;show('land')}
+function landing(){betaLeft('went away');for(const d of['beta','bye'])if($(d).open)$(d).close();byeAsk=false;hideRate();tourN=0;tourAt();nudge(false);if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});wall(400);const o=load('host',null),i=o?null:lastIn();$('resume').hidden=!o&&!i;if(o)$('resume').textContent='Continue '+nameOf(o);else if(i)$('resume').textContent='Back to '+(i.b||'the Bucket');$('begin').className=o||i?'':'hot';$('begin').textContent=o?'Host a new game':'Host a game';pinReady();if(!TOUCH&&!i)ours=true;show('land')}
 // laptop only: hides the browser's own bars. An icon, since "Exit full screen" next to "Exit" could make a host delete the Bucket by mistake
 const FS=document.documentElement,isFull=()=>!!document.fullscreenElement,drawFull=()=>{const t=isFull()?'Leave full screen':'Full screen';$('full').title=t;$('full').setAttribute('aria-label',t);$('full').querySelector('use').setAttribute('href',isFull()?'#small-i':'#full-i')};
 $('full').hidden=!document.fullscreenEnabled;drawFull();document.addEventListener('fullscreenchange',()=>{drawFull();track('full_screen',{on:isFull()})});
@@ -2331,16 +2337,21 @@ let greet=null,nextN=0,betaAt=1,betaIs=null,betaBusy=0; // betaIs: what is saved
 const AT={note:2,sms:3,pay:4,form:6,bye:7};let smsOk=false,betaT0=0;
 function hello(at=1){const b=$('beta');betaStep(at);if(!b.open)b.showModal();b.scrollTop=0;if(at===AT.form)focusForm();else $('betaGo').focus({preventScroll:true});if(greet)return;
   greet=betaCall('beta_host',{counts:false}).catch(()=>null).then(o=>{if(!o)greet=null;const n=nextN=+o?.n||0,t=str(o?.sms,20).replace(/[^\d+ ]/g,''),to=t.startsWith('+')?t.replace(/ /g,''):'+354'+t.replace(/\D/g,'');$('betaN').hidden=!n;$('betaN').querySelector('b').textContent=n;smsOk=!!t;betaBar();$('betaS').querySelector('b').textContent=phoneAs(tr(t,to));const[a,c]=$('betaS').querySelectorAll('a');a.href='sms:'+to;c.href='tel:'+to})}
-function betaStep(at){betaAt=at;betaT0=Date.now();for(const x of $('beta').querySelectorAll('section'))x.hidden=+x.dataset.at!==at;$('beta').classList.toggle('ask',at===AT.form);$('betaGo').hidden=at===AT.form;$('beta').setAttribute('aria-labelledby',at===AT.bye?'betaH':'betaT');if(at===AT.bye)$('betaH').textContent=betaIs?tr('Frábært!','Awesome!'):tr('Allt í lagi, þú um það!','All right, suit yourself!');betaBar()}
+/* Which beta cards people see, for how long, and where they stop: beta_card_shown and beta_card_left. Only the name of the card and whether something was written, never what.
+Someone who closes the whole page leaves a beta_card_shown without a beta_card_left */
+let betaCard=null;const HI=['hello','feedback','text or call','price','free','contacts','goodbye'];
+function betaSeen(part,card){betaLeft('next');betaCard={at:Date.now(),g:part!=='welcome'&&ratedGame,is:{part,card,language:ice?'is':'en'}};trackFor(betaCard.g,'beta_card_shown',betaCard.is)}
+function betaLeft(how,wrote){if(!betaCard)return;trackFor(betaCard.g,'beta_card_left',{...betaCard.is,how,wrote,seconds:secs(betaCard.at)});betaCard=null}
+function betaStep(at){betaSeen(byeAsk?'asked again':'welcome',HI[at-1]);betaAt=at;betaT0=Date.now();for(const x of $('beta').querySelectorAll('section'))x.hidden=+x.dataset.at!==at;$('beta').classList.toggle('ask',at===AT.form);$('betaGo').hidden=at===AT.form;$('beta').setAttribute('aria-labelledby',at===AT.bye?'betaH':'betaT');if(at===AT.bye)$('betaH').textContent=betaIs?tr('Frábært!','Awesome!'):tr('Allt í lagi, þú um það!','All right, suit yourself!');betaBar()}
 // how far along, so people see that it ends. After a game only the end of it is shown, so there is nothing to count
 function betaBar(){const l=[1,2,...(smsOk||betaAt===AT.sms?[3]:[]),4,5,6,7];$('betaK').style.visibility=byeAsk?'hidden':'';$('betaK').replaceChildren(...l.map(n=>el('li',{className:n<=betaAt?'on':''})))}
 // the keyboard only comes up by itself where there is a real one
 const focusForm=()=>(matchMedia('(pointer:coarse)').matches?$('betaBack'):$('betaNm')).focus({preventScroll:true});
-function betaBack(){if(betaBusy)return;const b=$('beta');if(betaAt===1){b.close();return history.back()}if(betaAt===AT.pay&&byeAsk){b.close();return byeStep(BYE.length-1)}
-  if(betaAt===AT.sms||betaAt===AT.pay&&!smsOk){b.close();return tour(HERE)}hello(betaAt-1)}
+function betaBack(){if(betaBusy)return;betaLeft('back');const b=$('beta');if(betaAt===1){b.close();return history.back()}if(betaAt===AT.pay&&byeAsk){b.close();return byeStep(BYE.length-1)}
+  if(betaAt===AT.sms||betaAt===AT.pay&&!smsOk){b.close();betaSeen('welcome','this button');return tour(HERE)}hello(betaAt-1)}
 $('betaBack').onclick=betaBack;$('beta').addEventListener('cancel',e=>{e.preventDefault();betaBack()});
 // a second tap right after the first was meant for the card before
-$('betaGo').onclick=()=>{if(Date.now()-betaT0<250)return;if(betaAt===AT.note){$('beta').close();return tour(HERE)}if(betaAt===AT.bye){$('beta').close();save('hello',1);return firstNote()}hello(betaAt+1)};
+$('betaGo').onclick=()=>{if(Date.now()-betaT0<250)return;if(betaAt===AT.note){$('beta').close();betaSeen('welcome','this button');return tour(HERE)}if(betaAt===AT.bye){$('beta').close();save('hello',1);betaLeft('next');return firstNote()}hello(betaAt+1)};
 /* Phone numbers are spaced while they are typed: Icelandic without a country code (555 0000), others after +, which everyone outside Iceland has to type, the way that country writes them. PHONE: country code, then its groups. A country that isn't there gets groups of three */
 const PHONE={1:[3,3,4],7:[3,3,2,2],30:[3,3,4],31:[1,2,2,2,2],32:[3,2,2,2],33:[1,2,2,2,2],34:[3,3,3],39:[3,3,4],41:[2,3,2,2],44:[4,6],45:[2,2,2,2],46:[2,3,2,2],47:[3,2,3],48:[3,3,3],49:[3,4,4],298:[2,2,2],299:[2,2,2],351:[3,3,3],353:[2,3,4],354:[3,4],358:[2,3,4]},
   TWO=/^(2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58])/;
@@ -2366,7 +2377,7 @@ for(const[i,f,why]of BETA)$(i).addEventListener('change',()=>{const bad=$(i).val
 async function betaSend(o){const next=o&&JSON.stringify(o);if(next===betaIs||!COUNTING){betaIs=next;save('betaMe',next?1:0);return true}
   betaBusy=1;betaCheck();try{await betaCall('beta_join',{tester:tester(),name:'',email:'',phone:'',...o});betaIs=next;save('betaMe',next?1:0);return true}catch{say('betaE',tr('Þetta vistaðist ekki. Prófaðu aftur.',"That wasn't saved. Try again."));return false}finally{betaBusy=0;betaCheck()}}
 $('betaF').onsubmit=async e=>{e.preventDefault();const[name,email,phone]=betaRead();if(betaBusy||!name||!email||!phone)return;if(await betaSend({name,email,phone}))betaOn()};
-$('betaNo').onclick=async()=>{if(!betaBusy&&await betaSend(null))betaOn()};
+$('betaNo').onclick=async()=>{if(!betaBusy&&await betaSend(null)){betaLeft('no thanks');betaOn()}};
 function betaOn(){if(!byeAsk)return hello(AT.bye);$('beta').close();byeDone()}
 // a host counts once a third song plays with two people or more, the same line as between a game and a test in the admin. Tried again at the next song if it fails
 function betaPlayed(){if(!load('hello',0)||load('betaIn',0)||!betaOpen()||played.length<3||crowd().filter(e=>e.name!=='AI').length<2)return;
@@ -2406,34 +2417,34 @@ const FUN=tr(['Já! Nýi go-to partíleikurinn','Myndi vera með ef annar stingu
   ['tech','Technical difficulties?',"Was the tech messing with us? Did anything come up or not work?"],
   ['better','What could be better?',"No kid gloves: don't be shy about criticizing! It helps me make the game better."],
   ['money','Show me the money',"What would you pay to play? Would you want to pay per game, per night, a monthly subscription or something else? How much? (If you weren't a “beta” user hehe)"],
-  ['other','Anything else?','Anything more I should know? Anything you want to add?']]),DEED=BYE.length,LINK=DEED+1,END=LINK+1;
+  ['other','Anything else?','Anything more I should know? Anything you want to add?']]),DEED=BYE.length,END=DEED+1;
 let byeAt=0,byeA={},byeAsk=false,byeRoom=false,byeBusy=false,byeT0=0; // byeAsk: the form for name and contacts is up in between
 const byeDue=g=>g.role==='host'&&betaOpen()&&!!load('betaIn',0)&&!load('betaDone',0);
 function byeOpen(){const o=load('betaA',null);byeA=o?.a&&typeof o.a==='object'?o.a:{};byeRoom=!!room;byeStep(Math.min(Math.max(+o?.at||0,0),DEED-1))}
-function byeStep(i){const d=$('bye'),q=BYE[i],link=i===DEED||i===LINK,put=(id,on)=>$(id).hidden=!on;byeAsk=false;byeAt=i;byeT0=Date.now();say('byeM','');
-  const t=q?q[1]:i===DEED?tr('Gerðu góðverk!','Do a good deed!'):i===LINK?tr('Myndirðu spila aftur?','Would you play again?'):tr('Takk fyrir þig!','Thank you!'),T=typeof t==='string'?t:t();$('byeT').textContent=T;$('byeT').classList.toggle('much',T.length>32);
-  $('byeP').replaceChildren(...(q?[q[2]]:i===DEED?[tr('Ef þú þekkir einhvern annan sem fyndist þetta líka gaman og myndi líka vilja frían aðgang í framtíðinni, geturðu sent þennan link á þau og leyft þeim líka að vera „beta“ notendur á meðan ég er ennþá að þróa leikinn. Þau hafa til ',"If you know someone else who'd enjoy this and would like free access in the future too, you can send them this link and let them be “beta” users too while I'm still developing the game. They have until "),el('b',{textContent:tr('31. janúar 2027','31 January 2027')}),'.']:i===LINK?[tr('Geymdu linkinn fyrir næsta fyrirpartí, spilakvöld eða matarboð svo þú finnir hann auðveldlega aftur.','Save the link for your next pre-⁠game, board game night, or dinner party so you can easily find it again.')]:[tr('Takk fyrir hjálpina. Njóttu dagsins'+(load('betaMe',0)?' og „beta“ aðgangsins':'')+'. Þú getur núna byrjað annan leik eða farið að gera eitthvað annað.','Thanks for the help. Enjoy your day'+(load('betaMe',0)?' and your “beta” access':'')+'. You can start another game now, or go do something else.')]));
-  $('byeC').textContent=q?i+1+tr(' af ',' of ')+DEED:'';$('byeB').style.visibility=i&&i<END&&!(i===LINK&&!load('betaDone',0))?'':'hidden';put('byeF',q);put('byeO',!i);put('byeD',link);if(i===LINK){save('linked',roundKey(ratedGame));againOn('beta questions')}else againOff('next card');$('byeD').querySelector('p').hidden=i===LINK;$('byeD').querySelector('p').textContent=tr('Ath. að það er ekki nóg að fá linkinn sendan, heldur verða þau líka að halda leik til að fá „beta“ aðgang.',"Note that getting the link isn't enough: they also have to host a game to get “beta” access.");put('byeS',i===END&&byeRoom&&isHost);
+function byeStep(i){const d=$('bye'),q=BYE[i],link=i===DEED,put=(id,on)=>$(id).hidden=!on;byeAsk=false;byeAt=i;byeT0=Date.now();betaSeen('questions',q?q[0]:i===DEED?'good deed':'thanks');say('byeM','');
+  const t=q?q[1]:i===DEED?tr('Gerðu góðverk!','Do a good deed!'):tr('Takk fyrir þig!','Thank you!'),T=typeof t==='string'?t:t();$('byeT').textContent=T;$('byeT').classList.toggle('much',T.length>32);
+  $('byeP').replaceChildren(...(q?[q[2]]:i===DEED?[tr('Ef þú þekkir einhvern annan sem fyndist þetta líka gaman og myndi líka vilja frían aðgang í framtíðinni, geturðu sent þennan link á þau og leyft þeim líka að vera „beta“ notendur á meðan ég er ennþá að þróa leikinn. Þau hafa til ',"If you know someone else who'd enjoy this and would like free access in the future too, you can send them this link and let them be “beta” users too while I'm still developing the game. They have until "),el('b',{textContent:tr('31. janúar 2027','31 January 2027')}),'.']:[tr('Takk fyrir hjálpina. Njóttu dagsins'+(load('betaMe',0)?' og „beta“ aðgangsins':'')+'. Þú getur núna byrjað annan leik eða farið að gera eitthvað annað.','Thanks for the help. Enjoy your day'+(load('betaMe',0)?' and your “beta” access':'')+'. You can start another game now, or go do something else.')]));
+  $('byeC').textContent=q?i+1+tr(' af ',' of ')+DEED:'';$('byeB').style.visibility=i&&i<END?'':'hidden';put('byeF',q);put('byeO',!i);put('byeD',link);$('byeD').querySelector('p').textContent=tr('Ath. að það er ekki nóg að fá linkinn sendan, heldur verða þau líka að halda leik til að fá „beta“ aðgang.',"Note that getting the link isn't enough: they also have to host a game to get “beta” access.");put('byeS',i===END&&byeRoom&&isHost);
   $('byeW').value=q?str(byeA[i?q[0]:'funwhy'],2000):'';if(!i)$('byeO').replaceChildren(...FUN.map((t,k)=>{const b=el('button',{type:'button',id:'byeO'+k,textContent:t});b.setAttribute('role','radio');b.onclick=()=>{byeA.fun=t;byePick()};return b}));byePick();
-  $('byeL').querySelector('span').textContent=tr('Afrita link','Copy link');$('byeG').className=link?'':'hot';$('byeG').textContent=i===END?tr('Byrja annan leik','Start another game'):i===LINK&&!load('betaDone',0)?tr('Loka','Done'):tr('Áfram','Next');if(!d.open)d.showModal();d.scrollTop=0;
+  $('byeL').querySelector('span').textContent=tr('Afrita link','Copy link');$('byeG').className=link?'':'hot';$('byeG').textContent=i===END?tr('Byrja annan leik','Start another game'):tr('Áfram','Next');if(!d.open)d.showModal();d.scrollTop=0;
   (q&&i&&!matchMedia('(pointer:coarse)').matches?$('byeW'):$('byeT')).focus({preventScroll:true})}
 function byePick(){for(const b of $('byeO').children){const on=b.textContent===byeA.fun;b.setAttribute('aria-checked',on);b.tabIndex=on||!byeA.fun&&b===$('byeO').firstChild?0:-1}$('byeG').disabled=!byeAt&&!byeA.fun}
 $('byeO').addEventListener('keydown',e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key],l=[...$('byeO').children],i=l.indexOf(e.target);if(!d||i<0)return;e.preventDefault();const b=l[(i+d+l.length)%l.length];b.click();b.focus()});
-function byeKeep(at){const q=BYE[byeAt];if(q){const k=byeAt?q[0]:'funwhy',t=$('byeW').value.trim();if(t)byeA[k]=t;else delete byeA[k]}if(!load('betaDone',0))save('betaA',{at,a:byeA})}
+function byeKeep(at,how='next'){const q=BYE[byeAt];if(q){betaLeft(how,!!$('byeW').value.trim());const k=byeAt?q[0]:'funwhy',t=$('byeW').value.trim();if(t)byeA[k]=t;else delete byeA[k]}if(!load('betaDone',0))save('betaA',{at,a:byeA})}
 const byeSend=()=>COUNTING&&Object.keys(byeA).length?betaCall('beta_answer',{tester:tester(),answers:byeA}):Promise.resolve();
-async function byeNext(){if(byeBusy||Date.now()-byeT0<300)return;if(byeAt===END)return byeAgain();if(byeAt===DEED)return byeStep(LINK);if(byeAt===LINK)return load('betaDone',0)?byeStep(END):(againOff('done'),byeClose());
+async function byeNext(){if(byeBusy||Date.now()-byeT0<300)return;if(byeAt===END)return byeAgain();if(byeAt===DEED){betaLeft('next');$('bye').close();return linkCard('beta questions',()=>byeStep(END))}
   const last=byeAt===DEED-1;byeKeep(last?byeAt:byeAt+1);if(!last){byeSend().catch(()=>{});return byeStep(byeAt+1)}
   // the last question waits until everything is saved
   byeBusy=true;$('byeG').disabled=true;try{await byeSend()}catch{say('byeM',tr('Þetta vistaðist ekki. Prófaðu aftur.',"That wasn't saved. Try again."));return}finally{byeBusy=false;$('byeG').disabled=false}
   if(load('betaMe',0))return byeDone();$('bye').close();byeAsk=true;hello(AT.pay)}
 function byeDone(){save('betaDone',1);save('betaA',null);byeStep(DEED)}
-function byeBack(){if(byeBusy)return;if(!byeAt||byeAt===END||byeAt===LINK&&!load('betaDone',0))return byeClose();byeKeep(byeAt-1);byeStep(byeAt-1)}
-// the X on a question or the good deed leads to the link for next time, like in rateX. There it closes, and the questions go on after the next game
-function byeClose(){if(byeBusy)return;if(BYE[byeAt]){byeKeep(byeAt);byeSend().catch(()=>{})}if(byeAt<LINK)return byeStep(LINK);$('bye').close()}
-function byeAgain(){$('bye').close();if(byeRoom&&room&&isHost)remaining().length?onward():nextGame();else if(!room)$('begin').click()}
+function byeBack(){if(byeBusy)return;if(!byeAt||byeAt===END)return byeClose();if(BYE[byeAt])byeKeep(byeAt-1,'back');else betaLeft('back');byeStep(byeAt-1)}
+// the X on a question or the good deed leads to the link for next time, like in rateX. The questions go on after the next game
+function byeClose(){if(byeBusy)return;if(BYE[byeAt]){byeKeep(byeAt,'closed');byeSend().catch(()=>{})}betaLeft('closed');$('bye').close();if(byeAt<END)linkCard('beta questions')}
+function byeAgain(){betaLeft('new game');$('bye').close();if(byeRoom&&room&&isHost)remaining().length?onward():nextGame();else if(!room)$('begin').click()}
 $('byeG').onclick=byeNext;$('byeB').onclick=byeBack;$('byeX').onclick=byeClose;$('byeF').onsubmit=e=>e.preventDefault();$('bye').addEventListener('cancel',e=>{e.preventDefault();byeBack()});
-$('bye').addEventListener('close',()=>againOff('x'));$('byeS').onclick=()=>{$('bye').close();shareMine()};
-$('byeL').onclick=async()=>{const u=gameUrl(),ok=await copyText(u,$('bye'));if(byeAt===LINK)againCopied(ok);else if(ok)track('link_copied',{from:'good deed'});if(ok)$('byeL').querySelector('span').textContent=tr('Afritað!','Copied!');else say('byeM',u.replace(/^https?:\/\/|\/$/g,''))};
+$('byeS').onclick=()=>{betaLeft('share');$('bye').close();shareMine()};
+$('byeL').onclick=async()=>{const u=gameUrl(),ok=await copyText(u,$('bye'));if(ok)track('link_copied',{from:'good deed'});if(ok)$('byeL').querySelector('span').textContent=tr('Afritað!','Copied!');else say('byeM',u.replace(/^https?:\/\/|\/$/g,''))};
 
 /* ---------- the first Bucket on this device: short notes, each at the moment it is needed ----------
 The host gets three while making the Bucket, one with the QR, one when the first player is in, one while people guess and one when the card is turned. A guest gets one, while waiting for the first song: what happens before that stands on the invite.
@@ -2479,7 +2490,7 @@ function tourAt(){const H0=$('host'),wait=tourN===WAIT,here=tourN===HERE,card=to
   const r=at().getBoundingClientRect(),S=$('spot').style,pad=tourN===INVITE?0:4,cx=r.left+r.width/2-w/2,cy=r.top+r.height/2-h/2;
   S.left=r.left-pad+'px';S.top=r.top-pad+'px';S.width=r.width+2*pad+'px';S.height=r.height+2*pad+'px';S.setProperty('--r',(parseFloat(getComputedStyle(at()).borderRadius)||16)+pad+'px');
   if(!slim)r.bottom+g+h+m<=H?put(cx,r.bottom+g):r.top-g-h>=m?put(cx,r.top-g-h):r.left-g-w>=m?put(r.left-g-w,cy):r.right+g+w+m<=W?put(r.right+g,cy):put(cx,H-h-m)}
-$('tourGo').onclick=()=>{if(tourSolo||tourN===TURN)return tourEnd('read');if(tourN<MAKING)return tour(tourN+1);if(tourN===GUESS){tourOff=true;return tourAt()}tourNext()};$('tourX').onclick=()=>tourEnd('skip');const hereBack=()=>{tourN=0;tourAt();hello(AT.note)};$('tourB').onclick=hereBack;
+$('tourGo').onclick=()=>{if(tourSolo||tourN===TURN)return tourEnd('read');if(tourN<MAKING)return tour(tourN+1);if(tourN===GUESS){tourOff=true;return tourAt()}tourNext()};$('tourX').onclick=()=>tourEnd('skip');const hereBack=()=>{betaLeft('back');tourN=0;tourAt();hello(AT.note)};$('tourB').onclick=hereBack;
 // while a note is up, a tap anywhere or any key is Next. That press does nothing else, so it can't start the game or turn the card by accident.
 // Only Skip keeps its own meaning, and Tab still moves between the buttons. A press right after a note came in was meant for what was there before, so it only gets swallowed
 const noteUp=()=>!$('tour').hidden&&!document.querySelector('dialog[open]'),halt=e=>{e.preventDefault();e.stopImmediatePropagation()};
