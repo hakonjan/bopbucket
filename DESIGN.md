@@ -580,7 +580,7 @@ Three bars on top, 6px high: done in orange (#ff6a4d), the rest in lift. Only fo
 | The winners | number 300ms, cover 560ms, face 680ms (800ms for the winner) with the photo spinning to a stop in 1700ms, steps 700ms and 140ms apart, flying cards up to 3.8s |
 | New card to share | old one out in 170ms, new one in within 380ms |
 | Button | 120ms |
-| "Party" on the start screen | "Bopify" stands there alone for 550ms. Then a pen writes "Party" in 1.6s, stroke by stroke, and crosses the t last. Once per visit, not again after coming back to the screen |
+| "Party" on the start screen | "Bopify" stands there alone for 550ms. Then a pen writes "Party" in 1.6s, stroke by stroke, and crosses the t last. It waits until the page runs calmly, at most 1.5s, and a slow frame makes the pen wait, never skip. Once per visit, not again after coming back to the screen |
 | Onboarding note | thrown in from the side in 500ms, lands tilted 1.5 degrees |
 
 Motion copies real cards and records. Nothing bounces, pulses or fades in on scroll. With `prefers-reduced-motion`, everything stands still and still works.
@@ -707,7 +707,7 @@ Checked December 2026 in guides that quote Meta's own. Check again before a camp
   - **"Party" is brush lettering**, orange (card-waiting) with an ink edge, tilted 9 degrees to the left, as if somebody wrote it across the finished sign. The owner asked for fancy calligraphy, a little messy, in place of the small card it was before.
   - **It overlaps on purpose:** the P touches the y of "Bopify", and the word runs over the top edge of the purple box, on a laptop also over the right one. It never covers the tagline, a button, or so much of "Bopify" that the name is hard to read.
   - **The ink edge has to stay.** Orange alone is too weak on the purple box and gets lost on the covers.
-  - **It is an SVG in `index.html`** (`.party`), drawn after the free font Mr Dafoe (SIL Open Font License). In an ad, copy that SVG. Don't type the word in a script font. "Bopify" itself stays straight and in Archivo.
+  - **It is an SVG in `index.html`** (`.party`; while it is being written, a small canvas stands in its place), drawn after the free font Mr Dafoe (SIL Open Font License). In an ad, copy that SVG. Don't type the word in a script font. "Bopify" itself stays straight and in Archivo.
 - **There is no separate logo.** The name is written "Bopify" in display type, on one line. Never make it look like Spotify's: no green name, no sound waves in a circle, no line that plays on both names.
 - **Slides, posters, emails:** room background or a cream page, one card color per page with its meaning kept, Archivo.
 
