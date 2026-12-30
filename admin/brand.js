@@ -61,7 +61,7 @@ export async function blocks(md){const l=md.replace(/<!--[\s\S]*?-->/g,'').split
 const RECORD='<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="93" fill="#240819"/><g fill="none" stroke="#4a1f3d"><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="66"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="50"/></g><path d="M100 100L44 26A93 93 0 0 1 74 11zM100 100l56 74a93 93 0 0 1-30 15z" fill="#fff" opacity=".09"/><circle cx="100" cy="100" r="34" fill="#fff3df"/><path d="M100 72a28 28 0 0 1 28 28" fill="none" stroke="#240819" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="#240819"/></svg>';
 async function make(){
   const md=await read('BRAND.md'),body=await blocks(md.replace(/^# .+\n/,'')),c=palette(await read('DESIGN.md')),tag=md.match(/^\| Tagline \| (.+?) \|$/m);if(!tag)throw Error('No tagline in BRAND.md');
-  const card=el('div',{className:'gamecard',style:'--card:'+c['card-player']},el('b',{textContent:'Guess who dropped it'}));card.insertAdjacentHTML('beforeend',RECORD);card.append(el('p',{textContent:'Tap the card to reveal'}));
+  const card=el('div',{className:'gamecard',style:'--card:'+c['card-player']},el('b',{textContent:'Guess who added it'}));card.insertAdjacentHTML('beforeend',RECORD);card.append(el('p',{textContent:'Tap the card to reveal'}));
   const pages=[el('section',{className:'front'},el('div',{},el('h1',{textContent:'Bopify'}),el('p',{className:'tag',textContent:tag[1]})),card,el('p',{className:'what'},'Brand book',el('span',{textContent:today()+(withUs?'. Confidential':'')})))];
   for(const b of body){if(b.tagName==='H2')pages.push(el('section'));pages.at(-1).append(b)}
   return pages}

@@ -91,7 +91,7 @@ async function someSongs(w,n){if(!songs){const a=await w.jsonp('https://itunes.a
     songs=w.asSongs(a.results.filter(x=>x.wrapperType==='track')).filter(s=>{const k=s.a+s.t.replace(/ [([].*/,'');return!seen.has(k)&&seen.add(k)}).map(s=>[Math.random(),s]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);if(!songs.length){songs=null;throw 0}}
   return Array.from({length:n},()=>songs[dealt++%songs.length])}
 const face=i=>{const c=el('canvas',{width:480,height:480}),x=c.getContext('2d'),[a,b]=[['#dcb0f5','#7a2f98'],['#fff3df','#6b3459'],['#6b3459','#fff3df'],['#7a2f98','#efdcfa']][i%4];x.fillStyle=a;x.fillRect(0,0,480,480);x.fillStyle=b;x.beginPath();x.arc(240,190,88,0,7);x.fill();x.beginPath();x.arc(240,480,170,0,7);x.fill();return c.toDataURL('image/jpeg',.8)};
-// everything up to the last button: name, photo and songs are there, and dropping them is still a press in the game
+// everything up to the last button: name, photo and songs are there, and adding them is still a press in the game
 async function fill(id){const r=bucket(),s=seats.get(id);if(!r||s.busy)return;s.busy=true;look();
   try{const n=kept(id,'each:'+r,0)||kept('host','each:'+r,5),l=await someSongs(s.frame.contentWindow,n);if(bucket()!==r||inside(id)||!seats.has(id))return;
     if(!kept(id,'name',''))keep(id,'name',NAMES[(id-1)%NAMES.length]);if(!kept(id,'photo',''))keep(id,'photo',face(id-1));
