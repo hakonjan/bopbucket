@@ -478,7 +478,7 @@ The bar: somebody who has never heard of the game opens the site in a room full 
 | The first song plays | Shout it out! (with points: Tap your answers!) |
 | The first card is turned | Leo added that? |
 
-- **Before all of them, beta hosts get a hello from the owner,** in the owner's own words. In Iceland (the phone is set to Icelandic or to Iceland's time) it is in Icelandic, everywhere else in English. The game picks, and nobody is asked (the owner, 2026-12-30). The two say the same, so change both together. Pictures: [in Icelandic](design/beta-hello.png), [in English](design/beta-english.png). One thought on each card, in large type, because one full card was overwhelming and likely to be skipped (the owner, 2026-12-30). The same day the owner made them shorter still, and had a photo of their face on the first card but took it off again. Each has "Áfram", a back arrow in the top left corner and a bar that shows how many are left: the hello, with the number they are in the row of hosts; what to do when something is wrong, followed by a small note at the Feedback button, "Þessi takki :P"; links to text or call; that the game will cost money; that they get it free; name, email and phone; and a goodbye, which says "Frábært!" to those who left their name and "Allt í lagi, þú um það!" to the others. Then the notes above follow. Once per device, also for hosts who have read the others. It and the questions below are the only Icelandic text in the game. Take it out when the beta is over.
+- **Before all of them, beta hosts get a hello from the owner,** in the owner's own words. Icelandic like the rest of the game, with the button for English at the top of every card, see [Two languages](#two-languages). Pictures: [in Icelandic](design/beta-hello.png), [in English](design/beta-english.png). One thought on each card, in large type, because one full card was overwhelming and likely to be skipped (the owner, 2026-12-30). The same day the owner made them shorter still, and had a photo of their face on the first card but took it off again. Each has "Áfram", a back arrow in the top left corner and a bar that shows how many are left: the hello, with the number they are in the row of hosts; what to do when something is wrong, followed by a small note at the Feedback button, "Þessi takki :P"; links to text or call; that the game will cost money; that they get it free; name, email and phone; and a goodbye, which says "Frábært!" to those who left their name and "Allt í lagi, þú um það!" to the others. Then the notes above follow. Once per device, also for hosts who have read the others. Take it out when the beta is over.
 - **The form** lights up "Áfram" when all three fields are right. "Nei takk" under it is only a text button. A wrong email or number is explained when the field is left. Phone numbers get their spaces while they are typed: 555 0000, or +45 91 84 03 33 with a country code. In English the country code is needed, and the label says so.
 - **After that host's first real game** come the owner's questions, in the place of "How was the game?" and at the same moment. Picture: [design/beta-questions.png](design/beta-questions.png). Nine cards with one question and a text field each ("2 af 9"). Only the first needs an answer, one of three to tap. Then "Gerðu góðverk!" with a link to copy for friends, and "Takk fyrir þig!" with a new game and Share. Whoever said "Nei takk" to the form is asked once more before that, because the free access needs a name, starting at the card about why the game will cost money. The X closes it, and the questions go on from there after the next game. Once it is done it never comes back. The players get the ordinary question, because only hosts get „beta“ access (the owner's decision, 2026-12-29).
 - **Words:** always „beta“ in quotation marks, and "notandi", never "tester". In English “beta” user. The badge beside the number is `badge-i`. The hello and the questions stop by themselves after 31 January 2027.
@@ -555,7 +555,7 @@ Cream. "Scan to join", QR in ink, a line with the "OR" pill, "Enter the pin at",
 - **The page** has one text field and one button. If sending fails, the text stays and the message says what to do.
 - **"How was the game?"** comes up by itself once per game, after at least three songs: on phones 3 seconds after the winners (on the host's screen 8), because people put their phones away while the room is still cheering, 12 seconds after the last reveal in a game without points, or on the start screen for someone who left without an answer. Somebody who put the phone away gets it half a second after looking again. It waits while a card to share is open. On phones it is a light purple sheet from the bottom. On the host's laptop it lies on the join card, just as wide, so it never covers the winners or a button.
 - **Three steps, one at a time.** Three equal faces (drawn lines, never emoji), saved with the first tap. Then one question that fits the answer, with things to tap and a field for own words. Someone who loved it picks the one question that was the most fun, out of those that came up in their game. Every other answer names one thing we can change ("Too much waiting"), never something as wide as "The songs", and the field then asks for the detail ("When did you wait?"). Then a host sees "Got it, thank you!", with "Share your card" if they haven't seen it, and a guest the two cards below. The X on a question closes it for a host and leads a guest to those cards. A closed question isn't asked again.
-- **Every round ends with two cards on the guests' phones,** in English for everyone (the owner, 2026-12-30): "Would you play again?", with a line about saving the link for next time, and then "Get free access", about hosting a game before 31 January to get it. Both have "Copy link" as the main button. The link is the start page, because guests came in with a pin or QR and may not have it. They come once per round, also after one or two songs and when "How was the game?" isn't asked. A small "Got it, thank you!" stands above the first for those who wrote, and "Share your card" is on the last if they haven't seen it. Hosts don't get them, because they already have the link. "Get free access" goes away with the beta, and isn't shown to someone who has hosted. "Would you play again?" stays.
+- **Every round ends with two cards on the guests' phones** (the owner, 2026-12-30). In English: "Would you play again?", with a line about saving the link for next time, and then "Get free access", about hosting a game before 31 January to get it. Both have "Copy link" as the main button. The link is the start page, because guests came in with a pin or QR and may not have it. They come once per round, also after one or two songs and when "How was the game?" isn't asked. A small "Got it, thank you!" stands above the first for those who wrote, and "Share your card" is on the last if they haven't seen it. Hosts don't get them, because they already have the link. "Get free access" goes away with the beta, and isn't shown to someone who has hosted. "Would you play again?" stays.
 - **It never takes words away.** A new round or a closed Bucket leaves the sheet open for someone who is answering.
 
 ### Messages
@@ -586,6 +586,33 @@ Three bars on top, 6px high: done in orange (#ff6a4d), the rest in lift. Only fo
 | Onboarding note | thrown in from the side in 500ms, lands tilted 1.5 degrees |
 
 Motion copies real cards and records. Nothing bounces, pulses or fades in on scroll. With `prefers-reduced-motion`, everything stands still and still works.
+
+## Two languages
+
+**Icelandic is the default for everyone, everywhere, and English is one tap away** (the owner, 2027-01-02). That goes for every text: screens, notes, errors, labels for screen readers, the "beta" cards, the Privacy page and the picture of a shared link. In English stay only the name, song titles, artists and albums, "QR", "Feedback", and Apple's badge and credit lines, which have to be word for word.
+
+- **The button** says "English" in the Icelandic game and "Íslenska" in the English one: always the language you get, in that language, never a flag. It is on the start screen, in the invitation, in both menus, on top of "Leikreglur" and on the "beta" cards.
+- **It remembers.** A choice stays on the device. Choosing in the middle of a game loses nothing: the host comes back to the game, and a song nobody has seen the answer to goes back in.
+- **Phones in one game can differ.** Each reads its own language. A guest who never chose follows a host who plays in English, so friends from abroad don't land in Icelandic.
+- **In the code:** `tr(icelandic, english)` holds both texts side by side. The page is written in Icelandic, `PAGE` has the English for its short texts and a `<template data-en>` for the long pages. Never add or change one language alone. Text that the host's device writes for other phones goes out in both (`inBoth`).
+- **Icelandic is longer.** Look at every new text in both languages at 320 and 390 px.
+- **Decades** are written 1990-99, or 90s in English. A singular goes with 1, 21 and 31: "21 lag", "11 lög" (`one`).
+
+The quotes in this file are mostly the English ones. The pictures in `design/` from before 2027 are in English too.
+
+| English | Icelandic |
+|---|---|
+| The music quiz where you pick the songs | Tónlistarleikurinn þar sem þú velur lögin |
+| Bucket, game | leikur |
+| host, player | gestgjafi, spilari |
+| Host a game, Join | Halda leik, Vera með |
+| add a song, Added by | velja lag, Valdi |
+| pin | pin |
+| How it works, Game ideas, Privacy | Leikreglur, Hugmyndir, Persónuvernd |
+| Album, Year, Decade | Plata, Ár, Áratugur |
+| Bop #2 of 14 | Bopp #2 af 14 |
+
+Icelandic has the same voice: short, spoken, a bit cheeky. Talk to one person as "þú" and to the room as "þið". Use forms that fit every gender ("þau sem", "öll") where it reads naturally.
 
 ## Voice
 
@@ -670,7 +697,7 @@ These lines are drafts, not approved slogans. The only approved line is the tagl
 | Stock photos with a model release that covers ads | The singing group on the start screen, until its release has been checked with the photographer |
 | First names from the list in DESIGN.md | Logos of Spotify, Apple, Kahoot or others, or hints that they are partners. The Apple Music badge belongs in the game, not in ads |
 
-`bopp-party-share.jpg` is the picture shown when the link is shared. Shares from before 2027 point to `bopify-share.jpg`, so that file stays, and older ones to `bopbucket-share.jpg` and `bopbucket-preview.png` at the old address. Copies are in the repository hakonjan/hakonjan.github.io. It contains that photo and a real song, so don't use it as an ad. Apps remember pictures by their address: if the picture changes, give the file a new name and update `og:image` in `index.html`.
+`bopp-party-is.jpg` is the picture shown when the link is shared, in Icelandic. `bopp-party-share.jpg` is the English one. Shares from before 2027 point to `bopify-share.jpg`, so those files stay, and older ones to `bopbucket-share.jpg` and `bopbucket-preview.png` at the old address. Copies are in the repository hakonjan/hakonjan.github.io. It contains that photo and a real song, so don't use it as an ad. Apps remember pictures by their address: if the picture changes, give the file a new name and update `og:image` in `index.html`.
 
 **Made-up content to use:**
 
@@ -745,6 +772,7 @@ Answer each with yes before you deliver. If one is no, fix it first.
 4. Is everything in Archivo, with headings heavy and wide?
 5. Are the words from the word table, in sentence case, with no emoji, and the tagline without a full stop?
 6. Game screen: Apple's badge on every back, unedited and still, nowhere else, and no link to the song on a front, one main button, 44px touch targets, visible focus, still usable with reduced motion, no sideways scrolling on a phone?
-7. Ad: no real covers, songs, artists, players or logos, only true claims, and the text inside the safe area?
-8. Did you look at the finished picture yourself, not only at the code?
-9. Game: did you go through every flow it can touch, from making a Bucket to the end, as host and as player, and once in a Bucket without points, because old ones still have to work? On a phone (390 x 844, 360 x 640 and held sideways), a laptop window (1366 x 650 and 1440 x 900), full screen (1920 x 1080) and a TV (2560 x 1440), with all five questions and long names, and nothing cut off or covered?
+7. Game: is every text there in Icelandic and in English, and does it fit in both?
+8. Ad: no real covers, songs, artists, players or logos, only true claims, and the text inside the safe area?
+9. Did you look at the finished picture yourself, not only at the code?
+10. Game: did you go through every flow it can touch, from making a Bucket to the end, as host and as player, and once in a Bucket without points, because old ones still have to work? On a phone (390 x 844, 360 x 640 and held sideways), a laptop window (1366 x 650 and 1440 x 900), full screen (1920 x 1080) and a TV (2560 x 1440), with all five questions and long names, and nothing cut off or covered?
