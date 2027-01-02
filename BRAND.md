@@ -84,10 +84,6 @@ On the start screen the name has a second word: **Bopify Party**, with "Party" w
 - **Game length.** The host sees how long a game will take and can shorten it. Friends can still join after the start.
 - **Private by design.** No accounts and no cookies. Names, photos and who added what are never recorded by the game's own statistics. While the game is in beta, hosts are asked if they want to leave their name, email and phone number to get it free later. After their first game they are asked how it went. Hosts who leave their name and play before 31 January 2027 are promised free access when the game comes out, and players are told so after a game. They can say no and play anyway.
 
-### Game modes
-
-{{table: DESIGN.md > Game modes}}
-
 ### What it can't do
 
 It plays 30-second clips, not full songs. The host needs an internet connection and so do the players. It is a website, not an app in the App Store.
