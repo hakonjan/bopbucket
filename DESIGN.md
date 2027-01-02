@@ -385,6 +385,7 @@ Often on the big screen while guests watch, so it also has to tell them what the
 - **Fair between players:** each player's songs all get different questions, as far as there are enough of them, and overall every question comes about equally often. The same one doesn't come twice in a row, unless a player would otherwise get it twice.
 - **A question that is not ticked never comes.** If the only ones left don't suit a song, the game asks one of them anyway. A new round keeps the choice. The last tick can't be taken away.
 - **On a laptop** the six strips are stacked on top of each other on the left, and the name and the settings stand on the right. The owner prefers the stack to strips side by side. On a phone held sideways the first four strips share a row, and Year and the player share the next. On an upright phone everything is below each other, with the four short strips two by two. Everything is left-aligned.
+- **The QR comes after "Create game", not before.** Until then the theme and the number of songs can change, and somebody who joined early would pick songs that don't fit. On a big screen the button therefore says under its name "Then everyone joins with a QR or pin", because a room that watched the host asked where the QR was (2026-12-30). Phones leave the line out: nobody else sees them.
 - **The cursor starts in the name field** only with a mouse. On a phone the keyboard would cover What to guess.
 
 ### Guess the decade
