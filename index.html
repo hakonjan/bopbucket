@@ -1997,7 +1997,8 @@ function closeRound(){if(!round||round.closed)return;round.here=around().filter(
 function gains(r){const g={};for(const p of new Set([...r.here,...Object.keys(r.fix)]))if(r.fix[p]??r.ok[p])g[p]=1;return g}
 const LAG=4;let ansT=0;function receiveGuess(p,o){if(!round||!o||o.q!==round.q||!people[p]||round.closed&&Date.now()-revealed>2500)return; // a year someone had rolled to at the reveal comes a moment later
   const a=str(o.a,90).trim();if(!a||round.ans[p]===a)return;round.ans[p]=a;lastAns=Date.now();
-  const now=round.late||revealed?30:loaded===cur?audio.currentTime||0:0;const F=round.fast||={};delete F[p];F[p]=worth(Math.max(Number.isFinite(+o.t)?+o.t:now,now-LAG))-Object.keys(F).length/1e4; // of two at the same moment, the one that came in first is aheadif(round.closed){if(!round.here.includes(p))round.here.push(p);check()}
+  const now=round.late||revealed?30:loaded===cur?audio.currentTime||0:0;const F=round.fast||={};delete F[p];F[p]=worth(Math.max(Number.isFinite(+o.t)?+o.t:now,now-LAG))-Object.keys(F).length/1e4; // of two at the same moment, the one that came in first is ahead
+  if(round.closed){if(!round.here.includes(p))round.here.push(p);check()}
   drawHost();ansT||=setTimeout(()=>{ansT=0;tell(0)},300)}
 const inNow=()=>{const l=around().filter(e=>e.in&&taking(e.p));return[l.filter(e=>round.ans[e.p]!=null).length,l.length]},allIn=()=>{const[n,of]=round?inNow():[0,0];return n===of};
 const revealText=()=>{const[n,of]=inNow();return of>1&&n===of?'All '+n+' are in':(timeUp()?"Time's up! ":'')+'Reveal ('+n+' of '+of+' in)'};
@@ -2082,7 +2083,7 @@ function rollYear(G,hint){const end=new Date().getFullYear(),w=el('div',{classNa
     to=(v,ms)=>w.scrollTo({top:(Math.max(FIRST,Math.min(end,v))-FIRST)*ROW,behavior:ms&&!still.matches?'smooth':'auto'});
   w.onscroll=()=>{const v=Math.max(FIRST,Math.min(end,FIRST+Math.round(w.scrollTop/ROW)));if(v===y||!moved)return;y=v;draft=String(y);paint()};
   for(const e of['pointerdown','touchstart','wheel'])w.addEventListener(e,()=>moved=true,{passive:true});
-  w.onclick=e=>{if(e.target.tagName==='SPAN'){moved=true;to(+e.target.textContent,1)}};
+  w.onclick=e=>{if(e.target.tagName==='SPAN'){moved=true;draft=e.target.textContent;to(+draft,1)}};
   w.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1,PageDown:10,PageUp:-10}[e.key];if(d){e.preventDefault();moved=true;y=Math.max(FIRST,Math.min(end,y+d));draft=String(y);paint();to(y)}else if(e.key==='Enter'){e.preventDefault();b.click()}};
   b.onclick=()=>{draft='';sendGuess(String(y));paint()};
   G.replaceChildren(el('div',{className:'year'},w,b),note);paint();to(y)}
