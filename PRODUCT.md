@@ -48,7 +48,7 @@ The room is dim and loud. A big screen is nice but never needed: the host may ha
 
 - Name: Bopp Party, always both words (Bop Bucket until 28 December 2026, Bopify until 2 January 2027). The shared pile of songs is still called the Bucket. Tagline: "The music quiz where you pick the songs", with no dot at the end. In Icelandic: "Tónlistarleikurinn þar sem þú velur lögin".
 - Words: "Bucket" (but "game" until the host has created it), "add", "pin". Voice: short, casual, playful. See DESIGN.md.
-- Address: https://hakonjan.github.io/bopify/ (add `?test` when testing, so the visit isn't counted). The old address, /bopbucket/, forwards there from the repository hakonjan/hakonjan.github.io. Never create a repository called bopbucket again: that would break it.
+- Address: https://hakonjan.github.io/bopp/ (add `?test` when testing, so the visit isn't counted). The old addresses, /bopbucket/ and /bopify/, forward there from the repository hakonjan/hakonjan.github.io. Never create a repository called bopbucket or bopify again: that would break it.
 
 ## Evidence on Hand
 

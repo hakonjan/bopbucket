@@ -266,7 +266,7 @@ Big, soft corners on everything, and circles for the record, faces and icon butt
 - Small tilted cards in a graphic: the corner is 5.5% of the card's height. Card proportions are 5 wide to 7 high. In the game on a phone the card may grow to 5 by 7.6, so the cover has room.
 - No borders around boxes. A 2px cream border only marks a focused input.
 
-**Icons:** drawn as SVG on a 24 by 24 grid, line only, 2.2 thick, round ends and corners. They are `<symbol>`s at the top of `index.html`; reuse those, and draw new ones the same way. Without the repository at hand, take them from https://raw.githubusercontent.com/hakonjan/bopify/main/index.html. No icon library, no emoji.
+**Icons:** drawn as SVG on a 24 by 24 grid, line only, 2.2 thick, round ends and corners. They are `<symbol>`s at the top of `index.html`; reuse those, and draw new ones the same way. Without the repository at hand, take them from https://raw.githubusercontent.com/hakonjan/bopp/main/index.html. No icon library, no emoji.
 
 ## Components
 
@@ -728,7 +728,7 @@ Checked December 2026 in guides that quote Meta's own. Check again before a camp
 - **9:16 safe area:** keep all text, faces and the important part of the card out of the top 14%, the bottom 35% and 6% on each side. On 1440 x 2560 that leaves x 87 to 1353 and y 359 to 1664. The wall fills the rest.
 - **Meta rejects** ads that say or imply something personal about the reader (age, religion, sexuality, health, money, name). Talk about the game and "your friends", not about who the reader is.
 - **Video:** show in this order: a card with the question, the countdown, the flip, the name of who added it. The first second must already show the card. It must work without sound. 6 to 15 seconds.
-- **Button:** suggest the one closest to "play" in Meta's own list, otherwise "Learn more". It leads to https://hakonjan.github.io/bopify/.
+- **Button:** suggest the one closest to "play" in Meta's own list, otherwise "Learn more". It leads to https://hakonjan.github.io/bopp/.
 - **Deliver** PNG or JPG in 4:5 and 9:16, two or three different ideas rather than one idea in different colors, and the main text and headline as plain text beside each one.
 - **Agents make drafts.** Publishing an ad or spending money needs the owner's yes.
 
