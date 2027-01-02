@@ -200,7 +200,7 @@ textarea{display:block;padding:14px 16px;line-height:1.35;resize:none}
 #scene .song{width:var(--w);height:calc(var(--w)*1.4);margin:calc(var(--w)*-.7) 0 0 calc(var(--w)*-.5);border-radius:calc(var(--w)*.09);background:radial-gradient(circle,#240819 0 3%,#fff3df 4% 14%,#0000 15%),radial-gradient(circle,#240819 0 26%,var(--k) 27%);box-shadow:0 calc(var(--w)*.03) calc(var(--w)*.12) #12030d66}
 #scene .ghost{background:#dc563f;box-shadow:none}#scene .ghost~.ghost{background:#e65d43}#scene .ghost:has(~.song:not(.ghost)){display:none}
 .seat{width:var(--f);margin:calc(var(--f)*-.5) 0 0 calc(var(--f)*-.5);z-index:1;transition:transform .5s var(--ease)}.seat .pic{width:100%;background:#24081924}
-.seat b{position:absolute;top:100%;left:50%;transform:translateX(-50%);max-width:var(--gap2);font-size:max(14px,calc(var(--f)*.2));font-weight:750;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#scene:not(.named) .seat b{display:none}
+.seat b{position:absolute;top:100%;left:50%;transform:translateX(-50%);max-width:var(--gap2);font-size:max(14px,calc(var(--f)*.2));font-weight:750;line-height:1.2;width:max-content;text-align:center;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}#scene:not(.named) .seat b{display:none}
 .mug .pic{background:var(--ink);color:var(--cream);font-weight:850;font-stretch:108%;line-height:1}.seat.mug .pic{font-size:calc(var(--f)*.44)}.mug.picking .pic{opacity:.45}
 /* the same people on a phone that hosts, where the big card is not on the screen yet */
 #here{justify-content:flex-start;gap:12px;min-height:48px;padding:0 4px;background:none;font-size:15px;font-weight:600;line-height:1.2;text-align:left}#here>div{display:flex;flex:none}#here>div:empty{display:none}#here .mug{width:36px;margin-left:-10px}#here .mug:first-child{margin-left:0}#here .mug .pic{font-size:16px;background:#dcb0f5;color:#240819}#here .mug.picking .pic{opacity:.6}
@@ -492,7 +492,7 @@ dialog h2{margin:24px 0 8px}dialog h2:first-of-type{margin-top:0}dialog h2:focus
 #rows.secret .br{grid-template-columns:auto minmax(0,1fr) auto}#rows.secret :is(.br>i,.br>strong){display:none}
 .br.me{background:var(--ink);color:var(--cream)}.br.me::before{background:#fff3df2b}.br.me .up{background:var(--cream);color:var(--ink)}.br.me .mug .pic{background:var(--cream);color:var(--ink)}button.br:focus-visible{outline-color:var(--ink);outline-offset:-4px}@media(hover:hover){button.br:hover{background:#24081930}button.br.me:hover{background:#451535}}
 /* the winners, one at a time, in the dark */
-#board{transition:background-color .45s var(--ease)}#board.dark{background:var(--ink)}#board.dark>:not(#acts,#after){visibility:hidden}#board.dark>#after{position:absolute;inset:auto 28px 20px;z-index:1;display:block}#board.dark>#after:not([hidden])~#acts,#board.dark:has(>#after:not([hidden]))>#acts{bottom:clamp(76px,11cqh,104px)}#board.dark>#after>#onB{width:100%;background:var(--card);color:var(--ink)}[data-wait]{opacity:.35;pointer-events:none}#next,#onB{transition:opacity .25s}
+#board{transition:background-color .45s var(--ease)}#board.dark{background:var(--ink)}#board.dark>:not(#acts,#after){visibility:hidden}#board.dark>#after{position:absolute;inset:auto 28px 20px;z-index:1;display:block}#board.dark>#after:not([hidden])~#acts,#board.dark:has(>#after:not([hidden]))>#acts{bottom:clamp(76px,11cqh,104px)}#board.dark>#after>#onB{width:100%;background:var(--card);color:var(--ink)}[data-wait]{opacity:.35;pointer-events:none}/* not a button yet: it says how many answers are in */#host :is(#show,#next)[data-held][data-held]{background:none;color:inherit;box-shadow:inset 0 0 0 2px #24081940;cursor:default}#host #next[data-held][data-held]{box-shadow:inset 0 0 0 2px var(--line)}#next,#onB{transition:opacity .25s}
 #acts{position:absolute;inset:0;overflow:hidden;color:var(--cream);--c:min(46cqw,40cqh);--f:calc(var(--c)*.94);--out:86%}#acts .digit{font-stretch:125%}
 .act{position:absolute;inset:0;padding:5cqh 5cqw 3.6cqh;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;justify-items:center;align-items:center;gap:2.4cqh}
 .act .nr{margin:0;font-size:clamp(22px,min(8cqw,6cqh),54px);font-weight:850;font-stretch:112%;line-height:1;color:#ff6a4d}
@@ -774,7 +774,7 @@ async function connect(){
     c.on('connect',()=>{c.subscribe(isHost?[r.topic+'/s/+',r.topic+'/p/+',...(pts?[r.topic+'/g/+']:[]),d+'/q']:[r.topic+'/n',r.topic+'/k/'+pid],{qos:1});
       // resend own songs and photo, in case a relay forgot them
       if(step!=='gone')for(const s of mine)send('/s/'+s.i,s,[c]);
-      if(load('joined:'+room,0)&&step!=='gone')send('/p/'+pid,{pid,n:load('name',''),img:photo,rd,done:load('done:'+room,0),j:stayNow(),...(isAsking()?{ask:mine.length}:{})},[c]);
+      if(load('joined:'+room,0)&&step!=='gone')send('/p/'+pid,{pid,n:load('name',''),img:photo,rd,done:load('done:'+room,0),j:stayNow(),v:load('visit:'+room,0),...(isAsking()?{ask:mine.length}:{})},[c]);
       if(!isHost&&my.a&&my.q===info.live?.q)send('/g/'+pid,{q:my.q,a:my.a,t:my.t},[c]);
       if(isHost)tell();status()});
     c.on('close',status);c.on('error',()=>{});
@@ -791,9 +791,10 @@ let stT=0,lineT=0,lost=false;const stopWait=()=>{clearTimeout(stT);stT=0};functi
 /* ---------- host ---------- */
 let songs={},photos={},people={},doneIn={}/* done choosing, with or without songs */,blocked={},played=[],cur=null,upcoming=null;
 /* Coming and going. Every time someone joins, their phone starts a new stay: a number that only grows (j), sent with their name and with each song.
-stays is the stay each person is on, blocked the last one that has ended. Whatever still arrives from an ended stay is ignored, since a relay can bring back old messages.
+stays is the stay each person is on, blocked the last one that has ended. v is the stay the visit began with: a new round starts a new stay by itself, but not a new visit.
+outs holds the stay someone was on when the host removed them. A phone that slept through that would carry on into the next round, so a visit from before it is told again. Whatever still arrives from an ended stay is ignored, since a relay can bring back old messages.
 So whoever left or was removed can join again at once, and their old songs can't come back */
-let stays={},late={}/* left after the last song: they stay on the podium until the next round */;
+let outs={},stays={},late={}/* left after the last song: they stay on the podium until the next round */;
 const over=()=>!!cur&&!!revealed&&!remaining().length;
 const keepStays=()=>{save('stays:'+room,stays);save('blocked:'+room,blocked)};
 function staying(p,j){j=+j||0;if(p in blocked&&j<=blocked[p])return false;
@@ -802,7 +803,9 @@ function dropSongs(p,before){for(const s of Object.values(songs))if(s.pid===p&&(
 // a song of theirs that is playing right now is finished, because taking it away would tell everyone whose it was
 function takeOut(p){if(round&&people[p])(round.gone||={})[p]=people[p];
   dropSongs(p,Infinity);delete people[p];delete doneIn[p];delete photos[p];delete late[p];delete asks[p];delete letIn[p];blocked[p]=stays[p]||0;keepStays();keepAsks();save('ready:'+room,doneIn);save('people:'+room,people);save('photos:'+room,photos);
-  if(stage==='board'&&!remaining().length){clearInterval(stageT);left5=0}tell();drawHost()}
+  if(stage!=='end'&&!remaining().length){clearInterval(stageT);left5=0}tell();drawHost()}
+function wasRemoved(o){const p=o.pid,v=+o.v||0;if(!v||v>(outs[p]||0))return false;
+  const j=Math.max(+o.j||0,stays[p]||0);stays[p]=j;send('/k/'+p,{out:1,j});wipe('/p/'+p);takeOut(p);return true}
 function hasLeft(p,j){j=+j||0;if(p in blocked&&j<=blocked[p])return;const e=crowd().find(e=>e.p===p);if(j>(stays[p]||0))stays[p]=j;if(!e){blocked[p]=j;return keepStays()}if(doneIn[p])wereIn[p]=1;
   if(over()){if(!late[p]){late[p]=1;track('person_left',{songs:e.c,at_end:true});drawHost()}return}
   track('person_left',{songs:e.c,at_end:false});takeOut(p)}
@@ -903,7 +906,7 @@ async function checkYears(){if(yearsOn)return;yearsOn=true;
       if(y!==undefined){years[s.k]=y;save('years:'+room,years);if(upcoming?.k===s.k)rightYear(upcoming);if(cur?.k===s.k){rightYear(cur);if(onCard===cur)$('year').textContent=cur.y||'?';if(round?.closed){check();drawHost()}tell()}}}
     await wait(slow())}}finally{yearsOn=false}}
 function receivePhoto(o){
-  if(!o||typeof o.pid!=='string'||!o.pid||o.pid.length>20)return;if(o.out)return hasLeft(o.pid,o.j);if(!staying(o.pid,o.j))return;
+  if(!o||typeof o.pid!=='string'||!o.pid||o.pid.length>20)return;if(o.out)return hasLeft(o.pid,o.j);if(wasRemoved(o)||!staying(o.pid,o.j))return;
   if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(o.img)&&o.img.length<200000)photos[o.pid]=o.img;else delete photos[o.pid];
   if(o.n)people[o.pid]=str(o.n,24);if(o.ask&&ofRound(o))gotAsk(o.pid,o);if(o.done&&ofRound(o)){doneIn[o.pid]=1;save('ready:'+room,doneIn)}save('people:'+room,people);save('photos:'+room,photos);if(cur)pictures(cur);tell();drawHost();
 }
@@ -935,7 +938,7 @@ function drawCrowd(){const l=crowd();$('nobody').hidden=l.length>0;
     return el('li',{},face(e),el('div',{className:'t'},el('b',{textContent:name}),el('span',{textContent:late[e.p]?tr('Farin(n)','Left'):asks[e.p]?tr('Vill vera með','Wants to join'):plays()?e.c||doneIn[e.p]||e.name==='AI'?tr('Með','In'):tr('Að velja lög','Picking songs'):e.c?plural(e.c):tr('Engin lög enn','No songs yet')})),x)}))}
 function remove(e){track('person_removed',{songs:e.c,ai:e.name==='AI'});
   if(e.p){if(e.p===pid){backToPicks();for(const k of['joined','done'])save(k+':'+room,0)} // a host who took themselves out can play again
-    else send('/k/'+e.p,{out:1,j:stays[e.p]||0});delete wereIn[e.p];wipe('/p/'+e.p);takeOut(e.p)}
+    else{outs[e.p]=stays[e.p]||0;save('outs:'+room,outs);send('/k/'+e.p,{out:1,j:outs[e.p]})}delete wereIn[e.p];wipe('/p/'+e.p);takeOut(e.p)}
   else{for(const s of Object.values(songs))if(!s.pid&&s.by===e.name){delete songs[s.i];wipe('/s/'+s.i)}save('songs:'+room,songs);tell();drawHost()}drawCrowd()}
 const wipe=t=>R&&clients.forEach(c=>c.publish(R.topic+t,'',{retain:true}));
 let answer,asked='';function sure(title,text,yes,no){asked=inEn(yes).replace(/\d+ /,'');$('sureT').textContent=title;$('sureP').textContent=text;$('sureY').textContent=yes;$('sureN').textContent=no;$('sure').showModal();return new Promise(ok=>answer=ok)}
@@ -1036,8 +1039,8 @@ function fit(e){if(!e.clientWidth)return;e.style.fontSize='';e.style.overflowWra
 const fitName=()=>{fit($('bucketName'));fit($('gName'));if($('menu').open)fit($('menuT'))};addEventListener('resize',fitName);document.fonts?.ready.then(fitName);
 // one big button for the whole game, always in the same place: Reveal, Next song, Reveal, Next song. Under the card on a phone, on the card on a laptop
 const AGAIN=tr('Ný umferð, ný lög','New round, new songs');
-function buttons(){if(!isHost)return;const r=remaining().length,guess=!!cur&&!shown,n=deck().length,go=r?tr('Næsta lag','Next song')+icon('next'):scored()?tr('Sjá úrslitin','See the results'):shareText(),begin=!n?tr('Beðið eftir lögum','Waiting for songs'):!played.length?tr('Spila fyrsta lagið','Play first song')+icon('play'):r?tr('Halda áfram að spila','Keep playing'):endLost()?tr('Sjá úrslitin','See the results'):AGAIN,show=!cur?begin:opening?tr('Spila núna','Play now')+icon('play'):scored()&&round&&!round.closed?revealText():(timeUp()?tr('Tíminn er búinn! ',"Time's up! "):'')+tr('Sýna svarið','Reveal');
-  for(const[i,t]of[['go',begin],['next',moreToShow()?placeText():stage==='board'?onText():stage?shareText():!cur||guess?show:go],['next2',go],['show',show]])if($(i).innerHTML!==t)$(i).innerHTML=t;const noSkip=!showing&&(!guess||!r||!!stage);$('next').hidden=showing&&!moreToShow();$('next').toggleAttribute('data-wait',showing&&!showReady);$('onB').toggleAttribute('data-wait',showing&&!showReady);$('skip').setAttribute('aria-label',showing?tr('Fara beint í úrslitin','Skip to the results'):tr('Sleppa þessu lagi','Skip this song'));if($('skip').hidden!==noSkip){$('skip').hidden=noSkip;fitName()}$('again2').hidden=!cur||guess||r>0||scored();afterButtons()}
+function buttons(){if(!isHost)return;const r=remaining().length,guess=!!cur&&!shown,n=deck().length,go=r?left5&&!resting()?onText():tr('Næsta lag','Next song')+icon('next'):scored()?tr('Sjá úrslitin','See the results'):shareText(),begin=!n?tr('Beðið eftir lögum','Waiting for songs'):!played.length?tr('Spila fyrsta lagið','Play first song')+icon('play'):r?tr('Halda áfram að spila','Keep playing'):endLost()?tr('Sjá úrslitin','See the results'):AGAIN,held=!!cur&&!shown&&!opening&&!mayTurn(),show=!cur?begin:opening?tr('Spila núna','Play now')+icon('play'):scored()&&round&&!round.closed?revealText():(timeUp()?tr('Tíminn er búinn! ',"Time's up! "):'')+tr('Sýna svarið','Reveal');
+  for(const[i,t]of[['go',begin],['next',moreToShow()?placeText():stage==='board'?onText():stage?shareText():!cur||guess?show:go],['next2',go],['show',show]])if($(i).innerHTML!==t)$(i).innerHTML=t;const noSkip=!showing&&(!guess||!r||!!stage);$('next').hidden=showing&&!moreToShow();for(const i of['next','show']){$(i).toggleAttribute('data-held',held);held?$(i).setAttribute('aria-disabled','true'):$(i).removeAttribute('aria-disabled')}$('next').toggleAttribute('data-wait',showing&&!showReady);$('onB').toggleAttribute('data-wait',showing&&!showReady);$('skip').setAttribute('aria-label',showing?tr('Fara beint í úrslitin','Skip to the results'):tr('Sleppa þessu lagi','Skip this song'));if($('skip').hidden!==noSkip){$('skip').hidden=noSkip;fitName()}$('again2').hidden=!cur||guess||r>0||scored();afterButtons()}
 function drawHost(){
   sweepAsks();drawWaiting();if($('lenD').open)drawLen();
   const n=deck().length;
@@ -1048,7 +1051,7 @@ if($('menu').open)drawCrowd();
   $('go').disabled=!n;$('play').hidden=!cur;$('mine').hidden=$('mMine').hidden=!canPlay();
   $('next').disabled=$('play').disabled=!n&&!cur;
   $('show').disabled=!n&&!cur;buttons();
-  $('flip').disabled=!n&&!cur;if(!cur)$('flip').setAttribute('aria-label',tr('Spila fyrsta lagið','Play first song'));$('tip').textContent=!cur?'':timeUp()?tr('Tíminn er búinn!',"Time's up!"):tr('Ýttu á spjaldið til að sjá svarið','Tap the card to reveal');if(!cur)lobby();drawPts();band();allInSoon();
+  $('flip').disabled=!n&&!cur;if(!cur)$('flip').setAttribute('aria-label',tr('Spila fyrsta lagið','Play first song'));$('tip').textContent=!cur?'':timeUp()?tr('Tíminn er búinn!',"Time's up!"):mayTurn()?tr('Ýttu á spjaldið til að sjá svarið','Tap the card to reveal'):tr('Spjaldið snýst þegar öll svör eru komin','The card turns when all answers are in');if(cur&&!shown)label();if(!cur)lobby();drawPts();band();allInSoon();
 }
 const PERSON='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg>';
 const link=()=>location.href.split('#')[0].split('?')[0]+(TEST?'?test':'')+'#'+room;
@@ -1149,7 +1152,7 @@ function lobby(){if(!isHost&&step!=='in')return idle('');
   const slow=who.filter(e=>!e.in&&e.p!==pid).map(e=>e.n),picking=slow.length?listOf(slow)+tr((slow.length>1?' eru':' er')+' að velja lög',(slow.length>1?' are':' is')+' picking songs'):'';
   $('tip').textContent=picking||(me?tr('Beðið eftir að gestgjafinn byrji','Waiting for host to start'):n?'':tr('Vinir koma inn með QR-kóðanum eða pininu','Friends join with the QR or the pin'));
   if(isHost){$('here').lastChild.textContent=picking||(who.length?tr('Öll sem eru hér eru með','Everyone here is in'):tr('Vinir birtast hér þegar þeir koma inn','Friends show up here when they join'));$('here').firstChild.replaceChildren(...who.slice(0,5).map(e=>mug('mug',e)))}
-  if(isHost)$('scanT').innerHTML=rd?tr('Þið eruð öll enn með<small>Bara nýir spilarar skanna þetta</small>',"Everyone's still in<small>Only new players scan this</small>"):tr('Skannaðu til að vera með','Scan to join');
+  if(isHost)$('scanT').textContent=tr('Skannaðu til að vera með','Scan to join');
   headline();scene(who,n);tourDue()}
 // Between the rumors come lines that are the same in every Bucket. Facts and quotes are about real people: only add one with a source that has the exact words, and write it here.
 // b is who said it
@@ -1190,15 +1193,13 @@ function headline(){if(!room||!$('card').hasAttribute('data-lobby'))return;const
 setInterval(()=>{if(!document.hidden)headline()},1000);
 function scene(who,n){const box=$('scene'),W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
   const people=who.length>SEATS?[...who.slice(0,SEATS-1),{p:'more',n:'+'+(who.length-SEATS+1),in:true}]:who,N=Math.max(5,people.length),small=Math.min(W,H),pitch=2.6*(W+H)/2/N;
-  const f=Math.max(28,Math.min(small*.2,pitch*.72)),named=pitch>78&&f>=44,name=named?Math.max(14,f*.2)*1.3:0,rx=(W-f)/2-(named?f*.12:0),ry=(H-f-name)/2,w=small*(N>8?.17:.2);
+  const f=Math.max(28,Math.min(small*.2,pitch*.72)),named=pitch>78&&f>=44,two=people.some(e=>/\S[\s-]+\S/.test(e.n)),/* a name of several words may take two lines */name=named?Math.max(14,f*.2)*(two?2.4:1.3):0,rx=(W-f)/2-(named?f*.12:0),ry=(H-f-name)/2,w=small*(N>8?.17:.2);
   box.classList.toggle('named',named);for(const[k,v]of[['--f',f],['--w',w],['--gap2',Math.min(pitch,Math.max(84,f*1.45))]])box.style.setProperty(k,v+'px');
-  // the first name is enough under a face, unless two people share it
-  const one=e=>e.n.trim().split(/\s+/)[0],short=e=>people.some(x=>x!==e&&one(x)===one(e))?e.n:one(e);
   // seats go around the pile from the left. There are always at least five, so there is room for one more
   const at={},seen=new Set,path=[];let far=0;for(let i=0,px=-rx,py=0;i<=180;i++){const a=Math.PI+i/90*Math.PI,x=Math.cos(a)*rx,y=Math.sin(a)*ry;far+=Math.hypot(x-px,y-py);path.push([far,x,y-name/2]);px=x;py=y}
   const spot=part=>path.find(q=>q[0]>=part*far).slice(1); // the same distance between all of them, also when the card is wide
-  for(let i=0;i<N;i++){const e=people[i],id=e?e.p||e.n:'seat'+i,[x,y]=spot(i/N),key=e?[photos[e.p]?.length||0,short(e),e.in].join():'';let s=sat.get(id);seen.add(id);at[id]=[x,y];
-    if(!s||s.key!==key){const d=e?mug('seat mug',e):el('div',{className:'seat'},el('div',{className:'pic'}));if(e?.p==='more')d.firstChild.textContent=e.n;else if(e)d.append(el('b',{textContent:short(e)}));s?s.d.replaceWith(d):box.append(d);sat.set(id,s={d,key})}
+  for(let i=0;i<N;i++){const e=people[i],id=e?e.p||e.n:'seat'+i,[x,y]=spot(i/N),key=e?[photos[e.p]?.length||0,e.n,e.in].join():'';let s=sat.get(id);seen.add(id);at[id]=[x,y];
+    if(!s||s.key!==key){const d=e?mug('seat mug',e):el('div',{className:'seat'},el('div',{className:'pic'}));if(e?.p==='more')d.firstChild.textContent=e.n;else if(e)d.append(el('b',{textContent:e.n}));s?s.d.replaceWith(d):box.append(d);sat.set(id,s={d,key})}
     s.d.style.transform='translate('+x+'px,'+y+'px)'}
   for(const[id,s]of sat)if(!seen.has(id)){s.d.remove();sat.delete(id)}
   // the pile. A card keeps its place in it, and more songs make it wider and fuller. Sixty cards are enough to look like a lot
@@ -1239,7 +1240,7 @@ async function draw(go){
   await Promise.all([Promise.race([cur.ready.then(load1),wait(8000)]),Promise.race([new Promise(ok=>playNow=ok),wait(OPENING)])]);
   if(mineNow!==cur)return;
   opening=false;musicT=Date.now();settle();label();makeWay();
-  load1();if(cur.p)start();else noClip();choose();drawHost();tell();tourPlay();nudge(true);track('song_played',{...songNow(),people:crowd().filter(e=>e.name!=='AI').length});betaPlayed();if(!remaining().length)track('last_song',{songs:played.length});
+  load1();if(cur.p)start();else noClip();choose();drawHost();tell();tourPlay();nudge(!scored());clearTimeout(longT);if(scored())longT=setTimeout(()=>{if(cur===mineNow&&!revealed)drawHost()},LONG+100);track('song_played',{...songNow(),people:crowd().filter(e=>e.name!=='AI').length});betaPlayed();if(!remaining().length)track('last_song',{songs:played.length});
 }
 // a host who opens the page again after the last song still gets to the winners: the points are saved, only the card is gone
 const endLost=()=>!cur&&scored()&&rounds.length>0&&!remaining().length;
@@ -1248,7 +1249,7 @@ function toResults(){const k=played.at(-1);cur=deck().find(s=>s.k===k)||deck()[0
 // Both halves are handed to the phone's graphics chip in one go, so nothing the page does meanwhile can make the turn stutter
 let shown=false,run=0,last=null,dealing=false,turning=null;
 const still=matchMedia('(prefers-reduced-motion:reduce)');
-const label=()=>$('flip').setAttribute('aria-label',opening?tr('Spila lagið núna','Play the song now'):shown?tr('Fela svarið: ','Hide the answer: ')+$('title').textContent+tr(' með ',' by ')+$('artist').textContent:tr('Sýna svarið','Show the answer'));
+const label=()=>$('flip').setAttribute('aria-label',opening?tr('Spila lagið núna','Play the song now'):shown?tr('Fela svarið: ','Hide the answer: ')+$('title').textContent+tr(' með ',' by ')+$('artist').textContent:isHost&&!mayTurn()?tr('Spjaldið snýst þegar öll svör eru komin','The card turns when all answers are in'):tr('Sýna svarið','Show the answer'));
 // Apple's badge may not move, so it shows only while the revealed card lies still. Everything that moves the whole card goes through here
 function holdBadge(a){const c=$('card');c.classList.toggle('flat',shown&&!turning&&!dealing&&!a&&!c.getAnimations().length);a?.finished.then(()=>holdBadge(),()=>{});return a}
 function side(on){const keys=[$('show'),$('next2')].includes(document.activeElement);shown=on;for(const[i,off]of[['front',on],['back',!on]]){$(i).classList.toggle('off',off);$(i).inert=off}const t=turning;turning=null;$('card').classList.remove('turning');t?.forEach(a=>a.cancel());holdBadge();label();buttons();endBits();
@@ -1406,6 +1407,10 @@ function timeIsUp(){bell();const q=songT,t0=Date.now();clearTimeout(autoT);const
 const ALL_IN=1200,HEARD=4000;let allT=0,lastAns=0;
 function allInSoon(){clearTimeout(allT);if(!isHost||!cur||revealed||opening||stage||!scored()||!round||!inNow()[1]||!allIn())return;const q=songT;
   allT=setTimeout(()=>{if(!room||songT!==q||revealed||!allIn())return;turnCard(true);if(!revealed)allT=setTimeout(allInSoon,400)},Math.max(0,lastAns+ALL_IN-Date.now(),musicT+HEARD-Date.now()))}
+/* With points nobody sees the answer while others are still guessing. It opens when every answer is in or the time is up, and nothing may leave the game stuck:
+a clip that won't play opens it at once, and a song that has been on for LONG opens it too, also if it was paused or the connection was lost */
+const LONG=45000;let noSound=0,longT=0;
+const mayTurn=()=>!scored()||!cur||!round||!!round.closed||!!revealed||!!round.late||timeUp()||allIn()||noSound===songT||!opening&&Date.now()-musicT>=LONG;
 const timeUp=()=>!!cur&&loaded===cur&&!revealed&&audio.ended;
 // the number on the record: seconds left, or empty when there is nothing to count
 function count(n){const t=String(n),e=$('left');if(e.textContent===t)return;e.textContent=t;$('hub').style.opacity=t?0:1;const last=t!==''&&n<=5;$('card').classList.toggle('hurry',last);if(last&&n)pop(e)}
@@ -1418,7 +1423,7 @@ function clock(){if(!isHost||!cur)return;listen();const on=loaded===(showS||cur)
   const n=secondsOf(left);ring(left/d);count(n);if(plays())drawWorth();if(n>5)ticked=0;else if(n&&n!==ticked&&on&&!audio.paused){ticked=n;tick(n)}}
 function beat(id){if(id!==beating||audio.paused||audio.ended)return;clock();requestAnimationFrame(()=>beat(id))}
 function start(up=FADE){fading=false;wanted=true;if(sound){sound.resume();revealed?fade(0,1,up):fade(null,1,.05)}audio.play().catch(e=>{if(e.name==='NotAllowedError'){track('clip_blocked');say('gmsg',tr('Ýttu á play til að byrja.','Tap play to start the clip.'))}})}
-const noClip=()=>{track('clip_failed',{from:'apple'});say('gmsg',tr('Þetta lag vildi ekki spilast. Prófaðu næsta lag.','This clip would not play. Try the next song.'))};
+const noClip=()=>{noSound=songT;if(isHost&&cur)drawHost();track('clip_failed',{from:'apple'});say('gmsg',tr('Þetta lag vildi ekki spilast. Prófaðu næsta lag.','This clip would not play. Try the next song.'))};
 // the connection can drop in the middle of a clip: go on from the same place, once
 audio.addEventListener('error',async()=>{const s=cur,at=audio.currentTime;if(!s||loaded!==s)return;if(!s.tries++){await wait(1000);if(s!==cur)return;audio.src=s.p;audio.currentTime=at;return wanted&&start()}
   noClip()});
@@ -1429,11 +1434,11 @@ audio.addEventListener('ended',()=>{clock();if(cur&&!revealed){if(round)round.la
 for(const e of['playing','pause','ended'])audio.addEventListener(e,()=>{if(isHost&&cur)tell(60)});
 audio.addEventListener('timeupdate',clock);
 try{navigator.mediaSession.metadata=new MediaMetadata({title:tr('Leynilag','Mystery song')})}catch{}
-const toggle=()=>{if(!cur)return draw();if(opening)return turnCard();if(loaded!==(showS||cur))return;if(audio.paused){track('clip_again',songNow());start()}else{shownPause=true;wanted=false;audio.pause()}};
+const toggle=()=>{if(!cur)return draw();if(opening)return turnCard();if(loaded!==(showS||cur))return;if(audio.paused){rest=false;track('clip_again',songNow());start()}else{shownPause=rest=true;wanted=false;audio.pause()}buttons()};
 $('play').onclick=toggle;
 // a second tap right after a new song came in, or right as its music starts, would give it away, so it doesn't count
-function turnCard(auto){auto=auto===true;const on=!shown,first=on&&!revealed;if(dealing||first&&Date.now()-musicT<600||!on&&justTurned())return;if(opening)return playNow();clearTimeout(autoT);flip(on);swish();
-  if(first){revealed=Date.now();closeRound();drawPts()}track(on?'card_revealed':'card_hidden',{...songNow(),...(first?{by_itself:auto,time_up:audio.ended}:{})});hostShows=on;if(first)clock();fresh();tell(0);if(on){save('turned',1);nudge(false);tourReveal()}buttons();
+function turnCard(auto){auto=auto===true;const on=!shown,first=on&&!revealed;if(dealing||first&&Date.now()-musicT<600||!on&&justTurned())return;if(opening)return playNow();if(first&&!mayTurn())return;clearTimeout(autoT);flip(on);swish();
+  if(first){revealed=Date.now();closeRound();drawPts();rest=false;if(scored())countOn(ANSWER+SCORES)}track(on?'card_revealed':'card_hidden',{...songNow(),...(first?{by_itself:auto,time_up:audio.ended}:{})});hostShows=on;if(first)clock();fresh();tell(0);if(on){save('turned',1);nudge(false);tourReveal()}buttons();
   if(first&&!scored()&&!remaining().length&&played.length)askRate(12000)}
 $('flip').onclick=$('show').onclick=()=>cur?turnCard():draw(); // before the first song the big card starts the game too
 // after the last song the big button is Share. A second tap on Reveal must not open it
@@ -1555,17 +1560,17 @@ async function launch(list){const n=$('bname').value.trim(),old=load('host',null
 $('createForm').onsubmit=e=>{e.preventDefault();if(bucketNamed()&&themeOk())launch([])};
 $('withAI').onclick=()=>{if(asksNow().join()==='player'){say('asksNote',tr('Enginn spilari velur lög gervigreindarinnar. Veldu eitt í viðbót.',"No player adds the AI's songs. Pick one more."));$('asksNote').scrollIntoView({block:'center'});return}if(bucketNamed()&&themeOk()){history.pushState({st:'mix'},'');mixing()}};
 // a Bucket this device already hosts
-function openOld(){room=load('host',null);isHost=true;songs=load('songs:'+room,{});for(const i in songs)songs[i]=notDeezer(songs[i]);rd=load('rd:'+room,0);played=load('played:'+room,[]);turns=load('turns:'+room,{});photos=load('photos:'+room,{});people=load('people:'+room,{});doneIn=load('ready:'+room,{});blocked=load('blocked:'+room,{});stays=load('stays:'+room,{});late={};bench=load('bench:'+room,{});asks=load('asks:'+room,{});letIn=load('letIn:'+room,{});wereIn=load('wereIn:'+room,{});years=load('years:'+room,{});mine=load('mine:'+room,[]);picks=load('picks:'+room,[]);cur=upcoming=null;loadPts();idle('')}
+function openOld(){room=load('host',null);isHost=true;songs=load('songs:'+room,{});for(const i in songs)songs[i]=notDeezer(songs[i]);rd=load('rd:'+room,0);played=load('played:'+room,[]);turns=load('turns:'+room,{});photos=load('photos:'+room,{});people=load('people:'+room,{});doneIn=load('ready:'+room,{});blocked=load('blocked:'+room,{});stays=load('stays:'+room,{});outs=load('outs:'+room,{});late={};bench=load('bench:'+room,{});asks=load('asks:'+room,{});letIn=load('letIn:'+room,{});wereIn=load('wereIn:'+room,{});years=load('years:'+room,{});mine=load('mine:'+room,[]);picks=load('picks:'+room,[]);cur=upcoming=null;loadPts();idle('')}
 $('resume').onclick=()=>{if(!load('host',null)){const i=lastIn();if(i){track('guest_came_back');flush();skipInvite(i.r);location.hash=i.r}return}openOld();track('bucket_opened_again',{songs:deck().length,played:played.length});openHost();connect();checkYears()};
 $('exit').onclick=async()=>{const n=deck().length;
   if(await sure(tr('Hætta og eyða leiknum?','Exit and delete this Bucket?'),tr('Allir spilarar detta út og '+(n?'öllum lögum og myndum':'öllu')+' er eytt. Það er ekki hægt að taka það til baka.','Everyone is removed, and '+(n?(n===1?'the song':'all '+plural(n))+' and photos are':'everything in it is')+' deleted. You can\'t undo this.'),tr('Eyða leiknum','Delete Bucket'),tr('Vera áfram','Stay'))){$('menu').close();endRoom()}};
 function startRoom(n){
-  step='';room=rid(16);isHost=true;rd=0;save('host',room);save('bname:'+room,n);if(wantPts){save('points:'+room,1);save('mode:'+room,wantMode)}save('each:'+room,wantEach);if(asksNow().length<KINDS.length)save('kinds:'+room,asksNow());save('off:'+room,offNow());if(wantTheme())save('theme:'+room,wantTheme());loadPts();songs={};photos={};people={};doneIn={};blocked={};stays={};late={};bench={};asks={};letIn={};wereIn={};years={};played=[];turns={};cur=upcoming=null;mine=[];picks=[];audio.pause();$('title').textContent='';side(false);idle('');
+  step='';room=rid(16);isHost=true;rd=0;save('host',room);save('bname:'+room,n);if(wantPts){save('points:'+room,1);save('mode:'+room,wantMode)}save('each:'+room,wantEach);if(asksNow().length<KINDS.length)save('kinds:'+room,asksNow());save('off:'+room,offNow());if(wantTheme())save('theme:'+room,wantTheme());loadPts();songs={};photos={};people={};doneIn={};blocked={};stays={};outs={};late={};bench={};asks={};letIn={};wereIn={};years={};played=[];turns={};cur=upcoming=null;mine=[];picks=[];audio.pause();$('title').textContent='';side(false);idle('');
   history.replaceState(null,'',location.pathname+(TEST?'?test':''));connect();openHost()}
 function endRoom(){hideRate();const g=played.length>2&&load('rated','')!==room&&{room,role:'host',ask:askedIn()};for(const s of remaining())track('song_waiting_at_end',songInfo(s));track('bucket_deleted',{songs:deck().length,people:crowd().filter(e=>e.name!=='AI').length,played:played.length});audio.pause();send('/n',{end:1});
   for(const t of[...Object.keys(songs).map(i=>'/s/'+i),...Object.values(asks).flatMap(a=>Object.keys(a.s).map(i=>'/s/'+i)),...Object.keys({...people,...photos,...blocked}).flatMap(i=>['/p/'+i,'/k/'+i]),...(pts?Object.keys(people).map(i=>'/g/'+i):[])])wipe(t);setStage('');pts=false;rounds=[];round=null;drawPts();
   const old=clients,was=room;clients=[];R=null;room=null;isHost=false;cur=null;ours=true;band();clearTimeout(tellT);stopWait();say('net','');setTimeout(()=>old.forEach(c=>c.end()),8000);
-  try{localStorage.removeItem('host');for(const k of['songs','seats','mode','photos','people','ready','blocked','played','turns','years','mine','picks','joined','done','bname','code','points','rounds','albums','know','guess','stay','stays','each','kinds','off','theme','rd','bench','asks','letIn','wereIn','asked'])localStorage.removeItem(k+':'+was)}catch{}
+  try{localStorage.removeItem('host');for(const k of['songs','seats','mode','photos','people','ready','blocked','played','turns','years','mine','picks','joined','done','bname','code','points','rounds','albums','know','guess','stay','stays','visit','outs','each','kinds','off','theme','rd','bench','asks','letIn','wereIn','asked'])localStorage.removeItem(k+':'+was)}catch{}
   landing();if(g){ratedGame=g;askRate(600)}}
 // party covers behind the start screen, 1970s to 2020s, mixed with Icelandic ones. Shown from Apple's own servers, like the covers in the game
 const COVERS=`Music125/v4/69/4d/b4/694db440-1fdd-0112-16a0-ae501501cb32/14UMGIM07610.rgb.jpg Music112/v4/0c/f3/fe/0cf3fea7-5d28-d10f-93a8-f2188866b68d/5690738001322_Cover.jpg Music115/v4/ee/49/ac/ee49accc-78bd-bcdb-1aff-c40c1ac3ccc4/074643959520.jpg Music221/v4/88/85/6e/88856e99-7323-7737-3634-435da9fcefa0/13UABIM59225.rgb.jpg Music122/v4/92/5d/89/925d89ee-fd6f-46e6-32eb-ef61ef8d80bf/5690738058586_Cover.jpg Music115/v4/ab/f6/3d/abf63d25-a582-a1ef-dcc1-65dcda1ecbcb/mzi.klximtlq.jpg Music211/v4/73/27/6d/73276d48-69bd-d691-15df-b2d606cb5784/5056167123125.jpg Music123/v4/6f/ab/10/6fab1076-6c3c-7346-5003-fe902066e2d5/07UMGIM07720.rgb.jpg Music122/v4/6a/6a/83/6a6a8324-100a-1513-09d6-289bb5bc7933/5690738631123_Cover.jpg Music211/v4/00/17/f2/0017f24f-e580-b77a-71a8-1bc7b75881bf/603497822065.jpg Music/72/5b/84/mzi.cpvzvkqh.jpg
@@ -1663,7 +1668,7 @@ $('name').onkeydown=e=>{if(e.key==='Enter')$('toPhoto').click()};
 $('toPhoto').onclick=()=>{const n=$('name').value.trim();if(!n){say('jmsg',tr('Skrifaðu nafnið þitt fyrst.','Write your name first.'));$('name').focus();return}
   if(/^\d{3}\s?\d{3}$/.test(n)){track('pin_as_name');say('jmsg',tr('Þetta er pinið og það virkaði. Hér vantar nafnið þitt.',"That's the pin, and it already worked. Here we need your name."));$('name').select();return}save('name',n);goStep('photo')};
 // tells the Bucket who this is. A host who plays is their own Bucket, so it doesn't have to go around the relays first
-function sendMe(more){const o={pid,n:load('name',''),img:photo,rd,j:stayNow(),...more};if(isHost)receivePhoto(o);send('/p/'+pid,o)}
+function sendMe(more){const o={pid,n:load('name',''),img:photo,rd,j:stayNow(),v:load('visit:'+room,0),...more};if(isHost)receivePhoto(o);send('/p/'+pid,o)}
 const stayNow=()=>load('stay:'+room,0),newStay=()=>save('stay:'+room,Math.max(Date.now(),stayNow()+1));
 // the invite is skipped by someone who was here before
 const skipInvite=r=>{try{sessionStorage.setItem('typed',r)}catch{}};
@@ -1684,7 +1689,7 @@ async function sayBye(cs,r,b){const m=await seal({pid,out:1,j:b.j},r);if(load('b
 async function goodbye(){const b={r:room,j:stayNow(),s:mine.map(s=>s.i)};save('bye',b);save('in',{r:room,b:info.b||load('in',null)?.b||'',z:Date.now()});for(const k of['joined','done','asked'])save(k+':'+room,0);backToPicks();await line;if(R)await sayBye(clients,R,b)}
 async function lateBye(){const b=load('bye',null);if(!b)return;const r=await secrets(b.r),cs=BROKERS.map(u=>{const c=mqtt.connect(u,{clientId:'sb'+rid(12),reconnectPeriod:3000,connectTimeout:8000});c.on('error',()=>{});return c});
   for(let i=0;i<20&&!cs.every(c=>c.connected);i++)await wait(500);await sayBye(cs,r,b);cs.forEach(c=>c.end())}
-function joined(){if(!load('joined:'+room,0)){newStay();if(load('bye',null)?.r===room)save('bye',null)}track('joined',{photo:!!photo,again:!!load('joined:'+room,0)});save('joined:'+room,1);sendMe();goStep('songs')}
+function joined(){if(!load('joined:'+room,0)){newStay();save('visit:'+room,stayNow());if(load('bye',null)?.r===room)save('bye',null)}track('joined',{photo:!!photo,again:!!load('joined:'+room,0)});save('joined:'+room,1);sendMe();goStep('songs')}
 $('photoOk').onclick=joined;
 $('noPhoto').onclick=()=>{if(photo){photo='';save('photo','');drawMe()}else joined()};
 $('songsOk').onclick=async()=>{const n=needN(),p=picks.length;if(!n&&!isHost&&!newsV)return say('amsg',tr('Er enn að tengjast leiknum. Prófaðu aftur eftir smá.','Still connecting to the Bucket. Try again in a moment.'));
@@ -2020,12 +2025,15 @@ const SAME=['George Michael|Wham!','Paul McCartney|The Beatles','Phil Collins|Ge
 let artists=null;const allArtists=()=>artists||=new Map(ARTISTS.split('\n').flatMap(l=>{const i=l.indexOf(':'),[v,g,c,y]=l.slice(0,i).split(' ');return l.slice(i+1).split(';').map(n=>[flat(n),{n,v,g,c,y:+y}])}));
 const KIN={pop:'dance rnb latin kpop indie',dance:'pop',rnb:'soul hip pop',soul:'rnb pop',hip:'rnb',rock:'metal indie',metal:'rock',indie:'rock folk pop',folk:'indie country',country:'folk',latin:'pop',kpop:'pop',score:'classical',classical:'score'};
 const genreOf=g=>/hip-?hop|rap/i.test(g)?'hip':/r&b/i.test(g)?'rnb':/soul|funk/i.test(g)?'soul':/metal/i.test(g)?'metal':/alternative|indie/i.test(g)?'indie':/rock|punk/i.test(g)?'rock':/dance|electro|house|techno/i.test(g)?'dance':/country/i.test(g)?'country':/folk|songwriter|reggae/i.test(g)?'folk':/latin/i.test(g)?'latin':/k-pop/i.test(g)?'kpop':/classical/i.test(g)?'classical':/soundtrack|score/i.test(g)?'score':'pop';
-// the language that leaves the most signs in the names. Only a guess, for artists who are not in the list
-const SIGNS={is:/[þð]|ö|æ|[áéíóúý](?=.*k)|k(?=.*[áéíóúý])|\b(?:og|ég|þú|er|mig|minn|mín|við|hún|hann|ást|ekki|í|á)\b/gi,pl:/[łąęśżźćń]|\b(?:nie|się|jest|na|w)\b/gi,es:/[ñ¿¡]|\b(?:el|los|las|que|mi|tu|amor|la|de|en)\b/gi,it:/\b(?:che|di|il|della|non|sono|un|amore|la|per)\b/gi,da:/[åø]|\b(?:jeg|ikke|og|det|dig|min)\b/gi,de:/ß|ü|\b(?:ich|und|der|die|nicht|das|ein)\b/gi,fr:/ç|è|\b(?:je|les|des|une|pas|la|et|moi)\b/gi,ko:/[\uac00-\ud7af]/g};
-const langOf=t=>{let to='en',n=1;for(const k in SIGNS){const c=(t.match(SIGNS[k])||[]).length*(k==='is'?2:1);if(c>n){n=c;to=k}}return to};
+// the language that leaves the most signs in the names. Only a guess, for artists who are not in the list. Whole words are compared one by one, because \b in a pattern takes the í in "día" for a word of its own.
+// Icelandic shares accents with Spanish and words with Danish, so only what no other language here has counts double
+const words=(t,l)=>{const on=new Set(l.split(' '));return(t.match(/\p{L}+/gu)||[]).filter(w=>on.has(w)).length},many=(t,x)=>(t.match(x)||[]).length;
+const SIGNS={pl:t=>many(t,/[łąęśżźćń]/g)+words(t,'nie się jest na w'),es:t=>many(t,/[ñ¿¡]/g)+words(t,'el los las que mi tu amor la de en mí corazón día más sin con lo por yo una te como del aquí'),it:t=>words(t,'che di il della non sono un amore la per'),da:t=>many(t,/[åø]/g)+words(t,'jeg ikke og det dig min'),de:t=>many(t,/[ßü]/g)+words(t,'ich und der die nicht das ein'),
+  fr:t=>many(t,/[çè]/g)+words(t,'je les des une pas la et moi'),ko:t=>many(t,/[\uac00-\ud7af]/g),is:t=>2*(many(t,/[þð]/g)+words(t,'ég þú minn mín við hún ást ekki í á sem að ertu'))+many(t,/[öæ]/g)+words(t,'og er mig hann til')+(t.match(/\p{L}+/gu)||[]).filter(w=>/[áéíóúý]/.test(w)&&/k/.test(w)).length};
+const langOf=t=>{let to='en',n=1;t=t.toLowerCase();for(const k in SIGNS){const c=SIGNS[k](t);if(c>n){n=c;to=k}}return to};
 // the one who is named first. "Earth, Wind & Fire" is one name, "BRÍET & Birnir" are two
 const lead=s=>{const n=catOf(s)?.n,first=s.a.split(/\s*(?:,|&|\bfeat\.?|\bx\b)\s*/i)[0];return allArtists().has(flat(s.a))?s.a:n&&flat(s.a).includes(flat(n))?n:first||s.a};
-const artistOf=s=>{const n=lead(s);return allArtists().get(flat(n))||{n,v:'?',g:genreOf(s.g||''),c:langOf([s.a,s.t,s.al,...(catOf(s)?.s||[]).slice(0,25).map(x=>x.t)].join(' ')),y:+s.y||2010}};
+const artistOf=s=>{const n=lead(s),g=genreOf(s.g||''),c=langOf([s.a,s.t,s.al,...(catOf(s)?.s||[]).slice(0,25).map(x=>x.t)].join(' '));return allArtists().get(flat(n))||{n,v:'?',g,c:c==='en'&&g==='latin'?'es':c,y:+s.y||2010}};
 function otherArtists(s){const T=artistOf(s),ok=wrong('artist',s),credits=flat(s.a+' '+s.t),kin=new Set(SAME.map(l=>l.split('|').map(flat)).filter(l=>l.some(n=>credits.includes(n))).flat()),far={en:1,uk:1},
     score=x=>-(x.v===T.v?0:x.v==='?'||T.v==='?'?x.v==='?'?2.5:0:x.v==='x'||T.v==='x'?2:6)-(x.c===T.c?0:far[x.c]&&far[T.c]?.7:5)-(x.g===T.g?0:KIN[T.g]?.includes(x.g)?1:3)-Math.min(4,Math.abs(x.y-T.y)/8)-(usedArt[x.n]||0)*1.5+Math.random()*1.4,
     // the artists in this Bucket fit these people best
@@ -2060,7 +2068,7 @@ const LAG=4;let ansT=0;function receiveGuess(p,o){if(!round||!o||o.q!==round.q||
   if(round.closed){if(!round.here.includes(p))round.here.push(p);check()}
   drawHost();ansT||=setTimeout(()=>{ansT=0;tell(0)},300)}
 const inNow=()=>{const l=around().filter(e=>e.in&&taking(e.p));return[l.filter(e=>round.ans[e.p]!=null).length,l.length]},allIn=()=>{const[n,of]=round?inNow():[0,0];return n===of};
-const revealText=()=>{const[n,of]=inNow();return of>1&&n===of?tr('Öll '+n+' búin að svara','All '+n+' are in'):(timeUp()?tr('Tíminn er búinn! ',"Time's up! "):'')+tr('Sýna svarið ('+n+' af '+of+')','Reveal ('+n+' of '+of+' in)')};
+const revealText=()=>{const[n,of]=inNow();if(!mayTurn())return tr('Svör: '+n+' af '+of,'Answers: '+n+' of '+of);return of>1&&n===of?tr('Öll '+n+' búin að svara','All '+n+' are in'):(timeUp()?tr('Tíminn er búinn! ',"Time's up! "):'')+tr('Sýna svarið ('+n+' af '+of+')','Reveal ('+n+' of '+of+' in)')};
 /* bingo: 16 squares in the colors of the questions that are in this Bucket, as many of each as fits, in another order for everybody. The game picks the square:
 the one that gets furthest with a row. A color can be full, and then a right guess fills nothing */
 const LINES4=[...[0,1,2,3].map(i=>[0,1,2,3].map(j=>i*4+j)),...[0,1,2,3].map(i=>[0,1,2,3].map(j=>j*4+i)),[0,5,10,15],[3,6,9,12]];
@@ -2098,12 +2106,17 @@ function resultOf(e,l,en=EN){const tr=(is,e)=>en?e:is,p=e.p,mine=rounds.filter(r
     quiet=rounds.filter(r=>r.d.includes(p)&&r.here.length>2&&!r.here.some(q=>!r.d.includes(q)&&gains(r)[q])).map(r=>tr('Valdi '+cut(r.t)+' og enginn vissi það','Added '+cut(r.t)+' and nobody got it'));
   const say=[mine.length>2&&right.length===mine.length&&tr('Hvert einasta svar rétt','Got every single one right'),mode==='bingo'&&tally()[p]?.c?.rows&&tr('Fékk bingó','Got bingo')+(n=>n>2?' '+n+tr(' sinnum',' times'):n>1?tr(' tvisvar',' twice'):'')(tally()[p].c.rows),place===1&&top>2&&tr(top+' rétt í röð','Got '+top+' in a row'),only[0],place>1&&off[0],place>1&&top>2&&tr(top+' rétt í röð','Got '+top+' in a row'),quiet[0],place===1&&e.s&&tr('Sigurvegarinn ræður tónlistinni','Winner keeps the aux'),off[1]||off[0],only[1],!e.s&&tr('Kom fyrir tónlistina, ekki stigin','Came for the music, not the points'),e.s&&placeOf(e,l)===l.length&&l.length>2&&tr('Einhver verður að vera í síðasta sæti','Somebody has to come last'),tr('Heimtar annan leik','Would like a rematch')].filter(Boolean);
   return{r:right.length,of:mine.length,b:best,say:[...new Set(say)].slice(0,6)}}
+/* With points nobody has to press anything between songs either: one count runs from the reveal through the score card to the next song.
+It stands still while the host pauses the clip, has something open, reads the first-time note or has turned the card back. After the last song the winners wait for the host */
+const ANSWER=8,SCORES=8;let rest=false;
+const resting=()=>rest||!!tourN||!!document.querySelector('dialog[open]')||!stage&&!shown;
+function countOn(n){clearInterval(stageT);left5=remaining().length?n:0;if(left5)stageT=setInterval(()=>{if(document.hidden)return;if(!resting()){if(left5<=(stage?1:SCORES+1))return onward();left5--}buttons()},1000)}
 function setStage(v){if(v===stage)return;stage=v;stageAt=Date.now();clearInterval(stageT);if(!v){stopShow();showS=null;drawBoard();return}
-  if(v==='board')left5=remaining().length?8:0;if(left5&&v==='board'){stageT=setInterval(()=>{if(document.hidden)return;if(--left5<1){clearInterval(stageT);onward()}else buttons()},1000)}
+  rest=false;if(v==='board')countOn(SCORES);
   shownAll=0;if(v==='end'){pod=podSongs();track('podium',{people:standings().length,songs:rounds.length})}
   const keys=[$('next'),$('next2')].includes(document.activeElement);drawBoard();drawHost();tell(0);if(v==='end'&&!showing&&played.length)askRate(8000);if(keys)$(showing?'skip':!wideScreen.matches?'next':v==='end'?'shareB':'onB').focus({preventScroll:true})}
 const wideScreen=matchMedia('(min-width:860px) and (min-height:501px)');
-const onText=()=>remaining().length?tr('Næsta lag','Next song')+(left5?tr(' eftir ',' in ')+left5:''):tr('Sjá úrslitin','See the results'),shareText=()=>mySelf()?tr('Deila spjaldinu þínu','Share your card'):tr('Deila úrslitunum','Share the result');
+const onText=()=>remaining().length?tr('Næsta lag','Next song')+(left5&&!resting()?tr(' eftir ',' in ')+left5:''):tr('Sjá úrslitin','See the results'),shareText=()=>mySelf()?tr('Deila spjaldinu þínu','Share your card'):tr('Deila úrslitunum','Share the result');
 // when the game is over there are two big buttons: Share and a new round. On a laptop both are on the card. On a phone Share is where the big button always is, and the new round comes under it
 function afterButtons(){const a=$('after'),wide=wideScreen.matches,end=stage==='end',more=wide&&moreToShow(),on=isHost&&(more||!showing&&(wide?!!stage:end||overNow()&&!turning));$('host').toggleAttribute('data-stage',!!stage);$('host').toggleAttribute('data-over',isHost&&!showing&&(end||overNow()));
   if(on){const to=wide?$('board'):document.querySelector('.game');if(a.parentNode!==to)to.append(a);a.dataset.stage=stage;$('onB').hidden=!more&&(!wide||end);$('shareB').hidden=more||!wide||!end;$('againB').hidden=more||!end&&!overNow();
@@ -2542,7 +2555,7 @@ const TOUR=[
   [tr('Fáðu alla inn','Get everyone in'),()=>onPhone()?tr('Leyfðu vini að skanna þetta með myndavélinni í símanum. Þá er QR-kóðinn líka í hans síma. Ætlar þú að spila? Veldu lögin þín hér fyrir neðan.','Let a friend scan this with their phone camera. Then their phone has the QR too. Playing yourself? Add your songs below.'):tr('Allir skanna þetta með myndavélinni í símanum eða slá inn pinið. Ætlar þú að spila? Gerðu það sama í þínum síma.','Everyone scans this with their phone camera, or types the pin. Playing yourself? Do the same with your phone.'),()=>document.querySelector('.ticket')],
   [()=>tourSolo?tr('Svona virka stigin','How points work'):tr('Byrjaðu þegar allir eru með',"Start when everyone's in"),()=>tourSolo?tr('Hver velur eitt af fjórum svörum í sínum síma, eða rúllar á rétt ár. Þín lög telja líka. ','Everyone taps one of four answers on their own phone, or rolls to the year. Your own songs count too. ')+ruleOf(mode):tr('Gefðu fólki tíma til að velja lög. Þau sem koma seinna geta líka verið með.','Give people time to pick their songs. Whoever comes later can still join.'),()=>$('go').offsetWidth?$('go'):$('show')],
   [()=>pts?tr('Veldu svörin þín!','Tap your answers!'):tr('Kallaðu það upp!','Shout it out!'),()=>(pts?tr('Allir svara í sínum síma. Spjaldið snýst þegar öll svör eru komin eða tíminn er búinn.','Everyone guesses on their own phone. The card turns when all answers are in, or when the time is up.'):tr('Spjaldið segir á hvað á að giska. Það snýst þegar tíminn er búinn. Ýttu á það til að sjá svarið fyrr.','The card says what to guess. It turns when the time is up. Tap it to reveal sooner.'))],
-  [()=>droppers()+((cur?.names||[]).length>1?tr(' völdu þetta?',' added that?'):tr(' valdi þetta?',' added that?')),()=>tr('Ekki vissi ég að '+(cur?.names.length>1?'þau væru':who()===AINAME?'vélmenni væru':who()+' væri')+' með svona góðan smekk! Ýttu á Næsta lag þar til lögin eru búin.',"Didn't know "+(cur?.names.length>1?'they':who()===AINAME?'robots':who())+' had such good taste! Press Next song until the Bucket is empty.')],
+  [()=>droppers()+((cur?.names||[]).length>1?tr(' völdu þetta?',' added that?'):tr(' valdi þetta?',' added that?')),()=>tr('Ekki vissi ég að '+(cur?.names.length>1?'þau væru':who()===AINAME?'vélmenni væru':who()+' væri')+' með svona góðan smekk! '+(pts?'Næsta lag byrjar sjálfkrafa. Ýttu á pásu ef þið viljið spjalla.':'Ýttu á Næsta lag þar til lögin eru búin.'),"Didn't know "+(cur?.names.length>1?'they':who()===AINAME?'robots':who())+' had such good taste! '+(pts?'The next song starts by itself. Press pause if you want to talk.':'Press Next song until the Bucket is empty.'))],
   [tr('Þetta er komið í bili',"That's it for now"),()=>tr('Hafðu þessa síðu opna. Þegar gestgjafinn byrjar segir spjald hérna á hvað þú átt að giska. ','Keep this page open. When the host starts, a card here says what to guess. ')+(info.pt?tr('Þú hefur 30 sekúndur til að velja svar.','You have 30 seconds to tap your answer.'):tr('Eftir 30 sekúndur snýst það og sýnir svarið.','After 30 seconds it turns and shows the answer.'))],
   [tr('Þessi takki :P','This one :P'),'',()=>document.querySelector('#create [data-page=feedback]')]];
 const AINAME=tr('Gervigreindin','The AI'),who=()=>(cur?.names||[]).map(n=>n==='AI'?AINAME:n).join(tr(' og ',' and '))||tr('Hver','Who'),droppers=()=>{const l=cur?.names||[],w=who();return l.length>1&&w.length>26?l.length+tr(' ykkar',' of you'):w};
