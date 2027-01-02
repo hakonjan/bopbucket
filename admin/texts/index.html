@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Edit the texts · Bopp Party</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#240819">
+<link rel="icon" href="../../icon.svg"><link rel="apple-touch-icon" href="../../icon.png">
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../../vendor/archivo-latin-full-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../../vendor/archivo-latin-ext-full-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB}
+/* The same dark table as the test page, so the game's own screen is what stands out */
+:root{color-scheme:dark;--room:#2a0c20;--lift:#46193a;--line:#6b3459;--cream:#fff3df;--soft:#dfbfd2;--ink:#240819;--new:#ffc83d}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;height:100dvh;display:grid;grid-template:auto minmax(0,1fr)/248px minmax(0,1fr) 348px;overflow:hidden;color:var(--cream);font:500 16px/1.35 Archivo,system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+h1,h2{margin:0;font-weight:850;font-stretch:118%;letter-spacing:-.02em;line-height:1.08}h1{font-size:22px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-block:2px}h2{font-size:18px}p,ul{margin:0;padding:0;list-style:none}
+button,a.b,select{font:600 15px/1.2 Archivo,system-ui,sans-serif;color:var(--cream);background:var(--lift);border:0;border-radius:12px;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap;flex:none;cursor:pointer;touch-action:manipulation}
+svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.icon{width:44px;padding:0}.hot{background:var(--cream);color:var(--ink);font-weight:800}.bare{background:none;color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:0 6px}
+@media(hover:hover){button:enabled:hover,a.b:hover{background:#582349}.hot:enabled:hover{background:#fff}.bare:enabled:hover{background:none;color:var(--cream)}}
+button:disabled{background:none;box-shadow:inset 0 0 0 2px var(--lift);color:var(--soft);cursor:default}
+:focus-visible{outline:3px solid var(--cream);outline-offset:2px}::selection{background:var(--new);color:var(--ink)}
+.seg{display:flex;background:var(--room);border-radius:12px;flex:none}.seg button{background:none;color:var(--soft)}.seg button[aria-pressed=true]{background:var(--cream);color:var(--ink);font-weight:800}
+.soft{color:var(--soft);font-size:14px}
+header{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 16px}
+nav{overflow-y:auto;padding:0 8px 16px 16px;scrollbar-color:var(--line) transparent}
+summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:700;cursor:pointer;border-radius:12px;padding:0 10px;list-style:none}summary::-webkit-details-marker{display:none}summary svg{width:18px;height:18px;color:var(--soft);transition:transform .15s}[open]>summary svg{transform:rotate(90deg)}
+@media(hover:hover){summary:hover{background:var(--room)}}
+nav button{display:flex;width:100%;justify-content:flex-start;text-align:left;white-space:normal;background:none;font-weight:500;color:var(--soft);padding:0 10px 0 20px}nav button[aria-current]{background:var(--cream);color:var(--ink);font-weight:700}
+#mid{display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:0 8px 12px}
+#bar{display:flex;align-items:center;gap:8px}#bar h2{flex:1;text-wrap:balance}#pick{display:none;flex:1;justify-content:flex-start;text-overflow:ellipsis}
+#stage{position:relative;overflow:hidden;display:grid;place-items:center}
+#view{position:relative;overflow:hidden;border-radius:16px;background:var(--room)}
+#rooms{position:absolute;top:0;left:0;transform-origin:0 0}#rooms iframe{border:0;display:block;position:absolute;top:0;left:0;background:var(--room)}#rooms iframe:not(.now){visibility:hidden}
+#marks{position:absolute;top:0;left:0;pointer-events:none;z-index:2}#marks i{position:absolute;border-radius:6px}
+/* on light and on dark: a cream line with an ink line around it */
+#marks .hover{outline:2px solid #fff3df;box-shadow:0 0 0 4px #240819}#marks .sel{outline:3px solid var(--new);box-shadow:0 0 0 5px #240819}#marks .new{border-bottom:3px solid var(--new);border-radius:0}
+#veil{position:absolute;inset:0;z-index:3;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px;background:var(--room);border-radius:16px}
+aside{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:10px;padding:0 16px 0 8px}
+input{font:600 16px Archivo,system-ui,sans-serif;color:var(--cream);background:var(--lift);border:2px solid transparent;border-radius:12px;width:100%;min-height:44px;padding:0 12px;appearance:none}input::placeholder{color:var(--soft);opacity:1}input:focus{outline:0;border-color:var(--cream)}
+#list{overflow-y:auto;padding:3px 3px 16px;margin:0 -3px;scrollbar-color:var(--line) transparent}#list li+li{border-top:1px solid var(--lift)}
+#list .row{display:block;width:100%;min-height:44px;height:auto;background:none;border-radius:10px;padding:10px;text-align:left;white-space:normal;font-weight:500;line-height:1.35;overflow-wrap:anywhere}@media(hover:hover){#list .row:hover{background:var(--room)}}
+#list .row[aria-current]{background:var(--lift)}#list small{display:block;font-size:14px;color:var(--soft);margin-top:2px}#list .was{text-decoration:line-through}#list h3{font-size:15px;font-weight:700;margin:18px 10px 6px}#list>p{padding:10px}
+#list .acts{display:flex;gap:4px;padding:0 4px 8px}#list .acts button{min-height:44px}
+.v{display:inline-block;background:var(--line);color:var(--cream);border-radius:6px;padding:0 6px;font-weight:700;cursor:default;white-space:pre}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--new);display:inline-block;margin-right:7px}
+/* the box for changing a text lies beside it. Light, like the boxes in the game, so it is never taken for a part of the screen behind it */
+#ed{position:fixed;z-index:9;width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;background:#dcb0f5;color:var(--ink);color-scheme:light;border-radius:22px;padding:16px;display:grid;gap:12px;box-shadow:0 12px 34px #12030d80}
+#ed label,#ed .l{font-weight:700;font-size:15px;display:block;margin-bottom:6px}#ed .f{background:#efdcfa;border:2px solid transparent;border-radius:14px;padding:12px;min-height:48px;font-size:17px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;caret-color:#7a2f98}#ed .f:focus{outline:0;border-color:var(--ink)}#ed .f:empty::before{content:'Nothing shows here';color:#4a1f40}
+#ed .soft{color:#4a1f40;margin-top:6px}#ed .v{background:#7a2f98;color:#fff}#ed .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#ed .hot{background:var(--ink);color:var(--cream);margin-left:auto;min-width:88px}#ed .bare{color:var(--ink)}#ed :focus-visible{outline-color:var(--ink)}#ed ::selection{background:#7a2f98;color:#fff}
+@media(hover:hover){#ed .hot:hover{background:#451535}#ed .bare:hover{color:#7a2f98}}
+#note{position:fixed;z-index:10;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:460px;background:var(--cream);color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:600}
+@media(max-width:1180px){body{grid-template-columns:minmax(0,1fr) 320px}nav{display:none}#mid{padding-left:16px}#pick{display:inline-flex}#bar h2{display:none}}
+/* a phone, or a narrow window: the screen on top and its texts below */
+@media(max-width:760px){body{grid-template:auto minmax(0,1.5fr) minmax(0,1fr)/minmax(0,1fr)}header{padding:8px 10px;gap:6px}h1,#back span{display:none}#back{width:44px;padding:0}header .gap{flex:1}#mid{padding:0 10px 8px;gap:8px}#bar{gap:6px;flex-wrap:wrap}#pick{flex:1 1 40%}aside{padding:0 10px;gap:6px}
+  #ed{left:0!important;right:0;top:auto!important;bottom:var(--kb,0px);width:auto;max-height:60dvh;border-radius:22px 22px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><a class="b" href="../" id="back" aria-label="Back to the admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Admin</span></a><h1>Edit the texts</h1><span class="gap"></span>
+ <div class="seg" id="lang" role="group" aria-label="Language"><button value="is">Icelandic</button><button value="en">English</button></div>
+ <button class="hot" id="publish" disabled>Publish</button></header>
+<nav id="nav" aria-label="Screens"></nav>
+<main id="mid"><div id="bar"><select id="pick" aria-label="Screen"></select><h2 id="name"></h2>
+  <button class="icon" id="prev" aria-label="Screen before"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="icon" id="next" aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="seg" id="dev" role="group" aria-label="What the host plays on"><button value="">Laptop</button><button value="1">Phone</button></div>
+  <div class="seg" id="mode" role="group" aria-label="What a click does"><button value="">Edit text</button><button value="1">Use the game</button></div></div>
+ <div id="stage"><div id="view"><div id="rooms"></div><div id="veil" role="status"><p></p><button id="retry" hidden>Try again</button></div></div></div></main>
+<aside><input id="find" type="search" placeholder="Find a text" aria-label="Find a text" autocomplete="off"><div class="seg" id="tab" role="group" aria-label="Which texts to list"><button value="">On this screen</button><button value="1">Changed</button></div><div id="list"></div></aside>
+<form id="ed" role="dialog" aria-label="Change this text" hidden></form>
+<p id="note" role="status" hidden></p>
+<script src="world.js"></script>
+<script src="texts.js"></script>
+</body></html>
