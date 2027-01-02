@@ -1,5 +1,5 @@
 ---
-name: Bopify
+name: Bopp Party
 description: The music quiz where you pick the songs
 colors:
   room: "#2a0c20"
@@ -131,9 +131,9 @@ components:
     padding: "12px 14px"
 ---
 
-# Design System: Bopify
+# Design System: Bopp Party
 
-This brief is written for AI agents. Use it for anything Bopify shows to people: game screens, ads, social posts, posters, slides, emails.
+This brief is written for AI agents. Use it for anything Bopp Party shows to people: game screens, ads, social posts, posters, slides, emails.
 
 **How to use it**
 
@@ -220,7 +220,7 @@ The voice comes from width and weight, not from a second family. CSS: `font-weig
 
 ### Hierarchy
 
-- **Display** (850, width 118%, 32 to 56px, line height .98): the name "Bopify" on the start screen. "Party" beside it is a drawing, not a font.
+- **Display** (850, width 118%, 32 to 56px, line height .98): the name "Bopp" on the start screen. "Party" beside it is a drawing, not a font.
 - **Headline** (850, width 118%, 32px): the one question or statement of a screen.
 - **Title** (850, width 118%, 20px): Bucket name, section headings.
 - **Card question** (850, width 118%, 8.6% of the card's width): "Guess the year".
@@ -291,7 +291,7 @@ Every song, clip and cover comes from Apple. So the last thing on every back is 
 - **It always links** to that song in Apple's store. The link is the answer, so it never exists on the front or on a player's phone before the reveal.
 - Don't put back "Want the whole song?" or "Preview provided courtesy of iTunes" on the card without asking the owner. That credit is on the Privacy page.
 - **Lists with covers** (search, a player's songs, the AI's songs) end with the note "Songs and covers provided courtesy of iTunes".
-- **Don't suggest that Apple sponsors, approves or works with Bopify.** The Privacy page has the trademark line. Don't use Apple's logo or the music note on its own.
+- **Don't suggest that Apple sponsors, approves or works with Bopp Party.** The Privacy page has the trademark line. Don't use Apple's logo or the music note on its own.
 - Checked December 2026: [Apple Music guidelines](https://marketing.services.apple/apple-music-identity-guidelines), [Search API terms](https://performance-partners.apple.com/search-api).
 
 ### The record
@@ -582,7 +582,7 @@ Three bars on top, 6px high: done in orange (#ff6a4d), the rest in lift. Only fo
 | The winners | number 300ms, cover 560ms, face 680ms (800ms for the winner) with the photo spinning to a stop in 1700ms, steps 700ms and 140ms apart, flying cards up to 3.8s |
 | New card to share | old one out in 170ms, new one in within 380ms |
 | Button | 120ms |
-| "Party" on the start screen | "Bopify" stands there alone for 550ms. Then a pen writes "Party" in 1.6s, stroke by stroke, and crosses the t last. It waits until the page runs calmly, at most 1.5s, and a slow frame makes the pen wait, never skip. Once per visit, not again after coming back to the screen |
+| "Party" on the start screen | "Bopp" stands there alone for 550ms. Then a pen writes "Party" in 1.6s, stroke by stroke, and crosses the t last. It waits until the page runs calmly, at most 1.5s, and a slow frame makes the pen wait, never skip. Once per visit, not again after coming back to the screen |
 | Onboarding note | thrown in from the side in 500ms, lands tilted 1.5 degrees |
 
 Motion copies real cards and records. Nothing bounces, pulses or fades in on scroll. With `prefers-reduced-motion`, everything stands still and still works.
@@ -602,7 +602,7 @@ Like a friend explaining the game over the music: short, plain, a bit cheeky. Se
 
 | Write | Not |
 |---|---|
-| Bopify | BOPIFY, bopify, BopIfy, Bop Bucket (the old name) |
+| Bopp Party | Bopp alone, Bop Party, BOPP PARTY, Bopify or Bop Bucket (the old names) |
 | Bucket (capital B): the shared pile of songs. While a host creates it: game | room, lobby, playlist, game session |
 | add a song to the Bucket | drop (the old word, until 2026-12-30), upload, submit |
 | pin | code, game code |
@@ -616,7 +616,7 @@ The code and the statistics still say drop in places (`dropPicks`, `songs_droppe
 
 Never write: "ultimate", "revolutionary", "take your party to the next level", "vibes", exclamation marks in a row, hashtags in the design, emoji.
 
-## The songs of Bopify
+## The songs of Bopp Party
 
 The songs we choose ourselves are part of the brand: what plays while people wait, and what is suggested before a player has picked anything. Everything else comes from the players.
 
@@ -645,7 +645,7 @@ An ad is one loud card in a dim room, plus one line. Same colors, font, card and
 3. **Background:** room color with the wall of drawn tiles under 75% room color.
 4. **Hero:** one card front, or the fan. In 4:5 and 1:1 it takes about half of the height. In 9:16 it is as big as the safe area allows, so keep the headline to two lines.
 5. **Headline:** display type in cream, at most 7 words, font size 8 to 10% of the picture's width (6% in the wide format).
-6. **Below or beside it:** the name "Bopify" and one short line, font size at least 3% of the picture's width (2.5% in the wide format). Nothing else. What is printed on the card may be smaller, because the card is a picture; if a message depends on it (who added it, a funny song), use a single back instead of the fan. No fake button drawn into the picture: the ad platform adds a real one.
+6. **Below or beside it:** the name "Bopp Party" and one short line, font size at least 3% of the picture's width (2.5% in the wide format). Nothing else. What is printed on the card may be smaller, because the card is a picture; if a message depends on it (who added it, a funny song), use a single back instead of the fan. No fake button drawn into the picture: the ad platform adds a real one.
 
 ### Angles that fit the game
 
@@ -670,7 +670,7 @@ These lines are drafts, not approved slogans. The only approved line is the tagl
 | Stock photos with a model release that covers ads | The singing group on the start screen, until its release has been checked with the photographer |
 | First names from the list in DESIGN.md | Logos of Spotify, Apple, Kahoot or others, or hints that they are partners. The Apple Music badge belongs in the game, not in ads |
 
-`bopify-share.jpg` is the picture shown when the link is shared. Older shares point to `bopbucket-share.jpg` and `bopbucket-preview.png` at the old address. Copies are in the repository hakonjan/hakonjan.github.io. It contains that photo and a real song, so don't use it as an ad. Apps remember pictures by their address: if the picture changes, give the file a new name and update `og:image` in `index.html`.
+`bopp-party-share.jpg` is the picture shown when the link is shared. Shares from before 2027 point to `bopify-share.jpg`, so that file stays, and older ones to `bopbucket-share.jpg` and `bopbucket-preview.png` at the old address. Copies are in the repository hakonjan/hakonjan.github.io. It contains that photo and a real song, so don't use it as an ad. Apps remember pictures by their address: if the picture changes, give the file a new name and update `og:image` in `index.html`.
 
 **Made-up content to use:**
 
@@ -705,12 +705,12 @@ Checked December 2026 in guides that quote Meta's own. Check again before a camp
 ### Other graphics
 
 - **Icon:** `icon.svg`, a round purple record without a square. Never tilt, recolor or outline it.
-- **"Bopify Party"** is the name with its second word (the owner's wish, 2026-12-29). Picture: [design/bopify-party.png](design/bopify-party.png). It stands on the start screen only, and may stand once in an ad. Everywhere else the name is Bopify.
+- **"Party" in brush lettering** belongs to the name on the start screen. Picture: [design/bopp-party.png](design/bopp-party.png). It may stand once in an ad. Everywhere else the whole name is in Archivo.
   - **"Party" is brush lettering**, orange (card-waiting) with an ink edge, tilted 9 degrees to the left, as if somebody wrote it across the finished sign. The owner asked for fancy calligraphy, a little messy, in place of the small card it was before.
-  - **It overlaps on purpose:** the P touches the y of "Bopify", and the word runs over the top edge of the purple box, on a laptop also over the right one. It never covers the tagline, a button, or so much of "Bopify" that the name is hard to read.
+  - **It overlaps on purpose:** the P touches the last p of "Bopp", and the word runs over the top edge of the purple box, on a laptop also over the right one. It never covers the tagline, a button, or so much of "Bopp" that the name is hard to read.
   - **The ink edge has to stay.** Orange alone is too weak on the purple box and gets lost on the covers.
-  - **It is an SVG in `index.html`** (`.party`; while it is being written, a small canvas stands in its place), drawn after the free font Mr Dafoe (SIL Open Font License). In an ad, copy that SVG. Don't type the word in a script font. "Bopify" itself stays straight and in Archivo.
-- **There is no separate logo.** The name is written "Bopify" in display type, on one line. Never make it look like Spotify's: no green name, no sound waves in a circle, no line that plays on both names.
+  - **It is an SVG in `index.html`** (`.party`; while it is being written, a small canvas stands in its place), drawn after the free font Mr Dafoe (SIL Open Font License). In an ad, copy that SVG. Don't type the word in a script font. "Bopp" itself stays straight and in Archivo.
+- **There is no separate logo.** The name is written "Bopp Party" in display type, on one line, always with both words (the owner's name for the game since 2027-01-02). Never make it look like Spotify's: no green name, no sound waves in a circle.
 - **Slides, posters, emails:** room background or a cream page, one card color per page with its meaning kept, Archivo.
 
 ## Do's and Don'ts

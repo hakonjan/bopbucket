@@ -1,4 +1,4 @@
--- Bopify backend (Supabase): the owner's task board, marks on games, and the anonymous events of the game.
+-- Bopp Party backend (Supabase): the owner's task board, marks on games, and the anonymous events of the game.
 -- Everyone may add events through log_events. Only the owner, signed in, may read or change anything.
 create schema if not exists private;
 revoke all on schema private from public;
