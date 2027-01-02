@@ -20,7 +20,7 @@ svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:
 @media(hover:hover){button:enabled:hover,a.b:hover{background:#582349}.hot:enabled:hover{background:#fff}.bare:enabled:hover{background:none;color:var(--cream)}}
 button:disabled{background:none;box-shadow:inset 0 0 0 2px var(--lift);color:var(--soft);cursor:default}
 :focus-visible{outline:3px solid var(--cream);outline-offset:2px}::selection{background:var(--new);color:var(--ink)}
-.seg{display:flex;background:var(--room);border-radius:12px;flex:none}.seg button{background:none;color:var(--soft)}.seg button[aria-pressed=true]{background:var(--cream);color:var(--ink);font-weight:800}
+.seg{display:flex;background:var(--room);border-radius:12px;flex:none}.seg button{background:none;color:var(--soft)}#tab button{flex:1 1 auto;padding:0 8px}.seg button[aria-pressed=true]{background:var(--cream);color:var(--ink);font-weight:800}
 .soft{color:var(--soft);font-size:14px}
 header{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 16px}
 nav{overflow-y:auto;padding:0 8px 16px 16px;scrollbar-color:var(--line) transparent}
@@ -65,7 +65,7 @@ input{font:600 16px Archivo,system-ui,sans-serif;color:var(--cream);background:v
   <div class="seg" id="dev" role="group" aria-label="What the host plays on"><button value="">Laptop</button><button value="1">Phone</button></div>
   <div class="seg" id="mode" role="group" aria-label="What a click does"><button value="">Edit text</button><button value="1">Use the game</button></div></div>
  <div id="stage"><div id="view"><div id="rooms"></div><div id="veil" role="status"><p></p><button id="retry" hidden>Try again</button></div></div></div></main>
-<aside><input id="find" type="search" placeholder="Find a text" aria-label="Find a text" autocomplete="off"><div class="seg" id="tab" role="group" aria-label="Which texts to list"><button value="">On this screen</button><button value="1">Changed</button></div><div id="list"></div></aside>
+<aside><input id="find" type="search" placeholder="Find a text" aria-label="Find a text" autocomplete="off"><div class="seg" id="tab" role="group" aria-label="Which texts to list"><button value="">On this screen</button><button value="2">Other</button><button value="1">Changed</button></div><div id="list"></div></aside>
 <form id="ed" role="dialog" aria-label="Change this text" hidden></form>
 <p id="note" role="status" hidden></p>
 <script src="world.js"></script>

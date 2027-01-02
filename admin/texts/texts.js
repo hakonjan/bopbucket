@@ -35,9 +35,11 @@ $('publish').onclick=async()=>{close();const l=changes(),rows=l.map(([lang,was])
 
 /* ---- which text is which ----
 Every text the game says comes by here first, with its name in both languages and what was filled in. The same words on the screen are then that text */
-let pairs={is:new Map,en:new Map},catalog=[],where={};const said={host:new Map,player:new Map};
+let pairs={is:new Map,en:new Map},catalog=[],listed=new Set,where={};const said={host:new Map,player:new Map};
 World.saw=(seat,out,is,en,e)=>{if(typeof out!=='string'||!letters(out)||fixed(out))return;const l=e?'en':'is',key=x=>x==null?null:x.s??x,vals=x=>(x?.v||[]).map(v=>String(v??''));let a=key(is),b=key(en);if(!letters((a??b??'').replace(/\{\d\}/g,'')))return;
   if(b===null){if(e){b=a;a=pairs.en.get(b)??null}else b=pairs.is.get(a)??null}
+  // names and songs go the same way, but are not texts of the game
+  if((a===null||b===null)&&!listed.has(a??b))return;
   said[seat].set(out,{l,is:a,en:b,vals:{is:vals(is),en:vals(en)},n:out.length})};
 const filled=(rec,l,seat,deep=0)=>now(l,rec[l]).replace(/\{(\d)\}/g,(_,i)=>{const v=rec.vals[l][i-1]??'…',r=deep<3&&seat&&said[seat].get(v);return r&&r.l===l?filled(r,l,seat,deep+1):v});
 const edge=(t,i)=>i<0||i>=t.length||!/[\p{L}\p{N}]/u.test(t[i]);
@@ -75,7 +77,7 @@ World.ready=(s,w)=>{if(s!==seat)return;win=w;const d=w.document;
   for(const e of BLOCK)w.addEventListener(e,ev=>{if(using||World.clock.speed)return;if(!ev.isTrusted)return;ev.stopImmediatePropagation();if(!/^touch/.test(e))ev.preventDefault();
     if(e==='click'){const h=hit(ev.clientX,ev.clientY);h?h.pic?note('The words in this picture are in the list on this page.'):edit(h.rec,h):close()}if(e==='keydown'&&ev.key==='Escape')close()},{capture:true,passive:false});
   w.addEventListener('pointermove',ev=>{if(using||ev.pointerType==='touch')return;const h=hit(ev.clientX,ev.clientY);if(h!==hover){hover=h;marks()}},true);d.addEventListener('pointerleave',()=>{hover=null;marks()});
-  w.addEventListener('scroll',()=>{marks();place()},true);watch=new w.MutationObserver(()=>scan());watch.observe(d.body,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open','data-step','data-view',...ATTR]});scan()};
+  w.addEventListener('scroll',()=>{marks();place()},true);watch=new MutationObserver(()=>scan());watch.observe(d.body,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['class','hidden','open','data-step','data-view',...ATTR]});scan()};
 
 /* ---- the box where a text is changed ---- */
 // an empty character on both sides of a filled-in part, or the cursor can't stand beside it
@@ -114,6 +116,7 @@ const once=l=>{const had=new Set;return l.filter(s=>{const k=s.rec.is+'|'+s.rec.
 const openSpot=s=>b=>{if(!s.pic&&s.e.isConnected){const r=s.at()[0],h=win.innerHeight;if(r&&(r.top<0||r.bottom>h))s.e.scrollIntoView({block:'center'})}edit(s.rec,s.pic?null:s,b)};
 function list(){const q=$('find').value.trim().toLowerCase(),L=$('list'),at=L.scrollTop;$('tab').hidden=!!q;let out=[];
   if(q){const l=catalog.filter(r=>['is','en'].some(x=>r[x]!=null&&now(x,r[x]).replace(/\{\d\}/g,'…').toLowerCase().includes(q)));out=[l.length?el('ul',{},...l.slice(0,60).map(r=>row(r,b=>find(r,b)))):el('p',{className:'soft',textContent:'No text in the game says that.'})];if(l.length>60)out.push(el('p',{className:'soft',textContent:`${l.length-60} more. Write a longer piece of it.`}))}
+  else if(tab==='2')out=[el('p',{className:'soft',textContent:'These show now and then, like a message when something goes wrong or a line between songs. They are on none of the screens here.'}),el('ul',{},...catalog.filter(r=>r.is==null||!own(where,r.is)).map(r=>row(r,b=>edit({vals:{is:[],en:[]},...r},null,b))))];
   else if(tab){const c=changes(),recOf=(l,k)=>catalog.find(r=>r[l]===k)||{[l]:k},line=(l,k,a,b,name,run,btn)=>el('li',{},el('button',{className:'row',onclick(e){find(recOf(l,k),e.currentTarget)}},a||'(nothing)',el('small',{className:'was',textContent:b}),el('small',{textContent:LANG[l]})),el('div',{className:'acts'},el('button',{className:'bare',textContent:btn,onclick:run,ariaLabel:btn+': '+name}))),plain=t=>t.replace(/\{\d\}/g,'…').trim();
     const l2=['is','en'].flatMap(l=>Object.keys(live[l]).filter(k=>!own(drafts[l],k)).map(k=>[l,k]));
     if(c.length)out.push(el('h3',{textContent:'Not published yet'}),el('ul',{},...c.map(([l,k])=>line(l,k,plain(now(l,k)),plain(liveText(l,k)),plain(k),()=>{change(l,k,liveText(l,k));list()},'Undo'))));
@@ -154,10 +157,10 @@ function readAll(src){const doc=new DOMParser().parseFromString(src,'text/html')
       else if('([{'.includes(c))d++;else if(')]}'.includes(c)){if(!d)return out;d--}else if(c===','&&!d)out.push([])}return out};
   for(const m of code.matchAll(/(?<![\w$.])tr\(/g)){const[a,b]=texts(m.index+3);if(!b)continue;for(let i=0;i<Math.max(a.length,b.length);i++)add(a[Math.min(i,a.length-1)],b[Math.min(i,b.length-1)])}
   return[...all].map(([is,en])=>is[0]==='\u0000'?{is:null,en}:{is,en})}
-window.Texts={get spots(){return spots},get catalog(){return catalog},get where(){return where},go,get at(){return at}};
+window.Texts={get spots(){return spots},get seen(){return[...spots,...quiet].map(s=>s.rec)},get catalog(){return catalog},get where(){return where},go,get at(){return at}};
 
 press('lang',lang);press('dev',phone?'1':'');press('mode','');press('tab','');count();
 (async()=>{const[src,l,w]=await Promise.all([fetch('../../index.html',{cache:'no-store'}).then(r=>r.text()),readLive().catch(()=>null),fetch('where.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);if(!l)note('What is live could not be read. Open this page again before you change anything.',20000);else live=l;
   for(const x of['is','en'])for(const k of new Set([...Object.keys(live[x]),...Object.keys(drafts[x])])){if(own(drafts[x],k)&&drafts[x][k]===liveText(x,k))delete drafts[x][k];use(x,k)}
-  catalog=readAll(src);for(const[id,l]of Object.entries(w))for(const k of l)where[k]??=id;count();go(location.hash.slice(1)||'land')})();
+  catalog=readAll(src);listed=new Set(catalog.flatMap(r=>[r.is,r.en]));for(const[id,l]of Object.entries(w))for(const k of l)where[k]??=id;count();go(location.hash.slice(1)||'land')})();
 }

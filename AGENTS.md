@@ -29,5 +29,9 @@ This covers every change people can see: screens, texts, animations, ads, graphi
 - This repository is public. Keep private notes, keys and names of players out of it.
 - `main` is the live site. Test with `?test` in the address.
 - `admin/test/` shows the host and several players side by side, in frames. The first script in `index.html` gives each frame a storage, screen and back button of its own. If the game starts using something else that a browser shares between frames, add it there. Its "Fill in" button writes `name`, `photo`, `joined:`, `stay:` and `picks:` the way the game stores them, so change both together.
+- The owner changes the game's texts in `admin/texts/`, without an agent. Their versions are in the database table `texts` (`lang`, `was`, `text`) and win over the code. So:
+  - Write every text as `tr(icelandic, english)`, with TX`...${x}...` for filled-in parts, never glued together with `+`. Otherwise it can't be edited.
+  - `was` is the text in the code, word for word. If you change a text in the code, its row no longer fits and the owner's wording is gone from the game. Look in the table first, and keep their wording. When you move it into the code, the old row does nothing and can stay.
+  - A new screen goes into `SCENES` in `admin/texts/world.js`, so the owner can see it there.
 - The admin's launch plan (`admin/plan.js`) shows private text from the database, `settings` key `plan`. Change the plan there, never in this repository.
 - The database is Supabase, project `bopify`. Its tables, access rules and functions are in `backend/schema.sql`: change both together. The key in the pages is public by design. Never put the secret key here.

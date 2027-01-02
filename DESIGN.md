@@ -596,7 +596,8 @@ Motion copies real cards and records. Nothing bounces, pulses or fades in on scr
 - **The button** says "English" in the Icelandic game and "Íslenska" in the English one: always the language you get, in that language, never a flag. It is on the start screen, in the invitation, in both menus, on top of "Leikreglur" and on the "beta" cards.
 - **It remembers.** A choice stays on the device. Choosing in the middle of a game loses nothing: the host comes back to the game, and a song nobody has seen the answer to goes back in.
 - **Phones in one game can differ.** Each reads its own language. A guest who never chose follows a host who plays in English, so friends from abroad don't land in Icelandic.
-- **In the code:** `tr(icelandic, english)` holds both texts side by side. The page is written in Icelandic, `PAGE` has the English for its short texts and a `<template data-en>` for the long pages. Never add or change one language alone. Text that the host's device writes for other phones goes out in both (`inBoth`).
+- **In the code:** `tr(icelandic, english)` holds both texts side by side. The page is written in Icelandic, `PAGE` has the English for its short texts and a `<template data-en>` for the long pages. Where the game fills something in, use `TX`, as in tr(TX`${n} lög`,TX`${n} songs`), and write the whole sentence in one piece: no `+`, or it can't be edited. Never add or change one language alone. Text that the host's device writes for other phones goes out in both (`inBoth`).
+- **The owner edits the texts** in the admin, under "Edit the texts" (`admin/texts/`). What they publish wins over the text in the code. Before you judge or rewrite a text, look at what is live, not only at the code.
 - **Icelandic is longer.** Look at every new text in both languages at 320 and 390 px.
 - **Decades** are written 1990-99, or 90s in English. A singular goes with 1, 21 and 31: "21 lag", "11 lög" (`one`).
 
