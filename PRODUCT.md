@@ -12,7 +12,7 @@ Friends aged about 18 to 35, together in one room, in a party mood. One of them 
 
 ## Product Purpose
 
-Bopp Party is a free music party game in the browser. Everyone adds songs from their phone to a shared Bucket. The host's device plays 30-second clips in random order, everyone guesses out loud, and the host taps the card to reveal the song and who added it. It works when people laugh about each other's taste and want another round.
+Bopp Party is a free music party game in the browser. Everyone adds songs from their phone to a shared Bucket. The host's device plays 30-second clips in random order, everyone guesses out loud, and the card turns to reveal the song and who added it. It works when people laugh about each other's taste and want another round.
 
 ## Positioning
 
@@ -23,7 +23,7 @@ The music quiz where you pick the songs. They come from the people in the room, 
 1. The host creates a game, names it and chooses how many songs each player adds (1 to 20, 5 to start with), what to guess (everything to start with) and how many years off still counts (0 to 10, 2 to start with). A DJ set plays on the host's device from the start screen until the first song.
 2. Friends scan the QR or enter the 6-digit pin, choose a name, a photo if they like, and as many songs as the host asked for.
 3. The host presses play. The card's color and words say what to guess: song name, artist, album, decade, year, or who added it.
-4. Everyone taps one of four answers on their phone (the year is picked on a roll). When all answers are in, or the time is up, the card turns by itself, or the host taps it to reveal sooner.
+4. Everyone taps one of four answers on their phone (the year is picked on a roll). When all answers are in, or the time is up, the card turns by itself. The next song starts by itself too, unless the host presses pause.
 5. When the Bucket is empty, the host can play all again. Exit deletes the Bucket for everyone.
    In the first game on a device, short notes show the host each step, and every new guest sees the game in three steps before joining. Nobody has to explain anything out loud.
 6. Everyone is asked once how the game was. Feedback can be sent from any screen, any time.
