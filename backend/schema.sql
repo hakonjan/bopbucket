@@ -1,5 +1,5 @@
 -- Bopp Party backend (Supabase): the owner's task board, marks on games, and the anonymous events of the game.
--- Everyone may add events through log_events. Only the owner, signed in, may read or change anything.
+-- Everyone may add events through log_events. Only the owner, signed in, may read or change anything. The one exception is texts, which everyone may read.
 create schema if not exists private;
 revoke all on schema private from public;
 
@@ -49,6 +49,23 @@ create policy owner on public.tasks for all to authenticated using ((select priv
 create policy owner on public.game_marks for all to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
 create policy owner on public.settings for select to authenticated using ((select private.is_admin()));
 create policy owner on public.events for select to authenticated using ((select private.is_admin()));
+
+-- The game's texts that the owner changed in admin/texts. was is the text in index.html, text is what shows instead, {1} is a part the game fills in. Everybody reads them, because the game does.
+create table public.texts (
+  lang text not null check (lang in ('is', 'en')),
+  was text not null check (octet_length(was) between 1 and 2600),
+  text text not null check (length(text) between 0 and 3000),
+  updated timestamptz not null default now(),
+  primary key (lang, was)
+);
+alter table public.texts enable row level security;
+revoke all on public.texts from anon, authenticated;
+grant select on public.texts to anon, authenticated;
+grant insert, update, delete on public.texts to authenticated;
+create policy everyone_reads on public.texts for select to anon, authenticated using (true);
+create policy owner_adds on public.texts for insert to authenticated with check ((select private.is_admin()));
+create policy owner_changes on public.texts for update to authenticated using ((select private.is_admin())) with check ((select private.is_admin()));
+create policy owner_removes on public.texts for delete to authenticated using ((select private.is_admin()));
 
 -- How much the game sent, per hour. Nothing about who. Only for the flood limit below.
 create table private.traffic (hour timestamptz primary key, events integer not null, bytes bigint not null);
@@ -225,7 +242,8 @@ begin
     'beta_testers', (select coalesce(jsonb_agg(to_jsonb(t) order by t.at), '[]') from public.beta_testers t),
     'tasks', (select coalesce(jsonb_agg(to_jsonb(t) order by t.created), '[]') from public.tasks t),
     'game_marks', (select coalesce(jsonb_agg(to_jsonb(t) order by t.id), '[]') from public.game_marks t),
-    'settings', (select coalesce(jsonb_agg(to_jsonb(t) order by t.key), '[]') from public.settings t));
+    'settings', (select coalesce(jsonb_agg(to_jsonb(t) order by t.key), '[]') from public.settings t),
+    'texts', (select coalesce(jsonb_agg(to_jsonb(t) order by t.lang, t.was), '[]') from public.texts t));
 end $$;
 
 -- The events for the same backup, 5,000 at a time, oldest first. The same key opens it, and still works afterwards, so read the events before calling backup().
