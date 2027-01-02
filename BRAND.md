@@ -23,12 +23,13 @@ to save as PDF (admin/brand.js). It is written for people outside the project, n
 | | |
 |---|---|
 | Name | Bopp Party |
-| Tagline | The music quiz where you pick the songs |
+| Tagline | Tónlistarleikurinn þar sem þú velur lögin. In English: The music quiz where you pick the songs |
 | What it is | A party game that runs in the phone's browser. Nothing to install, no account |
 | Who it is for | Friends aged about 18 to 35, together in one room |
 | What makes it different | The songs come from the people in the room, not from a ready-made deck |
 | Price | Free, without ads |
-| Where it comes from | Iceland. The game is in English. Only the beta hello and its questions are also in Icelandic, for hosts in Iceland |
+| Where it comes from | Iceland |
+| Languages | Icelandic from the start, English with one tap |
 | Address | [hakonjan.github.io/bopify](https://hakonjan.github.io/bopify/) |
 
 {{ask}}
@@ -149,6 +150,8 @@ There is no separate logo. The name is written in the heading type, on one line.
 Like a friend explaining the game over the music. We say "you", use contractions, and keep it short: a heading is at most 6 words, a sentence about 15. Every text needs a reason to be there.
 
 ### Real lines from the game
+
+The game is in Icelandic and English, with the same voice in both. These are from the English one.
 
 - "Add the red-flag tracks you love, but that would instantly get you kicked off the aux in public."
 - "Steal one from Game ideas, or go completely rogue."
