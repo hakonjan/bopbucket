@@ -1,7 +1,7 @@
-# Bopify
+# Bopp Party
 
 <!--
-The text of the brand book: what a consultant, agency or partner gets to read about Bopify. The admin page turns this file into a document
+The text of the brand book: what a consultant, agency or partner gets to read about Bopp Party. The admin page turns this file into a document
 to save as PDF (admin/brand.js). It is written for people outside the project, not for AI agents.
 
 - Change it in the same pull request as anything it describes: name, tagline, audience, what the game can do, voice, look.
@@ -18,11 +18,11 @@ to save as PDF (admin/brand.js). It is written for people outside the project, n
 
 ## In short
 
-**Bopify is a free music party game in the browser. Everyone adds songs from their phone to a shared Bucket, one device plays them in random order, and the room guesses what is playing and who added it.**
+**Bopp Party is a free music party game in the browser. Everyone adds songs from their phone to a shared Bucket, one device plays them in random order, and the room guesses what is playing and who added it.**
 
 | | |
 |---|---|
-| Name | Bopify |
+| Name | Bopp Party |
 | Tagline | The music quiz where you pick the songs |
 | What it is | A party game that runs in the phone's browser. Nothing to install, no account |
 | Who it is for | Friends aged about 18 to 35, together in one room |
@@ -37,11 +37,11 @@ to save as PDF (admin/brand.js). It is written for people outside the project, n
 
 ### The idea
 
-Everybody has songs they love and would never admit to. Bopify puts them on the speaker and lets the room work out whose they are. The people are the content: their faces, names and songs come before the game's own design. It works when people laugh about each other's taste and want another round.
+Everybody has songs they love and would never admit to. Bopp Party puts them on the speaker and lets the room work out whose they are. The people are the content: their faces, names and songs come before the game's own design. It works when people laugh about each other's taste and want another round.
 
 ### Position
 
-**For** friends who are already together and in a party mood, **Bopify is** the music party game **that** uncovers their real music taste, **because** they add the songs themselves. Every game is about the people in the room.
+**For** friends who are already together and in a party mood, **Bopp Party is** the music party game **that** uncovers their real music taste, **because** they add the songs themselves. Every game is about the people in the room.
 
 ### Personality
 
@@ -56,9 +56,9 @@ A neon nightclub, a Spotify or Kahoot copy, a children's quiz, a startup landing
 
 ### The name
 
-Always written **Bopify**, with one capital letter. It was called Bop Bucket until 28 December 2026, so older pictures and links may still say that. The shared pile of songs is called the **Bucket**, and people **add** songs to it.
+Always written **Bopp Party**, two words with a capital letter each. It was called Bop Bucket until 28 December 2026 and then Bopify until 2 January 2027, so the address and older pictures still say that. The shared pile of songs is called the **Bucket**, and people **add** songs to it.
 
-On the start screen the name has a second word: **Bopify Party**, with "Party" written across the end of the name in orange brush lettering, by hand and a little messy. It writes itself when the page opens. It says at first glance what the game is for. Use it where people meet the game for the first time, and plain **Bopify** everywhere else.
+On the start screen "Party" is written across the end of "Bopp" in orange brush lettering, by hand and a little messy. It writes itself when the page opens. Use it where people meet the game for the first time. Everywhere else both words are in the same type.
 
 ## The game
 
@@ -106,7 +106,7 @@ The host brings it to the party, and everyone in the room has then played it on 
 
 Looked up in December 2026, on each game's own page or store page. This is a first look and not market research.
 
-| Game | How it works | Where Bopify differs |
+| Game | How it works | Where Bopp Party differs |
 |---|---|---|
 | [Hitster](https://apps.apple.com/gb/app/hitster/id1621483628) | A box of cards with songs. Scan one, then place it on your timeline by year | No box to buy. The songs are the players' own |
 | [Whozic](https://whozic.party/en) | In the browser. Everyone picks one song per theme, then guesses the theme and who picked it. Free for up to 6, then 9.99 euros once | Also asks for the song, artist, album and year. Several songs each |
@@ -133,7 +133,7 @@ Text on a card color, on cream or on light purple is always ink. Text on the roo
 
 {{logo}}
 
-There is no separate logo. The name is written in the heading type, on one line. The icon is a round purple record. Never tilt, recolor or outline it. In "Bopify Party" only the handwritten "Party" is tilted. Never make the name look like Spotify's: no green name, no sound waves in a circle.
+There is no separate logo. The name is written in the heading type, on one line. The icon is a round purple record. Never tilt, recolor or outline it. Only the handwritten "Party" is tilted. Never make the name look like Spotify's: no green name, no sound waves in a circle.
 
 ### Rules
 

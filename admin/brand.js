@@ -29,7 +29,7 @@ async function colors(){const md=await read('DESIGN.md'),c=palette(md),cards=und
     ...group('The cards',...cards.map(([key,hex,use])=>{const plain=hex.replace(/^#\w+ /,'');if(!c[key])throw Error('No color '+key);return swatch(first(plain),c[key],/^No question/.test(use)?'Waiting, scores, winners':use)}))]}
 const type=()=>[el('div',{className:'type'},el('p',{className:'big',textContent:'Archivo'}),el('p',{className:'abc',textContent:'AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz ÁÐÉÍÓÚÝÞÆÖ 0123456789'})),
   el('p',{textContent:'One font for everything, free from Google Fonts. Headings are weight 850 and width 118%, set tight. Text is weight 500, buttons 700. In a tool without variable fonts, use Archivo Expanded ExtraBold for headings and plain Archivo for the rest.'})];
-const logo=()=>[el('div',{className:'marks'},el('div',{textContent:'Bopify'}),el('div',{},el('img',{src:'../icon.svg',alt:'The icon: a round purple record'})))];
+const logo=()=>[el('div',{className:'marks'},el('div',{textContent:'Bopp Party'}),el('div',{},el('img',{src:'../icon.svg',alt:'The icon: a round purple record'})))];
 function pictures(list){const l=list.split(' ; ').map(x=>x.split('|').map(y=>y.trim()));
   return[el('div',{className:'shots'+(l.length>1?' many':l[0][0].startsWith('../')?' ad':' one')},...l.map(([src,cap])=>el('figure',{},el('img',{src:'../design/brand-book/'+src+(src.startsWith('../')?'.png':'.jpg'),alt:cap}),el('figcaption',{textContent:cap}))))]}
 
@@ -62,7 +62,7 @@ const RECORD='<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy=
 async function make(){
   const md=await read('BRAND.md'),body=await blocks(md.replace(/^# .+\n/,'')),c=palette(await read('DESIGN.md')),tag=md.match(/^\| Tagline \| (.+?) \|$/m);if(!tag)throw Error('No tagline in BRAND.md');
   const card=el('div',{className:'gamecard',style:'--card:'+c['card-player']},el('b',{textContent:'Guess who added it'}));card.insertAdjacentHTML('beforeend',RECORD);card.append(el('p',{textContent:'Tap the card to reveal'}));
-  const pages=[el('section',{className:'front'},el('div',{},el('h1',{textContent:'Bopify'}),el('p',{className:'tag',textContent:tag[1]})),card,el('p',{className:'what'},'Brand book',el('span',{textContent:today()+(withUs?'. Confidential':'')})))];
+  const pages=[el('section',{className:'front'},el('div',{},el('h1',{textContent:'Bopp Party'}),el('p',{className:'tag',textContent:tag[1]})),card,el('p',{className:'what'},'Brand book',el('span',{textContent:today()+(withUs?'. Confidential':'')})))];
   for(const b of body){if(b.tagName==='H2')pages.push(el('section'));pages.at(-1).append(b)}
   return pages}
 
@@ -75,7 +75,7 @@ async function draw(){const mine=++run,paper=document.getElementById('paper'),ms
   catch(e){if(mine!==run)return;console.error(e);paper.replaceChildren();msg.replaceChildren('The brand book could not be put together. '+(e?.message||'')+' ',el('button',{type:'button',className:'bare',textContent:'Try again',onclick:draw}))}}
 export function open(d){deps=d;if(document.getElementById('book'))return;
   if(!document.getElementById('bookcss'))document.head.append(el('link',{id:'bookcss',rel:'stylesheet',href:'brand.css'}));
-  title=document.title;const day=new Date();document.title='Bopify brand book '+[day.getFullYear(),day.getMonth()+1,day.getDate()].map(x=>String(x).padStart(2,'0')).join('-'); // becomes the name of the PDF
+  title=document.title;const day=new Date();document.title='Bopp Party brand book '+[day.getFullYear(),day.getMonth()+1,day.getDate()].map(x=>String(x).padStart(2,'0')).join('-'); // becomes the name of the PDF
   const ask=el('textarea',{id:'bookask',value:asked(),maxLength:1500,rows:3,placeholder:'The goal, the budget, the deadline'});
   ask.oninput=()=>{try{localStorage.brandAsk=ask.value}catch{}const a=document.getElementById('asked');if(a){a.hidden=!ask.value.trim();a.lastChild.textContent=ask.value.trim()}};
   const seg=el('div',{className:'seg'});seg.setAttribute('role','group');seg.setAttribute('aria-labelledby','bookus');

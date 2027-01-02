@@ -12,7 +12,7 @@ Friends aged about 18 to 35, together in one room, in a party mood. One of them 
 
 ## Product Purpose
 
-Bopify is a free music party game in the browser. Everyone adds songs from their phone to a shared Bucket. The host's device plays 30-second clips in random order, everyone guesses out loud, and the host taps the card to reveal the song and who added it. It works when people laugh about each other's taste and want another round.
+Bopp Party is a free music party game in the browser. Everyone adds songs from their phone to a shared Bucket. The host's device plays 30-second clips in random order, everyone guesses out loud, and the host taps the card to reveal the song and who added it. It works when people laugh about each other's taste and want another round.
 
 ## Positioning
 
@@ -45,7 +45,7 @@ The room is dim and loud. A big screen is nice but never needed: the host may ha
 
 ## Brand Commitments
 
-- Name: Bopify (Bop Bucket until 28 December 2026). The shared pile of songs is still called the Bucket. Tagline: "The music quiz where you pick the songs", with no dot at the end.
+- Name: Bopp Party, always both words (Bop Bucket until 28 December 2026, Bopify until 2 January 2027). The shared pile of songs is still called the Bucket. Tagline: "The music quiz where you pick the songs", with no dot at the end.
 - Words: "Bucket" (but "game" until the host has created it), "add", "pin". Voice: short, casual, playful. See DESIGN.md.
 - Address: https://hakonjan.github.io/bopify/ (add `?test` when testing, so the visit isn't counted). The old address, /bopbucket/, forwards there from the repository hakonjan/hakonjan.github.io. Never create a repository called bopbucket again: that would break it.
 

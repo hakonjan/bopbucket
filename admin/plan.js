@@ -23,7 +23,7 @@ async function draw(){const mine=++run,msg=document.getElementById('planmsg'),ou
   catch(e){if(mine!==run)return;console.error(e);out.replaceChildren();msg.replaceChildren('The plan could not be loaded. ',el('button',{type:'button',className:'bare',textContent:'Try again',onclick:draw}))}}
 export function open(d){deps=d;if(document.getElementById('planpage'))return;
   if(!document.getElementById('plancss'))document.head.append(el('link',{id:'plancss',rel:'stylesheet',href:'plan.css'}));
-  title=document.title;document.title='Bopify launch plan';
+  title=document.title;document.title='Bopp Party launch plan';
   const msg=el('p',{className:'msg',id:'planmsg'});msg.setAttribute('role','status');
   document.body.append(el('div',{id:'planpage'},el('div',{className:'bar'},el('h1',{textContent:'Launch plan',tabIndex:-1}),el('button',{type:'button',textContent:'Back',onclick:d.back})),msg,el('div',{id:'plantext'})));
   document.body.classList.add('plan');scrollTo(0,0);document.querySelector('#planpage h1').focus();draw()}
