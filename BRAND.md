@@ -30,7 +30,7 @@ to save as PDF (admin/brand.js). It is written for people outside the project, n
 | Price | Free, without ads |
 | Where it comes from | Iceland |
 | Languages | Icelandic from the start, English with one tap |
-| Address | [hakonjan.github.io/bopify](https://hakonjan.github.io/bopify/) |
+| Address | [hakonjan.github.io/bopp](https://hakonjan.github.io/bopp/) |
 
 {{ask}}
 
@@ -57,7 +57,7 @@ A neon nightclub, a Spotify or Kahoot copy, a children's quiz, a startup landing
 
 ### The name
 
-Always written **Bopp Party**, two words with a capital letter each. It was called Bop Bucket until 28 December 2026 and then Bopify until 2 January 2027, so the address and older pictures still say that. The shared pile of songs is called the **Bucket**, and people **add** songs to it.
+Always written **Bopp Party**, two words with a capital letter each. It was called Bop Bucket until 28 December 2026 and then Bopify until 2 January 2027, so older pictures still say that. The shared pile of songs is called the **Bucket**, and people **add** songs to it.
 
 On the start screen "Party" is written across the end of "Bopp" in orange brush lettering, by hand and a little messy. It writes itself when the page opens. Use it where people meet the game for the first time. Everywhere else both words are in the same type.
 
@@ -197,10 +197,10 @@ Everything here is free to download, and always the newest version.
 
 | What | Where |
 |---|---|
-| The game | [hakonjan.github.io/bopify](https://hakonjan.github.io/bopify/) |
-| Icon, as SVG and PNG | [icon.svg](https://hakonjan.github.io/bopify/icon.svg), [icon.png](https://hakonjan.github.io/bopify/icon.png) |
+| The game | [hakonjan.github.io/bopp](https://hakonjan.github.io/bopp/) |
+| Icon, as SVG and PNG | [icon.svg](https://hakonjan.github.io/bopp/icon.svg), [icon.png](https://hakonjan.github.io/bopp/icon.png) |
 | Font | [Archivo on Google Fonts](https://fonts.google.com/specimen/Archivo). Pick the version with the width axis |
-| The full design rules | [DESIGN.md](https://github.com/hakonjan/bopify/blob/main/DESIGN.md) |
-| Ad template, in every size | [design/kit.html](https://hakonjan.github.io/bopify/design/kit.html) |
-| Pictures of the game | [design](https://github.com/hakonjan/bopify/tree/main/design) |
+| The full design rules | [DESIGN.md](https://github.com/hakonjan/bopp/blob/main/DESIGN.md) |
+| Ad template, in every size | [design/kit.html](https://hakonjan.github.io/bopp/design/kit.html) |
+| Pictures of the game | [design](https://github.com/hakonjan/bopp/tree/main/design) |
 | Privacy | On the start screen of the game, under Privacy |
